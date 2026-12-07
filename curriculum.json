@@ -219,7 +219,10 @@
      "commands": "`{ ...base, ...custom }` `function total(...prices)` `m.address?.city` `m.phone ?? \"미등록\"`", "slides": "js-spread-nullish-slides.html"},
     {"dir": "78-js-async", "title": "JS 13: 동기와 비동기, 기다리는 일을 순서대로", "track": "웹",
      "goal": "Promise로 기다리는 일을 진동벨처럼 돌려받고 async와 await로 주문 접수, 제조, 픽업 순서를 맞추고 실패한 주문은 try catch로 받아요",
-     "commands": "`new Promise((resolve, reject) => ...)` `bell.then(...).catch(...).finally(...)` `async function order() { }` `await makeCoffee(\"라떼\")` `await Promise.all([a, b])`", "slides": "js-async-slides.html"}
+     "commands": "`new Promise((resolve, reject) => ...)` `bell.then(...).catch(...).finally(...)` `async function order() { }` `await makeCoffee(\"라떼\")` `await Promise.all([a, b])`", "slides": "js-async-slides.html"},
+    {"dir": "82-react-structure", "title": "React 3: 프로젝트 구조 읽기", "track": "React",
+     "goal": "Vite로 만든 React 프로젝트에서 index.html, main.tsx, App.tsx로 화면이 만들어지는 길을 따라가고 고칠 파일과 그대로 둘 파일을 나눠요",
+     "commands": "`npm run dev` `npm run build` `createRoot(document.getElementById('root')!).render(<App />)` `export default App`", "slides": "react-structure-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],

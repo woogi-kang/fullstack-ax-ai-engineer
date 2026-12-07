@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/78-js-async/js-async-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/78-js-async/js-async-slides.pdf) | [77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](../77-js-spread-nullish) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/78-js-async/js-async-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/78-js-async/js-async-slides.pdf) | [77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](../77-js-spread-nullish) | [82 · React 3: 프로젝트 구조 읽기](../82-react-structure) |
 
 <!-- /curriculum:top -->
 
@@ -390,6 +390,6 @@ node ../tools/export.js slides js-async-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](../77-js-spread-nullish) · [커리큘럼](../README.md)
+[← 이전: 77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](../77-js-spread-nullish) · [커리큘럼](../README.md) · [다음: 82 · React 3: 프로젝트 구조 읽기 →](../82-react-structure)
 
 <!-- /curriculum:nav -->
