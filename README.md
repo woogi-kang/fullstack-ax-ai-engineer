@@ -81,6 +81,7 @@
 | [76 · JS 11: 예외 처리 (try, catch, finally, throw)](./76-js-try-catch) | 웹 | 실패할 수 있는 줄을 try로 감싸고 catch에서 다른 길로 보내, 파일이 깨지거나 없어도 멈추지 않는 프로그램을 만들어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/76-js-try-catch/js-try-catch-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/76-js-try-catch/js-try-catch-slides.pdf) |
 | [77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](./77-js-spread-nullish) | 웹 | 객체 펼치기와 나머지 매개변수로 기본 주문을 덮어쓰고 인자를 몇 개든 받으며, ?.와 ??로 값이 없는 회원도 멈추지 않고 기본값을 채워요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/77-js-spread-nullish/js-spread-nullish-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/77-js-spread-nullish/js-spread-nullish-slides.pdf) |
 | [78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](./78-js-async) | 웹 | Promise로 기다리는 일을 진동벨처럼 돌려받고 async와 await로 주문 접수, 제조, 픽업 순서를 맞추고 실패한 주문은 try catch로 받아요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/78-js-async/js-async-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/78-js-async/js-async-slides.pdf) |
+| [80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기](./80-nvm-npm) | R&#8288;e&#8288;a&#8288;c&#8288;t | nvm으로 프로젝트에 맞는 Node 버전을 골라 쓰고 npm으로 package.json을 만들어 패키지를 받고 실행해요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/80-nvm-npm/nvm-npm-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/80-nvm-npm/nvm-npm-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 
@@ -183,6 +184,7 @@ PDF는 애니메이션이 모두 끝난 화면을 한 장에 한 쪽씩 담았�
 | 자바스크립트 | 66부터 Node.js를 설치하고(Mac `brew install node`, Windows `winget install -e --id OpenJS.NodeJS.LTS`) `~/js-basics`의 `main.js`를 VS Code 터미널에서 `node main.js`로 실행해 결과를 터미널에서 봐요. 한 줄씩 확인할 때는 `node`(나올 때 `.exit`)를 써요. 화면을 바꾸는 브라우저 실습은 74부터 `~/js-web`(`index.html`, `style.css`, `main.js`)을 Live Preview로 열고 F12 개발자 도구의 Console과 Elements로 봐요. `script`는 `body` 맨 끝에 둬요. `alert`, `prompt`는 쓰지 않아요. 변수는 `const`를 먼저, 바꿀 값만 `let`으로 쓰고 `var`는 읽기만 해요. 글자는 큰따옴표, 문장 끝은 `;`로 적어요(저장할 때 Prettier) |
 | 자바스크립트 반복 | 68에서 18의 파이썬 반복을 `for (let i = 0; i < 5; i++) { }`, `while (조건) { }`, `break;`, `continue;`로 옮겨요. 반복할 범위는 들여쓰기가 아니라 `{ }`로 정하고, 한 줄이라도 감싸요. 무한 반복은 `Ctrl+C`로 멈춘 뒤 고쳐서 다시 실행해요 |
 | 자바스크립트 비동기 | 78에서 기다리는 일을 `new Promise`로 돌려주고 `then` `catch` `finally`로 받거나, `async` 함수 안에서 `await`로 기다려요. `await`의 실패는 `try` `catch`로 받고, 서로 기다릴 필요 없는 일은 `await Promise.all([...])`로 같이 기다려요. `fetch`는 백엔드 수업에서 다뤄요 |
+| Node 버전과 npm | 80부터 Node 버전을 nvm으로 골라요. Mac은 nvm 공식 설치 명령, Windows는 66의 Node.js를 지운 뒤 `winget install -e --id CoreyButler.NVMforWindows`로 nvm-windows를 깔아요. 수업 기준은 Node 22(`nvm install 22`, `nvm use 22`, Mac은 `nvm alias default 22`)이고, 프로젝트 버전은 `.nvmrc`에 적어요. 프로젝트는 `npm init`으로 만들고 패키지는 `npm install 이름`, 실행은 `package.json`의 `scripts`에 적어 `npm start`, `npm run 이름`으로 해요. `node_modules`는 `.gitignore`에 적고 GitHub에 올리지 않아요 |
 | 브랜치 이름 | `feature/login`, `fix/12-login-error`, `docs/login-guide`처럼 `타입/하는-일` |
 
 ## 저장소 구조
