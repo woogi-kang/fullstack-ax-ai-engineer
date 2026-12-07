@@ -147,7 +147,7 @@ for k, (stt, t_, bad, good, line_i) in enumerate(CASES):
 W("ebraces", o, "중괄호를 내보낸 방식과 다르게 적은 두 경우예요. 위는 Footer를 이름 붙여 내보냈는데 중괄호 없이 가져왔어요. 아래는 Header를 export default로 내보냈는데 중괄호를 붙여 가져왔어요. 둘 다 화면이 하얗게 비고, Console에 does not provide an export named라는 오류가 나요. VS Code 빨간 밑줄 메시지는 친절해요. Did you mean to use 다음에 고친 줄을 그대로 알려 줘요. 기억할 짝은 하나예요. export default는 중괄호 없이, 이름 붙여 내보내기는 중괄호 안에." + CONS + TSC)
 
 o = [sec("elower")] + head(P5, "이름을 소문자로 시작하면 버튼이 사라져요")
-el = ed("e_lower", "components/MenuList.tsx", a=0, b=10, top=196, w=1000, fs=22, squig={8: "orderButton"})
+el = ed("e_lower", "components/MenuList.tsx", a=0, b=10, top=196, w=1000, fs=22, squig={8: "orderButton"}, min_fs=18, clip=True)
 o.append(el.html())
 o.append(el.boxw(1, 8, "<orderButton />", RED))
 msg, code, *_ = tsc_msg("e_lower", "src/components/MenuList.tsx(9")
@@ -161,7 +161,7 @@ for c in ST["e_lower"]["console"]:
         seen.add(con_text(c)); errs.append(("error", con_text(c), ""))
 o.append(console(1150, 196 + bl_.h + 70, 674, errs, 17, rise(3)))
 o.append(fixline(96, 840, 1000, "function OrderButton() …   <OrderButton />", 4, fs=24, label="고친 모양: 만들 때도 부를 때도 대문자"))
-W("elower", o, "OrderButton을 orderButton처럼 소문자로 시작하게 만들고 불렀어요. 빨간 화면은 안 뜨는데 카드에서 버튼이 사라졌어요. React는 소문자로 시작하는 태그를 div, button 같은 HTML 태그로 알아들어요. 브라우저에는 orderButton이라는 HTML 태그가 없으니 아무것도 그리지 않아요. Console에는 대문자로 시작하라는 오류가 두 가지 나요. VS Code도 그 줄에 빨간 밑줄을 긋고 JSX.IntrinsicElements, 곧 HTML 태그 목록에 orderButton이 없다고 알려 줘요. 함수 이름과 부르는 태그를 모두 대문자로 시작하게 고쳐요." + SHOT + CONS + TSC)
+W("elower", o, "OrderButton을 orderButton처럼 소문자로 시작하게 만들고 불렀어요. 빨간 화면은 안 뜨는데 카드에서 버튼이 사라졌어요. React는 소문자로 시작하는 태그를 div, button 같은 HTML 태그로 알아들어요. 브라우저에는 orderButton이라는 HTML 태그가 없으니 아무것도 그리지 않아요. Console에는 대문자로 시작하라는 오류가 두 가지 나요. VS Code도 그 줄에 빨간 밑줄을 긋고 JSX.IntrinsicElements, 곧 HTML 태그 목록에 orderButton이 없다고 알려 줘요. 함수 이름과 부르는 태그를 모두 대문자로 시작하게 고쳐요. 카드 div의 긴 className 줄은 끝을 …로 줄여 보여 줘요." + SHOT + CONS + TSC)
 
 o = [sec("eroots")] + head(P5, "return 안에는 바깥 태그가 하나만 있어야 해요")
 raw = ST["e_roots"]["files"]["components/Header.tsx"].rstrip("\n").split("\n")
@@ -218,7 +218,7 @@ o.append(tag(1330, 196 + bxb.h + 34, "새 파일 하나와 App.tsx 두 줄", BAN
 W("xbanner", o, "가게에서 오늘의 추천을 머리말 바로 아래에 띄워 달라고 해요. components에 TodayBanner.tsx를 새로 만들고 띠 하나를 돌려주는 함수를 export default로 내보내요. App.tsx에서는 맨 위에 import 한 줄, return 안에서 <Header />와 <MenuList /> 사이에 <TodayBanner /> 한 줄을 넣어요. App.tsx의 return이 화면 순서 그대로라서 어디에 끼울지 바로 보여요. 띠를 메뉴 아래로 옮기고 싶으면 그 한 줄만 옮기면 돼요." + SHOT + PRET)
 
 o = [sec("xdessert")] + head(P6, "디저트 목록도 같은 담기 버튼을 가져다 써요")
-ed_ = ed("x_dessert", "components/DessertList.tsx", a=0, b=13, top=196, w=1060, fs=20)
+ed_ = ed("x_dessert", "components/DessertList.tsx", a=0, b=13, top=196, w=1060, fs=20, min_fs=18, clip=True)
 o.append(ed_.html())
 o.append(ed_.boxw(1, 0, 'import OrderButton from "./OrderButton";', BTN))
 o.append(ed_.boxw(1, ed_.find("<OrderButton />"), "<OrderButton />", BTN))
@@ -232,7 +232,7 @@ for b in dom("x_dessert")["button"]:
     if 700 <= y_ <= 1340:
         o.append(box(3, *bxd.rect(b["rect"], 5), BTN, 4, 999))
 o.append(sat_label(1210, 196 + bxd.h + 14, "화면 아래쪽 (메뉴 목록 끝과 디저트)", GRAY))
-W("xdessert", o, "메뉴판에 디저트 목록을 더해요. DessertList.tsx를 만들고 치즈케이크와 쿠키 카드를 넣어요. 카드마다 담기 버튼이 필요하니 OrderButton을 가져와요. MenuList와 같은 폴더라서 경로는 \"./OrderButton\"이에요. 버튼 코드는 한 줄도 새로 적지 않았어요. App.tsx에는 DessertList를 import하고 <MenuList /> 아래에 <DessertList />를 넣었어요. 이제 담기 버튼은 메뉴 세 개와 디저트 두 개, 모두 다섯 곳에서 쓰여요. 오른쪽은 화면을 아래로 내린 모습이에요." + SHOT + PRET)
+W("xdessert", o, "메뉴판에 디저트 목록을 더해요. DessertList.tsx를 만들고 치즈케이크와 쿠키 카드를 넣어요. 카드마다 담기 버튼이 필요하니 OrderButton을 가져와요. MenuList와 같은 폴더라서 경로는 \"./OrderButton\"이에요. 버튼 코드는 한 줄도 새로 적지 않았어요. App.tsx에는 DessertList를 import하고 <MenuList /> 아래에 <DessertList />를 넣었어요. 이제 담기 버튼은 메뉴 세 개와 디저트 두 개, 모두 다섯 곳에서 쓰여요. 오른쪽은 화면을 아래로 내린 모습이에요. 카드 div의 긴 className 줄은 끝을 …로 줄여 보여 줘요." + SHOT + PRET)
 
 o = [sec("xrestyle")] + head(P6, "버튼을 바꿔 달라는 요청이 와도 파일 하나만 고쳐요")
 er_ = ed("x_restyle", "components/OrderButton.tsx", top=196, w=1060, fs=22)
@@ -244,8 +244,8 @@ o.append(note(96, er_.top + er_.h + 30, 1060, "고친 곳: 폭을 카드에 꽉 
 xr, ysr, xrh = explorer(96, er_.top + er_.h + 100, 1060, [(0, "components", "open", None), (1, "OrderButton.tsx", "tsx", BTN, ""), (1, "MenuList.tsx  (그대로)", "tsx", None), (1, "DessertList.tsx  (그대로)", "tsx", None)], fs=22, rowh=40)
 o.append(f'<div{rise(2)}>' + xr + '</div>')
 CWr = 560
-bA = Browser(0, 0, CWr, "x_dessert", h_css=680, y0=100)
-bB = Browser(0, 0, CWr, "x_restyle", h_css=680, y0=100)
+bA = Browser(0, 0, CWr, "x_dessert", h_css=680, y0=120)
+bB = Browser(0, 0, CWr, "x_restyle", h_css=680, y0=120)
 o.append(compare("cmp-restyle", 1264, 196, CWr, bA.h, bA.html(), bB.html(), 40))
 o.append(sat_label(1264, 196 + bA.h + 14, "← 고치기 전 | 고친 뒤 →", GRAY, rise(2)))
 o.append(tag(96, 950, "OrderButton.tsx 한 파일을 고치니 버튼 다섯 개가 모두 바뀌었어요", GR, 3, 30, lead=False))

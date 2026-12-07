@@ -139,6 +139,8 @@ class TSX:
                 if s.startswith("/>", i):
                     out.append(_sp(SY["br"], "/>")); i += 2; self.mode = "text"; continue
                 if ch == '"':
+                    if '"' not in s[i + 1:]:  # a line cut with … inside the attribute: the tag closes past the cut
+                        out.append(_sp(SY["str"], s[i:])); i = n; self.mode = "text"; continue
                     j = s.index('"', i + 1) + 1
                     out.append(_sp(SY["str"], s[i:j])); i = j; continue
                 m = re.match(r"[A-Za-z][\w-]*", s[i:])
@@ -188,13 +190,23 @@ class Ed:
     """A VS Code editor box; remembers its geometry so overlays can be placed on line i.
     squig = {line index: word}: a red wavy underline under the first such word on that line (VS Code's error mark)."""
     def __init__(self, left, top, w, lines, fname="App.tsx", fs=24, start=1, tid=None, attrs="", lh=1.5, h=None, folder="my-cafe",
-                 unsaved=False, squig=None, extra_tabs=(), path=None):
+                 unsaved=False, squig=None, extra_tabs=(), path=None, min_fs=15, clip=False):
         # shrink the font until the longest line fits (VS Code would cut it at the edge)
-        while fs > 15:
+        while fs > min_fs:
             gut = int(fs * 0.6 * max(2, len(str(start + len(lines) - 1))) + 40)
             if max((tw(l, fs) for l in lines), default=0) + gut + 28 <= w:
                 break
             fs -= 1
+        if clip:  # a line still too long ends in … (the editor would cut it at the edge; the rest is the same code)
+            room = w - int(fs * 0.6 * max(2, len(str(start + len(lines) - 1))) + 40) - 28
+            cut = []
+            for l in lines:
+                if tw(l, fs) > room:
+                    while l and tw(l + "…", fs) > room:
+                        l = l[:-1]
+                    l = l.rstrip() + "…"
+                cut.append(l)
+            lines = cut
         self.left, self.top, self.w, self.lines, self.fs, self.start, self.lh = left, top, w, lines, fs, start, lh
         self.gut = int(fs * 0.6 * max(2, len(str(start + len(lines) - 1))) + 40)
         self.h = h or int(ED_TABH + 2 * ED_PAD + len(lines) * fs * lh)

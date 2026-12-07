@@ -81,7 +81,7 @@ W("miss", o, "담기 버튼을 초록색 둥근 버튼으로 바꿔 달라는 �
 
 # big picture: the page as named pieces
 o = [sec("big")] + head(P1, "화면을 이름 붙은 조각으로 나눠요. 이 조각이 컴포넌트예요")
-bb = Browser(96, 196, 560, "split")
+bb = Browser(96, 196, 520, "split")
 o.append(bb.html())
 D = dom("split")
 o.append(outline(1, *bb.rect(D["header"][0]["rect"], 8), HDR, 4))

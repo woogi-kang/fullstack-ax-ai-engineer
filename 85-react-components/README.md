@@ -37,7 +37,7 @@
 | 1 · 왜 나누나요 | 3~7 | 담기 버튼을 세 번 복사한 코드, 한 곳을 빠뜨린 버튼, 화면을 이름 붙은 조각으로 보는 큰 그림, 가장 작은 컴포넌트, 한 곳만 고쳐 세 버튼이 바뀌는 장면 |
 | 2 · 파일로 떼어 내기 | 8~13 | `components` 폴더와 `OrderButton.tsx`, `export default`, `import`와 경로, Header MenuList Footer 떼어 내기, `export default`를 함수 앞에 붙이기, 같은 폴더에서 가져오기 |
 | 3 · 두 가지 내보내기 | 14~16 | 이름 붙여 내보내기와 중괄호, 두 방법 비교표, 28 69 59 74와 나란히 보기 |
-| 4 · 얼마나 나눌까요 | 17~20 | 하나도 안 나눈 38줄 `App.tsx`, 파일 12개로 너무 잘게 나눈 경우, 알맞게 나눈 5개, 나눌지 묻는 두 질문 |
+| 4 · 얼마나 나눌까요 | 17~20 | 하나도 안 나눈 38줄 `App.tsx`, 파일 13개로 너무 잘게 나눈 경우, 알맞게 나눈 5개, 나눌지 묻는 두 질문 |
 | 5 · 오류와 함정 | 21~27 | 틀린 파일 이름, 잘못 출발한 경로, 빠진 `export default`, 중괄호 짝, 소문자 이름, 바깥 태그 둘, 빠진 `return` |
 | 6 · 실제 상황 | 28~30 | 오늘의 추천 띠 끼워 넣기, 디저트 목록에서 담기 버튼 같이 쓰기, 버튼 모양을 파일 하나만 고쳐 바꾸기 |
 | 정리 | 31~33 | 막힐 때, 언제 무엇을 쓰는지와 다음에 배울 props, 한 장 요약 |
@@ -121,7 +121,7 @@ export default OrderButton;
 export default function Header() {
   return (
     <header>
-      <h1 className="text-center text-3xl font-bold text-amber-900">
+      <h1 className="text-center text-4xl font-bold text-amber-900">
         우리 카페 메뉴
       </h1>
       <p className="mt-2 text-center text-amber-700">
@@ -140,17 +140,17 @@ import OrderButton from "./OrderButton";
 function MenuList() {
   return (
     <section>
-      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md">
+      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
         <h2 className="text-2xl font-bold text-amber-900">아메리카노</h2>
         <p className="mt-2 text-lg text-amber-700">4500원</p>
         <OrderButton />
       </div>
-      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md">
+      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
         <h2 className="text-2xl font-bold text-amber-900">라떼</h2>
         <p className="mt-2 text-lg text-amber-700">5000원</p>
         <OrderButton />
       </div>
-      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md">
+      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
         <h2 className="text-2xl font-bold text-amber-900">모카</h2>
         <p className="mt-2 text-lg text-amber-700">5500원</p>
         <OrderButton />
@@ -187,7 +187,7 @@ import Footer from "./components/Footer";
 
 function App() {
   return (
-    <main className="min-h-screen bg-amber-50 p-8">
+    <main className="min-h-screen bg-amber-50 p-10">
       <Header />
       <MenuList />
       <Footer />

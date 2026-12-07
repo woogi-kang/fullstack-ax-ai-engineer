@@ -8,9 +8,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "pages")
 shutil.rmtree(OUT, ignore_errors=True)
 
-MAIN = "min-h-screen bg-amber-50 p-8"
-H1 = "text-center text-3xl font-bold text-amber-900"
-CARD = "mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md"
+MAIN = "min-h-screen bg-amber-50 p-10"
+H1 = "text-center text-4xl font-bold text-amber-900"
+CARD = "mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100"
 H2 = "text-2xl font-bold text-amber-900"
 PRICE = "mt-2 text-lg text-amber-700"
 OLD_BTN = "mt-4 rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
