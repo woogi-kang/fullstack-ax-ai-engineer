@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nvm과 npm으로 프로젝트 준비하기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+[data-pdf="hide"]{visibility:hidden}
+section *{box-sizing:border-box}
+p,h1,h2,h3,ul,ol{margin:0}
+h1{font-size:96px;font-weight:600;line-height:1.1} h2{font-size:64px;font-weight:600;line-height:1.15} h3{font-size:44px;font-weight:600;line-height:1.2} p{font-size:32px;line-height:1.4}
+x-icon,x-shape{display:block;flex:none}
+x-icon svg,x-shape svg{display:block;width:100%;height:100%}
+x-shape[kind=ellipse]{border-radius:50%}
+table{border-collapse:collapse;width:100%}
+td,th{padding:0.35em 0.6em;text-align:left;border-bottom:1px solid #ccc;vertical-align:top}
+aside{display:none}
+.cp-cover{position:absolute;bottom:52px;font:400 20px/1.5 'Noto Sans KR',Arial,sans-serif;letter-spacing:0;white-space:pre;pointer-events:none}
+html,body{margin:0;height:100%;background:#E9E7E1;transition:background .3s;overflow:hidden;font-family:'Noto Sans KR',Arial,sans-serif}
+#pl-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:#F6F5F1}
+#pl-stage>section{position:absolute;left:0;top:0;visibility:hidden}
+#pl-stage>section.on{visibility:visible}
+#pl-cp{position:absolute;right:28px;bottom:16px;z-index:40;margin:0;font:400 15px/1.4 'Noto Sans KR',Arial,sans-serif;white-space:nowrap;pointer-events:none;color:rgba(29,35,48,.5)}
+#pl-cp.dark{color:rgba(246,245,241,.5)}
+#pl-cp.off{display:none}
+#pl-cp.chip{padding:2px 10px;border-radius:7px;background:var(--cpbg);right:18px;bottom:14px}
+[data-build-in]{transition:opacity .45s ease,transform .45s ease}
+.pending{opacity:0!important}
+.pending.rise{transform:translateY(40px)!important}
+.pending.pop{transform:scale(.85)!important}
+.hint{position:fixed;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border:0;border-radius:50%;background:rgba(14,17,23,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
+.hint svg{display:block;width:24px;height:24px}
+#pl-hl{left:20px}
+#pl-hr{right:20px}
+body.ui .hint{opacity:.7}
+body.ui .hint:hover{opacity:1;background:rgba(14,17,23,.85)}
+#pl-rotate{display:none;position:fixed;left:16px;right:16px;top:16px;padding:12px 16px;border-radius:12px;background:rgba(14,17,23,.88);color:#FFFFFF;font-size:15px;line-height:1.5;text-align:center}
+@media (orientation:portrait) and (max-width:900px){#pl-rotate{display:block}.hint{display:none}}
+#pl-copy{position:fixed;display:none;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid #C9CED8;border-radius:8px;background:rgba(255,255,255,.94);color:#4A5263;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:background .15s,color .15s,border-color .15s}
+#pl-copy:hover{background:#FFFFFF;color:#1D2330;border-color:#8C94A4}
+#pl-copy svg{display:block;width:var(--ic,18px);height:var(--ic,18px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pl-copy .ok{display:none}
+#pl-copy.done{background:#1F8A4C;border-color:#1F8A4C;color:#FFFFFF}
+#pl-copy.done .cp{display:none}
+#pl-copy.done .ok{display:block}
+#pl-copy[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#FFFFFF;color:#1D2330;font:500 14px 'Noto Sans KR',Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+#pl-toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);padding:10px 20px;border-radius:10px;background:rgba(14,17,23,.9);color:#FFFFFF;font-size:18px;opacity:0;transition:opacity .2s;pointer-events:none}
+#pl-toast.show{opacity:1}
+#pl-bar{position:fixed;z-index:100;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px;border-radius:14px;color:#E6E9EF;font-size:15px;background:rgba(14,17,23,.88);box-shadow:0 4px 18px rgba(0,0,0,.25);opacity:0;transition:opacity .2s}
+body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
+#pl-bar button{position:relative;height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;background:transparent;color:#E6E9EF;border:0;border-radius:10px;padding:0 8px;font:inherit;cursor:pointer}
+#pl-bar button:hover{background:#2C3340}
+#pl-bar button.on{background:#5A3BB8}
+#pl-bar svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pl-bar .sep{width:1px;height:24px;margin:0 6px;background:#3A4250}
+#pl-count{font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 10px!important}
+#pl-go{display:none;width:64px;height:32px;margin:0 4px;background:#252B36;color:#E6E9EF;border:1px solid #5A6475;border-radius:8px;padding:0 8px;font:inherit;text-align:center}
+#pl-bar.jump #pl-go{display:block}
+#pl-bar.jump #pl-count{display:none}
+#pl-anim .slash{display:none}
+#pl-anim.on .slash{display:inline}
+#pl-bar button[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#FFFFFF;color:#1D2330;font-size:14px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+#pl-help{position:fixed;z-index:100;left:50%;bottom:76px;transform:translateX(-50%);display:none;padding:16px 20px;border-radius:12px;background:#FFFFFF;color:#1D2330;font-size:16px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#pl-help.show{display:block}
+#pl-help table{border-collapse:collapse}
+#pl-help td{padding:4px 10px;border:0}
+#pl-help td:first-child{text-align:right;white-space:nowrap}
+#pl-help kbd{display:inline-block;min-width:26px;padding:1px 7px;border:1px solid #C9CED8;border-bottom-width:2px;border-radius:6px;background:#F6F5F1;font:500 14px 'JetBrains Mono',monospace;text-align:center}
+#pl-help p{margin:10px 0 0;font-size:14px;color:#6A7180}
+#pl-notes{position:fixed;z-index:100;right:92px;bottom:80px;max-height:calc(100vh - 96px);width:min(460px,calc(100vw - 184px));display:none;flex-direction:column;border-radius:14px;background:#FFFFFF;color:#1D2330;box-shadow:0 8px 30px rgba(0,0,0,.3);overflow:hidden}
+#pl-notes.show{display:flex}
+#pl-notes .nin{flex:1;min-height:0;display:flex;flex-direction:column}
+#pl-notes .nh{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 14px;border-bottom:1px solid #ECEAE4;cursor:grab;touch-action:none;user-select:none}
+#pl-notes .grip{flex:none;width:12px;height:20px;margin:1px -2px 0 -6px;fill:#B8BDC7}
+#pl-notes .nh:hover .grip{fill:#6A7180}
+#pl-notes.moving,#pl-notes.moving *{cursor:grabbing!important;user-select:none}
+#pl-notes.moving{box-shadow:0 14px 44px rgba(0,0,0,.38)}
+#pl-notes .rz{position:absolute;z-index:2;touch-action:none}
+#pl-notes .rz[data-d=n]{left:14px;right:14px;top:0;height:7px;cursor:ns-resize}
+#pl-notes .rz[data-d=s]{left:14px;right:14px;bottom:0;height:7px;cursor:ns-resize}
+#pl-notes .rz[data-d=e]{top:14px;bottom:14px;right:0;width:7px;cursor:ew-resize}
+#pl-notes .rz[data-d=w]{top:14px;bottom:14px;left:0;width:7px;cursor:ew-resize}
+#pl-notes .rz[data-d=nw]{left:0;top:0;width:16px;height:16px;cursor:nwse-resize}
+#pl-notes .rz[data-d=ne]{right:0;top:0;width:16px;height:16px;cursor:nesw-resize}
+#pl-notes .rz[data-d=sw]{left:0;bottom:0;width:16px;height:16px;cursor:nesw-resize}
+#pl-notes .rz[data-d=se]{right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;--g:#B8BDC7;background:linear-gradient(135deg,transparent 40%,var(--g) 40%,var(--g) 47%,transparent 47%,transparent 60%,var(--g) 60%,var(--g) 67%,transparent 67%) 0 0/16px 16px no-repeat}
+#pl-notes .rz[data-d=se]:hover,#pl-notes.moving .rz[data-d=se]{--g:#6A7180}
+#pl-notes .nh-t{flex:1;min-width:0}
+#pl-notes .nh-k{font-size:13px;font-weight:500;color:#6A7180;letter-spacing:.02em}
+#pl-notes .nh-h{margin-top:2px;font-size:19px;font-weight:700;line-height:1.35}
+#pl-notes .nx{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#6A7180;font-size:22px;line-height:1;cursor:pointer}
+#pl-notes .nx:hover{background:#F0EEE8;color:#1D2330}
+#pl-notes .nb{flex:1;overflow:auto;padding:16px 18px 18px}
+#pl-notes .lead{margin:0 0 14px;padding-left:12px;border-left:4px solid #5A3BB8;font-size:19px;font-weight:700;line-height:1.55;text-wrap:pretty}
+#pl-notes ul{margin:0;padding:0;list-style:none}
+#pl-notes li{position:relative;margin:0 0 10px;padding-left:18px;font-size:17px;line-height:1.65;text-wrap:pretty}
+#pl-notes li::before{content:'';position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:#B8BDC7}
+#pl-notes code{padding:1px 6px;border-radius:5px;background:#F1EEF9;color:#3F2A8C;font:500 .9em 'JetBrains Mono',monospace;white-space:nowrap}
+#pl-notes .ch{padding:0 6px;border-radius:999px;background:#E8EEFB;color:#2459C9;font-weight:700}
+#pl-notes .meta{margin-top:14px;padding-top:12px;border-top:1px dashed #E1DED6;font-size:14px;line-height:1.6;color:#6A7180}
+#pl-notes .none{font-size:16px;color:#6A7180}
+#pl-notes .nf{display:flex;gap:12px;justify-content:space-between;padding:10px 36px 10px 18px;border-top:1px solid #ECEAE4;background:#FAF9F6;font-size:13px;color:#6A7180}
+#pl-notes .nf b{font-weight:500;color:#1D2330}
+#pl-notes .nf span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pl-notes .nf span:first-child{flex:none;white-space:nowrap}
+@media (max-width:640px){#pl-notes{left:12px;right:12px;width:auto}#pl-notes .rz,#pl-notes .grip{display:none}#pl-notes .nh{cursor:default}#pl-bar button{min-width:34px;padding:0 5px}#pl-bar .sep{margin:0 2px}}
+[data-build-in^="spot"],[data-build-in^="cursor"],[data-build-in^="click"]{visibility:hidden}
+[data-build-in^="draw"]{stroke-dasharray:1;transition:opacity .45s ease,stroke-dashoffset .7s cubic-bezier(.6,0,.3,1)}
+.pending.draw{opacity:1!important;stroke-dashoffset:1}
+.pl-spot{position:absolute;z-index:40;pointer-events:none;border-radius:18px;opacity:0;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 0 0 4000px rgba(10,12,18,.62);transition:left .6s cubic-bezier(.65,0,.35,1),top .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1),height .6s cubic-bezier(.65,0,.35,1),opacity .4s ease}
+.pl-spot.on{opacity:1}
+.pl-cur{position:absolute;z-index:45;width:40px;height:56px;margin:-4px 0 0 -6px;pointer-events:none;opacity:0;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),opacity .3s ease}
+.pl-cur.on{opacity:1}
+.pl-rip{position:absolute;z-index:44;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:5px solid #2459C9;opacity:0;pointer-events:none}
+.pl-rip.go{animation:pl-rip .6s ease-out}
+@keyframes pl-rip{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
+#pl-stage [data-pdf="hide"]{visibility:inherit}
+[data-build-in^="lspot"],[data-build-in^="run"],[data-build-in^="zoom"],[data-build-in^="blur"],[data-build-in^="text"],[data-build-in^="pan"],[data-build-in^="kenburns"],[data-build-in^="pulse"],[data-build-in^="grow"],[data-build-in^="shine"],[data-build-in^="shake"]{visibility:hidden}
+[data-build-in^="wipe"]{clip-path:inset(0 0 0 0);transition:opacity .2s ease,clip-path .6s cubic-bezier(.65,0,.35,1)}
+.pending.wipe{opacity:1!important;clip-path:inset(0 100% 0 0)}
+[data-build-in^="slam"]{transition:opacity .25s ease,transform .5s cubic-bezier(.34,1.45,.64,1)}
+.pending.slam{transform:scale(2.2)!important}
+[data-build-in^="slide"]{transition:opacity .3s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.pending.slide{transform:translate(var(--dx,0px),var(--dy,60px))!important}
+.pending.stagger{opacity:1!important}
+[data-build-in^="stagger"]>*{transition:opacity .35s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.pending.stagger>*{opacity:0;transform:translateY(18px)}
+[data-build-in^="mark"]{transition:background-color .45s ease,color .45s ease,text-decoration-color .45s ease,box-shadow .45s ease}
+.pending.mark{opacity:1!important;background-color:transparent!important;color:inherit!important;text-decoration-color:transparent!important;box-shadow:none!important}
+[data-dimgroup]{transition:opacity .45s ease,transform .45s ease,filter .4s ease}
+.pl-dim{filter:grayscale(1) opacity(.38)}
+.pl-blurs>*{transition:opacity .45s ease,transform .45s ease,filter .5s ease}
+.pl-bl{filter:blur(6px) opacity(.5)}
+.pl-veil{position:absolute;z-index:30;pointer-events:none;opacity:.8;transition:left .45s cubic-bezier(.65,0,.35,1),top .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1),height .45s cubic-bezier(.65,0,.35,1),opacity .35s ease}
+.pl-lbar{position:absolute;z-index:31;width:7px;border-radius:4px;background:#2459C9;pointer-events:none;transition:top .45s cubic-bezier(.65,0,.35,1),height .45s cubic-bezier(.65,0,.35,1),left .45s,opacity .35s ease}
+.pl-run{position:absolute;z-index:29;pointer-events:none;border-radius:8px;background:rgba(31,138,76,.17);box-shadow:inset 7px 0 0 #1F8A4C;transition:left .4s cubic-bezier(.65,0,.35,1),top .4s cubic-bezier(.65,0,.35,1),width .4s,height .4s,opacity .3s ease}
+.pl-off{opacity:0!important}</style></head>
+<body>
+<div id="pl-stage">
+<section id="s80-cover" style="background-color:#142F32;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:112px;top:93px;width:1500px;height:62px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:33px;line-height:1.34;font-weight:700;color:#9DE1C3;">풀스택 AI/AX 엔지니어 · 80</p><p style="position:absolute;left:103px;top:240px;width:1720px;height:180px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:122px;line-height:1.34;font-weight:800;color:#F7F5EF;">nvm과 npm으로</p><p style="position:absolute;left:103px;top:406px;width:1720px;height:180px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:122px;line-height:1.34;font-weight:800;color:#F7F5EF;">프로젝트 준비하기</p><p style="position:absolute;left:112px;top:690px;width:1700px;height:100px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:44px;line-height:1.34;font-weight:500;color:#BBE1D2;">Node 버전을 고르고, 빈 폴더에 package.json을 만들어요.</p><aside>66번에서 node main.js로 파일을 실행했어요. 오늘은 반 친구와 Node 버전을 맞추고 폴더에 프로젝트 이름과 실행 명령을 남겨요.</aside><p class="cp-cover" style="left: 103px; color: rgba(246, 245, 241, 0.55);">© 2026 메모리즈(강태욱). 개인 학습 목적에 한해 볼 수 있어요.
+복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.</p></section>
+<section id="s80-why" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">시작 · 66번 실습에서</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">내 터미널은 어떤 Node를 쓰고 있을까요?</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">같은 main.js를<br>열었어요.</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">짝과 맞춰 볼 버전은<br>26.14.0이에요. 내 터미널에서<br>먼저 버전을 찍어 봐요.</p><div style="position:absolute;left:745px;top:435px;width:1065px;height:284px;background:#182F32;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#9DE1C3;">터미널 · 버전을 바꾸기 전</p><p style="position:absolute;left:40px;top:98px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ node -v</p><p style="position:absolute;left:40px;top:165px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">v24.11.1</p></div><svg data-build-in="draw order 1" style="position:absolute;left:785px;top:650.4px;width:172px;height:12px;" viewBox="0 0 345 12" preserveAspectRatio="none"><path d="M 4 7 Q 154 2 338 6" fill="none" stroke="#E5A945" stroke-width="5"></path></svg><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">이 덱의 재현 예시는 26.14.0이에요. 수업에서 버전을 지정하면 그 숫자를 써요.</p><aside>실습용 Mac에서 nvm으로 전환하기 전의 출력이에요. 숫자가 다르다고 코드가 꼭 실패하지는 않아요. 서로 같은 버전으로 결과를 비교하고 싶을 때가 있어요.</aside></section>
+<section id="s80-map" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">1 · 도구 구분하기</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">무엇을 고르고, 무엇을 실행할까요?</p><p style="position:absolute;left:106px;top:308px;width:372px;height:88px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:53px;line-height:1.34;font-weight:750;color:#086C57;">nvm</p><p style="position:absolute;left:515px;top:310px;width:642px;height:95px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:44px;line-height:1.34;font-weight:700;color:#142F32;">Node 버전을 골라요.</p><p style="position:absolute;left:1190px;top:316px;width:610px;height:100px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:34px;line-height:1.34;font-weight:500;color:#516866;">nvm use 26.14.0</p><hr style="position:absolute;left:106px;top:424px;width:1680px;height:1px;border:0;background:#BDCCC4;margin:0"><p style="position:absolute;left:106px;top:474px;width:372px;height:88px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:53px;line-height:1.34;font-weight:750;color:#086C57;">Node.js</p><p style="position:absolute;left:515px;top:476px;width:642px;height:95px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:44px;line-height:1.34;font-weight:700;color:#142F32;">JS 파일을 실행해요.</p><p style="position:absolute;left:1190px;top:482px;width:610px;height:100px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:34px;line-height:1.34;font-weight:500;color:#516866;">node menu.js</p><hr style="position:absolute;left:106px;top:590px;width:1680px;height:1px;border:0;background:#BDCCC4;margin:0"><p style="position:absolute;left:106px;top:640px;width:372px;height:88px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:53px;line-height:1.34;font-weight:750;color:#086C57;">npm</p><p style="position:absolute;left:515px;top:642px;width:642px;height:95px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:44px;line-height:1.34;font-weight:700;color:#142F32;">프로젝트 설정을 만들어요.</p><p style="position:absolute;left:1190px;top:648px;width:610px;height:100px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:34px;line-height:1.34;font-weight:500;color:#516866;">npm init</p><hr style="position:absolute;left:106px;top:756px;width:1680px;height:1px;border:0;background:#BDCCC4;margin:0"><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">왜 이렇게 쓰나요?  프로젝트마다 맞춰야 할 Node 버전과 실행 명령이 다를 수 있어요.</p><aside>먼저 nvm으로 쓸 버전을 정해요. 선택한 Node와 함께 쓸 npm의 버전도 확인해요. npm init이 만드는 파일을 열어 보고 마지막에는 자주 쓰는 명령에 이름을 붙여요.</aside></section>
+<section id="s80-platform" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">1 · 도구 구분하기</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">내 운영체제에 맞는 nvm을 열어요</p><p style="position:absolute;left:106px;top:308px;width:372px;height:88px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:53px;line-height:1.34;font-weight:750;color:#086C57;">macOS</p><p style="position:absolute;left:515px;top:310px;width:642px;height:95px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:44px;line-height:1.34;font-weight:700;color:#142F32;">nvm-sh/nvm</p><p style="position:absolute;left:1190px;top:316px;width:610px;height:100px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:34px;line-height:1.34;font-weight:500;color:#516866;">목록 보기   nvm ls</p><hr style="position:absolute;left:106px;top:424px;width:1680px;height:1px;border:0;background:#BDCCC4;margin:0"><p style="position:absolute;left:106px;top:474px;width:372px;height:88px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:53px;line-height:1.34;font-weight:750;color:#086C57;">Windows</p><p style="position:absolute;left:515px;top:476px;width:642px;height:95px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:44px;line-height:1.34;font-weight:700;color:#142F32;">NVM for Windows</p><p style="position:absolute;left:1190px;top:482px;width:610px;height:100px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:34px;line-height:1.34;font-weight:500;color:#516866;">목록 보기   nvm list</p><hr style="position:absolute;left:106px;top:590px;width:1680px;height:1px;border:0;background:#BDCCC4;margin:0"><p style="position:absolute;left:106px;top:640px;width:372px;height:88px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:53px;line-height:1.34;font-weight:750;color:#086C57;">두 환경</p><p style="position:absolute;left:515px;top:642px;width:642px;height:95px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:44px;line-height:1.34;font-weight:700;color:#142F32;">현재 Node 확인</p><p style="position:absolute;left:1190px;top:648px;width:610px;height:100px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:34px;line-height:1.34;font-weight:500;color:#516866;">node -v</p><hr style="position:absolute;left:106px;top:756px;width:1680px;height:1px;border:0;background:#BDCCC4;margin:0"><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">66번에서 Node를 설치했어도 nvm은 별도로 준비해야 해요.</p><aside>macOS에서는 공식 설치 안내를 따른 뒤 VS Code 터미널을 새로 열어요. Windows는 Windows용 설치 안내를 따르고 목록과 전환은 PowerShell에서 확인해요. 실습 폴더 명령은 Git Bash로 돌아와 실행해요. 설치 링크와 기존 Node가 먼저 잡힐 때 확인할 경로는 README에 있어요.</aside></section>
+<section id="s80-use" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">2 · Node 버전 맞추기</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">버전을 고른 뒤 두 숫자를 확인해요</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">Node와 npm의<br>버전은 달라요.</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">node -v는 실행기 버전,<br>npm -v는 npm 버전을 보여 줘요.</p><div style="position:absolute;left:745px;top:307px;width:1065px;height:540px;background:#182F32;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#9DE1C3;">macOS 터미널 · 설치된 버전 선택</p><p style="position:absolute;left:40px;top:98px;width:985px;height:63px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ nvm use 26.14.0</p><p style="position:absolute;left:40px;top:163px;width:985px;height:63px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">Now using node v26.14.0 (npm v11.21.3)</p><p style="position:absolute;left:40px;top:228px;width:985px;height:63px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ node -v</p><p style="position:absolute;left:40px;top:293px;width:985px;height:63px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">v26.14.0</p><p style="position:absolute;left:40px;top:358px;width:985px;height:63px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ npm -v</p><p style="position:absolute;left:40px;top:423px;width:985px;height:63px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre"><span data-build-in="mark order 1" style="background:rgba(109,225,180,.2)">11.21.3</span></p></div><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">왜 이렇게 쓰나요?  설치한 버전이 여러 개여도 이 터미널에서 쓸 버전은 하나예요.</p><aside>목록에 없는 버전이면 nvm install 26.14.0으로 먼저 받아요. OS나 설치한 버전에 따라 안내 문구는 달라요. node -v로 현재 결과를 확인해요.</aside></section>
+<section id="s80-folder" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">3 · npm 프로젝트 시작하기</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">빈 연습 폴더에서 시작해요</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">npm-practice</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">VS Code 터미널에서 홈으로 간 뒤<br>연습 폴더를 만들어요. ls가 아무것도<br>찍지 않으면 다음 장으로 가요.</p><div style="position:absolute;left:745px;top:368px;width:1065px;height:418px;background:#182F32;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#9DE1C3;">macOS 터미널 또는 Windows Git Bash</p><p style="position:absolute;left:40px;top:98px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ cd ~</p><p style="position:absolute;left:40px;top:165px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ mkdir npm-practice</p><p style="position:absolute;left:40px;top:232px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ cd npm-practice</p><p style="position:absolute;left:40px;top:299px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ ls</p></div><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">왜 이렇게 쓰나요?  지금 들어와 있는 폴더에 package.json을 만들기 때문이에요.</p><aside>이미 같은 이름의 폴더가 있으면 내용을 먼저 확인해요. 연습 파일이 남아 있으면 새 빈 폴더에 다른 이름을 붙여요. npm이 제안하는 기본 이름도 그 폴더에 맞춰 달라져요.</aside></section>
+<section id="s80-questions" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">3 · npm 프로젝트 시작하기</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">괄호 안의 값을 쓰려면 Enter를 눌러요</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">질문을 한 줄씩<br>읽어요.</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">이름에는 폴더 이름을, 버전에는<br>1.0.0을 제안해요. 이번에는<br>끝까지 기본값을 받아요.</p><div style="position:absolute;left:745px;top:334px;width:1065px;height:485px;background:#182F32;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#9DE1C3;">npm init · 질문 일부</p><p style="position:absolute;left:40px;top:98px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ npm init</p><p style="position:absolute;left:40px;top:165px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">package name: (npm-practice)</p><p style="position:absolute;left:40px;top:232px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">version: (1.0.0)</p><p style="position:absolute;left:40px;top:299px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">description:</p><p style="position:absolute;left:40px;top:366px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">entry point: (index.js)</p></div><p data-build-in="slide order 1" data-dx="24" style="position:absolute;left:1230px;top:566px;width:125px;height:58px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:40px;line-height:1.34;font-weight:750;color:#E5A945;">←</p><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">왜 이렇게 쓰나요?  프로젝트 이름과 버전을 묻고, 그 답을 파일에 남겨요.</p><aside>name은 프로젝트 이름이고 version은 내 프로젝트의 버전이에요. description처럼 기본값이 보이지 않는 선택 항목은 그냥 넘겨도 돼요. 질문 순서와 항목은 npm 설정과 버전에 따라 달라요.</aside></section>
+<section id="s80-confirm" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">3 · npm 프로젝트 시작하기</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">마지막 확인을 마치면 파일이 생겨요</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">Is this OK?</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">위에 나온 내용을 확인하고 Enter를<br>눌러요. 터미널에 명령을 다시 칠 수<br>있으면 ls로 파일을 확인해요.</p><div style="position:absolute;left:745px;top:401px;width:1065px;height:351px;background:#182F32;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#9DE1C3;">터미널 · 마지막 질문과 저장 뒤 목록</p><p style="position:absolute;left:40px;top:98px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">Is this OK? (yes)</p><p style="position:absolute;left:40px;top:165px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ ls</p><p style="position:absolute;left:40px;top:232px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">package.json</p></div><svg data-build-in="draw order 1" style="position:absolute;left:785px;top:683.4px;width:239px;height:12px;" viewBox="0 0 345 12" preserveAspectRatio="none"><path d="M 4 7 Q 154 2 338 6" fill="none" stroke="#E5A945" stroke-width="5"></path></svg><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">확인하기   지금 생긴 파일을 VS Code에서 열어 보세요.</p><aside>npm init이 만든 파일은 package.json이에요. entry point에 index.js가 보였지만 index.js 파일 자체가 생기지는 않아요. VS Code 탐색기에서도 같은 파일을 찾아요.</aside></section>
+<section id="s80-fields" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">3 · npm 프로젝트 시작하기</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">1.0.0은 내 프로젝트의 버전이에요</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">누구의 버전인지<br>읽어 봐요.</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">name은 프로젝트 이름이에요.<br>version은 내가 만드는 프로젝트에<br>붙인 번호예요.</p><div style="position:absolute;left:745px;top:435px;width:1065px;height:284px;background:#E7EDE6;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#086C57;">package.json · 파일에서 고른 두 줄</p><p style="position:absolute;left:40px;top:98px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#086C57;white-space:pre">"name": "npm-practice",</p><p style="position:absolute;left:40px;top:165px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#086C57;white-space:pre">"version": "1.0.0",</p></div><svg data-build-in="draw order 1" style="position:absolute;left:785px;top:650.4px;width:389px;height:12px;" viewBox="0 0 345 12" preserveAspectRatio="none"><path d="M 4 7 Q 154 2 338 6" fill="none" stroke="#E5A945" stroke-width="5"></path></svg><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">72번 JSON과 같아요. 키와 문자열은 큰따옴표로 감싸요.</p><aside>26.14.0은 Node의 버전이고, 11.21.3은 이 예제의 npm 버전이에요. 1.0.0은 npm init에서 내 프로젝트에 붙인 번호예요. 이 두 줄은 전체 파일 가운데 일부예요.</aside></section>
+<section id="s80-scripts" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">3 · npm 프로젝트 시작하기</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">scripts에 적힌 이름을 찾아요</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">npm run</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">이름 없이 실행하면 이 폴더에서<br>쓸 수 있는 스크립트를 보여 줘요.<br>방금 만든 파일에는 test가 있어요.</p><div style="position:absolute;left:745px;top:334px;width:1065px;height:485px;background:#182F32;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#9DE1C3;">터미널 · 기본값으로 만든 프로젝트</p><p style="position:absolute;left:40px;top:98px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:31px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ npm run</p><p style="position:absolute;left:40px;top:165px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:31px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">Lifecycle scripts included in</p><p style="position:absolute;left:40px;top:232px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:31px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">npm-practice@1.0.0:</p><p style="position:absolute;left:40px;top:299px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:31px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">  test</p><p style="position:absolute;left:40px;top:366px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:31px;line-height:1.34;font-weight:550;color:#B3C7C3;white-space:pre">    echo "Error: no test specified" &amp;&amp; exit 1</p></div><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">왜 이렇게 쓰나요?  자주 쓰는 명령을 짧은 이름으로 부를 수 있어요.</p><aside>scripts에는 명령 이름과 실제 실행할 명령이 짝으로 들어 있어요. 출력 첫 줄은 칸에 맞춰 접었어요. test는 npm이 채운 예시이고 오늘 만든 테스트는 없어요.</aside></section>
+<section id="s80-missing" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">4 · 오류 읽기</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">dev가 없다면 어느 이름을 쓸 수 있을까요?</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">파일을 먼저 봐요.</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">npm run dev는 scripts에서 dev를<br>찾아요. 지금 있는 이름은 npm run으로<br>확인할 수 있어요.</p><div style="position:absolute;left:745px;top:401px;width:1065px;height:351px;background:#182F32;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#9DE1C3;">터미널 · 오류에서 볼 줄</p><p style="position:absolute;left:40px;top:98px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ npm run dev</p><p style="position:absolute;left:40px;top:165px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#FFB8A5;white-space:pre">npm error Missing script: "dev"</p><p style="position:absolute;left:40px;top:232px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ npm run</p></div><svg data-build-in="draw order 1" style="position:absolute;left:785px;top:616.4px;width:640px;height:12px;" viewBox="0 0 345 12" preserveAspectRatio="none"><path d="M 4 7 Q 154 2 338 6" fill="none" stroke="#E5A945" stroke-width="5"></path></svg><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">다른 폴더에 들어와 있다면 pwd와 ls로 package.json이 있는 위치부터 확인해요.</p><aside>빈 프로젝트의 기본값으로 직접 실행한 오류예요. 다른 프로젝트에서 복사한 명령을 쓰기 전에는 내 package.json을 열고 scripts에 그 이름이 있는지 봐요.</aside></section>
+<section id="s80-scenario-version" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">5 · 실제 상황</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">짝의 Node 버전에 맞춰요</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">짝이 알려 준 버전<br>26.14.0</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">목록에 그 버전이 있으면 골라요.<br>목록에 없을 때만 먼저 설치해요.</p><div style="position:absolute;left:745px;top:310px;width:1065px;height:534px;background:#182F32;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#9DE1C3;">순서 · macOS 예시</p><p style="position:absolute;left:40px;top:98px;width:985px;height:62px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ nvm ls</p><p style="position:absolute;left:40px;top:162px;width:985px;height:62px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#B3C7C3;white-space:pre">목록에 없을 때</p><p style="position:absolute;left:40px;top:226px;width:985px;height:62px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ nvm install 26.14.0</p><p style="position:absolute;left:40px;top:290px;width:985px;height:62px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ nvm use 26.14.0</p><p style="position:absolute;left:40px;top:354px;width:985px;height:62px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ node -v</p><p style="position:absolute;left:40px;top:418px;width:985px;height:62px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">v26.14.0</p></div><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">실습   새 터미널을 열어도 같은 버전이 선택되는지 node -v로 확인해요.</p><aside>두 사람이 각각 node -v를 실행해 마지막 한 줄을 비교해요. 수업 버전이 다르면 예시의 숫자를 바꿔요. Windows에서는 nvm list로 설치 목록을 봐요.</aside></section>
+<section id="s80-menu-file" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">5 · 실제 상황</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">오늘의 메뉴를 한 줄로 출력해요</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">먼저 파일을<br>직접 실행해요.</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">npm-practice 안에 menu.js를<br>만들고 첫 줄을 저장해요. 66번에서<br>배운 node 명령으로 실행해요.</p><div style="position:absolute;left:745px;top:401px;width:1065px;height:351px;background:#182F32;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#9DE1C3;">menu.js와 실행 결과</p><p style="position:absolute;left:40px;top:98px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">console.log("오늘의 메뉴: 라떼");</p><p style="position:absolute;left:40px;top:165px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ node menu.js</p><p style="position:absolute;left:40px;top:232px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre"><span data-build-in="mark order 1" style="background:rgba(109,225,180,.2)">오늘의 메뉴: 라떼</span></p></div><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">파일을 실행한 결과를 기억해 두세요. 다음 장에서 같은 한 줄이 나와야 해요.</p><aside>맨 위 줄만 menu.js에 적고 저장해요. 달러 표시가 붙은 줄은 터미널에 쳐요. 다음 장에서는 이 명령에 menu라는 이름을 붙여요.</aside></section>
+<section id="s80-menu-script" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">5 · 실제 상황</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">같은 명령에 menu라는 이름을 붙여요</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">scripts에<br>한 줄 더해요.</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">기존 test 줄 끝에 쉼표를 찍고,<br>그 아래에 menu 줄을 넣어요.<br>파일을 저장한 뒤 터미널로 돌아가요.</p><div style="position:absolute;left:745px;top:468px;width:1065px;height:217px;background:#E7EDE6;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#086C57;">package.json · scripts에 추가할 한 줄</p><p style="position:absolute;left:40px;top:98px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#086C57;white-space:pre">"menu": "node menu.js"</p></div><svg data-build-in="draw order 1" style="position:absolute;left:785px;top:616.4px;width:450px;height:12px;" viewBox="0 0 345 12" preserveAspectRatio="none"><path d="M 4 7 Q 154 2 338 6" fill="none" stroke="#E5A945" stroke-width="5"></path></svg><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">왜 이렇게 쓰나요?  팀원이 npm run으로 이 프로젝트의 실행 명령을 찾을 수 있어요.</p><aside>menu는 내가 정한 이름이고 node menu.js는 방금 실행한 명령이에요. 마지막 항목 뒤에는 쉼표를 붙이지 않아요. README에 scripts 전체를 복사할 수 있는 예가 있어요.</aside></section>
+<section id="s80-menu-run" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">5 · 실제 상황</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">npm이 어떤 명령을 실행했는지 읽어요</p><p style="position:absolute;left:104px;top:328px;width:600px;height:215px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:55px;line-height:1.34;font-weight:750;color:#142F32;">이름과 실제 명령이<br>차례로 나와요.</p><p style="position:absolute;left:106px;top:568px;width:574px;height:260px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:35px;line-height:1.34;font-weight:500;color:#516866;">첫 줄에는 프로젝트 이름·버전과<br>스크립트 이름이 보여요. 그 아래가<br>npm이 실행한 명령이에요.</p><div style="position:absolute;left:745px;top:368px;width:1065px;height:418px;background:#182F32;border-radius:20px"><p style="position:absolute;left:40px;top:24px;width:985px;height:53px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:26px;line-height:1.34;font-weight:700;color:#9DE1C3;">터미널 · 실행 결과</p><p style="position:absolute;left:40px;top:98px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#F7FAF4;white-space:pre">$ npm run menu</p><p style="position:absolute;left:40px;top:165px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">&gt; npm-practice@1.0.0 menu</p><p style="position:absolute;left:40px;top:232px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">&gt; node menu.js</p><p style="position:absolute;left:40px;top:299px;width:985px;height:65px;font-family:'JetBrains Mono',Menlo,'Apple SD Gothic Neo',monospace;font-size:36px;line-height:1.34;font-weight:550;color:#9DE1C3;white-space:pre">오늘의 메뉴: 라떼</p></div><p data-build-in="slide order 1" data-dx="24" style="position:absolute;left:1147px;top:600px;width:125px;height:58px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:40px;line-height:1.34;font-weight:750;color:#E5A945;">←</p><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">확인하기   메뉴를 바꿀 때 고칠 파일과 명령 이름을 바꿀 때 고칠 파일을 각각 짚어 보세요.</p><aside>menu.js의 라떼를 모카로 바꿔 저장하고 같은 명령을 다시 쳐 보세요. 명령은 그대로이고 마지막 출력만 달라져야 해요.</aside></section>
+<section id="s80-recap" style="background-color:#F7F5EF;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;color:#142F32"><p style="position:absolute;left:104px;top:70px;width:1712px;height:52px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:29px;line-height:1.34;font-weight:700;color:#086C57;">정리</p><p style="position:absolute;left:104px;top:145px;width:1720px;height:125px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:66px;line-height:1.34;font-weight:800;color:#142F32;">터미널을 열면 어디부터 확인할까요?</p><p style="position:absolute;left:106px;top:308px;width:372px;height:88px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:53px;line-height:1.34;font-weight:750;color:#086C57;">버전이 다르면</p><p style="position:absolute;left:515px;top:310px;width:642px;height:95px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:44px;line-height:1.34;font-weight:700;color:#142F32;">현재 Node를 확인해요.</p><p style="position:absolute;left:1190px;top:316px;width:610px;height:100px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:34px;line-height:1.34;font-weight:500;color:#516866;">node -v</p><hr style="position:absolute;left:106px;top:424px;width:1680px;height:1px;border:0;background:#BDCCC4;margin:0"><p style="position:absolute;left:106px;top:474px;width:372px;height:88px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:53px;line-height:1.34;font-weight:750;color:#086C57;">빈 폴더라면</p><p style="position:absolute;left:515px;top:476px;width:642px;height:95px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:44px;line-height:1.34;font-weight:700;color:#142F32;">프로젝트 설정을 만들어요.</p><p style="position:absolute;left:1190px;top:482px;width:610px;height:100px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:34px;line-height:1.34;font-weight:500;color:#516866;">npm init</p><hr style="position:absolute;left:106px;top:590px;width:1680px;height:1px;border:0;background:#BDCCC4;margin:0"><p style="position:absolute;left:106px;top:640px;width:372px;height:88px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:53px;line-height:1.34;font-weight:750;color:#086C57;">실행법 찾기</p><p style="position:absolute;left:515px;top:642px;width:642px;height:95px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:44px;line-height:1.34;font-weight:700;color:#142F32;">등록한 명령을 읽어요.</p><p style="position:absolute;left:1190px;top:648px;width:610px;height:100px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:34px;line-height:1.34;font-weight:500;color:#516866;">npm run</p><hr style="position:absolute;left:106px;top:756px;width:1680px;height:1px;border:0;background:#BDCCC4;margin:0"><p style="position:absolute;left:105px;top:929px;width:1680px;height:65px;font-family:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif;font-size:32px;line-height:1.34;font-weight:650;color:#086C57;border-left:6px solid #5BB79C;padding-left:24px">다음 실습에서는 Vite가 만든 package.json에서 dev를 찾아요.</p><aside>다음 실습은 별도 폴더에서 Vite가 만들어 주는 package.json을 열어요. 오늘 연습한 폴더는 그대로 두고 두 파일의 scripts를 비교해요.</aside></section>
+<p id="pl-cp">© 2026 메모리즈(강태욱) · 개인 학습용 · 무단 복제·배포 금지</p>
+</div>
+<button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
+<button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>
+<div id="pl-toast"></div>
+<div id="pl-rotate">휴대폰을 가로로 돌리면 슬라이드가 크게 보여요</div>
+<div id="pl-notes"><div class="nin"></div><i class="rz" data-d="n"></i><i class="rz" data-d="s"></i><i class="rz" data-d="e"></i><i class="rz" data-d="w"></i><i class="rz" data-d="nw"></i><i class="rz" data-d="ne"></i><i class="rz" data-d="sw"></i><i class="rz" data-d="se"></i></div>
+<div id="pl-bar"><button id="pl-prev" data-tip="이전 (←)" aria-label="이전"><svg viewBox="0 0 24 24"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-count" data-tip="눌러서 쪽 번호로 가기" aria-label="쪽 번호로 가기"></button><input id="pl-go" inputmode="numeric" placeholder="쪽" aria-label="쪽 번호"><button id="pl-next" data-tip="다음 (→)" aria-label="다음"><svg viewBox="0 0 24 24"><polyline points="9,5 16,12 9,19"/></svg></button><span class="sep"></span><button id="pl-replay" data-tip="다시 보기 (R)" aria-label="다시 보기"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><polyline points="3.5,3.5 3.5,8.5 8.5,8.5"/></svg></button><button id="pl-anim" data-tip="애니메이션 끄기 (A)" aria-label="애니메이션 끄기"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg></button><button id="pl-nb" data-tip="발표자 노트 (N)" aria-label="발표자 노트"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg></button><button id="pl-fs" data-tip="전체 화면 (F)" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="pl-pdf" data-tip="PDF 받기" aria-label="PDF 받기"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><polyline points="7,10.5 12,15.5 17,10.5"/><path d="M5 19.5h14"/></svg></button><button id="pl-help-btn" data-tip="단축키 (?)" aria-label="단축키"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><line x1="12" y1="17" x2="12" y2="17.1"/></svg></button></div>
+<div id="pl-help"><table><tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (애니메이션을 하나씩)</td></tr><tr><td><kbd>←</kbd></td><td>이전</td></tr><tr><td>숫자 뒤 <kbd>Enter</kbd></td><td>그 장으로 가기</td></tr><tr><td><kbd>R</kbd></td><td>지금 장 애니메이션 다시 보기</td></tr><tr><td><kbd>A</kbd></td><td>애니메이션 끄고 켜기</td></tr><tr><td><kbd>N</kbd></td><td>발표자 노트</td></tr><tr><td><kbd>F</kbd></td><td>전체 화면</td></tr><tr><td><kbd>?</kbd></td><td>이 안내 열고 닫기</td></tr></table><p>화면 양옆 화살표 버튼은 남은 애니메이션을 건너뛰고 바로 넘겨요.<br>노트 카드는 위쪽을 끌면 옮겨지고, 가장자리를 끌면 크기가 바뀌어요.</p></div>
+<script>const PDF_NAME="nvm-npm-slides.pdf";
+
+const stage=document.getElementById('pl-stage');
+const slides=[...stage.children].filter(el=>el.tagName==="SECTION");
+const $=id=>document.getElementById(id);
+let cur=0, step=0;
+const HL_KINDS=['draw','type','spot','spot-off','cursor','click','cursor-off','wipe','slam','slide','stagger','count','mark','path','morph','lspot','lspot-off','run','run-off','zoom','zoom-off','blur','blur-off','text','pan','kenburns','pulse','grow','shine','shake'];
+const steps=slides.map(s=>{
+  const els=[...s.querySelectorAll('[data-build-in]')];
+  const groups=[];let auto=0;
+  for(const el of els){
+    const spec=el.getAttribute('data-build-in');
+    const m=spec.match(/order\s+(\d+)/)||spec.match(/\s(\d+)$/);
+    const k=m?+m[1]:++auto;
+    (groups[k]=groups[k]||[]).push(el);
+    const kind=spec.trim().split(/\s+/)[0];
+    el.dataset.fx=HL_KINDS.includes(kind)?kind:/rise/.test(spec)?'rise':/pop/.test(spec)?'pop':/fly/.test(spec)?'fly':'fade';
+    if(kind==='slide'){el.style.setProperty('--dx',(el.dataset.dx||0)+'px');el.style.setProperty('--dy',(el.dataset.dy||60)+'px');}
+    if(kind==='draw')[el,...el.querySelectorAll('path,rect,circle,ellipse,line,polyline,polygon')].forEach(x=>x.setAttribute('pathLength','1'));
+  }
+  return groups.filter(Boolean);
+});
+// seen[i]: how far slide i has been built, so coming back to it does not replay what was already shown
+const seen=slides.map(()=>0);
+let animOn=true;try{animOn=localStorage.getItem('slides-anim')!=='off';}catch(e){}
+// The 1920x1080 stage is scaled to the window. A window that is not 16:9 gets bands on two sides:
+// when a band has room, the side arrows or the bottom bar move into it so they do not cover the slide.
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage._s=s;stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  const bx=(innerWidth-1920*s)/2,by=(innerHeight-1080*s)/2,side=bx>=80?Math.round((bx-56)/2)+'px':'20px';
+  $('pl-hl').style.left=side;$('pl-hr').style.right=side;$('pl-bar').style.bottom=by>=60?Math.round((by-52)/2)+'px':'16px';}
+fit();
+
+function setBuild(i,n,animate){
+  steps[i].forEach((g,gi)=>g.forEach(el=>{
+    const was=el.classList.contains('pending');
+    const fly=animate&&was&&gi<n&&el.dataset.fx==='fly'&&el.dataset.from&&slides[i].querySelector('#'+el.dataset.from);
+    if(!animate||fly)el.style.transition='none';
+    el.classList.toggle('pending',gi>=n);el.classList.toggle(el.dataset.fx,gi>=n);
+    if(fly)flyIn(el,slides[i].querySelector('#'+el.dataset.from));
+    if(!animate||fly){void el.offsetWidth;el.style.transition='';}
+    entryFx(el,animate&&was&&gi<n,gi<n,i);
+    if(el.dataset.delay)el.style.transitionDelay=animate&&was&&gi<n?el.dataset.delay+'ms':'';
+  }));
+  hlState(i,n,animate);
+  fxState(i,n,animate);
+  const fx=slides[i]._fx;if(fx&&fx.step)try{fx.step(n,animate);}catch(e){console.error(e);}
+}
+// moves el from the centre of src to its own place, so a value looks like it travels there
+function flyIn(el,src){
+  const a=rectIn(src),b=rectIn(el);
+  const dx=a.x+a.w/2-(b.x+b.w/2),dy=a.y+a.h/2-(b.y+b.h/2);
+  const z=el.style.zIndex;el.style.zIndex=50;
+  const k=Math.max(.12,Math.min(1,Math.max(a.w/b.w,a.h/b.h))),m=(1+k)/2;
+  el.animate([{transformOrigin:'50% 50%',transform:'translate('+dx+'px,'+dy+'px) scale('+k+')',opacity:.3},{transformOrigin:'50% 50%',transform:'translate('+dx*.45+'px,'+(dy*.45-50)+'px) scale('+m+')',opacity:1,offset:.5},{transformOrigin:'50% 50%',transform:'none',opacity:1}],{duration:900,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{el.style.zIndex=z;};
+}
+// ---- highlights: typing, spotlight hole, mouse pointer (tools/HIGHLIGHT.md) ----
+function textNodes(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);return a;}
+const CUR_SVG='<svg viewBox="0 0 22 30" width="40" height="56"><path d="M2,2 L2,24 L8,18 L12,28 L16,26 L12,16 L20,16 Z" fill="#1D2330" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+function hlParts(s){
+  if(!s._spot){
+    s._spot=document.createElement('div');s._spot.className='pl-spot';
+    s._cur=document.createElement('div');s._cur.className='pl-cur';s._cur.innerHTML=CUR_SVG;
+    s._rip=document.createElement('div');s._rip.className='pl-rip';
+    s.append(s._spot,s._rip,s._cur);
+  }
+  return s;
+}
+function hlState(i,n,animate){
+  const s=slides[i];let spot=null,cur=null,curNew=false;
+  steps[i].forEach((g,gi)=>{if(gi>=n)return;g.forEach(el=>{const f=el.dataset.fx;
+    if(f==='spot')spot=el;else if(f==='spot-off')spot=null;
+    else if(f==='cursor'||f==='click'){cur=el;curNew=gi===n-1;}else if(f==='cursor-off')cur=null;});});
+  if(!spot&&!cur&&!s._spot)return;
+  hlParts(s);
+  const sp=s._spot,cu=s._cur;
+  const box=el=>(el.dataset.target&&s.querySelector('#'+el.dataset.target))||el;
+  const still=x=>{x.style.transition='none';};
+  const free=x=>{void x.offsetWidth;x.style.transition='';};
+  if(spot){
+    const r=rectIn(box(spot)),pad=+(spot.dataset.pad||12),rad=spot.dataset.r||'18px';
+    sp.style.boxShadow='0 0 0 4px rgba(255,255,255,.92),0 0 0 4000px rgba(10,12,18,'+(spot.dataset.dim||.62)+')';
+    const wasOn=sp.classList.contains('on');
+    if(!animate||!wasOn)still(sp);
+    Object.assign(sp.style,{left:(r.x-pad)+'px',top:(r.y-pad)+'px',width:(r.w+2*pad)+'px',height:(r.h+2*pad)+'px',borderRadius:rad});
+    if(!animate||!wasOn)free(sp);
+    if(!animate)still(sp);sp.classList.add('on');if(!animate)free(sp);
+  }else{if(!animate)still(sp);sp.classList.remove('on');if(!animate)free(sp);}
+  if(cur){
+    const r=rectIn(box(cur)),x=r.x+r.w/2,y=r.y+r.h/2,wasOn=cu.classList.contains('on');
+    if(animate&&!wasOn){still(cu);cu.style.left=(x+220)+'px';cu.style.top=(y+160)+'px';free(cu);}
+    if(!animate)still(cu);
+    cu.style.left=x+'px';cu.style.top=y+'px';cu.classList.add('on');
+    if(!animate)free(cu);
+    if(animate&&curNew&&cur.dataset.fx==='click'){clearTimeout(s._ripT);s._ripT=setTimeout(()=>{const rp=s._rip;rp.style.left=x+'px';rp.style.top=y+'px';rp.classList.remove('go');void rp.offsetWidth;rp.classList.add('go');},820);}
+  }else{if(!animate)still(cu);cu.classList.remove('on');if(!animate)free(cu);}
+}
+// ---- more highlights (tools/HIGHLIGHT.md): entry kinds that need script, then marker states ----
+function entryFx(el,fresh,shown,i){
+  const f=el.dataset.fx,s=slides[i];
+  if(f==='stagger'){const gap=+(el.dataset.gap||70);[...el.children].forEach((c,k)=>{if(fresh){c.style.transitionDelay=(k*gap)+'ms';}else{c.style.transition='none';c.style.transitionDelay='';void c.offsetWidth;c.style.transition='';}});}
+  else if(f==='count'){countFx(el,fresh,shown);}
+  else if(f==='path'&&fresh){const p=s.querySelector('#'+el.dataset.path);if(p)pathFx(el,p);}
+  else if(f==='morph'){const a=s.querySelector('#'+el.dataset.from);if(a){if(fresh)morphFx(a,el);a.style.visibility=shown?'hidden':'';}}
+}
+function countFx(el,fresh,shown){
+  if(el._cnt===undefined){const tn=textNodes(el).find(t=>/\d/.test(t.nodeValue));el._cntNode=tn;el._cnt=tn?tn.nodeValue:'';}
+  const tn=el._cntNode;if(!tn)return;cancelAnimationFrame(el._raf);
+  if(!fresh){tn.nodeValue=el._cnt;return;}
+  const m=el._cnt.match(/[\d,]*\d(\.\d+)?/);if(!m){tn.nodeValue=el._cnt;return;}
+  const to=parseFloat(m[0].replace(/,/g,'')),dec=(m[1]||'').length-1>0?(m[1].length-1):0,comma=m[0].includes(','),t0=performance.now(),ms=+(el.dataset.ms||1200);
+  const fmt=v=>{let t=v.toFixed(dec);if(comma)t=Number(t).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return el._cnt.slice(0,m.index)+t+el._cnt.slice(m.index+m[0].length);};
+  const tick=now=>{const k=Math.min(1,(now-t0)/ms);tn.nodeValue=fmt(to*(1-Math.pow(1-k,3)));if(k<1)el._raf=requestAnimationFrame(tick);else tn.nodeValue=el._cnt;};
+  tn.nodeValue=fmt(0);el._raf=requestAnimationFrame(tick);
+}
+function pathFx(el,p){
+  const b=rectIn(el),cx=b.x+b.w/2,cy=b.y+b.h/2,L=p.getTotalLength(),S=stage.getBoundingClientRect(),k=stage._s,M=p.getScreenCTM(),fr=[];
+  for(let j=0;j<=24;j++){const q=p.getPointAtLength(L*j/24),x=((M.a*q.x+M.c*q.y+M.e)-S.left)/k,y=((M.b*q.x+M.d*q.y+M.f)-S.top)/k;fr.push({transform:'translate('+(x-cx)+'px,'+(y-cy)+'px)',opacity:j?1:0});}
+  fr[fr.length-1].transform='none';
+  el.animate(fr,{duration:+(el.dataset.ms||1400),easing:'cubic-bezier(.45,0,.25,1)'});
+}
+function morphFx(a,b){
+  [a,b].forEach(x=>x.querySelectorAll('[data-m]').forEach(t=>{if(getComputedStyle(t).display==='inline')t.style.display='inline-block';}));
+  const from={};a.querySelectorAll('[data-m]').forEach(t=>from[t.dataset.m]=rectIn(t));
+  a.style.visibility='hidden';
+  b.style.transition='none';b.classList.remove('pending','morph');void b.offsetWidth;b.style.transition='';
+  b.querySelectorAll('[data-m]').forEach(t=>{const p=from[t.dataset.m],q=rectIn(t);
+    if(p)t.animate([{transform:'translate('+(p.x-q.x)+'px,'+(p.y-q.y)+'px)'},{transform:'none'}],{duration:850,easing:'cubic-bezier(.65,0,.35,1)'});
+    else t.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:850,easing:'ease'});});
+  const g=a.cloneNode(true);g.removeAttribute('id');g.style.visibility='inherit';g.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  g.querySelectorAll('[data-m]').forEach(t=>{if(b.querySelector('[data-m="'+t.dataset.m+'"]'))t.style.visibility='hidden';});
+  a.parentNode.insertBefore(g,a);g.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease'}).onfinish=()=>g.remove();
+}
+function fxParts(s){
+  if(!s._veil){
+    s._veil=[0,1].map(()=>{const d=document.createElement('div');d.className='pl-veil pl-off';return d;});
+    s._lbar=document.createElement('div');s._lbar.className='pl-lbar pl-off';
+    s._run=document.createElement('div');s._run.className='pl-run pl-off';
+    s.append(s._run,...s._veil,s._lbar);
+  }
+  return s;
+}
+function mbox(el){return{x:parseFloat(el.style.left)||0,y:parseFloat(el.style.top)||0,w:parseFloat(el.style.width)||0,h:parseFloat(el.style.height)||0};}
+function fxState(i,n,animate){
+  const s=slides[i];let ls=null,rn=null,zm=null,bl=null,last=null;const txt=new Map(),pan=new Map(),kb=new Map(),dims={};
+  steps[i].forEach((g,gi)=>g.forEach(el=>{const f=el.dataset.fx,shown=gi<n;
+    if(el.dataset.dimgroup&&shown){const d=dims[el.dataset.dimgroup]=dims[el.dataset.dimgroup]||{max:-1,els:[]};d.max=Math.max(d.max,gi);d.els.push([el,gi]);}
+    if(el.dataset.dimgroup&&!shown)el.classList.remove('pl-dim');
+    if(!shown)return;
+    if(f==='lspot')ls=el;else if(f==='lspot-off')ls=null;
+    else if(f==='run')rn=el;else if(f==='run-off')rn=null;
+    else if(f==='zoom')zm=el;else if(f==='zoom-off')zm=null;
+    else if(f==='blur')bl=el;else if(f==='blur-off')bl=null;
+    else if(f==='text')txt.set(el.dataset.target,el);
+    else if(f==='pan')pan.set(el.dataset.target,el);
+    else if(f==='kenburns')kb.set(el.dataset.target,el);
+    if(animate&&gi===n-1&&/^(pulse|grow|shine|shake|text)$/.test(f))(last=last||[]).push(el);
+  }));
+  Object.values(dims).forEach(d=>d.els.forEach(([el,gi])=>el.classList.toggle('pl-dim',gi<d.max)));
+  const instant=(el,fn)=>{if(!animate){el.style.transition='none';fn();void el.offsetWidth;el.style.transition='';}else fn();};
+  const any=ls||rn||s._veil;
+  if(any){fxParts(s);
+    if(ls){const b=mbox(ls),ly=+ls.dataset.ly,lh=+ls.dataset.lh,bg=ls.dataset.bg||'#FFFFFF',[v1,v2]=s._veil,wasOn=!v1.classList.contains('pl-off');
+      const put=()=>{Object.assign(v1.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:Math.max(0,ly-b.y)+'px',background:bg});
+        Object.assign(v2.style,{left:b.x+'px',top:(ly+lh)+'px',width:b.w+'px',height:Math.max(0,b.y+b.h-ly-lh)+'px',background:bg});
+        Object.assign(s._lbar.style,{left:(b.x+8)+'px',top:(ly+6)+'px',height:Math.max(0,lh-12)+'px',background:ls.dataset.bar||'#2459C9'});};
+      [v1,v2,s._lbar].forEach(x=>instant(x,()=>{}));
+      if(!animate||!wasOn){[v1,v2,s._lbar].forEach(x=>{x.style.transition='none';});put();[v1,v2,s._lbar].forEach(x=>{void x.offsetWidth;x.style.transition='';});}else put();
+      [v1,v2,s._lbar].forEach(x=>instant(x,()=>x.classList.remove('pl-off')));
+    }else [...s._veil,s._lbar].forEach(x=>instant(x,()=>x.classList.add('pl-off')));
+    if(rn){const b=mbox(rn),wasOn=!s._run.classList.contains('pl-off');
+      const put=()=>Object.assign(s._run.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:b.h+'px'});
+      if(!animate||!wasOn){s._run.style.transition='none';put();void s._run.offsetWidth;s._run.style.transition='';}else put();
+      instant(s._run,()=>s._run.classList.remove('pl-off'));
+    }else instant(s._run,()=>s._run.classList.add('pl-off'));
+  }
+  // blur everything on the slide except the part that holds the target
+  if(bl||s.classList.contains('pl-blurs')){s.classList.add('pl-blurs');
+    const t=bl&&s.querySelector('#'+bl.dataset.target);
+    [...s.children].forEach(c=>{if(c.tagName==='ASIDE'||/^pl-(?!bl\b|dim\b)/.test(c.className)||c.hasAttribute('data-build-in')&&/^(lspot|run|zoom|blur|text|pan|kenburns|pulse|grow|shine|shake|spot|cursor|click)/.test(c.getAttribute('data-build-in')))return;
+      instant(c,()=>c.classList.toggle('pl-bl',!!t&&!c.contains(t)&&c!==t));});
+    if(!bl&&!animate)s.classList.remove('pl-blurs');
+  }
+  // text values: the element keeps its last text in the HTML (for the PDF); data-start is what shows before any text step
+  s.querySelectorAll('[data-start]').forEach(t=>{if(t._final===undefined)t._final=t.textContent;const m=txt.get(t.id);t.textContent=m?m.dataset.text:t.dataset.start;});
+  pan.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t){t.style.transition=animate?'transform '+(m.dataset.ms||2000)+'ms cubic-bezier(.65,0,.35,1)':'none';t.style.transform='translateY('+(m.dataset.y||0)+'px)';}});
+  s.querySelectorAll('[data-panned]').forEach(t=>{if(!pan.has(t.id)){t.style.transition='none';t.style.transform='';}});
+  pan.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t)t.dataset.panned=1;});
+  kb.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t){t.style.transformOrigin=m.dataset.origin||'50% 50%';t.style.transition=animate?'transform '+(m.dataset.ms||6000)+'ms linear':'none';t.style.transform='scale('+(m.dataset.scale||1.12)+')';t.dataset.kb=1;}});
+  s.querySelectorAll('[data-kb]').forEach(t=>{if(!kb.has(t.id)){t.style.transition='none';t.style.transform='';}});
+  // camera: zoom the whole slide into the marker's box
+  if(zm){const b=mbox(zm),pad=+(zm.dataset.pad||40),k=Math.min(1920/(b.w+2*pad),1080/(b.h+2*pad),+(zm.dataset.max||3));
+    s.style.transformOrigin='0 0';s.style.transition=animate?'transform .9s cubic-bezier(.65,0,.35,1)':'none';
+    s.style.transform='translate('+(960-(b.x+b.w/2)*k)+'px,'+(540-(b.y+b.h/2)*k)+'px) scale('+k+')';}
+  else if(s.style.transform){s.style.transition=animate?'transform .9s cubic-bezier(.65,0,.35,1)':'none';s.style.transform='';}
+  (last||[]).forEach(m=>{const t=s.querySelector('#'+m.dataset.target);if(!t)return;const f=m.dataset.fx;
+    if(f==='pulse')t.animate([{transform:'scale(1)'},{transform:'scale(1.07)'},{transform:'scale(1)'},{transform:'scale(1.07)'},{transform:'scale(1)'}],{duration:900,easing:'ease-in-out'});
+    else if(f==='grow')t.animate([{transform:'scale(1)'},{transform:'scale(1.2)',offset:.4},{transform:'scale(1)'}],{duration:800,easing:'cubic-bezier(.2,.7,.2,1)'});
+    else if(f==='shake')t.animate([0,-14,14,-10,10,-5,0].map(x=>({transform:'translateX('+x+'px)'})),{duration:480,easing:'ease-out'});
+    else if(f==='text')t.animate([{backgroundColor:'rgba(255,214,64,.6)'},{backgroundColor:'rgba(255,214,64,0)'}],{duration:900,easing:'ease-out'});
+    else if(f==='shine'){const r=rectIn(t),g=document.createElement('div');Object.assign(g.style,{position:'absolute',left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',overflow:'hidden',pointerEvents:'none',zIndex:35,borderRadius:getComputedStyle(t).borderRadius});
+      g.innerHTML='<div style="position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg)"></div>';s.appendChild(g);
+      g.firstChild.animate([{left:'-40%'},{left:'120%'}],{duration:800,easing:'ease-in-out'}).onfinish=()=>g.remove();}
+  });
+}
+function rectIn(el){const r=el.getBoundingClientRect(),S=stage.getBoundingClientRect(),k=stage._s;return{x:(r.left-S.left)/k,y:(r.top-S.top)/k,w:r.width/k,h:r.height/k};}
+function topIds(sec){return [...sec.querySelectorAll('[id]')].filter(el=>!el.parentElement.closest('section [id]'));}
+function show(n,dir){
+  if(n<0||n>=slides.length)return;
+  const a=slides[cur],b=slides[n];
+  if(a._fx&&a._fx.leave&&n!==cur)try{a._fx.leave();}catch(e){console.error(e);}
+  const target=(!animOn||dir<0)?steps[n].length:seen[n];
+  setBuild(n,target,false);
+  const magic=b.getAttribute('data-transition')==='magic'&&Math.abs(n-cur)===1&&n!==cur;
+  if(magic){
+    const before={};
+    for(const el of topIds(a))before[el.id]={r:rectIn(el),o:getComputedStyle(el).opacity};
+    a.classList.remove('on');b.classList.add('on');
+    const moved=[];
+    for(const el of topIds(b)){
+      const p=before[el.id];
+      if(!p){el.animate([{opacity:0},{opacity:getComputedStyle(el).opacity}],{duration:450,easing:'ease'});continue;}
+      const q=rectIn(el);
+      const dx=p.r.x-q.x,dy=p.r.y-q.y,sx=q.w?p.r.w/q.w:1,sy=q.h?p.r.h/q.h:1;
+      if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(sx-1)<.01&&Math.abs(sy-1)<.01&&p.o===getComputedStyle(el).opacity)continue;
+      el.animate([{transformOrigin:'0 0',transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:p.o},{transformOrigin:'0 0',transform:'none',opacity:getComputedStyle(el).opacity}],{duration:700,easing:'cubic-bezier(.4,0,.2,1)'});
+    }
+  }else{
+    a.classList.remove('on');b.classList.add('on');
+    if(n!==cur)b.animate([{opacity:0},{opacity:1}],{duration:400,easing:'ease'});
+  }
+  cur=n;step=target;seen[n]=Math.max(seen[n],step);
+  if(b._fx&&b._fx.enter)try{b._fx.enter();}catch(e){console.error(e);}
+  hideCopy();update();
+}
+function next(){if(animOn&&step<steps[cur].length){step++;seen[cur]=Math.max(seen[cur],step);setBuild(cur,step,true);update();}else show(cur+1,1);}
+function prev(){show(cur-1,-1);}
+// the on-screen arrows turn the page at once, without stepping through the builds left on this slide
+function nextPage(){show(cur+1,1);}
+// R or the bar button: put this slide back to its first screen, so its builds can be watched again with → or Space
+function replay(){
+  if(!steps[cur].length){toast('이 장은 애니메이션이 없어요');return;}
+  if(!animOn){toast('애니메이션이 꺼져 있어요. A로 켜면 다시 볼 수 있어요',2600);return;}
+  step=0;seen[cur]=0;setBuild(cur,0,false);
+  slides[cur].animate([{opacity:.4},{opacity:1}],{duration:300,easing:'ease'});
+  hideCopy();toast('처음 화면으로 돌렸어요. → 키를 누르면 다시 나와요',2400);update();
+}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n!==cur)show(n,n<cur?-1:1);}
+// ---- presenter notes: the aside's plain text laid out as a card ----
+// first sentence = the point of the slide, the rest one sentence per line, notes about how outputs were made go to the bottom
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const META=/실제로 실행한 결과|셀 번호가|그 부분은 빼고 옮겼어요/;
+function slideTitle(s){const h=s.querySelector('h1,h2,h3');return h?h.textContent.trim():'';}
+function markNote(t){
+  // code-like words (names with _ . ( ) =, ...Error, a lowercase word standing alone, not inside an English phrase such as New repository) become code chips, chapter numbers before 에서/의 become pills
+  let out='',last=0;
+  t.replace(/[A-Za-z_]\w*(?:\.\w+)*(?:\([^()\s]*\))?|\[[^\]\s]*\]/g,(w,i)=>{
+    const alone=!/[A-Za-z]\s*$/.test(t.slice(0,i))&&!/^\s*[A-Za-z]/.test(t.slice(i+w.length));
+    const code=/[_().=\[\]]/.test(w)||/Error$/.test(w)||(alone&&/^[a-z][a-z0-9]+$/.test(w));
+    out+=esc(t.slice(last,i))+(code?'<code>'+esc(w)+'</code>':esc(w));last=i+w.length;return w;});
+  out+=esc(t.slice(last));
+  return out.replace(/(^|[^\w>])(0[1-9]|[12][0-9])(?=(에서|의|챕터)[\s,.])/g,'$1<span class="ch">$2</span>');
+}
+function renderNotes(text){
+  const t=text.replace(/\s+/g,' ').trim();
+  const ss=t?t.split(/(?<=[.?!])\s+(?=\S)/):[];
+  const main=ss.filter(x=>!META.test(x)),meta=ss.filter(x=>META.test(x));
+  const n=steps[cur].length,title=slideTitle(slides[cur]),nt=cur+1<slides.length?slideTitle(slides[cur+1]):'';
+  const body=main.length?'<p class="lead">'+markNote(main[0])+'</p><ul>'+main.slice(1).map(x=>'<li>'+markNote(x)+'</li>').join('')+'</ul>'+(meta.length?'<div class="meta">'+meta.map(markNote).join(' ')+'</div>':'')
+    :'<p class="none">이 장은 노트가 없어요.</p>';
+  $('pl-notes').querySelector('.nin').innerHTML='<div class="nh" title="끌어서 옮기기, 두 번 누르면 처음 자리"><svg class="grip" viewBox="0 0 12 20"><circle cx="3" cy="4" r="1.6"/><circle cx="9" cy="4" r="1.6"/><circle cx="3" cy="10" r="1.6"/><circle cx="9" cy="10" r="1.6"/><circle cx="3" cy="16" r="1.6"/><circle cx="9" cy="16" r="1.6"/></svg><div class="nh-t"><div class="nh-k">발표자 노트 · '+(cur+1)+' / '+slides.length+'</div><div class="nh-h">'+esc(title)+'</div></div><button class="nx" aria-label="노트 닫기">×</button></div>'
+    +'<div class="nb">'+body+'</div>'
+    +'<div class="nf"><span>'+(n?'애니메이션 <b>'+step+' / '+n+'</b>':'애니메이션 없음')+'</span><span>'+(nt?'다음 장 <b>'+esc(nt)+'</b>':'마지막 장')+'</span></div>';
+  $('pl-notes').querySelector('.nx').onclick=()=>notes(false);
+}
+function notes(show){const el=$('pl-notes');el.classList.toggle('show',show===undefined?!el.classList.contains('show'):show);$('pl-nb').classList.toggle('on',el.classList.contains('show'));placeNotes();}
+// The notes card works like a window: drag the top strip to move it, drag an edge or corner to resize it,
+// double-click the top strip to put it back. Position and size are kept in localStorage (slides-notes-box).
+// On phone width the card keeps its fixed layout.
+const NBOX='slides-notes-box',NMIN_W=300,NMIN_H=180,NGAP=8;
+let nbox=null;try{nbox=JSON.parse(localStorage.getItem(NBOX));}catch(e){}
+const nwin=()=>innerWidth>640;
+function placeNotes(){
+  const el=$('pl-notes');
+  if(!nbox||!nwin()){el.style.cssText='';return;}
+  const vw=innerWidth,vh=innerHeight;
+  const w=Math.max(NMIN_W,Math.min(nbox.w,vw-2*NGAP));
+  const h=nbox.h?Math.max(NMIN_H,Math.min(nbox.h,vh-2*NGAP)):0;
+  el.style.right=el.style.bottom='auto';el.style.width=w+'px';el.style.height=h?h+'px':'';
+  const left=Math.max(NGAP,Math.min(nbox.x,vw-w-NGAP));
+  el.style.left=left+'px';
+  const oh=h||Math.min(el.offsetHeight||NMIN_H,vh-2*NGAP);
+  const top=Math.max(NGAP,Math.min(nbox.y,vh-Math.min(oh,vh-2*NGAP)-NGAP));
+  el.style.top=top+'px';el.style.maxHeight=h?'none':(vh-top-NGAP)+'px';
+}
+function saveNotes(){try{nbox?localStorage.setItem(NBOX,JSON.stringify(nbox)):localStorage.removeItem(NBOX);}catch(e){}}
+let ndrag=null,nlast=0;
+$('pl-notes').addEventListener('pointerdown',e=>{
+  if(!nwin()||e.button!==0||e.target.closest('.nx'))return;
+  const rz=e.target.closest('.rz'),el=$('pl-notes');
+  if(!rz&&!e.target.closest('.nh'))return;
+  e.preventDefault();
+  const r=el.getBoundingClientRect();
+  // double-click on the top strip puts the card back where it started
+  const now=Date.now();
+  if(!rz&&now-nlast<350){nlast=0;nbox=null;saveNotes();placeNotes();toast('노트 창을 처음 자리로 돌렸어요');return;}
+  nlast=rz?0:now;
+  ndrag={d:rz?rz.dataset.d:'move',x:e.clientX,y:e.clientY,r,h:nbox&&nbox.h?r.height:0};
+  el.setPointerCapture(e.pointerId);el.classList.add('moving');
+});
+$('pl-notes').addEventListener('pointermove',e=>{
+  if(!ndrag)return;
+  const d=ndrag.d,dx=e.clientX-ndrag.x,dy=e.clientY-ndrag.y,r=ndrag.r;
+  let x=r.left,y=r.top,w=r.width,h=ndrag.h;
+  if(d==='move'){x+=dx;y+=dy;}
+  else{
+    if(d.includes('e'))w=Math.max(NMIN_W,r.width+dx);
+    if(d.includes('w')){w=Math.max(NMIN_W,r.width-dx);x=r.right-w;}
+    if(d.includes('s'))h=Math.max(NMIN_H,r.height+dy);
+    if(d.includes('n')){h=Math.max(NMIN_H,r.height-dy);y=r.bottom-h;}
+  }
+  nbox={x,y,w,h};placeNotes();
+  const el=$('pl-notes');nbox.x=parseFloat(el.style.left);nbox.y=parseFloat(el.style.top);nbox.w=el.offsetWidth;
+});
+function endDrag(){if(!ndrag)return;ndrag=null;$('pl-notes').classList.remove('moving');saveNotes();}
+$('pl-notes').addEventListener('pointerup',endDrag);
+$('pl-notes').addEventListener('pointercancel',endDrag);
+function update(){
+  $('pl-count').textContent=(cur+1)+' / '+slides.length;
+  const aside=slides[cur].querySelector('aside');
+  renderNotes(aside?aside.textContent:'');
+  bandColor();
+  // A sandboxed preview (about:srcdoc) blocks replaceState; the page number just stays out of the address there.
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+}
+let toastT;
+function toast(msg,ms){const t=$('pl-toast');clearTimeout(toastT);if(!msg){t.classList.remove('show');return;}t.textContent=msg;t.classList.add('show');toastT=setTimeout(()=>t.classList.remove('show'),ms||1800);}
+function setAnim(on){
+  animOn=on;try{localStorage.setItem('slides-anim',on?'on':'off');}catch(e){}
+  animBtn();
+  if(!on){step=steps[cur].length;seen[cur]=step;setBuild(cur,step,true);}
+  toast(on?'애니메이션을 켰어요':'애니메이션을 껐어요. 모든 장을 다 펼쳐서 보여 줘요');update();
+}
+function animBtn(){const b=$('pl-anim');b.classList.toggle('on',!animOn);b.dataset.tip=animOn?'애니메이션 끄기 (A)':'애니메이션 켜기 (A)';b.setAttribute('aria-label',b.dataset.tip);}
+function help(show){const h=$('pl-help');h.classList.toggle('show',show===undefined?!h.classList.contains('show'):show);$('pl-bar').classList.toggle('keep',h.classList.contains('show'));}
+function fullscreen(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+// Page jump: type the page number, then Enter
+let jump='',jumpT;
+function setJump(v){jump=v;clearTimeout(jumpT);if(jump){toast(jump+'쪽으로 가려면 Enter',4000);jumpT=setTimeout(()=>{jump='';},4000);}else toast('');}
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input'))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/^[0-9]$/.test(e.key)){setJump((jump+e.key).slice(0,3));return;}
+  if(jump&&e.key==='Enter'){e.preventDefault();const n=+jump;setJump('');if(n>0)go(n-1);return;}
+  if(jump&&e.key==='Backspace'){e.preventDefault();setJump(jump.slice(0,-1));return;}
+  if(e.key==='Escape'){setJump('');help(false);return;}
+  if(e.key==='?'){help();return;}
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home')go(0);
+  else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='n'||e.key==='N')notes();
+  else if(e.key==='a'||e.key==='A')setAnim(!animOn);
+  else if(e.key==='r'||e.key==='R')replay();
+  else if(e.key==='f'||e.key==='F')fullscreen();
+});
+// Mouse: only the left and right arrow buttons turn the page. Clicks on the slide itself do nothing,
+// so text can be selected and copied anywhere.
+$('pl-hl').onclick=prev;$('pl-hr').onclick=nextPage;
+// Copy button on code blocks: boxes whose text lines are all monospace.
+// Terminal blocks copy only the commands after "$ ", other blocks copy every line.
+const isMono=el=>/JetBrains/.test(getComputedStyle(el).fontFamily);
+function isBox(el){const cs=getComputedStyle(el),c=cs.backgroundColor.match(/[\d.]+/g);return (c&&(c[3]===undefined||+c[3]>.5))||parseFloat(cs.borderTopWidth)>0;}
+function lines(el){return [...el.querySelectorAll('p')].filter(p=>getComputedStyle(p).position!=='absolute');}
+const boxes=[...stage.querySelectorAll('section div')].filter(el=>{
+  if(!isBox(el))return false;
+  const ps=lines(el);
+  if(!ps.length||!ps.every(isMono)||el.textContent.trim().length<3)return false;
+  // skip small labels such as folder boxes and key caps: keep commands, several lines, or a wide box
+  return ps.length>1||/\$\s/.test(el.textContent)||el.getBoundingClientRect().width/stage._s>=360;
+});
+const codes=boxes.filter(b=>!boxes.some(o=>o!==b&&o.contains(b)));
+codes.forEach(el=>{if(codeText(el).text.trim())el.dataset.code='';});
+function brText(n){return [...n.childNodes].map(c=>c.nodeType===3?c.nodeValue:c.nodeName==='BR'?'\n':brText(c)).join('');}
+function codeText(el){
+  const ls=lines(el).flatMap(p=>brText(p).split('\n')).map(l=>l.replace(/\u00a0/g,' ').replace(/\s+$/,''));
+  const cmds=ls.map(l=>l.match(/^\s*(?:\S*\s)?\$\s+(.+)$/)).filter(Boolean).map(m=>m[1]);
+  return cmds.length?{text:cmds.join('\n'),label:'명령 복사'}:{text:ls.join('\n').replace(/^\n+|\n+$/g,''),label:'복사'};
+}
+let hovered=null,copyT=0;
+const copyBtn=$('pl-copy');
+function setCopyTip(t){copyBtn.dataset.tip=t;copyBtn.setAttribute('aria-label',t);}
+function copySize(){return Math.round(Math.max(24,Math.min(34,34*stage._s*1.3)));}
+function hideCopy(){hovered=null;copyBtn.style.display='none';}
+// The button goes in the box's top-right corner. If text of the slide sits there (a short one-line box,
+// a small label such as "Python"), it tries the bottom-right corner, then just outside the box or on its corner.
+function textRects(){
+  const out=[],w=document.createTreeWalker(slides[cur],NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){const t=w.currentNode;if(!t.nodeValue.trim()||t.parentElement.closest('aside,.pending'))continue;
+    const rg=document.createRange();rg.selectNodeContents(t);for(const c of rg.getClientRects())if(c.width&&c.height)out.push(c);}
+  return out;
+}
+function placeCopy(r,w){
+  // the side arrows and the bottom bar show while the mouse moves, so the button keeps off them too
+  const h=w,g=Math.round(w*.24),txt=textRects().concat(['pl-hl','pl-hr','pl-bar','pl-cp'].map(id=>$(id).getBoundingClientRect()));
+  const spots=[[r.right-g-w,r.top+g],[r.right-g-w,r.bottom-g-h],[r.right+g,r.top],[r.right-w/2,r.top-h/2],[r.right-w,r.top-g-h],[r.right-w,r.bottom+g],[r.right-w/2,r.bottom-h/2],[r.left-g-w,r.top],[r.left-w/2,r.top-h/2]];
+  const inView=([x,y])=>x>=4&&y>=4&&x+w<=innerWidth-4&&y+h<=innerHeight-4;
+  const hits=([x,y])=>txt.filter(c=>c.right>x-3&&c.left<x+w+3&&c.bottom>y-3&&c.top<y+h+3).length;
+  const ok=spots.filter(inView),free=ok.find(s=>!hits(s));
+  if(free)return [...free,0];
+  const best=ok.sort((a,b)=>hits(a)-hits(b))[0]||spots[0];
+  return [...best,hits(best)];
+}
+function showCopy(el){
+  if(hovered===el)return;
+  hovered=el;const q=el.getBoundingClientRect();
+  // a cover box may run off the edge of the screen: use the part that is on screen
+  const r={left:Math.max(q.left,0),top:Math.max(q.top,0),right:Math.min(q.right,innerWidth),bottom:Math.min(q.bottom,innerHeight)};
+  // on a small screen the slide shrinks, so the button shrinks with it (34px at full size, 24px at the smallest);
+  // when no spot is free of slide text, a 22px button tries again
+  let z=copySize(),[x,y,hit]=placeCopy(r,z);
+  if(hit&&z>22){const t=placeCopy(r,22);if(t[2]<hit){[x,y]=t;z=22;}}
+  setCopyTip(codeText(el).label);clearTimeout(copyT);copyBtn.classList.remove('done');
+  copyBtn.style.width=copyBtn.style.height=z+'px';copyBtn.style.setProperty('--ic',Math.round(z*.53)+'px');copyBtn.style.left=x+'px';copyBtn.style.top=y+'px';copyBtn.style.display='flex';
+}
+// while the mouse travels from the box to a button placed outside it, keep the button
+function nearCopy(x,y){
+  if(!hovered||copyBtn.style.display==='none')return false;
+  const a=hovered.getBoundingClientRect(),b=copyBtn.getBoundingClientRect();
+  return x>=Math.min(a.left,b.left)&&x<=Math.max(a.right,b.right)&&y>=Math.min(a.top,b.top)&&y<=Math.max(a.bottom,b.bottom)&&(x>=b.left-12&&x<=b.right+12||y>=b.top-12&&y<=b.bottom+12);
+}
+addEventListener('mousemove',e=>{
+  const t=e.target;
+  const onUi=t.closest&&t.closest('#pl-bar,#pl-notes,#pl-help,#pl-copy,.hint');
+  if(t===copyBtn||copyBtn.contains(t)||nearCopy(e.clientX,e.clientY))return;
+  // find the box by position, because drawings placed over a box can be the event target
+  let c=null,area=Infinity;
+  if(!onUi)for(const el of slides[cur].querySelectorAll('[data-code]')){
+    if(el.closest('.pending'))continue;
+    const r=el.getBoundingClientRect();
+    if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&r.width*r.height<area){c=el;area=r.width*r.height;}
+  }
+  if(c)showCopy(c);else hideCopy();
+});
+async function writeClip(text){
+  try{await navigator.clipboard.writeText(text);return true;}catch(e){}
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  ta.remove();return ok;
+}
+copyBtn.onclick=async()=>{
+  if(!hovered)return;
+  const ok=await writeClip(codeText(hovered).text);
+  clearTimeout(copyT);
+  if(!ok){toast('복사가 안 돼요. 드래그해서 선택해 주세요',2600);return;}
+  const label=codeText(hovered).label;
+  copyBtn.classList.add('done');setCopyTip('복사했어요');
+  copyT=setTimeout(()=>{copyBtn.classList.remove('done');setCopyTip(label);},1500);
+};
+$('pl-prev').onclick=prev;$('pl-next').onclick=next;
+// a clicked button keeps focus, and Space or Enter would press it again on top of the key's own action
+for(const btn of document.querySelectorAll('button'))btn.addEventListener('click',()=>btn.blur());
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>0)go(n-1);});
+addEventListener('resize',()=>{hideCopy();placeNotes();});
+$('pl-nb').onclick=()=>notes();
+$('pl-fs').onclick=fullscreen;
+$('pl-anim').onclick=()=>setAnim(!animOn);
+$('pl-replay').onclick=replay;
+$('pl-help-btn').onclick=()=>help();
+// the PDF of this deck sits next to the HTML with the same name (주제-slides.pdf)
+$('pl-pdf').onclick=()=>{const a=document.createElement('a');a.href=PDF_NAME;a.download=PDF_NAME;document.body.appendChild(a);a.click();a.remove();};
+// the page counter turns into a page-number box when clicked
+$('pl-count').onclick=()=>{$('pl-bar').classList.add('jump');$('pl-go').focus();};
+$('pl-go').addEventListener('blur',()=>{$('pl-go').value='';$('pl-bar').classList.remove('jump');});
+$('pl-go').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const n=parseInt(e.target.value);e.target.blur();if(n>0)go(n-1);}
+  else if(e.key==='Escape'){e.target.blur();}
+});
+let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest&&e.target.closest('#pl-notes')?null:e.touches[0].clientX;});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null;});
+// slide scripts: see the note at the top of build_player.js
+slides.forEach(s=>{
+  const js=s.querySelector('script[type="text/slide-js"]');
+  if(!js)return;
+  try{s._fx=new Function('sec','api',js.textContent)(s,{animOn:()=>animOn,rectIn})||{};}catch(e){console.error(e);}
+});
+const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+slides.forEach((s,i)=>setBuild(i,0,false));
+cur=start;step=animOn?0:steps[cur].length;seen[cur]=step;setBuild(cur,step,false);
+animBtn();
+slides[cur].classList.add('on');update();
+// The bands around the stage take a slightly darker shade of the slide's own background.
+function bandColor(){
+  const c=(getComputedStyle(slides[cur]).backgroundColor.match(/[\d.]+/g)||[]).map(Number);
+  const [r,g,b]=c.length>=3&&c[3]!==0?c:[246,245,241],f=(.3*r+.59*g+.11*b)>128?.95:.7;
+  document.body.style.background='rgb('+[r,g,b].map(v=>Math.round(v*f)).join(',')+')';
+  // the copyright line in the bottom-right corner follows the slide's shade; the cover has its own line
+  // where a box of the slide (a window drawn to the slide's edge) runs under it, it sits on a chip of the slide's colour
+  const cp=$('pl-cp');cp.classList.toggle('dark',f<.9);cp.classList.toggle('off',cur===0);
+  cp.style.setProperty('--cpbg','rgb('+[r,g,b].join(',')+')');cp.classList.toggle('chip',cur>0&&cpUnder(slides[cur]));
+}
+function cpUnder(sec){
+  if(sec._cpu!==undefined)return sec._cpu;
+  const k=stage._s,S=sec.getBoundingClientRect(),cp=$('pl-cp'),w=cp.offsetWidth+16,h=cp.offsetHeight+8;
+  const z={l:1920-28-w+8,t:1080-16-h+4,r:1920-20,b:1080-12};
+  return sec._cpu=[...sec.querySelectorAll('*')].some(el=>{
+    if(el.closest('aside'))return false;const cs=getComputedStyle(el);
+    if(cs.backgroundColor==='rgba(0, 0, 0, 0)'&&cs.borderTopWidth==='0px'&&!/^(IMG|svg)$/i.test(el.tagName))return false;
+    const q=el.getBoundingClientRect(),x=(q.left-S.left)/k,y=(q.top-S.top)/k,qw=q.width/k,qh=q.height/k;
+    if(!qw||!qh||(qw>=1900&&qh>=1000))return false;
+    return x<z.r&&x+qw>z.l&&y<z.b&&y+qh>z.t;});
+}
+bandColor();
+// The arrows and the bottom bar show while the mouse moves and hide 2 seconds after it stops,
+// so they do not sit on top of the slide on a small screen. They stay while the mouse is on them.
+let uiT=0;
+function showUi(ms){document.body.classList.add('ui');clearTimeout(uiT);uiT=setTimeout(()=>document.body.classList.remove('ui'),ms);}
+addEventListener('mousemove',e=>{const on=e.target.closest&&e.target.closest('#pl-bar,#pl-help,.hint');if(on){document.body.classList.add('ui');clearTimeout(uiT);}else showUi(2000);});
+document.documentElement.addEventListener('mouseleave',()=>{clearTimeout(uiT);document.body.classList.remove('ui');});
+addEventListener('touchstart',()=>showUi(3000),{passive:true});
+addEventListener('resize',fit);
+// In a small window the whole slide gets small: suggest full screen once per visit (not on a touch screen).
+try{if(stage._s<.7&&!document.fullscreenElement&&!matchMedia('(pointer:coarse)').matches&&!sessionStorage.getItem('slides-fs-tip')){sessionStorage.setItem('slides-fs-tip','1');setTimeout(()=>toast('전체 화면(F)으로 보면 글자가 커져요',4000),600);}}catch(e){}
+if(slides[cur]._fx&&slides[cur]._fx.enter)try{slides[cur]._fx.enter();}catch(e){console.error(e);}
+</script>
+</body></html>
