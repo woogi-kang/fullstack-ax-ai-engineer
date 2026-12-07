@@ -219,7 +219,10 @@
      "commands": "`{ ...base, ...custom }` `function total(...prices)` `m.address?.city` `m.phone ?? \"미등록\"`", "slides": "js-spread-nullish-slides.html"},
     {"dir": "78-js-async", "title": "JS 13: 동기와 비동기, 기다리는 일을 순서대로", "track": "웹",
      "goal": "Promise로 기다리는 일을 진동벨처럼 돌려받고 async와 await로 주문 접수, 제조, 픽업 순서를 맞추고 실패한 주문은 try catch로 받아요",
-     "commands": "`new Promise((resolve, reject) => ...)` `bell.then(...).catch(...).finally(...)` `async function order() { }` `await makeCoffee(\"라떼\")` `await Promise.all([a, b])`", "slides": "js-async-slides.html"}
+     "commands": "`new Promise((resolve, reject) => ...)` `bell.then(...).catch(...).finally(...)` `async function order() { }` `await makeCoffee(\"라떼\")` `await Promise.all([a, b])`", "slides": "js-async-slides.html"},
+    {"dir": "84-tailwind-css", "title": "React 5: Tailwind CSS로 꾸미기", "track": "React",
+     "goal": "Vite 프로젝트에 Tailwind CSS를 넣고, 클래스 이름을 공식 문서와 Tailwind Play에서 찾아 붙여 우리 카페 메뉴 카드를 꾸며요",
+     "commands": "`npm install tailwindcss @tailwindcss/vite` `@import \"tailwindcss\";` `className=\"p-6 rounded-2xl\"` `hover:bg-amber-100`", "slides": "tailwind-css-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
