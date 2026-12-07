@@ -25,23 +25,23 @@
       "start": "cover"
     },
     "p1": {
-      "description": "도구 구분하기",
+      "description": "1. 도구 구분하기",
       "start": "map"
     },
     "p2": {
-      "description": "Node 버전 맞추기",
+      "description": "2. Node 버전 맞추기",
       "start": "use"
     },
     "p3": {
-      "description": "npm 프로젝트 시작하기",
+      "description": "3. npm 프로젝트 시작하기",
       "start": "folder"
     },
     "p4": {
-      "description": "오류 읽기",
+      "description": "4. 오류 읽기",
       "start": "missing"
     },
     "p5": {
-      "description": "실제 상황",
+      "description": "5. 실제 상황",
       "start": "scenario-version"
     },
     "end": {

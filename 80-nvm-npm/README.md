@@ -179,7 +179,7 @@ npm run menu
 
 ## 강사용
 
-슬라이드는 `slides/deck.json` 순서대로 읽어요. `tools/gen.py`가 각 장과 발표자 노트를 만들어요. 질문과 출력은 macOS에서 기본값으로 진행한 `npm init`과 실제 실행 결과를 옮겼어요. 수강생 PC의 npm 버전이나 개인 설정에 따라 질문과 기본값이 달라질 수 있어요.
+슬라이드는 `slides/deck.json` 순서대로 읽어요. `tools/gen.py`가 각 장과 발표자 노트를 만들어요. 표지와 VS Code 화면은 78번의 배치를 따랐어요. 9쪽에서 프로젝트 버전을, 14쪽에서 추가한 menu 줄을 편집기 안에서 짚어요. 질문과 출력은 macOS에서 기본값으로 진행한 `npm init`과 실제 실행 결과를 옮겼어요. 수강생 PC의 npm 버전이나 개인 설정에 따라 질문과 기본값이 달라질 수 있어요.
 
 ```bash
 python3 tools/gen.py
