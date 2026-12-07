@@ -219,7 +219,9 @@
      "commands": "`{ ...base, ...custom }` `function total(...prices)` `m.address?.city` `m.phone ?? \"미등록\"`", "slides": "js-spread-nullish-slides.html"},
     {"dir": "78-js-async", "title": "JS 13: 동기와 비동기, 기다리는 일을 순서대로", "track": "웹",
      "goal": "Promise로 기다리는 일을 진동벨처럼 돌려받고 async와 await로 주문 접수, 제조, 픽업 순서를 맞추고 실패한 주문은 try catch로 받아요",
-     "commands": "`new Promise((resolve, reject) => ...)` `bell.then(...).catch(...).finally(...)` `async function order() { }` `await makeCoffee(\"라떼\")` `await Promise.all([a, b])`", "slides": "js-async-slides.html"}
+     "commands": "`new Promise((resolve, reject) => ...)` `bell.then(...).catch(...).finally(...)` `async function order() { }` `await makeCoffee(\"라떼\")` `await Promise.all([a, b])`", "slides": "js-async-slides.html"},
+    {"dir": "83-ts-basics", "title": "React 4: TypeScript 기초, 실행하기 전에 오류 잡기", "track": "React", "goal": "JS 코드에 타입을 적어 실행하기 전에 VS Code와 tsc가 틀린 곳을 빨간 줄로 알려 주게 하고, type으로 메뉴와 주문의 모양을 정해요",
+     "commands": "`npm install -D typescript` `npx tsc --noEmit main.ts` `node main.ts` `type Menu = { name: string; price: number };`", "slides": "ts-basics-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
