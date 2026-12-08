@@ -35,8 +35,8 @@ o.append(underline(1, fx0, fx1, 290, FX, 6))
 o.append(tag(fx0, 320, "그린 다음에 실행할 함수", FX, 1, 26, lead=False))
 o.append(underline(2, 817, dp1, 290, DEP, 6))
 o.append(tag(817, 320, "이 값이 바뀐 다음에만 다시", DEP, 2, 26, lead=False))
-et_ = edf("title", "App.tsx", fs=21, w=1100, top=440, a=next(k for k, l in enumerate(L("title", "App.tsx")) if l.startswith("function")),
-          b=next(k for k, l in enumerate(L("title", "App.tsx")) if "}, [keyword]);" in l) + 1, folds=None)
+et_ = edf("title", "components/MenuList.tsx", fs=21, w=1100, top=440, a=next(k for k, l in enumerate(L("title", "components/MenuList.tsx")) if l.startswith("function")),
+          b=next(k for k, l in enumerate(L("title", "components/MenuList.tsx")) if "}, [keyword]);" in l) + 1, folds=None)
 o.append(et_.html())
 i_doc = et_.find("document.title")
 i_dep = et_.find("}, [keyword]);")
@@ -202,8 +202,8 @@ o.append(console(BX, 596, BW, cf[-1:], 21, rise(4)))
 W("eloop2", o, "useEffect 안에서 setQty를 부르고 대괄호를 안 적으면 끝없이 돌아요. 대괄호가 없으면 그릴 때마다 실행되고, 실행되면 setQty로 다시 그리게 하니까요. React는 Maximum update depth exceeded, 고치는 횟수가 너무 많다는 오류를 계속 찍어요. 메시지에도 useEffect에 의존성 배열이 없을 때 생긴다고 적혀 있어요. 1.5초 만에 수백 번이 찍혔어요. useEffect 안에서는 그 effect가 쓰는 state를 바꾸지 않는 게 먼저예요. 누를 때 바꿀 값이면 onClick으로 옮겨요. 오른쪽 아래는 대괄호에 qty를 적고 Console에 찍기만 한 코드로, +를 누른 뒤 한 줄만 찍혀요." + PRET + CONS)
 
 o = [sec("enovalue")] + head(P5, "value만 있고 onChange가 없으면 글자가 안 쳐져요")
-ev2 = edf("novalue", "App.tsx", fs=21, w=1100, top=190, a=next(k for k, l in enumerate(L("novalue", "App.tsx")) if "<input" in l),
-          b=next(k for k, l in enumerate(L("novalue", "App.tsx")) if "/>" in l) + 1, folds=None)
+ev2 = edf("novalue", "components/MenuList.tsx", fs=21, w=1100, top=190, a=next(k for k, l in enumerate(L("novalue", "components/MenuList.tsx")) if "<input" in l),
+          b=next(k for k, l in enumerate(L("novalue", "components/MenuList.tsx")) if "/>" in l) + 1, folds=None)
 o.append(ev2.html())
 i_v2 = ev2.find("value={keyword}")
 o.append(ev2.tint(1, i_v2, 1, RED, 0.24))
@@ -251,7 +251,7 @@ for od, t_, r_, c_, b_ in labels:
 d2 = dom("final", "final2")
 o.append(box(4, *bf2.rect(d2["input"][0]["rect"], 6), SET, 4, 10))
 o.append(box(4, 680 + 14, 190 + 4, 470, 46, FX, 4, 10))
-LST = [("useState", "카드마다 qty, App에 keyword", VAL), ("if", "0잔 밑으로 안 내려가게", GR), ("삼항", "품절 카드는 버튼 대신 안내", GRAY),
+LST = [("useState", "카드마다 qty, MenuList에 keyword", VAL), ("if", "0잔 밑으로 안 내려가게", GR), ("삼항", "품절 카드는 버튼 대신 안내", GRAY),
        ("value + onChange", "검색 칸의 글자", SET), ("filter + map", "찾는 메뉴만 그리기", GR), ("useEffect", "[keyword]가 바뀌면 탭 제목", FX)]
 for k, (a_, b_, c_) in enumerate(LST):
     y = 210 + k * 112
@@ -259,7 +259,7 @@ for k, (a_, b_, c_) in enumerate(LST):
              + p(f"margin-top:12px;font-family:{MONO};font-size:24px;font-weight:700;color:{c_}", e(a_))
              + p(f"margin-top:4px;font-size:22px;color:{SUB}", e(b_)) + '</div>')
 o.append(tag(680, 190 + bf2.h + 44, "모를 치니 모카만 남고 1잔도 그대로예요", INK, 4, 24, lead=False, w=560))
-W("xmenu", o, "오늘 배운 것을 모두 모아 메뉴판을 완성해요. 카드마다 qty state가 있어서 아메리카노는 2잔, 모카는 1잔이에요. 라떼는 품절이라 87의 삼항으로 버튼 대신 오늘은 품절이에요를 보여 줘요. − 버튼은 if로 0잔 밑으로 안 내려가요. App에는 검색어 keyword state가 있고, filter와 map으로 찾는 메뉴만 그려요. useEffect는 keyword가 바뀔 때 탭 제목을 바꿔요. 모를 치니 모카만 남았는데 모카 카드는 그대로 화면에 있었으니 1잔이 남아 있어요. 오른쪽 목록은 화면의 어느 부분에 무엇을 썼는지예요. 코드 전문은 챕터 README의 실습에 있어요." + SHOT + " 탭 모양은 브라우저를 따라 그린 그림이고, 탭 글자는 그때 document.title을 읽은 실제 값이에요.", ("p6", "실제 상황"))
+W("xmenu", o, "오늘 배운 것을 모두 모아 메뉴판을 완성해요. 카드마다 qty state가 있어서 아메리카노는 2잔, 모카는 1잔이에요. 라떼는 품절이라 87의 삼항으로 버튼 대신 오늘은 품절이에요를 보여 줘요. − 버튼은 if로 0잔 밑으로 안 내려가요. MenuList에는 검색어 keyword state가 있고, filter와 map으로 찾는 메뉴만 그려요. useEffect는 keyword가 바뀔 때 탭 제목을 바꿔요. 모를 치니 모카만 남았는데 모카 카드는 그대로 화면에 있었으니 1잔이 남아 있어요. 오른쪽 목록은 화면의 어느 부분에 무엇을 썼는지예요. 코드 전문은 챕터 README의 실습에 있어요." + SHOT + " 탭 모양은 브라우저를 따라 그린 그림이고, 탭 글자는 그때 document.title을 읽은 실제 값이에요.", ("p6", "실제 상황"))
 
 o = [sec("xbanner")] + head(P6, "오늘의 추천: 3초마다 바뀌는 띠")
 ex = edf("banner", "components/TodayPick.tsx", fs=19, w=1060, top=190, a=0, folds=None)
@@ -317,8 +317,8 @@ for k, (when, what, code, c) in enumerate(RCP):
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음 챕터")
-         + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "카드마다 qty를 따로 세서 App은 모두 몇 잔인지 몰라요. 89에서 state를 부모로 옮기고, 자식은 함수를 불러 알리기만 해요.") + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 누르거나 쳐서 바뀌는 값을 화면에 보여 주려면 useState에 담아요. 지금 값에 이어서 바꿀 때는 prev를 받아요. 배열과 객체는 펼치기로 새로 만들어 넘겨요. 입력창은 value와 onChange 짝으로 다뤄요. 그린 다음에 화면 밖의 일을 할 때는 useEffect를 쓰고, 대괄호로 언제 다시 실행할지 정해요. 타이머처럼 켠 것은 정리 함수로 꺼요. 남은 불편이 하나 있어요. qty가 카드 안에 있으니 App은 장바구니에 모두 몇 잔인지 몰라요. 89에서는 state를 부모인 App으로 옮기고, 카드는 부모가 넘겨준 함수를 불러서 알리기만 해요.")
+         + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "카드마다 qty를 따로 세서 부모 컴포넌트는 모두 몇 잔인지 몰라요. 89에서 state를 부모로 옮기고, 자식은 함수를 불러 알리기만 해요.") + '</div>')
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 누르거나 쳐서 바뀌는 값을 화면에 보여 주려면 useState에 담아요. 지금 값에 이어서 바꿀 때는 prev를 받아요. 배열과 객체는 펼치기로 새로 만들어 넘겨요. 입력창은 value와 onChange 짝으로 다뤄요. 그린 다음에 화면 밖의 일을 할 때는 useEffect를 쓰고, 대괄호로 언제 다시 실행할지 정해요. 타이머처럼 켠 것은 정리 함수로 꺼요. 남은 불편이 하나 있어요. qty가 카드 안에 있으니 부모 컴포넌트는 장바구니에 모두 몇 잔인지 몰라요. 89에서는 state를 부모인 App으로 옮기고, 카드는 부모가 넘겨준 함수를 불러서 알리기만 해요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "useState와 useEffect를 쓸 때 적는 줄")
 CA = [("가져오기", 'import { useEffect, useState } from "react";'), ("만들기", "const [qty, setQty] = useState(0);"), ("빈 배열", "useState<string[]>([])"),

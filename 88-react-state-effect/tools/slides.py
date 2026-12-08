@@ -77,7 +77,7 @@ o.append(console(BX, 190 + bv.h + 30, BW, cv, 21, rise(2)))
 o.append(sat_label(BX, 190 + bv.h + 30 + 48 + len(cv) * 52 + 14, "+를 세 번 누른 뒤의 Console", GRAY, rise(2)))
 o.append(box(3, *bv.rect(qty_span("var", "var3"), 4), RED, 4, 8))
 o.append(tag(BX, 960, "Console은 1, 2, 3인데 화면은 0잔", RED, 3, 30, lead=False))
-W("why", o, "변수 값을 바꿔도 화면은 그대로예요. 87에서 만든 카드에 + 버튼을 달고, 몇 잔인지 담을 변수 qty를 let으로 만들었어요. 버튼을 누르면 qty에 1을 더하고 Console에 찍어요. 세 번 눌렀어요. Console에는 1, 2, 3이 찍혀서 값은 잘 올라가요. 그런데 카드에는 여전히 0잔이에요. 74, 75에서는 textContent를 직접 바꿔서 화면을 고쳤어요. React에서는 화면을 React가 그려요. 그래서 값이 바뀌었다는 걸 React에게 알려야 해요." + SHOT + PRET + CONS, ("p1", "왜 state가 필요할까요"))
+W("why", o, "변수 값을 바꿔도 화면은 그대로예요. 87에서 만든 카드의 담기 버튼 자리에 + 버튼을 달았어요. 품절 안내를 고르는 삼항은 잠깐 빼 두고 6파트에서 다시 합쳐요. 그리고 몇 잔인지 담을 변수 qty를 let으로 만들었어요. 버튼을 누르면 qty에 1을 더하고 Console에 찍어요. 세 번 눌렀어요. Console에는 1, 2, 3이 찍혀서 값은 잘 올라가요. 그런데 카드에는 여전히 0잔이에요. 74, 75에서는 textContent를 직접 바꿔서 화면을 고쳤어요. React에서는 화면을 React가 그려요. 그래서 값이 바뀌었다는 걸 React에게 알려야 해요." + SHOT + PRET + CONS, ("p1", "왜 state가 필요할까요"))
 
 # big picture
 o = [sec("big")] + head(P1, "React는 컴포넌트 함수를 다시 불러서 화면을 새로 그려요")
@@ -207,7 +207,7 @@ for k, s_ in enumerate(sps):
     o.append(f'<svg{fade(1 + k // 2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><path d="M{x_ + w_ + 8:.0f},{yy:.0f} L{700:.0f},{yy:.0f}" stroke="{VAL}" stroke-width="2" stroke-dasharray="6 6"/><circle cx="{x_ + w_ + 8:.0f}" cy="{yy:.0f}" r="5" fill="{VAL}"/></svg>')
     o.append(p(f"position:absolute;left:720px;top:{yy - 34:.0f}px;padding:10px 22px;border-radius:12px;background:#FFFFFF;border:3px solid {VAL};font-family:{MONO};font-size:28px;font-weight:700;color:{VAL};white-space:nowrap",
                f"{names[k]} 카드의 qty = {s_['text'][:-1]}", fade(1 + k // 2)))
-o.append(tag(720, 960, "MenuCard를 네 번 그렸으니 qty 칸도 네 개예요", INK, 3, 30, lead=False))
+o.append(tag(1150, 650, "MenuCard를 네 번 그렸으니 qty 칸도 네 개예요", INK, 3, 30, lead=False, w=720))
 W("each", o, "카드 네 장은 같은 MenuCard 함수로 그렸지만 qty는 따로따로예요. 아메리카노에서 +를 세 번, 모카에서 한 번 눌렀더니 아메리카노는 3잔, 모카는 1잔이고 라떼와 녹차는 0잔 그대로예요. React는 화면에 놓인 MenuCard 하나하나에 state 칸을 따로 만들어 줘요. 붕어빵 틀은 하나지만 붕어빵마다 속이 다른 것과 같아요. 그래서 카드 코드를 한 번만 적어도 카드마다 수량을 셀 수 있어요." + SHOT)
 
 # stale read
@@ -357,8 +357,8 @@ W("vs75", o, "75에서 버튼 카운터를 만들 때는 count를 올리고 text
 # =====================================================================================================================
 P3 = "3. 입력창과 state"
 o = [sec("input")] + head(P3, "입력창의 글자도 state에 담아요")
-ei = edf("input", "App.tsx", fs=21, w=1100, top=190, a=next(k for k, l in enumerate(L("input", "App.tsx")) if l.startswith("function")),
-         b=next(k for k, l in enumerate(L("input", "App.tsx")) if "찾는 말" in l) + 1, folds=[(k, k + 3) for k, l in enumerate(L("input", "App.tsx")) if "<h1" in l])
+ei = edf("input", "components/MenuList.tsx", fs=21, w=1100, top=190, a=next(k for k, l in enumerate(L("input", "components/MenuList.tsx")) if l.startswith("function")),
+         b=next(k for k, l in enumerate(L("input", "components/MenuList.tsx")) if "찾는 말" in l) + 1, folds=[(k, k + 3) for k, l in enumerate(L("input", "components/MenuList.tsx")) if "<h1" in l])
 o.append(ei.html())
 i_kw = ei.find("useState(\"\")")
 i_val = ei.find("value={keyword}")
@@ -376,12 +376,12 @@ o.append(box(4, *bi.rect(dom("input", "input1")["input"][0]["rect"], 6), VAL, 4,
 o.append(box(4, *bi.rect([x for x in dom("input", "input1")["p"] if x["text"].startswith("찾는 말")][0]["rect"], 4), GR, 4, 8))
 o.append(tag(BX, 190 + bi.h + 50, "라떼를 치면 아래 글자도 따라 바뀌어요", GR, 4, 26, lead=False))
 o.append(why("칸의 글자를 state에 두면 그 글자로 목록을 거르고, 비우는 일도 setKeyword 한 줄이에요", 5))
-W("input", o, "입력창에 친 글자도 state에 담아요. App에 keyword state를 만들고 처음 값은 빈 글자예요. input의 value에 keyword를 넣으면 칸에는 늘 keyword가 보여요. onChange는 칸의 글자가 바뀔 때마다 불리는 함수예요. 75에서 배운 input 이벤트와 같아요. e는 75의 이벤트 객체이고, e.target은 그 입력창, e.target.value는 지금 칸에 든 글자예요. 글자를 칠 때마다 setKeyword로 state를 바꾸니 App이 다시 그려지고 아래 찾는 말: 줄도 같이 바뀌어요. 이렇게 칸의 글자를 state가 쥐고 있는 입력창을 제어 컴포넌트라고 불러요. 16번 줄의 h1은 접어서 ⋯로 보여 줘요." + SHOT + PRET)
+W("input", o, "입력창에 친 글자도 state에 담아요. 87에서 만든 MenuList에 keyword state를 만들고 처음 값은 빈 글자예요. input의 value에 keyword를 넣으면 칸에는 늘 keyword가 보여요. onChange는 칸의 글자가 바뀔 때마다 불리는 함수예요. 75에서 배운 input 이벤트와 같아요. e는 75의 이벤트 객체이고, e.target은 그 입력창, e.target.value는 지금 칸에 든 글자예요. 글자를 칠 때마다 setKeyword로 state를 바꾸니 MenuList가 다시 그려지고 아래 찾는 말: 줄도 같이 바뀌어요. 이렇게 칸의 글자를 state가 쥐고 있는 입력창을 제어 컴포넌트라고 불러요." + SHOT + PRET)
 
 # search
 o = [sec("search")] + head(P3, "친 글자로 메뉴를 걸러 map으로 그려요")
-eq = edf("search", "App.tsx", fs=23, w=1100, top=190, a=next(k for k, l in enumerate(L("search", "App.tsx")) if l.startswith("function")),
-         b=max(k for k, l in enumerate(L("search", "App.tsx")) if "))}" in l) + 1, folds=[(k, k + 3) for k, l in enumerate(L("search", "App.tsx")) if "<h1" in l] + [(k, k + 6) for k, l in enumerate(L("search", "App.tsx")) if "<MenuCard" in l])
+eq = edf("search", "components/MenuList.tsx", fs=23, w=1100, top=190, a=next(k for k, l in enumerate(L("search", "components/MenuList.tsx")) if l.startswith("function")),
+         b=max(k for k, l in enumerate(L("search", "components/MenuList.tsx")) if "))}" in l) + 1, folds=[(k, k + 3) for k, l in enumerate(L("search", "components/MenuList.tsx")) if "<h1" in l] + [(k, k + 6) for k, l in enumerate(L("search", "components/MenuList.tsx")) if "<MenuCard" in l])
 o.append(eq.html())
 i_f = eq.find("menus.filter")
 i_m = eq.find("shown.map")
@@ -393,10 +393,10 @@ bq = Browser(0, 0, 520, "search1", h_css=330)
 bq2 = Browser(0, 0, 520, "search2", h_css=330)
 o.append(compare("cmp-search", BX, 190, 520, bq.h, bq.html(), bq2.html(), 50))
 o.append(sat_label(BX, 190 + bq.h + 14, "← 라를 쳤을 때 | 카를 쳤을 때 →", GRAY, rise(3)))
-FL = ["글자를 쳐요", "setKeyword", "App이 다시 불려요", "filter로 걸러요", "map으로 그려요"]
+FL = ["글자를 쳐요", "setKeyword", "MenuList 다시 불러요", "filter로 걸러요", "map으로 그려요"]
 for k, t_ in enumerate(FL):
     x = 96 + k * 352
     o.append(p(f"position:absolute;left:{x}px;top:860px;width:300px;height:70px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:2px solid {RC};font-family:{MONO if t_.isascii() else SANS};font-size:24px;font-weight:700;color:{RC};text-align:center;line-height:66px;white-space:nowrap", e(t_), rise(4) + DELAY(k * 90)))
     if k:
         o.append(arrow(x - 48, 895, x - 6, 895, RC, 4, 4, 12))
-W("search", o, "검색창을 완성해요. App이 다시 그려질 때마다 menus.filter로 이름에 keyword가 들어 있는 메뉴만 골라 shown에 담아요. 70의 filter와 66의 includes예요. 그리고 87에서 menus.map으로 그리던 자리를 shown.map으로 바꿔요. 라를 치면 라떼만, 카를 치면 아메리카노만 남아요. 오른쪽 막대를 끌어 두 화면을 비교해 봐요. 걸러 낸 목록은 따로 state에 담지 않아요. keyword만 있으면 언제든 계산할 수 있으니까요. 칸을 비우면 빈 글자는 모든 이름에 들어 있어서 네 메뉴가 다 보여요." + SHOT + PRET)
+W("search", o, "검색창을 완성해요. MenuList가 다시 그려질 때마다 menus.filter로 이름에 keyword가 들어 있는 메뉴만 골라 shown에 담아요. 70의 filter와 66의 includes예요. 그리고 87에서 menus.map으로 그리던 자리를 shown.map으로 바꿔요. 라를 치면 라떼만, 카를 치면 아메리카노만 남아요. 오른쪽 막대를 끌어 두 화면을 비교해 봐요. 걸러 낸 목록은 따로 state에 담지 않아요. keyword만 있으면 언제든 계산할 수 있으니까요. 칸을 비우면 빈 글자는 모든 이름에 들어 있어서 네 메뉴가 다 보여요." + SHOT + PRET)

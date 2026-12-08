@@ -2,7 +2,11 @@
  "base87": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -14,7 +18,11 @@
  "var": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -37,7 +45,11 @@
  "state": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -71,7 +83,11 @@
  "render": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -94,7 +110,11 @@
  "minus": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -114,7 +134,11 @@
  "guard": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -140,7 +164,11 @@
  "twice": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -171,7 +199,11 @@
  "prev": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -202,7 +234,11 @@
  "stale": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -308,7 +344,11 @@
  "input": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -329,7 +369,11 @@
  "search": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -360,7 +404,11 @@
  "novalue": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -378,7 +426,11 @@
  "empty": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -427,7 +479,11 @@
  "title": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -499,7 +555,11 @@
  "loopbody": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -511,7 +571,11 @@
  "loopfx": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -529,7 +593,11 @@
  "loopfixed": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -549,7 +617,11 @@
  "noimport": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -561,7 +633,11 @@
  "callclick": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -573,7 +649,11 @@
  "final": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts"
   ],
   "steps": [
@@ -620,7 +700,11 @@
  "banner": {
   "files": [
    "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
    "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
    "data/menu.ts",
    "components/TodayPick.tsx"
   ],

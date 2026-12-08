@@ -26,7 +26,7 @@
 ## 시작하기 전에
 
 - 81에서 만든 `~/my-cafe`(Vite, React, TypeScript)와 84의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 브라우저로 봐요.
-- 87의 마지막 코드에서 출발해요. 메뉴 데이터는 `src/data/menu.ts`, 카드는 `src/components/MenuCard.tsx`(props `name`, `price`, `soldOut`)에 있고 `App.tsx`가 `menus.map`으로 카드 네 장을 그려요.
+- 87의 마지막 코드에서 출발해요. `App.tsx`는 `Header`, `MenuList`, `Footer`를 놓고, `src/components/MenuList.tsx`가 `src/data/menu.ts`의 `menus`를 `map`으로 돌려 `MenuCard`(props `name`, `price`, `soldOut`) 네 장을 그려요. 카드의 버튼 자리는 품절이면 안내 글, 아니면 `OrderButton`(담기)이에요. 오늘은 그 자리에 −, 잔 수, +를 놓아요.
 - Console은 브라우저 F12(Mac `Cmd+Option+I`)의 Console 탭에서 봐요.
 - 69의 화살표 함수와 콜백, `setTimeout`, 70의 `filter`와 `push`, 71의 배열 구조 분해, 75의 이벤트와 `input`, 77의 펼치기를 이어서 써요.
 - 버튼에 함수를 넘기는 `onClick` 모양은 오늘 그대로 따라 쓰고, 부모가 만든 함수를 자식에게 넘기는 방법은 89에서 배워요.
@@ -91,7 +91,7 @@ npm run dev
 
 ### 2. 카드에 수량 세기 달기
 
-`src/components/MenuCard.tsx`를 아래처럼 바꿔요. 맨 위에서 `useState`를 가져오고, 함수 첫 줄에서 `qty` state를 만들어요. − 버튼은 `if`로 0잔 밑으로 안 내려가게 막고, 품절 카드는 87의 삼항으로 버튼 대신 안내를 보여 줘요.
+`src/components/MenuCard.tsx`를 아래처럼 바꿔요. 맨 위에서 `useState`를 가져오고, 함수 첫 줄에서 `qty` state를 만들어요. 87의 삼항에서 `<OrderButton />` 자리를 −, 잔 수, + 줄로 바꾸고, 쓰지 않게 된 `import OrderButton` 줄은 지워요(`OrderButton.tsx` 파일은 그대로 둬도 돼요). − 버튼은 `if`로 0잔 밑으로 안 내려가게 막아요.
 
 ```tsx
 import { useState } from "react";
@@ -116,14 +116,14 @@ function MenuCard({ name, price, soldOut }: MenuCardProps) {
       <h2 className="text-2xl font-bold text-amber-900">
         {name}
         {soldOut && (
-          <span className="ml-2 rounded-full bg-gray-200 px-3 py-1 text-sm text-gray-600">
+          <span className="ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700">
             품절
           </span>
         )}
       </h2>
       <p className="mt-2 text-lg text-amber-700">{price}원</p>
       {soldOut ? (
-        <p className="mt-4 font-bold text-gray-500">오늘은 품절이에요</p>
+        <p className="mt-4 font-bold text-gray-400">오늘은 품절이에요</p>
       ) : (
         <div className="mt-4">
           <button
@@ -152,14 +152,14 @@ export default MenuCard;
 
 ### 3. 검색창과 탭 제목 달기
 
-`src/App.tsx`를 아래처럼 바꿔요. `keyword` state로 입력창의 글자를 쥐고, `filter`로 거른 `shown`을 `map`으로 그려요. `useEffect`는 `keyword`가 바뀔 때마다 브라우저 탭 제목을 바꿔요.
+`src/components/MenuList.tsx`를 아래처럼 바꿔요. `App.tsx`, `Header.tsx`, `Footer.tsx`는 87 그대로 둬요. `keyword` state로 입력창의 글자를 쥐고, `filter`로 거른 `shown`을 `map`으로 그려요. `useEffect`는 `keyword`가 바뀔 때마다 브라우저 탭 제목을 바꿔요.
 
 ```tsx
 import { useEffect, useState } from "react";
-import MenuCard from "./components/MenuCard";
-import { menus } from "./data/menu";
+import MenuCard from "./MenuCard";
+import { menus } from "../data/menu";
 
-function App() {
+function MenuList() {
   const [keyword, setKeyword] = useState("");
   const shown = menus.filter((m) => m.name.includes(keyword));
 
@@ -168,10 +168,7 @@ function App() {
   }, [keyword]);
 
   return (
-    <main className="min-h-screen bg-amber-50 p-10">
-      <h1 className="text-center text-4xl font-bold text-amber-900">
-        우리 카페 메뉴
-      </h1>
+    <section>
       <input
         className="mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2"
         placeholder="메뉴 찾기"
@@ -189,11 +186,11 @@ function App() {
           soldOut={m.soldOut}
         />
       ))}
-    </main>
+    </section>
   );
 }
 
-export default App;
+export default MenuList;
 ```
 
 검색창에 `모`를 치면 모카 카드만 남고 탭 제목이 `모 찾는 중 - 우리 카페`로 바뀌어요. 칸을 비우면 네 메뉴가 다시 보이고 탭 제목은 `우리 카페`예요.

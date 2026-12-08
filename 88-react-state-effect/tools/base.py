@@ -347,10 +347,22 @@ def img_uri(path, crop=None):
     return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
 
 
+HDR_DY = 32
+HDR_SHOTS = {"base", "var", "state", "render", "stale", "twice", "prev", "minus", "guard", "input", "search", "novalue",
+             "empty", "title", "loopbody", "loopfx", "loopfixed", "noimport", "callclick", "final", "banner"}
+
+
 class Browser:
     """A browser window with its address bar and a real Chromium screenshot (560 css px wide) scaled to w.
     pt(x, y) maps a point of the page (css px) onto the slide."""
     def __init__(self, left, top, w, state, url="localhost:5173", h_css=None, tid=None, attrs="", y0=0, img_attrs=""):
+        # 87's Header has a second line (영업시간), so pages that keep Header and MenuList start 32 css px lower
+        # than the one-file practice pages; given crops are written for the content, so they move with it.
+        if h_css and state.split("-")[0].rstrip("0123456789") in HDR_SHOTS:
+            if y0:
+                y0 += HDR_DY
+            else:
+                h_css += HDR_DY
         self.left, self.top, self.w, self.state, self.url, self.y0 = left, top, w, state, url, y0
         self.h_css = h_css or (content_h(state + ".png") + 32 - y0)
         self.s = w / 560
