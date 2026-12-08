@@ -3,6 +3,11 @@
 > 86에서 메뉴 카드를 `<MenuCard name="라떼" price={5000} />`처럼 props로 받게 만들었어요. 그런데 메뉴가 20개면 이 줄도 20번 적어야 하고, 메뉴를 바꿀 때마다 화면 코드를 열어야 해요. 이번에는 메뉴 데이터를 `src/data/menu.ts`의 배열로 떼어 내고, 70에서 배운 `map`으로 카드를 한 번에 그려요. 목록에 붙이는 `key`가 왜 필요한지, 품절 메뉴를 빼거나 표시하는 법도 같이 봐요. 실습은 81에서 만든 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/87-react-lists/react-lists-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/87-react-lists/react-lists-slides.pdf) | [85 · React 6: 컴포넌트 만들고 나누기](../85-react-components) | 준비 중 |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -259,4 +264,7 @@ node ../tools/export.js slides react-lists-slides.pdf
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: 85 · React 6: 컴포넌트 만들고 나누기](../85-react-components) · [커리큘럼](../README.md)
+
 <!-- /curriculum:nav -->
