@@ -91,4 +91,5 @@ def con_text(c):
 
 exec(open(os.path.join(HERE, "slides.py")).read())
 exec(open(os.path.join(HERE, "slides2.py")).read())
+exec(open(os.path.join(HERE, "slides_arrow.py")).read())
 exec(open(os.path.join(HERE, "slides3.py")).read())

@@ -21,16 +21,16 @@ o.append(fixline(1220, 196 + bn.h + 330, 604, "(m) => {\n  return <MenuCard … 
 W("enoreturn", o, "map의 화살표 뒤를 소괄호 대신 중괄호로 열었어요. 저장하면 빨간 화면도 Console 오류도 없는데 카드만 모두 사라져요. 69에서 배웠듯이 화살표 뒤의 중괄호는 함수 몸통이라서 return을 적어야 값을 돌려줘요. return이 없으니 map은 undefined 네 개가 든 배열을 돌려주고, React는 undefined를 그리지 않아요. 70의 map 함정과 같아요. VS Code는 map 아래에 빨간 밑줄을 긋고 void 배열은 화면에 놓을 수 있는 값이 아니라고 알려 줘요. 화살표 뒤를 소괄호로 바꾸거나, 중괄호 안에 return을 적어요." + SHOT + TSC)
 
 o = [sec("enobraces")] + head(P5, "JSX 안에서 map을 { } 없이 적으면 Vite가 빨간 화면을 띄워요")
-eb_ = ed("e_nobraces", "components/MenuList.tsx", top=196, w=1060, fs=21, a=4, b=13, clip=True)
+eb_ = ed("e_nobraces", "components/MenuList.tsx", top=196, w=900, fs=24, a=4, b=13, clip=True, min_fs=21)
 o.append(eb_.html())
 i_m = eb_.find("menus.map")
 o.append(eb_.boxw(1, i_m, "menus.map", RED))
 o.append(tag(eb_.left + 40, eb_.top + eb_.h + 40, "<section> 안은 JSX 글자 자리라서 JS로 읽지 않아요", RED, 1, 26, lead=False))
-vh, vimg = vite_overlay(1220, 196, 604, "e_nobraces", rise(2))
+vh, vimg = vite_overlay(1040, 196, 784, "e_nobraces", rise(2), frac=0.46, xfrac=0.74)
 o.append(vimg)
-o.append(sat_label(1220, 196 + vh + 14, "브라우저 화면 (localhost:5173)", GRAY, rise(2)))
-o.append(fixline(96, eb_.top + eb_.h + 110, 1060, "{menus.map((m) => (\n  <MenuCard key={m.id} … />\n))}", 3, fs=24))
-o.append(note(1220, 196 + vh + 70, 604, "저장할 때 Prettier도 같은 자리에서 SyntaxError를 내고 정리를 못 해요.", SUB, 24, rise(3)))
+o.append(sat_label(1040, 196 + vh + 14, "브라우저 화면 맨 위 (localhost:5173)", GRAY, rise(2)))
+o.append(fixline(96, eb_.top + eb_.h + 110, 900, "{menus.map((m) => (\n  <MenuCard key={m.id} … />\n))}", 3, fs=24))
+o.append(note(1040, 196 + vh + 70, 784, "저장할 때 Prettier도 같은 자리에서 SyntaxError를 내고 정리를 못 해요.", SUB, 24, rise(3)))
 W("enobraces", o, "section 태그 안에 menus.map을 중괄호 없이 바로 적었어요. 태그 사이는 JSX의 글자 자리라서 React는 이것을 JS 코드가 아니라 화면에 보일 글자로 읽으려 해요. 그러다 화살표의 > 기호를 만나 문법 오류가 나요. Vite가 빨간 화면을 띄우고 7번째 줄 22번째 칸을 가리켜요. Did you mean은 글자로 > 를 쓰려던 거냐고 묻는 말이라서 엉뚱하게 들려요. 태그 사이에 JS를 쓸 때는 늘 중괄호로 감싸요." + VITE)
 
 o = [sec("edupkey")] + head(P5, "key가 겹치면 Console에 경고가 떠요")
@@ -39,7 +39,7 @@ o.append(ed_.html())
 i2 = [k for k, l in enumerate(ed_.lines) if "id: 2," in l]
 for k in i2:
     o.append(ed_.boxw(1, k, "id: 2", RED))
-o.append(tag(ed_.end(i2[1]) + 30, ed_.cy(i2[1]), "모카 번호를 2로 잘못 적었어요", RED, 1, 24))
+o.append(tag(ed_.end(i2[1]) + 30, ed_.cy(i2[1]), "모카도 2", RED, 1, 24))
 o.append(console(96, ed_.top + ed_.h + 40, 1180, [("error", DUPWARN, "")], 20, rise(2)))
 bd = Browser(1330, 196, 494, "e_dupkey", h_css=560)
 o.append(bd.html())
@@ -50,11 +50,11 @@ W("edupkey", o, "menu.ts에서 모카의 id를 3 대신 2로 잘못 적었어요
 o = [sec("ekeyplace")] + head(P5, "key는 MenuCard 안이 아니라 map이 돌려주는 태그에 적어요")
 el1 = ed("e_keyplace", "components/MenuList.tsx", top=196, w=900, fs=22, a=5, b=10)
 o.append(el1.html())
-o.append(tag(el1.left + 520, el1.cy(2), "여기에 key가 없어요", RED, 1, 24, lead=False))
+o.append(el1.boxw(1, 2, "<MenuCard", RED))
 el2 = ed("e_keyplace", "components/MenuCard.tsx", top=el1.top + el1.h + 30, w=900, fs=22, a=9, b=15, clip=True)
 o.append(el2.html())
 o.append(el2.boxw(2, 3, "key={id}", RED))
-o.append(tag(el2.left + 40, el2.top + el2.h + 34, "MenuCard 안의 div는 목록이 아니라 카드 하나예요", RED, 2, 24, lead=False))
+o.append(tag(el2.left + 40, el2.top + el2.h + 34, "map이 돌려주는 MenuCard에는 key가 없고, 안의 div는 카드 하나예요", RED, 2, 24, lead=False))
 o.append(console(1050, 196, 774, [("error", KEYWARN, "")], 19, rise(3)))
 o.append(sat_label(1050, 470, "key를 붙였는데도 경고가 그대로예요", RED, rise(3)))
 o.append(fixline(1050, 560, 774, "<MenuCard\n  key={m.id}\n  name={m.name}\n  …\n/>", 4, fs=24))
@@ -65,7 +65,6 @@ ez = ed("e_zero0", "components/MenuList.tsx", top=196, w=1060, fs=23, a=4, b=13)
 o.append(ez.html())
 i_z = ez.find("soldOutCount &&")
 o.append(ez.boxw(1, i_z, "soldOutCount &&", RED))
-o.append(tag(ez.end(0) + 30, ez.cy(0), "품절 메뉴 개수", COND, 1, 22))
 b1 = Browser(1220, 196, 604, "e_zero1", h_css=230)
 o.append(sat_label(1220, 160, "라떼가 품절일 때 (1개)", INK, "", 22))
 o.append(b1.html())
@@ -88,7 +87,7 @@ dm = ed("x_dessert", "data/menu.ts", top=196, w=1060, fs=21, a=14, b=18)
 o.append(dm.html())
 o.append(dm.tint(1, 0, 4, DATA, 0.18))
 o.append(tag(dm.end(0) + 30, dm.cy(0), "디저트 배열을 하나 더", DATA, 1, 22))
-dl = ed("x_dessert", "components/DessertList.tsx", top=dm.top + dm.h + 24, w=1060, fs=20, a=0, b=19, clip=True)
+dl = ed("x_dessert", "components/DessertList.tsx", top=dm.top + dm.h + 24, w=1060, fs=22, a=8, b=17, clip=True)
 o.append(f'<div{rise(2)}>' + dl.html() + '</div>')
 i_dm = dl.find("desserts.map")
 o.append(dl.tint(2, i_dm, 8, MAPC, 0.18))
@@ -114,7 +113,7 @@ o.append(bnt.html())
 ul = dom("x_notice")["li"]
 x0, y0_, w0, h0 = bnt.rect(ul[0]["rect"], 6)
 x1, y1, w1, h1 = bnt.rect(ul[-1]["rect"], 6)
-o.append(box(3, x0 - 10, y0_ - 6, 460, y1 + h1 - y0_ + 12, DATA, 4, 14))
+o.append(box(3, bnt.left + 88 * bnt.s - 8, y0_ - 6, 384 * bnt.s + 16, y1 + h1 - y0_ + 12, DATA, 4, 14))
 o.append(note(96, xn.top + xn.h + 40, 1180, "59의 ul, li를 그대로 써요. 공지를 하나 더하려면 notices에 글 한 줄만 더해요.", SUB, 26, rise(3)))
 W("xnotice", o, "가게 공지를 메뉴판 위에 띄워요. 객체가 아니라 글자만 든 배열 notices를 만들고, map으로 li를 하나씩 돌려줘요. 57에서 배운 ul과 li를 그대로 써요. 공지 글은 서로 겹치지 않으니 글자 자체를 key로 썼어요. 데이터가 이 파일에서만 쓰이고 짧아서 Notice.tsx 맨 위에 두었어요. 여러 화면이 같이 쓰거나 길어지면 menu.ts처럼 data 폴더로 옮겨요. App.tsx에는 Header 아래에 <Notice />를 더했어요." + SHOT + PRET)
 
@@ -205,7 +204,7 @@ PARTS = [("Lightbulb", RC, "왜 map인가요", "why", "big"), ("Code", MAPC, "�
          ("Warning", RED, "오류와 함정", "enoreturn", "ezero"), ("Star", CARDC, "실제 상황", "xdessert", "xcount")]
 SECTIONS["p5"] = {"description": "오류와 함정", "start": "enoreturn"}
 SECTIONS["p6"] = {"description": "실제 상황", "start": "xdessert"}
-want = ["cover", "toc", "why", "same", "big", "mapnode", "smallest", "keyfix", "objects", "howruns", "datafile", "addone", "vs74",
+want = ["cover", "toc", "why", "same", "big", "mapnode", "smallest", "keyfix", "objects", "howruns", "arrowbody", "arrowobj", "arrowwhen", "datafile", "addone", "vs74",
         "keywhy", "idxkey", "idkey", "keyrules", "field", "filter", "badge", "tern", "cond",
         "enoreturn", "enobraces", "edupkey", "ekeyplace", "ezero", "xdessert", "xnotice", "xcount", "trouble", "recap", "cheatsheet"]
 if sorted(want) == sorted(ORDER):

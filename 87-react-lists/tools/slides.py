@@ -42,15 +42,15 @@ def fade_foot(x, y, w, h=120, bg="#F6F5F1"):
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
        '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 87</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">map으로<br>컴포넌트 여러 개 그리기</h1>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.24;color:#F6F5F1">map으로<br>컴포넌트 여러 개 그리기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">메뉴 데이터를 배열로 떼어 두고<br>map으로 카드를 한 번에 그려요</p>']
 AX, AY = 1200, 250
 COV = [("아메리카노", 4500), ("라떼", 5000), ("모카", 5500), ("녹차", 4800)]
 cov.append(p(f"position:absolute;left:{AX}px;top:{AY - 56}px;font-family:{MONO};font-size:26px;font-weight:700;color:#7FA6F2", "menus", rise(2)))
 for k, (n, pr) in enumerate(COV):
     cov.append(p(f"position:absolute;left:{AX}px;top:{AY + k * 130}px;width:200px;height:96px;box-sizing:border-box;border-radius:12px;border:3px solid #7FA6F2;background:#252C3A;font-size:24px;font-weight:700;color:#DCE6FA;line-height:90px;text-align:center;white-space:nowrap", e(n), f' id="cov-row{k}"' + rise(2) + DELAY(k * 70)))
-cov.append(arrow(AX + 220, AY + 250, AX + 300, AY + 250, "#E79A2C", 3, 6, 18))
-cov.append(p(f"position:absolute;left:{AX + 196}px;top:{AY + 186}px;font-family:{MONO};font-size:26px;font-weight:700;color:#E79A2C", ".map()", fade(3)))
+cov.append(arrow(AX + 214, AY + 238, AX + 306, AY + 238, "#E79A2C", 3, 6, 18))
+cov.append(p(f"position:absolute;left:{AX + 210}px;top:{AY + 186}px;width:100px;text-align:center;font-family:{MONO};font-size:22px;font-weight:700;color:#E79A2C", ".map()", fade(3)))
 for k, (n, pr) in enumerate(COV):
     cov.append(f'<div{fly(4, f"cov-row{k}")}{DELAY(k * 90)} style="position:absolute;left:{AX + 320}px;top:{AY + k * 130}px;width:300px;height:110px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:3px solid #5BC48A;padding:14px 20px">'
                + p(f"font-size:26px;font-weight:700;color:#7A3E12", e(n)) + p(f"margin-top:4px;font-size:20px;color:#B4651A", f"{pr}원") + '</div>')
@@ -63,16 +63,16 @@ ORDER.append("toc")
 # =====================================================================================================================
 P1 = "1. 왜 map인가요"
 o = [sec("why")] + head(P1, "메뉴가 20개면 MenuCard 줄도 20줄이에요")
-ew = ed("why20", "components/MenuList.tsx", top=196, w=1060, fs=17)
+ew = ed("why20", "components/MenuList.tsx", top=196, w=1060, fs=16)
 o.append(ew.html())
 i0 = ew.find("<MenuCard")
 o.append(ew.tint(1, i0, 20, CARDC, 0.18))
 o.append(tag(ew.left + 640, ew.cy(i0 + 10), "같은 모양 20줄", CARDC, 1, 30, lead=False))
-bw = Browser(1220, 196, 604, "why20", h_css=640)
+bw = Browser(1220, 196, 604, "why20", h_css=520)
 o.append(bw.html())
 o.append(fade_foot(1220, 196 + bw.h, 604, 160))
 o.append(chip(1500, 196 + bw.h - 70, "카드 20장 ↓", CARDC, rise(2), 26, mono=False))
-o.append(tag(96, 960, "메뉴를 하나 더하면 이 줄을 또 복사해요. 메뉴판이 길어질수록 파일도 길어져요", INK, 3, 30, lead=False))
+o.append(note(1220, 196 + bw.h + 40, 604, "메뉴를 하나 더하면 이 줄을 또 복사해요.<br>메뉴판이 길어질수록 파일도 길어져요.", INK, 30, rise(3)))
 W("why", o, "86에서 MenuCard에 name과 price를 넘겨 카드를 만들었어요. 메뉴가 셋일 때는 세 줄이면 됐어요. 그런데 우리 카페 메뉴가 20개로 늘었어요. MenuList.tsx에 MenuCard 줄을 20번 적었어요. 화면은 잘 나와요. 오른쪽 화면은 카드가 길게 이어져서 위쪽만 보여요. 메뉴가 하나 늘 때마다 줄을 복사해 붙이고, 이름과 가격을 고쳐야 해요. 메뉴 하나를 빼려면 20줄 중에서 그 줄을 찾아 지워야 해요." + SHOT + PRET, ("p1", "왜 map인가요"))
 
 # same shape, different values
@@ -108,14 +108,14 @@ DX, DY = 96, 260
 o.append(p(f"position:absolute;left:{DX}px;top:{DY - 50}px;font-size:26px;font-weight:700;color:{DATA}", "menus (데이터)", rise(1)))
 F4 = [(1, "아메리카노", 4500), (2, "라떼", 5000), (3, "모카", 5500), (4, "녹차", 4800)]
 for k, (i, n, pr) in enumerate(F4):
-    o.append(p(f"position:absolute;left:{DX}px;top:{DY + k * 96}px;width:440px;height:76px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:3px solid {DATA};font-family:{MONO};font-size:22px;line-height:70px;padding-left:20px;color:{INK};white-space:nowrap",
+    o.append(p(f"position:absolute;left:{DX}px;top:{DY + k * 96}px;width:550px;height:76px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:3px solid {DATA};font-family:{MONO};font-size:20px;line-height:70px;padding-left:18px;color:{INK};white-space:nowrap",
                f'{{ id: {i}, name: "<b style="color:{DATA}">{e(n)}</b>", price: {pr} }}', rise(1) + DELAY(k * 60)))
-MX = 600
-o.append(arrow(DX + 450, DY + 186, MX + 40, DY + 186, MAPC, 2, 5, 18, wipe=True))
-o.append(f'<div{rise(2)} style="position:absolute;left:{MX + 50}px;top:{DY + 110}px;width:400px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFF4E5;border:4px solid {MAPC};display:flex;flex-direction:column;justify-content:center;padding-left:26px">'
-         + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{MAPC}", ".map((m) =&gt; …)") + p(f"margin-top:6px;font-size:22px;color:{SUB}", "칸마다 한 번씩 카드를 돌려줘요") + '</div>')
+MX = 650
+o.append(arrow(DX + 560, DY + 186, MX + 40, DY + 186, MAPC, 2, 5, 18, wipe=True))
+o.append(f'<div{rise(2)} style="position:absolute;left:{MX + 50}px;top:{DY + 110}px;width:370px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFF4E5;border:4px solid {MAPC};display:flex;flex-direction:column;justify-content:center;padding-left:26px">'
+         + p(f"font-family:{MONO};font-size:31px;font-weight:700;color:{MAPC}", ".map((m) =&gt; …)") + p(f"margin-top:6px;font-size:22px;color:{SUB}", "칸마다 한 번씩 카드를 돌려줘요") + '</div>')
 CX = 1160
-o.append(arrow(MX + 460, DY + 186, CX - 20, DY + 186, MAPC, 3, 5, 18, wipe=True))
+o.append(arrow(MX + 430, DY + 186, CX - 14, DY + 186, MAPC, 3, 5, 18, wipe=True))
 o.append(p(f"position:absolute;left:{CX}px;top:{DY - 50}px;font-size:26px;font-weight:700;color:{CARDC}", "카드 배열", rise(3)))
 for k, (i, n, pr) in enumerate(F4):
     o.append(p(f"position:absolute;left:{CX}px;top:{DY + k * 96}px;width:620px;height:76px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:3px solid {CARDC};font-family:{MONO};font-size:22px;line-height:70px;padding-left:20px;color:{INK};white-space:nowrap",
@@ -160,7 +160,7 @@ o.append(tag(es.end(i_names) + 30, es.cy(i_names), "이름 세 개가 든 배열
 o.append(es.boxw(2, i_map, "{", COND))
 o.append(tag(es.end(i_map) + 30, es.cy(i_map), "{ } 안은 JS 칸 (86의 {price}처럼)", COND, 2, 24))
 o.append(es.tint(3, i_p, 1, MAPC, 0.22))
-o.append(tag(es.left + 40, es.ly(i_p + 3) + 30, "칸 하나가 name에 들어오고, <p> 하나를 돌려줘요", MAPC, 3, 26, lead=False))
+o.append(tag(es.left, es.top + es.h + 40, "칸 하나가 name에 들어오고, <p> 하나를 돌려줘요", MAPC, 3, 28, lead=False))
 bs = Browser(1250, 196, 574, "names", h_css=330)
 o.append(bs.html())
 for r in dom("names")["p"][1:4]:
@@ -172,25 +172,25 @@ W("smallest", o, "가장 짧은 예부터 해 봐요. MenuList 함수 안에 이
 
 # key
 o = [sec("keyfix")] + head(P2, "map이 돌려주는 태그에는 key를 붙여요")
-ek = ed("names_key", "components/MenuList.tsx", top=196, w=1100, fs=26)
+ek = ed("names_key", "components/MenuList.tsx", top=196, w=1100, fs=24)
 o.append(ek.html())
 i_k = ek.find("key=")
 o.append(ek.boxw(1, i_k, "key={name}", KEYC))
-o.append(tag(ek.end(i_k) + 30, ek.cy(i_k), "칸마다 다른 값", KEYC, 1, 26))
+o.append(tag(ek.left, ek.top + ek.h + 40, "key: 칸마다 다른 값", KEYC, 1, 28, lead=False))
 o.append(console(1250, 196, 574, [("info", "경고 없음", "")], 22, rise(2)))
-o.append(sat_label(1250, 290, "저장하고 새로 고치니 경고가 사라졌어요", CARDC, rise(2)))
+o.append(sat_label(1250, 300, "저장하고 새로 고치니 경고가 사라졌어요", CARDC, rise(2)))
 RULE = [("무엇을", "목록 안에서 서로 겹치지 않는 값"), ("어디에", "map이 돌려주는 맨 바깥 태그"), ("왜", "React가 어느 줄이 어느 데이터인지 알아보려고")]
 for k, (a_, b_) in enumerate(RULE):
     y = 400 + k * 110
     o.append(f'<div{rise(3)}{DELAY(k * 80)} style="position:absolute;left:1250px;top:{y}px;width:574px;height:96px;display:flex;flex-direction:column;justify-content:center;border-top:2px solid {LINE}">'
              + p(f"font-size:22px;font-weight:700;color:{KEYC}", a_) + p(f"font-size:26px;color:{INK}", e(b_)) + '</div>')
-o.append(note(96, ek.top + ek.h + 40, 1100, "key는 화면에 보이지 않아요. 3파트에서 key가 무슨 일을 하는지 자세히 봐요.", SUB, 26, rise(4)))
+o.append(note(96, ek.top + ek.h + 90, 1100, "key는 화면에 보이지 않아요. 3파트에서 key가 무슨 일을 하는지 자세히 봐요.", SUB, 26, rise(4)))
 o.append(why("key가 있어야 목록이 바뀔 때 React가 카드를 헷갈리지 않아요.", 5))
 W("keyfix", o, "Console 경고가 말한 key를 붙여요. map이 돌려주는 p 태그에 key={name}을 적었어요. key는 목록 안에서 줄마다 달라야 해요. 지금은 이름이 겹치지 않으니 이름을 썼어요. 저장하고 새로 고치니 경고가 사라졌어요. key는 화면에 보이지 않아요. React가 목록의 어느 줄이 어느 데이터인지 알아보는 데만 써요. 왜 필요한지는 3파트에서 실제로 틀린 장면을 보며 이야기해요." + PRET)
 
 # objects -> MenuCard
 o = [sec("objects")] + head(P2, "메뉴 하나를 객체 하나로 두고, m.name과 m.price를 카드에 넘겨요")
-eo = ed("objects", "components/MenuList.tsx", top=196, w=1180, fs=24)
+eo = ed("objects", "components/MenuList.tsx", top=196, w=1180, fs=22)
 o.append(eo.html())
 i_arr = eo.find("const menus")
 o.append(eo.tint(1, i_arr, 5, DATA, 0.18))
@@ -201,7 +201,7 @@ o.append(tag(eo.end(i_mm) + 30, eo.cy(i_mm), "m에 객체가 하나씩 들어와
 i_mc = eo.find("<MenuCard")
 for w_, c_ in (("key={m.id}", KEYC), ("name={m.name}", CARDC), ("price={m.price}", CARDC)):
     o.append(eo.boxw(3, i_mc, w_, c_))
-o.append(tag(eo.left + 60, eo.ly(i_mc + 1) + 50, "key에는 겹치지 않는 번호 id를, props에는 m의 칸을 넘겨요", CARDC, 3, 26, lead=False))
+o.append(tag(eo.left, eo.top + eo.h + 40, "key에는 겹치지 않는 번호 id를, props에는 m의 칸을 넘겨요", CARDC, 3, 26, lead=False))
 bo = Browser(1330, 196, 494, "objects", h_css=640)
 o.append(bo.html())
 o.append(fade_foot(1330, 196 + bo.h, 494, 120))
@@ -255,11 +255,11 @@ i_g = ea.find("녹차")
 o.append(ea.tint(1, i_g, 1, CARDC, 0.3))
 o.append(tag(ea.end(i_g) + 30, ea.cy(i_g), "새로 쓴 줄", CARDC, 1, 26))
 o.append(chip(96, ea.top + ea.h + 40, "MenuList.tsx, MenuCard.tsx는 그대로", GRAY, rise(2), 26, mono=False))
-ba = Browser(1330, 196, 494, "addone")
+ba = Browser(1330, 196, 494, "addone", y0=150, h_css=800)
 o.append(ba.html())
 gc = [c for c in dom("addone")["card"] if c["text"].startswith("녹차")][0]
 o.append(box(3, *ba.rect(gc["rect"], 6), CARDC, 5, 18))
-o.append(tag(1330, 196 + ba.h + 40, "카드가 저절로 넷이 됐어요", CARDC, 3, 28, lead=False))
+o.append(tag(96, ea.top + ea.h + 130, "카드가 저절로 넷이 됐어요 →", CARDC, 3, 30, lead=False))
 W("addone", o, "녹차를 메뉴에 더해 달래요. menu.ts의 배열 끝에 녹차 객체 한 줄을 더하고 저장해요. MenuList.tsx와 MenuCard.tsx는 한 글자도 안 고쳤어요. 화면을 보면 녹차 카드가 맨 아래에 생겼어요. map이 배열 칸 수만큼 카드를 만드니 칸이 넷이면 카드도 넷이에요. 메뉴를 빼고 싶으면 그 줄을 지우면 돼요. 1파트에서 본 20줄짜리 MenuList도 이렇게 바꾸면 map 줄 하나와 데이터 20줄이 돼요." + SHOT + PRET)
 
 # compare with 74

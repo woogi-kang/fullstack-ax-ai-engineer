@@ -44,7 +44,7 @@ def tag(x, y, text, color, order=None, size=28, lead=True, w=None, mono=False, a
     """A leader label '← text' centred on y. No box."""
     at = (fade(order) if order else "") + attrs
     ws = f"width:{w}px;white-space:normal;word-break:keep-all;" if w else "white-space:nowrap;"
-    return p(f"position:absolute;left:{x:.0f}px;top:{y - size * 0.72:.0f}px;{ws}font-family:{MONO if mono else SANS};font-size:{size}px;font-weight:700;line-height:1.45;color:{color}", ("← " if lead else "") + text, at)
+    return p(f"position:absolute;left:{x:.0f}px;top:{y - size * 0.72:.0f}px;{ws}font-family:{MONO if mono else SANS};font-size:{size}px;font-weight:700;line-height:1.45;color:{color}", ("← " if lead else "") + e(text), at)
 
 
 def note(x, y, w, text, color=None, size=26, attrs=""):
@@ -218,7 +218,7 @@ class Ed:
     """A VS Code editor box; remembers its geometry so overlays can be placed on line i.
     squig = {line index: word}: a red wavy underline under the first such word on that line (VS Code's error mark)."""
     def __init__(self, left, top, w, lines, fname="App.tsx", fs=24, start=1, tid=None, attrs="", lh=1.5, h=None, folder="my-cafe",
-                 unsaved=False, squig=None, extra_tabs=(), path=None, min_fs=15, clip=False):
+                 unsaved=False, squig=None, extra_tabs=(), path=None, min_fs=15, clip=False, lang=None):
         # shrink the font until the longest line fits (VS Code would cut it at the edge)
         while fs > min_fs:
             gut = int(fs * 0.6 * max(2, len(str(start + len(lines) - 1))) + 40)
@@ -240,6 +240,7 @@ class Ed:
         self.h = h or int(ED_TABH + 2 * ED_PAD + len(lines) * fs * lh)
         self.tid, self.attrs, self.fname, self.folder, self.unsaved = tid, attrs, fname, folder, unsaved
         self.squig, self.extra_tabs, self.path = squig or {}, extra_tabs, path
+        self.lang = lang or {"js": "JS", "ts": "TS"}.get(fname.rsplit(".", 1)[-1], "TSX")
 
     def ly(self, i):
         return self.top + ED_TABH + ED_PAD + i * self.fs * self.lh
@@ -296,7 +297,7 @@ class Ed:
         dot = '<div style="width:14px;height:14px;border-radius:50%;background:#FFFFFF;margin-left:6px"></div>' if self.unsaved else ""
         err = any(True for _ in self.squig)
         tabs = (f'<div style="height:{ED_TABH - 8}px;padding:0 24px;background:{ED_BG};border-top:2px solid #0078D4;display:flex;align-items:center;gap:12px">'
-                + p(f"font-family:{SANS};font-size:19px;font-weight:900;color:#3E9FD6", "TSX")
+                + p(f"font-family:{SANS};font-size:19px;font-weight:900;color:{'#E8C547' if self.lang == 'JS' else '#3E9FD6'}", self.lang)
                 + p(f"font-family:{SANS};font-size:22px;color:{'#F14C4C' if err else '#FFFFFF'}", e(self.fname)) + dot + '</div>')
         for t in self.extra_tabs:
             tabs += (f'<div style="height:{ED_TABH - 8}px;padding:0 22px;display:flex;align-items:center;gap:10px">'
@@ -418,8 +419,9 @@ def overlay_crop(state):
     return path, (left, top, right + 1, bot + 1)
 
 
-def vite_overlay(x, y, w, state, attrs=""):
+def vite_overlay(x, y, w, state, attrs="", frac=1.0, xfrac=1.0):
     path, box_ = overlay_crop(state)
+    box_ = (box_[0], box_[1], box_[0] + int((box_[2] - box_[0]) * xfrac), box_[1] + int((box_[3] - box_[1]) * frac))
     cw, ch = box_[2] - box_[0], box_[3] - box_[1]
     h = int(w * ch / cw)
     return h, f'<img{attrs} src="{img_uri(path, box_)}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:10px;box-shadow:0 18px 40px rgba(29,35,48,0.18)">'
