@@ -1,0 +1,22 @@
+type MenuCardProps = {
+  name: string;
+  price: number;
+  soldOut: boolean;
+  onAdd: () => void;
+};
+
+function MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {
+  return (
+    <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md">
+      <h2 className="text-2xl font-bold text-amber-900">{name}</h2>
+      <p className="mt-2 text-lg text-amber-700">{price}원</p>
+      {soldOut ? (
+        <p className="mt-4 font-bold text-red-700">품절</p>
+      ) : (
+        <button className="mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white" onClick={onAdd}>담기</button>
+      )}
+    </div>
+  );
+}
+
+export default MenuCard;
