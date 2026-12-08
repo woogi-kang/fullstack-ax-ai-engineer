@@ -237,6 +237,12 @@
     {"dir": "85-react-components", "title": "React 6: 컴포넌트 만들고 나누기", "track": "React",
      "goal": "화면을 머리말, 메뉴 목록, 담기 버튼 같은 컴포넌트로 나눠 파일에 담고, export default와 import로 다시 모아 한 곳만 고쳐도 같은 조각이 모두 바뀌게 해요",
      "commands": "`function OrderButton() { return (...); }` `<OrderButton />` `export default OrderButton;` `import OrderButton from \"./OrderButton\";` `import { Footer } from \"./components/Footer\";`", "slides": "react-components-slides.html"},
+    {"dir": "86-react-props", "title": "React 7: props로 값 넘기기", "track": "React",
+     "goal": "부모 컴포넌트가 태그에 이름과 가격을 넘기고 MenuCard가 props로 받아, 카드 하나로 메뉴마다 다른 카드를 그려요",
+     "commands": "`<MenuCard name=\"라떼\" price={5000} />` `type MenuCardProps = { name: string; price: number };` `function MenuCard({ name, price }: MenuCardProps)` `size = \"M\"` `children: ReactNode`", "slides": "react-props-slides.html"},
+    {"dir": "87-react-lists", "title": "React 8: map으로 컴포넌트 여러 개 그리기", "track": "React",
+     "goal": "메뉴 데이터를 src/data/menu.ts 배열로 떼어 내고 map과 key로 카드를 한 번에 그리며, filter와 &&, 삼항 연산자로 품절 메뉴를 골라 그려요",
+     "commands": "`import { menus } from \"../data/menu\";` `{menus.map((m) => <MenuCard key={m.id} />)}` `menus.filter((m) => !m.soldOut)` `{soldOut && <span>품절</span>}`", "slides": "react-lists-slides.html"},
     {"dir": "88-react-state-effect", "title": "React 9: useState와 useEffect", "track": "React",
      "goal": "useState로 화면에 남는 값(state)을 만들고 set 함수로 바꿔 화면을 다시 그리며, useEffect로 그린 뒤에 할 일을 의존성 배열에 맞춰 실행하고 정리해요",
      "commands": "`const [count, setCount] = useState(0);` `setCount(count + 1)` `setCount((prev) => prev + 1)` `setCart([...cart, menu])` `value={keyword} onChange={(e) => setKeyword(e.target.value)}` `useEffect(() => { ... }, [keyword]);` `return () => clearInterval(id);`", "slides": "react-state-effect-slides.html"}

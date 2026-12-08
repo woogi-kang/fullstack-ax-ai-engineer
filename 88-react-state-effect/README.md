@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/88-react-state-effect/react-state-effect-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/88-react-state-effect/react-state-effect-slides.pdf) | [85 · React 6: 컴포넌트 만들고 나누기](../85-react-components) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/88-react-state-effect/react-state-effect-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/88-react-state-effect/react-state-effect-slides.pdf) | [87 · React 8: map으로 컴포넌트 여러 개 그리기](../87-react-lists) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -296,6 +296,6 @@ node ../tools/export.js slides react-state-effect-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 85 · React 6: 컴포넌트 만들고 나누기](../85-react-components) · [커리큘럼](../README.md)
+[← 이전: 87 · React 8: map으로 컴포넌트 여러 개 그리기](../87-react-lists) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
