@@ -22,12 +22,12 @@
        "text": "[vite] connecting..."
       },
       {
-       "type": "info",
-       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
-      },
-      {
        "type": "debug",
        "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       }
      ],
      "loadConsole": 3,
@@ -572,7 +572,7 @@
      "consoleTotal": 3
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m178\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m319\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "why": {
    "files": {
@@ -624,7 +624,7 @@
      "consoleTotal": 5
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m206\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:12:52 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mReferenceError\u001b[22m: qty is not defined\n\u001b[39m > App src/App.tsx:11:14\n    9  |        </h1>\n    10 |        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n    11 |          장바구니 {qty}잔\n       |                ^\n    12 |        </p>\n    13 |        {menus.map((m) => (\n > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:19\n > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:21\n > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:18\n > beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:17\n > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29\n > performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:21\n > workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:40\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:10\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:34\n\n\u001b[2m4:12:52 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.warn] \u001b[22mAn error occurred in the <App> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m254\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:29:40 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mReferenceError\u001b[22m: qty is not defined\n\u001b[39m > App src/App.tsx:11:14\n    9  |        </h1>\n    10 |        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n    11 |          장바구니 {qty}잔\n       |                ^\n    12 |        </p>\n    13 |        {menus.map((m) => (\n > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:19\n > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:21\n > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:18\n > beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:17\n > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29\n > performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:21\n > workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:40\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:10\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:34\n\n\u001b[2m4:29:40 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.warn] \u001b[22mAn error occurred in the <App> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n\n"
   },
   "min": {
    "files": {
@@ -1092,7 +1092,7 @@
      "consoleTotal": 3
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m251\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m160\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "min_log": {
    "files": {
@@ -1110,12 +1110,12 @@
        "text": "[vite] connecting..."
       },
       {
-       "type": "info",
-       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
-      },
-      {
        "type": "debug",
        "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
       {
        "type": "log",
@@ -1138,7 +1138,7 @@
         "text": "우리 카페 메뉴",
         "rect": [
          40,
-         25,
+         40,
          480,
          40
         ]
@@ -1152,7 +1152,7 @@
         "text": "아메리카노4500원담기",
         "rect": [
          88,
-         173,
+         188,
          384,
          174
         ]
@@ -1162,7 +1162,7 @@
         "text": "라떼5000원품절",
         "rect": [
          88,
-         371,
+         386,
          384,
          158
         ]
@@ -1172,7 +1172,7 @@
         "text": "모카5500원담기",
         "rect": [
          88,
-         553,
+         568,
          384,
          174
         ]
@@ -1182,7 +1182,7 @@
         "text": "녹차4800원담기",
         "rect": [
          88,
-         751,
+         766,
          384,
          174
         ]
@@ -1194,7 +1194,7 @@
         "text": "담기",
         "rect": [
          113,
-         282,
+         297,
          72,
          40
         ]
@@ -1204,7 +1204,7 @@
         "text": "담기",
         "rect": [
          113,
-         662,
+         677,
          72,
          40
         ]
@@ -1214,7 +1214,7 @@
         "text": "담기",
         "rect": [
          113,
-         860,
+         875,
          72,
          40
         ]
@@ -1226,7 +1226,7 @@
         "text": "장바구니 3잔",
         "rect": [
          88,
-         89,
+         104,
          384,
          60
         ]
@@ -1236,7 +1236,7 @@
         "text": "4500원",
         "rect": [
          113,
-         238,
+         253,
          334,
          28
         ]
@@ -1246,7 +1246,7 @@
         "text": "5000원",
         "rect": [
          113,
-         436,
+         451,
          334,
          28
         ]
@@ -1256,7 +1256,7 @@
         "text": "품절",
         "rect": [
          113,
-         480,
+         495,
          334,
          24
         ]
@@ -1266,7 +1266,7 @@
         "text": "5500원",
         "rect": [
          113,
-         618,
+         633,
          334,
          28
         ]
@@ -1276,7 +1276,7 @@
         "text": "4800원",
         "rect": [
          113,
-         816,
+         831,
          334,
          28
         ]
@@ -1288,7 +1288,7 @@
         "text": "아메리카노",
         "rect": [
          113,
-         198,
+         213,
          334,
          32
         ]
@@ -1298,7 +1298,7 @@
         "text": "라떼",
         "rect": [
          113,
-         396,
+         411,
          334,
          32
         ]
@@ -1308,7 +1308,7 @@
         "text": "모카",
         "rect": [
          113,
-         578,
+         593,
          334,
          32
         ]
@@ -1318,7 +1318,7 @@
         "text": "녹차",
         "rect": [
          113,
-         776,
+         791,
          334,
          32
         ]
@@ -1332,7 +1332,7 @@
         "text": "우리 카페 메뉴장바구니 3잔아메리카노4500원담기라떼5000원품절모카55",
         "rect": [
          0,
-         -15,
+         0,
          560,
          980
         ]
@@ -1344,7 +1344,7 @@
      "consoleTotal": 6
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m238\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m185\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "call_parent": {
    "files": {
@@ -1362,10 +1362,6 @@
        "text": "[vite] connecting..."
       },
       {
-       "type": "debug",
-       "text": "[vite] connected."
-      },
-      {
        "type": "info",
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
@@ -1376,6 +1372,10 @@
       {
        "type": "warning",
        "text": "%s\n\n%s\n An error occurred in the <App> component. Consider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries."
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
       }
      ],
      "loadConsole": 5,
@@ -1396,7 +1396,7 @@
      "consoleTotal": 5
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m180\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:13:08 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n\u001b[39m > renderWithHooksAgain node_modules/react-dom/cjs/react-dom-client.development.js:8123:16\n > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8033:20\n > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:18\n > beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:17\n > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29\n > performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:21\n > workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:40\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:10\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:34\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n\n\u001b[2m4:13:08 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.warn] \u001b[22mAn error occurred in the <App> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m226\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:29:56 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n\u001b[39m > renderWithHooksAgain node_modules/react-dom/cjs/react-dom-client.development.js:8123:16\n > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8033:20\n > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:18\n > beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:17\n > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29\n > performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:21\n > workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:40\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:10\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:34\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n\n\u001b[2m4:29:56 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.warn] \u001b[22mAn error occurred in the <App> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n\n"
   },
   "id": {
    "files": {
@@ -1442,7 +1442,7 @@
         "text": "우리 카페 메뉴",
         "rect": [
          40,
-         25,
+         40,
          480,
          40
         ]
@@ -1456,7 +1456,7 @@
         "text": "아메리카노4500원담기",
         "rect": [
          88,
-         173,
+         188,
          384,
          174
         ]
@@ -1466,7 +1466,7 @@
         "text": "라떼5000원품절",
         "rect": [
          88,
-         371,
+         386,
          384,
          158
         ]
@@ -1476,7 +1476,7 @@
         "text": "모카5500원담기",
         "rect": [
          88,
-         553,
+         568,
          384,
          174
         ]
@@ -1486,7 +1486,7 @@
         "text": "녹차4800원담기",
         "rect": [
          88,
-         751,
+         766,
          384,
          174
         ]
@@ -1498,7 +1498,7 @@
         "text": "담기",
         "rect": [
          113,
-         282,
+         297,
          72,
          40
         ]
@@ -1508,7 +1508,7 @@
         "text": "담기",
         "rect": [
          113,
-         662,
+         677,
          72,
          40
         ]
@@ -1518,7 +1518,7 @@
         "text": "담기",
         "rect": [
          113,
-         860,
+         875,
          72,
          40
         ]
@@ -1530,7 +1530,7 @@
         "text": "장바구니 3잔",
         "rect": [
          88,
-         89,
+         104,
          384,
          60
         ]
@@ -1540,7 +1540,7 @@
         "text": "4500원",
         "rect": [
          113,
-         238,
+         253,
          334,
          28
         ]
@@ -1550,7 +1550,7 @@
         "text": "5000원",
         "rect": [
          113,
-         436,
+         451,
          334,
          28
         ]
@@ -1560,7 +1560,7 @@
         "text": "품절",
         "rect": [
          113,
-         480,
+         495,
          334,
          24
         ]
@@ -1570,7 +1570,7 @@
         "text": "5500원",
         "rect": [
          113,
-         618,
+         633,
          334,
          28
         ]
@@ -1580,7 +1580,7 @@
         "text": "4800원",
         "rect": [
          113,
-         816,
+         831,
          334,
          28
         ]
@@ -1592,7 +1592,7 @@
         "text": "아메리카노",
         "rect": [
          113,
-         198,
+         213,
          334,
          32
         ]
@@ -1602,7 +1602,7 @@
         "text": "라떼",
         "rect": [
          113,
-         396,
+         411,
          334,
          32
         ]
@@ -1612,7 +1612,7 @@
         "text": "모카",
         "rect": [
          113,
-         578,
+         593,
          334,
          32
         ]
@@ -1622,7 +1622,7 @@
         "text": "녹차",
         "rect": [
          113,
-         776,
+         791,
          334,
          32
         ]
@@ -1636,7 +1636,7 @@
         "text": "우리 카페 메뉴장바구니 3잔아메리카노4500원담기라떼5000원품절모카55",
         "rect": [
          0,
-         -15,
+         0,
          560,
          980
         ]
@@ -1648,7 +1648,7 @@
      "consoleTotal": 6
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m203\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m186\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "cart": {
    "files": {
@@ -1910,7 +1910,7 @@
         "text": "우리 카페 메뉴",
         "rect": [
          40,
-         25,
+         40,
          480,
          40
         ]
@@ -1924,7 +1924,7 @@
         "text": "아메리카노4500원담기",
         "rect": [
          88,
-         173,
+         188,
          384,
          174
         ]
@@ -1934,7 +1934,7 @@
         "text": "라떼5000원품절",
         "rect": [
          88,
-         371,
+         386,
          384,
          158
         ]
@@ -1944,7 +1944,7 @@
         "text": "모카5500원담기",
         "rect": [
          88,
-         553,
+         568,
          384,
          174
         ]
@@ -1954,7 +1954,7 @@
         "text": "녹차4800원담기",
         "rect": [
          88,
-         751,
+         766,
          384,
          174
         ]
@@ -1966,7 +1966,7 @@
         "text": "담기",
         "rect": [
          113,
-         282,
+         297,
          72,
          40
         ]
@@ -1976,7 +1976,7 @@
         "text": "담기",
         "rect": [
          113,
-         662,
+         677,
          72,
          40
         ]
@@ -1986,7 +1986,7 @@
         "text": "담기",
         "rect": [
          113,
-         860,
+         875,
          72,
          40
         ]
@@ -1998,7 +1998,7 @@
         "text": "장바구니 3잔 · 14800원",
         "rect": [
          88,
-         89,
+         104,
          384,
          60
         ]
@@ -2008,7 +2008,7 @@
         "text": "4500원",
         "rect": [
          113,
-         238,
+         253,
          334,
          28
         ]
@@ -2018,7 +2018,7 @@
         "text": "5000원",
         "rect": [
          113,
-         436,
+         451,
          334,
          28
         ]
@@ -2028,7 +2028,7 @@
         "text": "품절",
         "rect": [
          113,
-         480,
+         495,
          334,
          24
         ]
@@ -2038,7 +2038,7 @@
         "text": "5500원",
         "rect": [
          113,
-         618,
+         633,
          334,
          28
         ]
@@ -2048,7 +2048,7 @@
         "text": "4800원",
         "rect": [
          113,
-         816,
+         831,
          334,
          28
         ]
@@ -2060,7 +2060,7 @@
         "text": "아메리카노",
         "rect": [
          113,
-         198,
+         213,
          334,
          32
         ]
@@ -2070,7 +2070,7 @@
         "text": "라떼",
         "rect": [
          113,
-         396,
+         411,
          334,
          32
         ]
@@ -2080,7 +2080,7 @@
         "text": "모카",
         "rect": [
          113,
-         578,
+         593,
          334,
          32
         ]
@@ -2090,7 +2090,7 @@
         "text": "녹차",
         "rect": [
          113,
-         776,
+         791,
          334,
          32
         ]
@@ -2104,7 +2104,7 @@
         "text": "우리 카페 메뉴장바구니 3잔 · 14800원아메리카노4500원담기라떼50",
         "rect": [
          0,
-         -15,
+         0,
          560,
          980
         ]
@@ -2116,7 +2116,7 @@
      "consoleTotal": 3
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m170\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m187\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "e_call_child": {
    "files": {
@@ -2375,6 +2375,82 @@
       },
       {
        "type": "log",
+       "text": "담은 메뉴 번호: 3"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 4"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 4"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 1"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 1"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 3"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 3"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 4"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 4"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 1"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 1"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 3"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 3"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 4"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 4"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 1"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 1"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 3"
+      },
+      {
+       "type": "log",
+       "text": "담은 메뉴 번호: 3"
+      },
+      {
+       "type": "log",
        "text": "담은 메뉴 번호: 4"
       },
       {
@@ -2390,7 +2466,7 @@
        "text": "담은 메뉴 번호: 1"
       }
      ],
-     "loadConsole": 8720,
+     "loadConsole": 8479,
      "dom": {
       "h1": [
        {
@@ -2483,7 +2559,7 @@
       "p": [
        {
         "tag": "p",
-        "text": "장바구니 2202잔",
+        "text": "장바구니 2230잔",
         "rect": [
          88,
          104,
@@ -2589,7 +2665,7 @@
       "main": [
        {
         "tag": "main",
-        "text": "우리 카페 메뉴장바구니 2202잔아메리카노4500원담기라떼5000원품절모",
+        "text": "우리 카페 메뉴장바구니 2230잔아메리카노4500원담기라떼5000원품절모",
         "rect": [
          0,
          0,
@@ -2601,10 +2677,10 @@
       "body": 980,
       "unknown": []
      },
-     "consoleTotal": 13991
+     "consoleTotal": 14322
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m191\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mCannot update a component (`App`) while rendering a different component (`MenuCard`). To locate the bad setState() call inside `MenuCard`, follow the stack trace as described in https://react.dev/link/setstate-in-render\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:24 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:13:25 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m209\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:30:11 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mCannot update a component (`App`) while rendering a different component (`MenuCard`). To locate the bad setState() call inside `MenuCard`, follow the stack trace as described in https://react.dev/link/setstate-in-render\n\u001b[2m4:30:11 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:11 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:11 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:11 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:12 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n\u001b[2m4:30:13 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.\n\u001b[39m > throwException node_modules/react-dom/cjs/react-dom-client.development.js:10025:8\n > throwAndUnwindWorkLoop node_modules/react-dom/cjs/react-dom-client.development.js:19260:10\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18982:18\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18015:10\n > performWorkOnRootViaSchedulerTask node_modules/react-dom/cjs/react-dom-client.development.js:20665:6\n > MessagePort.performWorkUntilDeadline node_modules/scheduler/cjs/scheduler.development.js:45:47\n\n"
   },
   "e_missing": {
    "files": {
@@ -2622,12 +2698,12 @@
        "text": "[vite] connecting..."
       },
       {
-       "type": "info",
-       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
-      },
-      {
        "type": "debug",
        "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       }
      ],
      "loadConsole": 3,
@@ -2844,7 +2920,7 @@
      "consoleTotal": 3
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m221\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m186\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "e_name": {
    "files": {
@@ -3084,7 +3160,7 @@
      "consoleTotal": 3
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m239\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m214\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "e_args": {
    "files": {
@@ -3102,12 +3178,12 @@
        "text": "[vite] connecting..."
       },
       {
-       "type": "info",
-       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
-      },
-      {
        "type": "debug",
        "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
       {
        "type": "log",
@@ -3328,7 +3404,7 @@
      "consoleTotal": 4
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m197\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m187\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "x_cart": {
    "files": {
@@ -3952,7 +4028,7 @@
         "text": "우리 카페 메뉴",
         "rect": [
          40,
-         -242,
+         40,
          480,
          40
         ]
@@ -3965,7 +4041,7 @@
         "text": "장바구니아메리카노 × 2 · 9000원빼기녹차 × 1 · 4800원빼기합",
         "rect": [
          88,
-         598,
+         880,
          384,
          262
         ]
@@ -3977,7 +4053,7 @@
         "text": "아메리카노4500원담기",
         "rect": [
          88,
-         -178,
+         104,
          384,
          174
         ]
@@ -3987,7 +4063,7 @@
         "text": "라떼5000원품절",
         "rect": [
          88,
-         20,
+         302,
          384,
          158
         ]
@@ -3997,7 +4073,7 @@
         "text": "모카5500원담기",
         "rect": [
          88,
-         202,
+         484,
          384,
          174
         ]
@@ -4007,7 +4083,7 @@
         "text": "녹차4800원담기",
         "rect": [
          88,
-         400,
+         682,
          384,
          174
         ]
@@ -4019,7 +4095,7 @@
         "text": "담기",
         "rect": [
          113,
-         -69,
+         213,
          72,
          40
         ]
@@ -4029,7 +4105,7 @@
         "text": "담기",
         "rect": [
          113,
-         311,
+         593,
          72,
          40
         ]
@@ -4039,7 +4115,7 @@
         "text": "담기",
         "rect": [
          113,
-         509,
+         791,
          72,
          40
         ]
@@ -4049,7 +4125,7 @@
         "text": "빼기",
         "rect": [
          325.578125,
-         667,
+         949,
          52,
          28
         ]
@@ -4059,7 +4135,7 @@
         "text": "빼기",
         "rect": [
          268.171875,
-         708,
+         990,
          52,
          28
         ]
@@ -4069,7 +4145,7 @@
         "text": "비우기",
         "rect": [
          112,
-         796,
+         1078,
          88,
          40
         ]
@@ -4081,7 +4157,7 @@
         "text": "4500원",
         "rect": [
          113,
-         -113,
+         169,
          334,
          28
         ]
@@ -4091,7 +4167,7 @@
         "text": "5000원",
         "rect": [
          113,
-         85,
+         367,
          334,
          28
         ]
@@ -4101,7 +4177,7 @@
         "text": "품절",
         "rect": [
          113,
-         129,
+         411,
          334,
          24
         ]
@@ -4111,7 +4187,7 @@
         "text": "5500원",
         "rect": [
          113,
-         267,
+         549,
          334,
          28
         ]
@@ -4121,7 +4197,7 @@
         "text": "4800원",
         "rect": [
          113,
-         465,
+         747,
          334,
          28
         ]
@@ -4131,7 +4207,7 @@
         "text": "합계 13800원",
         "rect": [
          112,
-         752,
+         1034,
          336,
          28
         ]
@@ -4143,7 +4219,7 @@
         "text": "아메리카노",
         "rect": [
          113,
-         -153,
+         129,
          334,
          32
         ]
@@ -4153,7 +4229,7 @@
         "text": "라떼",
         "rect": [
          113,
-         45,
+         327,
          334,
          32
         ]
@@ -4163,7 +4239,7 @@
         "text": "모카",
         "rect": [
          113,
-         227,
+         509,
          334,
          32
         ]
@@ -4173,7 +4249,7 @@
         "text": "녹차",
         "rect": [
          113,
-         425,
+         707,
          334,
          32
         ]
@@ -4183,7 +4259,7 @@
         "text": "장바구니",
         "rect": [
          112,
-         622,
+         904,
          336,
          32
         ]
@@ -4195,7 +4271,7 @@
         "text": "아메리카노 × 2 · 9000원빼기",
         "rect": [
          112,
-         666,
+         948,
          336,
          29
         ]
@@ -4205,7 +4281,7 @@
         "text": "녹차 × 1 · 4800원빼기",
         "rect": [
          112,
-         707,
+         989,
          336,
          29
         ]
@@ -4218,7 +4294,7 @@
         "text": "우리 카페 메뉴아메리카노4500원담기라떼5000원품절모카5500원담기녹차",
         "rect": [
          0,
-         -282,
+         0,
          560,
          1182
         ]
@@ -4252,7 +4328,7 @@
         "text": "우리 카페 메뉴",
         "rect": [
          40,
-         -192,
+         40,
          480,
          40
         ]
@@ -4265,7 +4341,7 @@
         "text": "장바구니아직 담은 메뉴가 없어요합계 0원비우기",
         "rect": [
          88,
-         648,
+         880,
          384,
          212
         ]
@@ -4277,7 +4353,7 @@
         "text": "아메리카노4500원담기",
         "rect": [
          88,
-         -128,
+         104,
          384,
          174
         ]
@@ -4287,7 +4363,7 @@
         "text": "라떼5000원품절",
         "rect": [
          88,
-         70,
+         302,
          384,
          158
         ]
@@ -4297,7 +4373,7 @@
         "text": "모카5500원담기",
         "rect": [
          88,
-         252,
+         484,
          384,
          174
         ]
@@ -4307,7 +4383,7 @@
         "text": "녹차4800원담기",
         "rect": [
          88,
-         450,
+         682,
          384,
          174
         ]
@@ -4319,7 +4395,7 @@
         "text": "담기",
         "rect": [
          113,
-         -19,
+         213,
          72,
          40
         ]
@@ -4329,7 +4405,7 @@
         "text": "담기",
         "rect": [
          113,
-         361,
+         593,
          72,
          40
         ]
@@ -4339,7 +4415,7 @@
         "text": "담기",
         "rect": [
          113,
-         559,
+         791,
          72,
          40
         ]
@@ -4349,7 +4425,7 @@
         "text": "비우기",
         "rect": [
          112,
-         796,
+         1028,
          88,
          40
         ]
@@ -4361,7 +4437,7 @@
         "text": "4500원",
         "rect": [
          113,
-         -63,
+         169,
          334,
          28
         ]
@@ -4371,7 +4447,7 @@
         "text": "5000원",
         "rect": [
          113,
-         135,
+         367,
          334,
          28
         ]
@@ -4381,7 +4457,7 @@
         "text": "품절",
         "rect": [
          113,
-         179,
+         411,
          334,
          24
         ]
@@ -4391,7 +4467,7 @@
         "text": "5500원",
         "rect": [
          113,
-         317,
+         549,
          334,
          28
         ]
@@ -4401,7 +4477,7 @@
         "text": "4800원",
         "rect": [
          113,
-         515,
+         747,
          334,
          28
         ]
@@ -4411,7 +4487,7 @@
         "text": "아직 담은 메뉴가 없어요",
         "rect": [
          112,
-         712,
+         944,
          336,
          24
         ]
@@ -4421,7 +4497,7 @@
         "text": "합계 0원",
         "rect": [
          112,
-         752,
+         984,
          336,
          28
         ]
@@ -4433,7 +4509,7 @@
         "text": "아메리카노",
         "rect": [
          113,
-         -103,
+         129,
          334,
          32
         ]
@@ -4443,7 +4519,7 @@
         "text": "라떼",
         "rect": [
          113,
-         95,
+         327,
          334,
          32
         ]
@@ -4453,7 +4529,7 @@
         "text": "모카",
         "rect": [
          113,
-         277,
+         509,
          334,
          32
         ]
@@ -4463,7 +4539,7 @@
         "text": "녹차",
         "rect": [
          113,
-         475,
+         707,
          334,
          32
         ]
@@ -4473,7 +4549,7 @@
         "text": "장바구니",
         "rect": [
          112,
-         672,
+         904,
          336,
          32
         ]
@@ -4487,7 +4563,7 @@
         "text": "우리 카페 메뉴아메리카노4500원담기라떼5000원품절모카5500원담기녹차",
         "rect": [
          0,
-         -232,
+         0,
          560,
          1132
         ]
@@ -4499,7 +4575,7 @@
      "consoleTotal": 3
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m180\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m186\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "x_app": {
    "files": {
@@ -4520,12 +4596,12 @@
        "text": "[vite] connecting..."
       },
       {
-       "type": "debug",
-       "text": "[vite] connected."
-      },
-      {
        "type": "info",
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
       }
      ],
      "loadConsole": 3,
@@ -5058,9 +5134,9 @@
      "consoleTotal": 3
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m150\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m236\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   }
  },
  "chromium": "158.0.8127.88",
- "devStart": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m178\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+ "devStart": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m319\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
 }

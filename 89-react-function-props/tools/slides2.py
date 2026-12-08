@@ -112,7 +112,7 @@ o.append(hover(1200, 196, 624, "App.tsx: " + m2, c2, 3))
 rows = con_rows("e_args", "e_args")
 o.append(console(96, eg2.top + eg2.h + 30, 1060, rows, 22, rise(4)))
 o.append(sat_label(96, eg2.top + eg2.h + 30 + 48 + 52 + 14, "모카 담기를 누른 뒤: 실행은 돼요", GRAY, fade(4)))
-o.append(note(1200, 740, 624, '<b style="color:#1F8A4C">고치기</b>  부를 때 넘기는 값의 타입을 괄호 안에: (id: number) =&gt; void', INK, 28, rise(5)))
+o.append(note(1200, 740, 624, f'<b style="color:#1F8A4C">고치기</b>  타입 괄호 안에 넘기는 값을 적어요<br><span style="font-family:{MONO};color:#B26A00">onAdd: (id: number) =&gt; void;</span>', INK, 28, rise(5)))
 W("eargs", o, "번호를 넘기도록 버튼은 onAdd(id)로 바꿨는데 타입은 예전 그대로 () => void로 두었어요. 이 함수는 아무 값도 받지 않는다고 적었으니, 카드에서는 인자 1개를 넘겼지만 0개를 기다렸다는 밑줄이 생겨요. App에서도 handleAdd는 id를 받는 함수인데 카드는 받는 값이 없는 함수를 원한다는 밑줄이 생겨요. 브라우저에서는 실행이 돼서 Console에 3이 찍혀요. 자바스크립트는 남는 인자를 그냥 넘기기 때문이에요. 그래도 빨간 밑줄은 타입과 쓰는 모양이 어긋났다는 뜻이니 꼭 맞춰 둬요." + TSC + CONS + PRET)
 
 # =====================================================================================================================
@@ -120,38 +120,39 @@ W("eargs", o, "번호를 넘기도록 버튼은 onAdd(id)로 바꿨는데 타입
 # =====================================================================================================================
 P6 = "6. 실제 상황"
 o = [sec("xcart")] + head(P6, "장바구니 목록은 Cart 컴포넌트가 받아서 보여 줘요")
-ecx = ed("x_cart", "components/Cart.tsx", a=7, b=17, top=196, w=1150, fs=22)
+ecx = ed("x_cart", "components/Cart.tsx", a=7, b=15, top=196, w=1150, fs=22)
 o.append(ecx.html())
-o.append(ecx.tint(1, 2, 1, VAL, 0.28))
-o.append(tag(ecx.end(2) + 26, ecx.cy(2), "보여 줄 값", VAL, 1, 24))
-o.append(ecx.tint(2, 3, 2, FN, 0.28))
-o.append(tag(ecx.end(3) + 26, ecx.cy(3) + 18, "빼기, 비우기를 알릴 함수", FN, 2, 24))
-eax = ed("x_cart", a=8, b=22, top=ecx.top + ecx.h + 24, w=1150, fs=19)
+o.append(ecx.tint(1, 1, 1, VAL, 0.28))
+o.append(tag(ecx.end(1) + 26, ecx.cy(1), "보여 줄 값", VAL, 1, 24))
+o.append(ecx.tint(2, 2, 2, FN, 0.28))
+o.append(tag(ecx.end(2) + 26, ecx.cy(2) + 18, "빼기, 비우기를 알릴 함수", FN, 2, 24))
+eax = ed("x_cart", a=8, b=21, top=ecx.top + ecx.h + 24, w=1150, fs=18)
 eax.attrs = rise(3)
 o.append(eax.html())
 o.append(eax.tint(3, 3, 1, APPC, 0.24))
 o.append(tag(1000, eax.cy(4), "같은 메뉴면 qty만 +1", APPC, 3, 22, lead=False))
-bx = Browser(1300, 196, 524, "x_cart", h_css=760, y0=560)
+bx = Browser(1300, 196, 524, "x_cart", y0=560)
 o.append(bx.html())
-for li in dom("x_cart")["li"]:
+for li in [l for l in dom("x_cart")["li"] if bx.vis(l["rect"])]:
     o.append(box(4, *bx.rect(li["rect"], 4), CARTC, 4, 10))
 o.append(sat_label(1300, 196 + bx.h + 12, "아메리카노 두 번, 모카, 녹차를 담은 뒤 (화면 아래쪽)", GRAY))
 W("xcart", o, "실제 가게처럼 무엇을 몇 잔 담았는지 목록으로 보여 줘요. Cart.tsx를 만들고 props로 items, onRemove, onClear를 받아요. items는 보여 줄 장바구니 배열이고, onRemove와 onClear는 빼기와 비우기를 눌렀을 때 App에 알릴 함수예요. App의 handleAdd도 조금 바꿨어요. 같은 메뉴가 이미 있으면 88에서 배운 map과 펼치기로 그 줄의 qty만 1 늘리고, 없으면 qty 1로 새 줄을 붙여요. 아메리카노를 두 번 담으니 아메리카노 곱하기 2 한 줄로 묶여요. 오른쪽은 화면을 아래로 내린 모습이에요." + SHOT + PRET + CLIP)
 
 o = [sec("xremove")] + head(P6, "빼기와 비우기도 Cart는 알리기만 하고 App이 바꿔요")
-erm = ed("x_cart", a=23, b=30, top=196, w=1000, fs=24)
+erm = ed("x_cart", a=23, b=30, top=196, w=1060, fs=24)
 o.append(erm.html())
 o.append(erm.tint(1, 0, 3, FN, 0.22))
-o.append(tag(erm.end(1) + 26, erm.cy(1), "filter로 그 번호만 빼요", FN, 1, 24))
+o.append(tag(erm.end(1) + 26, erm.cy(1), "filter로 빼요", FN, 1, 24))
 o.append(erm.tint(2, 4, 3, FN, 0.22))
 o.append(tag(erm.end(5) + 26, erm.cy(5), "빈 배열로", FN, 2, 24))
-ecl = ed("x_cart", "components/Cart.tsx", a=26, b=30, top=erm.top + erm.h + 24, w=1000, fs=22)
+ecl = ed("x_cart", "components/Cart.tsx", a=26, b=30, top=erm.top + erm.h + 24, w=1060, fs=22)
 ecl.attrs = rise(3)
 o.append(ecl.html())
 o.append(ecl.boxw(3, 2, "() => onRemove(c.id)", FN))
 CW = 600
-bA = Browser(0, 0, CW, "x_cart", h_css=700, y0=600)
-bB = Browser(0, 0, CW, "x_cart_rm", h_css=700, y0=600)
+HC = min(Browser(0, 0, CW, st, y0=600).h_css for st in ("x_cart", "x_cart_rm"))
+bA = Browser(0, 0, CW, "x_cart", h_css=HC, y0=600)
+bB = Browser(0, 0, CW, "x_cart_rm", h_css=HC, y0=600)
 o.append(compare("cmp-rm", 1224, 196, CW, bA.h, bA.html(), bB.html(), 50))
 o.append(sat_label(1224, 196 + bA.h + 14, "← 모카 빼기 전 | 뺀 뒤 →", GRAY, rise(4)))
 o.append(tag(96, 950, "Cart에는 setCart가 없어요. 바꾸는 코드는 모두 App에 있어요", INK, 5, 30, lead=False))
@@ -159,22 +160,22 @@ W("xremove", o, "빼기와 비우기도 같은 방법이에요. App에 handleRem
 
 # the whole mini cafe
 o = [sec("xapp")] + head(P6, "86~89를 모아 작은 카페 앱을 완성해요")
-o.append(nbox(500, 190, 720, 130, "App", APPC, "cart · keyword", 1, fs=36))
-KIDS = [("Header", "count", None, 96, MAG), ("SearchBox", "keyword", "onSearch", 446, TEAL), ("MenuCard", "id · name · price", "onAdd", 796, CARDC), ("Cart", "items", "onRemove · onClear", 1146, CARTC)]
+o.append(nbox(400, 190, 600, 130, "App", APPC, "cart · keyword", 1, fs=36))
+KIDS = [("Header", "count", None, 96, MAG), ("SearchBox", "keyword", "onSearch", 406, TEAL), ("MenuCard", "id · name · price", "onAdd", 716, CARDC), ("Cart", "items", "onRemove · onClear", 1026, CARTC)]
 for k, (nm, vals, fns, x, c) in enumerate(KIDS):
-    o.append(f'<svg{fade(2)}{DELAY(k * 90)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible"><path d="M{620 + k * 160},320 L{x + 160},470" fill="none" stroke="{GRAY}" stroke-width="4"/></svg>')
-    o.append(f'<div{rise(2)}{DELAY(k * 90)} style="position:absolute;left:{x}px;top:470px;width:320px;height:230px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid {c};padding:20px 22px;display:flex;flex-direction:column;gap:12px">'
-             + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{c}", nm)
-             + p(f"font-family:{MONO};font-size:22px;color:{VAL}", "↓ " + e(vals))
-             + (p(f"font-family:{MONO};font-size:22px;color:{FN}", "↑ " + e(fns)) if fns else "") + '</div>')
-o.append(p(f"position:absolute;left:96px;top:740px;width:1370px;font-size:26px;line-height:1.5;color:{SUB}", '<span style="color:#0F7C86;font-weight:700">↓ 값</span>은 86의 props로 내려가고, <span style="color:#B26A00;font-weight:700">↑ 함수</span>는 불려서 App의 state를 바꿔요. 메뉴는 87의 map과 filter로, state는 88의 useState로 만들었어요.', fade(3)))
-ex_ = ed("x_app", a=39, b=41, top=840, w=1370, fs=22)
+    o.append(f'<svg{fade(2)}{DELAY(k * 90)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible"><path d="M{520 + k * 120},320 L{x + 148},430" fill="none" stroke="{GRAY}" stroke-width="4"/></svg>')
+    o.append(f'<div{rise(2)}{DELAY(k * 90)} style="position:absolute;left:{x}px;top:430px;width:296px;height:200px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid {c};padding:18px 20px;display:flex;flex-direction:column;gap:12px">'
+             + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{c}", nm)
+             + p(f"font-family:{MONO};font-size:20px;color:{VAL}", "↓ " + e(vals))
+             + (p(f"font-family:{MONO};font-size:20px;color:{FN}", "↑ " + e(fns)) if fns else "") + '</div>')
+o.append(p(f"position:absolute;left:96px;top:660px;width:1226px;font-size:26px;line-height:1.5;color:{SUB}", '<span style="color:#0F7C86;font-weight:700">↓ 값</span>은 86의 props로 내려가고, <span style="color:#B26A00;font-weight:700">↑ 함수</span>는 불려서 App의 state를 바꿔요. 메뉴는 87의 map과 filter로, state는 88의 useState로 만들었어요.', fade(3)))
+ex_ = ed("x_app", a=39, b=41, top=770, w=1226, fs=22)
 ex_.attrs = rise(4)
 o.append(ex_.html())
-o.append(tag(96, 1000, "onSearch={setKeyword}: setKeyword도 함수라 그대로 넘겨요", FN, 4, 26, lead=False))
-bxa = Browser(1520, 190, 304, "x_app", h_css=900)
+o.append(tag(96, ex_.top + ex_.h + 24, "onSearch={setKeyword}: setKeyword도 함수라 그대로 넘겨요", FN, 4, 26, lead=False))
+bxa = Browser(1380, 190, 444, "x_app", h_css=min(900, Browser(0, 0, 444, "x_app").h_css))
 o.append(bxa.html())
-o.append(sat_label(1520, 190 + bxa.h + 10, "'라' 검색", GRAY))
+o.append(sat_label(1380, 190 + bxa.h + 10, "담기를 세 번 누르고 '라' 검색", GRAY))
 W("xapp", o, "86부터 오늘까지 배운 것을 모아 작은 카페 앱을 만들었어요. App은 장바구니 cart와 검색어 keyword 두 state를 가져요. Header는 모두 몇 잔인지 count만 받아요. SearchBox는 검색어를 받고, 글자를 칠 때마다 onSearch를 불러요. 여기에는 setKeyword를 그대로 넘겼어요. set 함수도 함수라서 handle 함수를 따로 만들지 않아도 돼요. MenuCard는 메뉴 정보와 onAdd를, Cart는 items와 onRemove, onClear를 받아요. 값은 아래로 내려가고, 바꾸고 싶은 일은 함수를 불러 위로 올려요. 오른쪽은 담기를 세 번 누르고 '라'를 검색한 화면이에요. 장바구니는 그대로 남아 있어요. 전체 코드는 챕터 README에 있어요." + SHOT + PRET)
 
 # =====================================================================================================================

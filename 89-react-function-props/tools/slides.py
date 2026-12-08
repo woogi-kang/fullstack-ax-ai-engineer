@@ -8,15 +8,15 @@ cov = [f'<section id="cover" data-transition="fade" style="background:{INK};colo
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">부모 함수를<br>자식에서 부르기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">장바구니 숫자는 App이 갖고<br>카드는 담기를 눌렀다고 알리기만 해요</p>']
 AX, AY = 1180, 210
-cov.append(nbox(AX + 60, AY, 460, 130, "&lt;App /&gt;", "#7FA6F2", "cart · handleAdd", 2, fill="#252C3A"))
+cov.append(nbox(AX + 60, AY, 460, 130, "&lt;App /&gt;", "#7FA6F2", "cart · handleAdd", 2, fill="#252C3A", subc="#C9D2E3"))
 for k in range(3):
     x = AX + k * 200
     cov.append(nbox(x, AY + 420, 180, 110, "카드", "#5BC48A", None, 2, fill="#252C3A", fs=30, tid=f"cov-c{k}"))
     cov.append(f'<svg{fade(3)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible">'
                f'<path d="M{AX + 290},{AY + 130} L{x + 90},{AY + 420}" fill="none" stroke="#E79A2C" stroke-width="4"/></svg>')
-cov.append(p(f"position:absolute;left:{AX + 330}px;top:{AY + 220}px;font-family:{MONO};font-size:28px;font-weight:700;color:#E79A2C;white-space:nowrap", "onAdd", fade(3)))
-cov.append(f'<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible"><path id="cov-up" d="M{AX + 290},{AY + 420} L{AX + 290},{AY + 140}" fill="none" stroke="none"/></svg>')
-cov.append(p(f"position:absolute;left:{AX + 290 - 70}px;top:{AY + 140}px;width:140px;padding:6px 0;border-radius:999px;background:#E79A2C;text-align:center;font-size:24px;font-weight:700;color:{INK}", "담기!", PATH(4, "cov-up", 1300)))
+cov.append(label(AX + 407, AY + 300, "onAdd", "#E79A2C", 3, 28, bg=INK))
+cov.append(f'<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible"><path id="cov-up" d="M{AX + 290},{AY + 420} L{AX + 290},{AY + 150}" fill="none" stroke="none"/></svg>')
+cov.append(p(f"position:absolute;left:{AX + 290 - 70}px;top:{AY + 150}px;width:140px;padding:6px 0;border-radius:999px;background:#E79A2C;text-align:center;font-size:24px;font-weight:700;color:{INK}", "담기!", PATH(4, "cov-up", 1300)))
 cov.append(p(f"position:absolute;left:{AX}px;top:{AY + 600}px;width:580px;text-align:center;font-family:{MONO};font-size:26px;color:#8D97AA", "&lt;MenuCard onAdd={handleAdd} /&gt;", fade(3)))
 W("cover", cov, "오늘은 자식 컴포넌트의 버튼으로 부모의 값을 바꾸는 방법을 배워요. 88에서는 카드마다 잔 수를 따로 셌어요. 이번에는 장바구니 숫자를 App 한 곳에 두고, App이 카드에 함수를 넘겨요. 카드는 담기를 누르면 그 함수를 불러서 알리기만 해요. 86의 props, 87의 map, 88의 useState를 모두 이어서 마지막에 작은 카페 앱 하나를 완성해요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
 ORDER.append("toc")
@@ -30,43 +30,44 @@ ew = ed("base88", "components/MenuCard.tsx", a=8, b=34, top=196, w=1150, fs=20)
 o.append(ew.html())
 o.append(ew.tint(1, 1, 1, CARDC, 0.30))
 o.append(tag(ew.end(1) + 30, ew.cy(1), "카드 안에서 세요", CARDC, 1, 24))
-b88 = Browser(1300, 196, 524, "base88_c", h_css=800)
+b88 = Browser(1300, 196, 524, "base88_c", h_css=690)
 o.append(b88.html())
 cards = dom("base88_c")["card"]
 for k in (0, 2):
     o.append(box(2, *b88.rect(cards[k]["rect"], 6), CARDC, 4, 18))
-o.append(tag(1300, 196 + b88.h + 40, "2잔 + 1잔 = 3잔인데, App은 몰라요", INK, 3, 30, lead=False))
+o.append(tag(1300, 196 + b88.h + 30, "2잔 + 1잔 = 3잔인데, App은 몰라요", INK, 3, 30, lead=False))
 W("why", o, "88에서 만든 카드예요. MenuCard 안에 useState로 qty를 두고, 더하기와 빼기 버튼으로 잔 수를 세요. 아메리카노는 2잔, 모카는 1잔을 골랐어요. 이제 화면 위쪽에 장바구니 3잔이라고 모두 합친 숫자를 띄우고 싶어요. 그런데 qty는 카드 네 장이 저마다 따로 갖고 있어요. 모두 몇 잔인지 아는 컴포넌트가 하나도 없어요. 검색창은 이번 덱에서 잠깐 빼 두고, 마지막 실제 상황에서 다시 붙여요." + SHOT + PRET + CLIP, ("p1", "왜 부모가 갖나요"))
 
 o = [sec("why2")] + head(P1, "App에서 qty를 쓰니 화면이 하얗게 비었어요")
 msg, code, _, ln, col = tsc_msg("why")
-ewa = ed("why", a=4, b=16, top=196, w=1150, fs=22, squig={6: "qty"})
+ewa = ed("why", a=4, b=18, top=196, w=1150, fs=26, squig={6: "qty"})
 o.append(ewa.html())
-o.append(hover(ewa.cx(6, ewa.lines[6][:ewa.lines[6].index("qty")]) - 40, ewa.ly(7) + 6, 560, msg, code, 1))
+o.append(hover(max(ewa.cx(6, ewa.lines[6][:ewa.lines[6].index("qty")]) - 40, max(ewa.cx(k, ewa.lines[k]) for k in range(7, 12)) + 30), ewa.ly(7) + 6, 560, msg, code, 1))
 bw2 = Browser(1300, 196, 524, "why", h_css=300)
 o.append(bw2.html())
 o.append(sat_label(1300 + 180, 196 + 56 + 120, "빈 화면", GRAY, fade(2)))
 rows = con_rows("why", "why")
 o.append(console(1300, 196 + bw2.h + 28, 524, rows, 20, rise(2)))
-o.append(tag(96, 960, "qty는 카드 안에서 만든 값이라 App에서는 보이지 않아요", INK, 3, 30, lead=False))
+o.append(tag(96, ewa.top + ewa.h + 60, "qty는 카드 안에서 만든 값이라 App에서는 보이지 않아요", INK, 3, 30, lead=False))
 W("why2", o, "App의 return 안에 장바구니 문장을 넣고 qty를 적어 봤어요. VS Code가 qty에 빨간 밑줄을 긋고 Cannot find name 'qty', 그런 이름을 찾을 수 없다고 해요. 저장하면 브라우저는 하얗게 비고, Console에는 qty is not defined 오류가 떠요. 69에서 함수 안에서 만든 변수는 밖에서 못 쓴다고 했어요. 컴포넌트도 함수라서 MenuCard 안의 qty는 App에서 보이지 않아요. 모두 합친 숫자가 필요하면 숫자를 App이 가져야 해요." + TSC + CONS + SHOT)
 
 # big picture
 o = [sec("big")] + head(P1, "숫자는 App이 갖고, 카드는 눌렸다고 알리기만 해요")
-o.append(nbox(560, 200, 800, 170, "App", APPC, None, 1, fs=40, tid="big-app"))
-o.append(p(f"position:absolute;left:600px;top:300px;width:720px;text-align:center;font-family:{MONO};font-size:26px;color:{APPC}", "count · setCount · handleAdd", fade(1)))
-CXS = [300, 810, 1320]
-for k, x in enumerate(CXS):
-    o.append(nbox(x, 640, 300, 130, "MenuCard", CARDC, ["아메리카노", "모카", "녹차"][k], 2, fs=30))
+o.append(nbox(300, 200, 1320, 170, "App", APPC, None, 1, fs=40, tid="big-app"))
+o.append(p(f"position:absolute;left:300px;top:322px;width:1320px;text-align:center;font-family:{MONO};font-size:26px;color:{APPC}", "count · setCount · handleAdd", fade(1)))
+CXS = [450, 960, 1470]
+for k, cx in enumerate(CXS):
+    o.append(nbox(cx - 160, 650, 320, 130, "MenuCard", CARDC, ["아메리카노", "모카", "녹차"][k], 2, fs=30))
     o.append(f'<svg{fade(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible">'
-             f'<path d="M{760 + k * 200},370 L{x + 120},640" fill="none" stroke="{GRAY}" stroke-width="4"/></svg>')
-o.append(label(600, 500, "name · price", VAL, 2, 26))
-o.append(label(1060, 470, "onAdd = handleAdd", FN, 3, 28))
-o.append(arrow(1140, 636, 1140, 380, FN, 4, 5, 20, dash=True))
-o.append(f'<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible"><path id="big-up" d="M1140,630 L1140,384" fill="none" stroke="none"/></svg>')
-o.append(p(f"position:absolute;left:1070px;top:384px;width:140px;padding:6px 0;border-radius:999px;background:{FN};text-align:center;font-size:24px;font-weight:700;color:#FFFFFF", "onAdd()", PATH(4, "big-up", 1200)))
-o.append(tag(1180, 540, "누르면 받은 함수를 불러요", FN, 4, 26))
-o.append(tag(96, 870, "값은 아래로 넘기고, 바꿔 달라는 부탁은 함수를 불러서 위로 올려요", INK, 5, 30, lead=False))
+             f'<path d="M{cx - 40},370 L{cx - 40},650" fill="none" stroke="{GRAY}" stroke-width="4"/></svg>')
+    o.append(label(cx - 40, 470, "name · price", VAL, 2, 24))
+    o.append(label(cx - 40, 545, "onAdd = handleAdd", FN, 3, 24))
+UX = 1580
+o.append(arrow(UX, 646, UX, 376, FN, 4, 5, 20, dash=True))
+o.append(f'<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible"><path id="big-up" d="M{UX},640 L{UX},380" fill="none" stroke="none"/></svg>')
+o.append(p(f"position:absolute;left:{UX - 70}px;top:380px;width:140px;padding:6px 0;border-radius:999px;background:{FN};text-align:center;font-size:24px;font-weight:700;color:#FFFFFF", "onAdd()", PATH(4, "big-up", 1200)))
+o.append(tag(UX + 30, 820, "누르면 불러요", FN, 4, 26, lead=False))
+o.append(tag(96, 880, "값은 아래로 넘기고, 바꿔 달라는 부탁은 함수를 불러서 위로 올려요", INK, 5, 30, lead=False))
 W("big", o, "오늘의 큰 그림이에요. 장바구니 숫자 count와 그 숫자를 바꾸는 setCount, handleAdd 함수는 모두 App이 가져요. App은 카드마다 이름과 가격을 props로 넘기고, 같은 방법으로 handleAdd 함수도 onAdd라는 이름으로 넘겨요. 카드는 담기를 누르면 받은 onAdd를 불러요. 그러면 App의 handleAdd가 실행되고, App이 숫자를 바꿔요. 카드는 숫자를 직접 바꾸지 않고 알리기만 해요. 값은 아래로, 부탁은 위로 가요.")
 
 # smallest: App side
@@ -158,12 +159,22 @@ msg, code, _, _, _ = tsc_msg("call_parent")
 o.append(hover(1004, bad.top + bad.h + 64, 820, msg, code, 3))
 rows = con_rows("call_parent", "call_parent")
 o.append(console(1004, bad.top + bad.h + 190, 820, rows, 20, rise(4)))
-# the loop
-LY = bad.top + bad.h + 90
+# the loop: three chips with arrows between them and one long arrow back to the start
+LY = bad.top + bad.h + 110
+cx_, ends = 96, []
 for k, (t, c) in enumerate([("App 그리기", APPC), ("handleAdd() 실행", FN), ("setCount", APPC)]):
-    o.append(chip(96 + k * 290, LY + 30, t, c, rise(4) + DELAY(k * 150), 24, mono=False))
-o.append(arrow(400, LY + 160, 140, LY + 160, RED, 4, 4, 16))
-o.append(p(f"position:absolute;left:96px;top:{LY + 180}px;width:820px;font-size:26px;color:{RED};font-weight:700", "숫자가 바뀌면 다시 그리고, 그리면서 또 실행해요. 끝이 없어요", fade(4)))
+    w_ = tw(t, 24) + 38
+    o.append(chip(cx_, LY, t, c, rise(4) + DELAY(k * 150), 24, mono=False))
+    ends.append((cx_, cx_ + w_))
+    cx_ += w_ + 70
+for k in range(2):
+    o.append(arrow(ends[k][1] + 10, LY + 26, ends[k + 1][0] - 10, LY + 26, GRAY, 4, 4, 14))
+mx0, mx1 = (ends[0][0] + ends[0][1]) / 2, (ends[2][0] + ends[2][1]) / 2
+o.append(f'<svg{fade(4)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible">'
+         f'<path d="M{mx1},{LY + 58} L{mx1},{LY + 110} L{mx0},{LY + 110} L{mx0},{LY + 70}" fill="none" stroke="{RED}" stroke-width="4"/>'
+         f'<path d="M{mx0 - 10},{LY + 80} L{mx0},{LY + 64} L{mx0 + 10},{LY + 80}" fill="none" stroke="{RED}" stroke-width="4"/></svg>')
+o.append(label((mx0 + mx1) / 2, LY + 110, "다시 그리기", RED, 4, 22, mono=False))
+o.append(p(f"position:absolute;left:96px;top:{LY + 160}px;width:820px;font-size:26px;color:{RED};font-weight:700", "숫자가 바뀌면 다시 그리고, 그리면서 또 실행해요. 끝이 없어요", fade(4)))
 W("callvs", o, "두 줄은 괄호 두 개만 달라요. 왼쪽처럼 handleAdd를 이름만 넘기면 카드가 담기를 누를 때 불러요. 오른쪽처럼 handleAdd()라고 적으면 App이 화면을 그리는 그 순간에 handleAdd가 실행돼요. handleAdd는 setCount로 숫자를 바꾸고, 숫자가 바뀌면 React가 App을 다시 그려요. 다시 그리면서 또 handleAdd()를 실행해요. 끝없이 돌다가 React가 Too many re-renders, 다시 그리기가 너무 많다며 멈춰요. 화면은 하얗게 비어요. VS Code도 미리 알려 줘요. handleAdd()는 실행한 결과, 즉 void라서 함수 자리에 맞지 않는다는 메시지예요." + TSC + CONS + PRET)
 
 # naming
@@ -194,10 +205,10 @@ el = ed("min_log", a=4, b=11, top=196, w=1150, fs=26)
 o.append(el.html())
 i_l = el.find("console.log")
 o.append(el.tint(1, i_l, 1, FN, 0.30))
-bl = Browser(1300, 196, 524, "min_log", h_css=660)
+bl = Browser(1300, 196, 524, "min_log", h_css=760)
 o.append(bl.html())
-for k, b in enumerate(dom("min_log")["button"][:3]):
-    o.append(box(2, *bl.rect(b["rect"], 5), CARDC, 4, 999))
+for k, b in enumerate([b for b in dom("min_log")["button"] if bl.vis(b["rect"])]):
+    o.append(box(2, *bl.rect(b["rect"], 5), CARDC, 4, 24))
 rows = con_rows("min_log", "min_log")
 o.append(console(96, el.top + el.h + 40, 1150, rows, 24, rise(3)))
 o.append(tag(96, el.top + el.h + 40 + 48 + 3 * 54 + 50, "아메리카노, 모카, 녹차를 눌렀는데 세 줄이 똑같아요", RED, 4, 30, lead=False))
@@ -249,12 +260,19 @@ o.append(arrow(560, 374, 560, 632, APPC, 5, 5, 20))
 o.append(label(560, 507, "새로 그린 화면", APPC, 5, 24, mono=False))
 STEPS = [("1", "담기 버튼을 눌러요", "MenuCard", CARDC), ("2", "() => onAdd(3)이 실행돼요", "MenuCard", CARDC), ("3", "onAdd는 handleAdd라서 handleAdd(3)이 실행돼요", "App", FN),
          ("4", "setCount(count + 1)로 숫자를 바꿔요", "App", APPC), ("5", "React가 App을 다시 그리고, 카드도 새 props로 다시 그려요", "App", APPC)]
+def step_html(t):
+    """Code words in a step line in mono; each piece of the line is colored once."""
+    parts = re.split(r"(\(\) => onAdd\(3\)|handleAdd\(3\)|setCount\(count \+ 1\)|\bonAdd(?=[가-힣]))", t)
+    col = {"handleAdd(3)": FN, "setCount(count + 1)": APPC}
+    return "".join(f'<span style="font-family:{MONO};color:{col.get(x, FN)}">{e(x)}</span>' if k % 2 else e(x) for k, x in enumerate(parts))
+
+
 for k, (n, t, who, c) in enumerate(STEPS):
     y = 220 + k * 120
     od = [2, 2, 3, 4, 5][k]
     o.append(f'<div{rise(od)}{DIM("ord")} style="position:absolute;left:840px;top:{y}px;width:984px;height:100px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              + p(f"width:56px;height:56px;flex:none;border-radius:50%;background:{c};color:#FFFFFF;font-size:28px;font-weight:900;line-height:56px;text-align:center", n)
-             + p(f"font-size:29px;line-height:1.35;color:{INK}", light(t) if False else e(t).replace("onAdd(3)", f'<span style="font-family:{MONO};color:{FN}">onAdd(3)</span>').replace("handleAdd(3)", f'<span style="font-family:{MONO};color:{FN}">handleAdd(3)</span>').replace("setCount(count + 1)", f'<span style="font-family:{MONO};color:{APPC}">setCount(count + 1)</span>')) + '</div>')
+             + p(f"font-size:29px;line-height:1.35;color:{INK}", step_html(t)) + '</div>')
 o.append(tag(96, 900, "카드는 2번까지만 하고, 숫자를 바꾸는 3~5번은 App에서 일어나요", INK, 6, 30, lead=False))
 W("order", o, "모카의 담기를 한 번 눌렀을 때 일어나는 일을 순서대로 따라가요. 1번, 버튼을 눌러요. 2번, 버튼에 붙인 화살표 함수가 실행되고 onAdd(3)을 불러요. 3번, 카드가 받은 onAdd는 App의 handleAdd라서 handleAdd(3)이 실행돼요. 4번, handleAdd 안의 setCount로 count가 0에서 1이 돼요. 5번, state가 바뀌었으니 React가 App을 다시 그려요. App이 다시 그려지면 그 안의 카드들도 새 props로 다시 그려져요. 카드가 한 일은 1번과 2번뿐이에요.")
 
@@ -272,7 +290,7 @@ o.append(ect.tint(2, i_s, 1, FN, 0.26))
 o.append(tag(ect.end(i_s) + 26, ect.cy(i_s), "77 펼치기로 새 배열", FN, 2, 22))
 i_r = ect.find("cart.reduce")
 o.append(ect.tint(3, i_r, 1, APPC, 0.26))
-o.append(tag(1080, ect.cy(i_r) + 34, "71 reduce", APPC, 3, 22, lead=False))
+o.append(tag(ect.end(i_r) + 26, ect.cy(i_r), "71 reduce", APPC, 3, 22))
 bc = Browser(1300, 196, 524, "cart", h_css=660)
 o.append(bc.html())
 o.append(box(4, *bc.rect(dom("cart")["p"][0]["rect"], 6), APPC, 4, 14))

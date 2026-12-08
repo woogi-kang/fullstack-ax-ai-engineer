@@ -111,13 +111,13 @@ def con_rows(shot, state, f="App.tsx", limit=None):
     return rows[:limit] if limit else rows
 
 
-def nbox(x, y, w, h, title, color, sub=None, order=None, tid=None, fs=30, attrs="", fill="#FFFFFF"):
+def nbox(x, y, w, h, title, color, sub=None, order=None, tid=None, fs=30, attrs="", fill="#FFFFFF", subc=None):
     idt = f' id="{tid}"' if tid else ""
     at = (rise(order) if order else "") + attrs
     s = (f'<div{idt}{at} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:16px;background:{fill};border:4px solid {color};display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px">'
          + p(f"font-family:{MONO};font-size:{fs}px;font-weight:700;color:{color};white-space:nowrap", title))
     if sub:
-        s += p(f"font-family:{MONO};font-size:22px;color:{SUB};white-space:nowrap", sub)
+        s += p(f"font-family:{MONO};font-size:22px;color:{subc or SUB};white-space:nowrap", sub)
     return s + '</div>'
 
 

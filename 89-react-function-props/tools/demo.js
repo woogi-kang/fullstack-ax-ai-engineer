@@ -25,7 +25,7 @@ const strip = (s) => s.replace(/\x1b\[[0-9;]*m/g, '');
 function rects() {
   const pick = (sel) => [...document.querySelectorAll(sel)].map((n) => {
     const b = n.getBoundingClientRect();
-    return { tag: n.tagName.toLowerCase(), text: n.textContent.trim().slice(0, 40), rect: [b.x, b.y, b.width, b.height] };
+    return { tag: n.tagName.toLowerCase(), text: n.textContent.trim().slice(0, 40), rect: [b.x + window.scrollX, b.y + window.scrollY, b.width, b.height] };
   });
   return { h1: pick('h1'), header: pick('header'), section: pick('section'), card: pick('div.rounded-2xl'), button: pick('button'),
            p: pick('p'), h2: pick('h2'), li: pick('li'), input: pick('input'), main: pick('main'), body: document.body.scrollHeight,

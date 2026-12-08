@@ -124,7 +124,8 @@ class TSX:
                 while j < n and s[j] == " ":
                     j += 1
                 out.append("&#160;" * (j - i)); i = j; continue
-            if self.mode in ("js", "text") and ch == "<" and i + 1 < n and (s[i + 1].isalpha() or s[i + 1] in "/>"):
+            if self.mode in ("js", "text") and ch == "<" and i + 1 < n and (s[i + 1].isalpha() or s[i + 1] in "/>") and not (
+                    self.mode == "js" and re.search(r"\w$", s[:i].rstrip()) and not re.search(r"\breturn$", s[:i].rstrip())):
                 out.append(_sp(SY["br"], "<")); i += 1
                 if i < n and s[i] == "/":
                     out.append(_sp(SY["br"], "/")); i += 1
@@ -143,6 +144,15 @@ class TSX:
                         out.append(_sp(SY["str"], s[i:])); i = n; self.mode = "text"; continue
                     j = s.index('"', i + 1) + 1
                     out.append(_sp(SY["str"], s[i:j])); i = j; continue
+                if ch == "{":  # an attribute value in braces is JS: color it as JS up to the matching }
+                    d, j = 0, i
+                    while j < n:
+                        d += (s[j] == "{") - (s[j] == "}")
+                        if d == 0:
+                            break
+                        j += 1
+                    inner = TSX()
+                    out.append(_sp(SY["kw"], "{") + inner.line(s[i + 1:j]) + (_sp(SY["kw"], "}") if j < n else "")); i = j + 1; continue
                 m = re.match(r"[A-Za-z][\w-]*", s[i:])
                 if m:
                     out.append(_sp(SY["attr"], m.group(0))); i += len(m.group(0)); continue
@@ -361,6 +371,10 @@ class Browser:
     def rect(self, r, pad=6):
         x, y = self.pt(r[0], r[1])
         return x - pad, y - pad, r[2] * self.s + 2 * pad, r[3] * self.s + 2 * pad
+
+    def vis(self, r):
+        """True when the element r (css px) lies wholly inside the cropped screenshot."""
+        return r[1] >= self.y0 and r[1] + r[3] <= self.y0 + self.h_css
 
     def img(self, state=None, attrs=""):
         st = state or self.state
