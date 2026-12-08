@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.pdf) | [86 · React 7: props로 값 넘기기](../86-react-props) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.pdf) | [88 · React 9: useState와 useEffect](../88-react-state-effect) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -363,7 +363,7 @@ react-function-props-slides.pdf    슬라이드 PDF
 - 화면 캡처, Console, VS Code 빨간 밑줄 메시지는 모두 `demo.js`가 실제로 실행한 값이에요. Node.js v26.14.0, Vite 8.4.1, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼어요.
 - 프로젝트는 `/Users/haneul/my-cafe`에 두고 실행했어요. VS Code 창 모양은 그림으로 그렸어요.
 - `onClick={onAdd(id)}` 장의 Console 줄 수는 페이지를 연 뒤 2초 남짓 동안 찍힌 수라서 실행할 때마다 달라요.
-- 86~88 덱이 아직 main에 없어서 이 덱은 86 `MenuCard`(name, price, soldOut), 87 `menu.ts`, 88의 끝 코드(`Header`, `MenuList`에 검색어 state, `Footer`, 카드 안 `qty` state)를 스레드끼리 맞춘 이름으로 썼어요. 86~88이 올라오면 이전 챕터 링크는 `python3 tools/build_readme.py`로 다시 만들어요.
+- 이 덱은 86 `MenuCard`(name, price, soldOut), 87 `menu.ts`, 88의 끝 코드(`Header`, `MenuList`에 검색어 state, `Footer`, 카드 안 `qty` state)를 그대로 이어 써요. 88의 끝 코드가 바뀌면 `tools/pages.py`의 카드와 MenuList를 같이 고쳐요.
 
 ```bash
 python3 tools/pages.py
@@ -380,6 +380,6 @@ node ../tools/export.js slides react-function-props-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 86 · React 7: props로 값 넘기기](../86-react-props) · [커리큘럼](../README.md)
+[← 이전: 88 · React 9: useState와 useEffect](../88-react-state-effect) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
