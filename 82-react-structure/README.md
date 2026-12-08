@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/82-react-structure/react-structure-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/82-react-structure/react-structure-slides.pdf) | [78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/82-react-structure/react-structure-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/82-react-structure/react-structure-slides.pdf) | [81 · React 2: Vite로 React 프로젝트 만들기](../81-vite-react) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -222,6 +222,6 @@ node ../tools/export.js slides react-structure-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) · [커리큘럼](../README.md)
+[← 이전: 81 · React 2: Vite로 React 프로젝트 만들기](../81-vite-react) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
