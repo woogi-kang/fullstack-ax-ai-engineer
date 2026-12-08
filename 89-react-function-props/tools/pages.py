@@ -14,9 +14,9 @@ CARD = "mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 s
 H2 = "text-2xl font-bold text-amber-900"
 PRICE = "mt-2 text-lg text-amber-700"
 BTN = "mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white"
-SOLD = "mt-4 font-bold text-red-700"
+SOLD = "mt-4 font-bold text-gray-500"
 BAR = "mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white"
-QBTN = "rounded-full bg-amber-200 px-3 py-1 font-bold text-amber-900"
+QBTN = "rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
 
 MENU_TS = """export type Menu = {
   id: number;
@@ -45,18 +45,31 @@ type MenuCardProps = {{
 function MenuCard({{ name, price, soldOut }}: MenuCardProps) {{
   const [qty, setQty] = useState(0);
 
+  function minus() {{
+    if (qty > 0) {{
+      setQty(qty - 1);
+    }}
+  }}
+
   return (
-    <div className="{CARD}">
-      <h2 className="{H2}">{{name}}</h2>
+    <div className="{CARD} hover:bg-amber-100">
+      <h2 className="{H2}">
+        {{name}}
+        {{soldOut && <span className="ml-2 rounded-full bg-gray-200 px-3 py-1 text-sm text-gray-600">품절</span>}}
+      </h2>
       <p className="{PRICE}">{{price}}원</p>
       {{soldOut ? (
-        <p className="{SOLD}">품절</p>
+        <p className="mt-4 font-bold text-gray-500">오늘은 품절이에요</p>
       ) : (
-        <p className="mt-4">
-          <button className="{QBTN}" onClick={{() => setQty(qty - 1)}}>−</button>
-          <span className="mx-4 text-lg font-bold">{{qty}}잔</span>
-          <button className="{QBTN}" onClick={{() => setQty(qty + 1)}}>+</button>
-        </p>
+        <div className="mt-4">
+          <button className="{QBTN}" onClick={{() => minus()}}>
+            −
+          </button>
+          <span className="mx-4 text-xl font-bold text-amber-900">{{qty}}잔</span>
+          <button className="{QBTN}" onClick={{() => setQty(qty + 1)}}>
+            +
+          </button>
+        </div>
       )}}
     </div>
   );
@@ -95,7 +108,7 @@ function MenuCard({{ {args} }}: MenuCardProps) {{
       <h2 className="{H2}">{{name}}</h2>
       <p className="{PRICE}">{{price}}원</p>
       {{soldOut ? (
-        <p className="{SOLD}">품절</p>
+        <p className="{SOLD}">오늘은 품절이에요</p>
       ) : (
         {button}
       )}}

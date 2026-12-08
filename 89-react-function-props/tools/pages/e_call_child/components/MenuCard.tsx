@@ -12,7 +12,7 @@ function MenuCard({ id, name, price, soldOut, onAdd }: MenuCardProps) {
       <h2 className="text-2xl font-bold text-amber-900">{name}</h2>
       <p className="mt-2 text-lg text-amber-700">{price}원</p>
       {soldOut ? (
-        <p className="mt-4 font-bold text-red-700">품절</p>
+        <p className="mt-4 font-bold text-gray-500">오늘은 품절이에요</p>
       ) : (
         <button className="mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white" onClick={onAdd(id)}>담기</button>
       )}
