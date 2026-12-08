@@ -75,7 +75,7 @@ o.append(cursor_off(2))
 cv = logs("var", "var3")
 o.append(console(BX, 190 + bv.h + 30, BW, cv, 21, rise(2)))
 o.append(sat_label(BX, 190 + bv.h + 30 + 48 + len(cv) * 52 + 14, "+를 세 번 누른 뒤의 Console", GRAY, rise(2)))
-o.append(ring(3, *bv.rect(qty_span("var", "var3"), 8), RED, 5))
+o.append(box(3, *bv.rect(qty_span("var", "var3"), 4), RED, 4, 8))
 o.append(tag(BX, 960, "Console은 1, 2, 3인데 화면은 0잔", RED, 3, 30, lead=False))
 W("why", o, "변수 값을 바꿔도 화면은 그대로예요. 87에서 만든 카드에 + 버튼을 달고, 몇 잔인지 담을 변수 qty를 let으로 만들었어요. 버튼을 누르면 qty에 1을 더하고 Console에 찍어요. 세 번 눌렀어요. Console에는 1, 2, 3이 찍혀서 값은 잘 올라가요. 그런데 카드에는 여전히 0잔이에요. 74, 75에서는 textContent를 직접 바꿔서 화면을 고쳤어요. React에서는 화면을 React가 그려요. 그래서 값이 바뀌었다는 걸 React에게 알려야 해요." + SHOT + PRET + CONS, ("p1", "왜 state가 필요할까요"))
 
@@ -94,7 +94,7 @@ for lane, y, od in ((lane1, LY1, 1), (lane2, LY2, 3)):
         if k:
             o.append(arrow(x - GAP + 8, y + 75, x - 10, y + 75, GRAY if lane is lane1 else RC, od + (1 if k >= 2 else 0), 4, 16, dash=(lane is lane1 and k == 2)))
 o.append(f'<svg{WIPE(5)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><path d="M{X0 + 3 * (NW + GAP) + NW / 2},{LY2 + 160} C{X0 + 3 * (NW + GAP) + NW / 2},{LY2 + 250} {X0 + NW / 2},{LY2 + 250} {X0 + NW / 2},{LY2 + 160}" fill="none" stroke="{RC}" stroke-width="4" stroke-dasharray="10 10"/></svg>')
-o.append(tag(X0 + NW + 60, LY2 + 236, "또 누르면 다시 처음부터 돌아요", RC, 5, 26, lead=False))
+o.append(tag(X0 + NW + 60, LY2 + 256, "또 누르면 다시 처음부터 돌아요", RC, 5, 26, lead=False))
 o.append(tag(96, 960, "다시 그리려면 값을 그냥 바꾸지 말고 React에게 부탁해요", INK, 6, 30, lead=False))
 W("big", o, "React가 화면을 그리는 방법은 컴포넌트 함수를 부르는 거예요. MenuCard 함수가 돌려준 JSX가 화면이 돼요. 그냥 변수를 바꾸면 값은 바뀌지만 React는 그걸 몰라서 함수를 다시 부르지 않아요. 화면은 처음 그린 그대로 남아요. 다시 부른다고 해도 함수 첫 줄의 let qty = 0이 다시 실행되니 또 0이에요. state를 쓰면 setQty로 React에게 값을 바꿔 달라고 부탁해요. React는 값을 기억해 두고 MenuCard를 다시 불러요. 이번에는 qty가 1이라서 화면에 1잔이 그려져요. 이렇게 함수를 다시 불러 화면을 새로 그리는 일을 렌더링, 우리말로 다시 그리기라고 불러요.")
 
@@ -117,7 +117,7 @@ o.append(bs.html())
 pb = btn("state", "state3", "+")
 o.append(cursor(4, *[a_ + b_ / 2 for a_, b_ in zip(bs.pt(pb[0], pb[1]), (pb[2] * bs.s, pb[3] * bs.s))]))
 o.append(cursor_off(5))
-o.append(ring(5, *bs.rect(qty_span("state", "state3"), 8), GR, 5))
+o.append(box(5, *bs.rect(qty_span("state", "state3"), 4), GR, 4, 8))
 o.append(tag(BX, 190 + bs.h + 50, "+를 세 번 누르면 3잔", GR, 5, 30, lead=False))
 o.append(why("let은 함수가 다시 불릴 때 0으로 돌아가요. useState는 값을 React가 맡아 둬서 다음에도 남아요", 6))
 W("smallest", o, "useState를 쓰면 화면이 따라 바뀌어요. 맨 위에서 react 패키지의 useState를 가져와요. 함수 안 첫 줄에서 useState(0)을 부르면 처음 값이 0인 칸이 생기고, 지금 값 qty와 값을 바꾸는 함수 setQty를 돌려줘요. 버튼의 onClick에서 setQty(qty + 1)을 부르면 React가 값을 1로 바꾸고 MenuCard를 다시 불러요. 세 번 누르니 3잔이에요. 변수 대신 이렇게 React가 기억하는 값을 state, 우리말로 상태라고 불러요. onClick에 함수를 넘기는 모양은 89에서 자세히 봐요. 3번에서 8번 줄의 타입과 13번 줄의 이름 묶음은 접어서 ⋯로 보여 줘요." + SHOT + PRET)
@@ -135,8 +135,8 @@ for k, (nm, a_, b_, c_, od) in enumerate(HK):
     o.append(p(f"position:absolute;left:660px;top:{y + 86}px;font-size:26px;color:{SUB}", e(b_), rise(od)))
 o.append(f'<div{rise(4)} style="position:absolute;left:1270px;top:400px;width:554px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};padding:28px 32px">'
          + p(f"font-size:28px;font-weight:700;color:{RED}", "hook을 부르는 자리")
-         + p(f"margin-top:16px;font-size:26px;line-height:1.55;color:{INK};word-break:keep-all", "컴포넌트 함수 안, return보다 위에서 불러요.")
-         + p(f"margin-top:10px;font-size:26px;line-height:1.55;color:{INK};word-break:keep-all", "if나 for 안, 컴포넌트 밖에서는 부르지 않아요.") + '</div>')
+         + p(f"margin-top:16px;font-size:26px;line-height:1.55;color:{INK};word-break:keep-all", "컴포넌트 함수 맨 위, return 앞에 적어요.")
+         + p(f"margin-top:10px;font-size:26px;line-height:1.55;color:{INK};word-break:keep-all", "if 안, for 안, 컴포넌트 밖에는 적지 않아요.") + '</div>')
 o.append(tag(96, 960, "hook은 컴포넌트에 기억과 할 일을 붙여 주는 React의 도구예요", INK, 5, 30, lead=False))
 W("hook", o, "useState처럼 use로 시작하는 React 함수를 hook이라고 불러요. 갈고리라는 뜻처럼 컴포넌트 함수에 React의 기능을 걸어 줘요. 오늘은 두 개를 배워요. useState는 값을 기억하고, useEffect는 화면을 그린 다음에 할 일을 맡아요. 둘 다 react 패키지에서 중괄호로 가져와요. hook은 컴포넌트 함수 안에서 return보다 위에 적어요. if나 for 안에 넣으면 그릴 때마다 hook을 부르는 순서가 달라져서 React가 어느 칸이 어느 값인지 헷갈려요. 그래서 늘 함수 맨 위에 두는 것이 약속이에요.")
 
@@ -155,20 +155,17 @@ xs_val = LX + 26 + cw * len("const [")
 xs_set = LX + 26 + cw * len("const [qty, ")
 xs_init = LX + 26 + cw * len("const [qty, setQty] = useState(")
 yb = LY + 16 + 90 + 20
-for x_, w_, c_, t1, t2, od in ((xs_val, 3, VAL, "지금 값", "화면에 보여 줄 때 읽어요", 1), (xs_set, 6, SET, "바꾸는 함수", "부르면 값을 바꾸고 다시 그려요", 2), (xs_init, 1, INIT, "처음 값", "맨 처음 그릴 때 한 번만 써요", 3)):
+for x_, w_, c_, t1, t2, od, lx in ((xs_val, 3, VAL, "", "", 1, 180), (xs_set, 6, SET, "", "", 2, 696), (xs_init, 1, INIT, "", "", 3, 1260)):
     o.append(underline(od, x_, x_ + w_ * cw, yb - 14, c_, 6))
-    o.append(f'<svg{fade(od)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><path d="M{x_ + w_ * cw / 2:.0f},{yb} L{x_ + w_ * cw / 2:.0f},{yb + 70 + od * 0}" stroke="{c_}" stroke-width="3"/></svg>')
-o.append(p(f"position:absolute;left:{xs_val - 20:.0f}px;top:{yb + 80}px;font-size:32px;font-weight:700;color:{VAL}", "지금 값", fade(1)))
-o.append(p(f"position:absolute;left:{xs_val - 20:.0f}px;top:{yb + 130}px;width:300px;font-size:24px;line-height:1.4;color:{SUB};word-break:keep-all", "화면에 보여 줄 때 읽어요", fade(1)))
-o.append(p(f"position:absolute;left:{xs_set + 10:.0f}px;top:{yb + 80}px;font-size:32px;font-weight:700;color:{SET}", "바꾸는 함수", fade(2)))
-o.append(p(f"position:absolute;left:{xs_set + 10:.0f}px;top:{yb + 130}px;width:340px;font-size:24px;line-height:1.4;color:{SUB};word-break:keep-all", "부르면 값을 바꾸고 다시 그려요", fade(2)))
-o.append(p(f"position:absolute;left:{xs_init - 60:.0f}px;top:{yb + 80}px;font-size:32px;font-weight:700;color:{INIT}", "처음 값", fade(3)))
-o.append(p(f"position:absolute;left:{xs_init - 60:.0f}px;top:{yb + 130}px;width:300px;font-size:24px;line-height:1.4;color:{SUB};word-break:keep-all", "맨 처음 그릴 때만 써요", fade(3)))
+    o.append(f'<svg{fade(od)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><path d="M{x_ + w_ * cw / 2:.0f},{yb} L{x_ + w_ * cw / 2:.0f},{yb + 34} L{lx + 50},{yb + 34} L{lx + 50},{yb + 74}" fill="none" stroke="{c_}" stroke-width="3"/></svg>')
+for x_, w_, c_, t1, t2, od, lx in ((xs_val, 3, VAL, "지금 값", "화면에 보여 줄 때 읽어요", 1, 180), (xs_set, 6, SET, "바꾸는 함수", "부르면 값을 바꾸고 다시 그려요", 2, 696), (xs_init, 1, INIT, "처음 값", "맨 처음 그릴 때만 써요", 3, 1260)):
+    o.append(p(f"position:absolute;left:{lx}px;top:{yb + 84}px;font-size:34px;font-weight:700;color:{c_}", t1, fade(od)))
+    o.append(p(f"position:absolute;left:{lx}px;top:{yb + 138}px;width:480px;font-size:26px;line-height:1.4;color:{SUB};white-space:nowrap", t2, fade(od)))
 # 71 and 83 links
-o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:740px;width:820px;height:170px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};padding:24px 30px">'
+o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:700px;width:820px;height:170px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};padding:24px 30px">'
          + p(f"font-size:24px;font-weight:700;color:{GRAY}", "71에서 본 배열 구조 분해")
          + p(f"margin-top:14px;font-family:{MONO};font-size:28px;color:{INK}", light('const [a, b] = ["라떼", "모카"];')) + '</div>')
-o.append(f'<div{rise(5)} style="position:absolute;left:960px;top:740px;width:864px;height:170px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};padding:24px 30px">'
+o.append(f'<div{rise(5)} style="position:absolute;left:960px;top:700px;width:864px;height:170px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};padding:24px 30px">'
          + p(f"font-size:24px;font-weight:700;color:{GRAY}", "이름 짓는 약속")
          + p(f"margin-top:14px;font-size:28px;line-height:1.45;color:{INK}", "값이 <b style='color:" + VAL + "'>qty</b>면 함수는 <b style='color:" + SET + "'>setQty</b>. 처음 값이 0이라 TypeScript가 qty를 number로 알아요") + '</div>')
 o.append(why("두 칸을 한 줄에 이름 붙여 받으려고 71의 배열 구조 분해를 써요", 6))
@@ -176,7 +173,7 @@ W("read", o, "useState를 부르는 줄을 하나씩 읽어 봐요. useState(0)�
 
 # which card draws again
 o = [sec("render")] + head(P2, "누른 카드의 함수만 다시 불려요")
-er = edf("render", fs=20, w=980, top=190, b=next(k for k, l in enumerate(L("render")) if l.strip() == "return (") + 1)
+er = edf("render", fs=24, w=980, top=190, b=next(k for k, l in enumerate(L("render")) if l.strip() == "return (") + 1)
 o.append(er.html())
 i_log = er.find("console.log")
 o.append(er.tint(1, i_log, 1, RC, 0.24))
@@ -190,13 +187,16 @@ y1 = 230 + 48 + len(r0) * 49 + 40
 o.append(sat_label(CXr, y1, "아메리카노 카드의 +를 한 번 누른 뒤", GRAY, rise(3), 24))
 o.append(console(CXr, y1 + 40, CWr, r1, 20, rise(3)))
 o.append(box(3, CXr - 6, y1 + 40 + 48 - 4, CWr + 12, len(r1) * 49 + 8, GR, 4, 10))
-o.append(tag(96, 840, "라떼, 모카, 녹차는 다시 불리지 않아요", GR, 4, 28, lead=False))
-o.append(tag(96, 900, "같은 줄이 두 번씩 찍히는 까닭은 4파트에서 봐요", GRAY, 5, 24, lead=False))
+brd = Browser(96, 590, 520, "render1", h_css=330)
+o.append(f'<div{rise(3)}>' + brd.html() + '</div>')
+o.append(box(3, *brd.rect(qty_span("render", "render1"), 4), GR, 4, 8))
+o.append(tag(660, 700, "라떼, 모카, 녹차는 다시 불리지 않아요", GR, 4, 28, lead=False, w=420))
+o.append(tag(660, 830, "같은 줄이 두 번씩 찍히는 까닭은 4파트에서 봐요", GRAY, 5, 24, lead=False, w=420))
 W("render", o, "setQty를 부르면 어느 함수가 다시 불리는지 Console로 확인해 봐요. MenuCard 맨 위에 console.log를 넣어 함수가 불릴 때마다 메뉴 이름과 qty를 찍어요. 처음 열면 카드 네 장을 그리느라 네 메뉴가 모두 찍혀요. 아메리카노 카드의 +를 한 번 누르면 아메리카노 1만 찍혀요. state가 바뀐 컴포넌트만 다시 불린다는 뜻이에요. 같은 줄이 두 번씩 찍히는 건 개발할 때만 React가 일부러 두 번 불러 보기 때문이에요. 4파트에서 자세히 봐요." + PRET + CONS)
 
 # every card keeps its own
 o = [sec("each")] + head(P2, "카드마다 자기 qty를 따로 가져요")
-be = Browser(96, 190, 560, "state-each", h_css=880)
+be = Browser(96, 190, 440, "state-each", h_css=880)
 o.append(be.html())
 sps = [s for s in dom("state", "state-each")["span"] if s["text"].endswith("잔")]
 names = ["아메리카노", "라떼", "모카", "녹차"]
@@ -204,10 +204,10 @@ for k, s_ in enumerate(sps):
     x_, y_, w_, h_ = be.rect(s_["rect"], 6)
     o.append(box(1 + (k // 2), x_, y_, w_, h_, VAL, 4, 8))
     yy = y_ + h_ / 2
-    o.append(f'<svg{fade(1 + k // 2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><path d="M{x_ + w_ + 8:.0f},{yy:.0f} L{860:.0f},{yy:.0f}" stroke="{VAL}" stroke-width="2" stroke-dasharray="6 6"/><circle cx="{x_ + w_ + 8:.0f}" cy="{yy:.0f}" r="5" fill="{VAL}"/></svg>')
-    o.append(p(f"position:absolute;left:880px;top:{yy - 34:.0f}px;padding:10px 22px;border-radius:12px;background:#FFFFFF;border:3px solid {VAL};font-family:{MONO};font-size:28px;font-weight:700;color:{VAL};white-space:nowrap",
-               f"&lt;MenuCard name=\"{names[k]}\" /&gt; 의 qty = {s_['text'][:-1]}", fade(1 + k // 2)))
-o.append(tag(880, 960, "MenuCard를 네 번 그렸으니 qty 칸도 네 개예요", INK, 3, 30, lead=False))
+    o.append(f'<svg{fade(1 + k // 2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><path d="M{x_ + w_ + 8:.0f},{yy:.0f} L{700:.0f},{yy:.0f}" stroke="{VAL}" stroke-width="2" stroke-dasharray="6 6"/><circle cx="{x_ + w_ + 8:.0f}" cy="{yy:.0f}" r="5" fill="{VAL}"/></svg>')
+    o.append(p(f"position:absolute;left:720px;top:{yy - 34:.0f}px;padding:10px 22px;border-radius:12px;background:#FFFFFF;border:3px solid {VAL};font-family:{MONO};font-size:28px;font-weight:700;color:{VAL};white-space:nowrap",
+               f"{names[k]} 카드의 qty = {s_['text'][:-1]}", fade(1 + k // 2)))
+o.append(tag(720, 960, "MenuCard를 네 번 그렸으니 qty 칸도 네 개예요", INK, 3, 30, lead=False))
 W("each", o, "카드 네 장은 같은 MenuCard 함수로 그렸지만 qty는 따로따로예요. 아메리카노에서 +를 세 번, 모카에서 한 번 눌렀더니 아메리카노는 3잔, 모카는 1잔이고 라떼와 녹차는 0잔 그대로예요. React는 화면에 놓인 MenuCard 하나하나에 state 칸을 따로 만들어 줘요. 붕어빵 틀은 하나지만 붕어빵마다 속이 다른 것과 같아요. 그래서 카드 코드를 한 번만 적어도 카드마다 수량을 셀 수 있어요." + SHOT)
 
 # stale read
@@ -221,7 +221,7 @@ o.append(et.lsp(2, i2, 1, RC))
 o.append(lspot_off(3))
 bt = Browser(BX, 190, BW, "stale", h_css=300)
 o.append(bt.html())
-o.append(ring(3, *bt.rect(qty_span("stale", "stale"), 8), GR, 5))
+o.append(box(3, *bt.rect(qty_span("stale", "stale"), 4), GR, 4, 8))
 cs = logs("stale", "stale")
 o.append(console(BX, 190 + bt.h + 30, BW, cs, 21, rise(3)))
 o.append(sat_label(BX, 190 + bt.h + 30 + 48 + len(cs) * 52 + 14, "+를 세 번 누른 뒤", GRAY, rise(3)))
@@ -237,7 +237,7 @@ o.append(ew.tint(1, iw[0], 2, SET, 0.24))
 o.append(tag(ew.end(iw[0]) + 30, ew.cy(iw[0]) + ew.fs * 0.75, "qty는 둘 다 0", SET, 2, 26))
 bw = Browser(BX, 190, BW, "twice1", h_css=300)
 o.append(bw.html())
-o.append(ring(3, *bw.rect(qty_span("twice", "twice1"), 8), RED, 5))
+o.append(box(3, *bw.rect(qty_span("twice", "twice1"), 4), RED, 4, 8))
 o.append(tag(BX, 190 + bw.h + 50, "+2를 한 번 눌렀는데 1잔", RED, 3, 30, lead=False))
 o.append(code_chip(96, 830, col("setQty", "#F2B25C") + "(" + col("0", "#7FB2FF") + " + 1);  " + col("// 1로", SY["com"], False) + "\n" + col("setQty", "#F2B25C") + "(" + col("0", "#7FB2FF") + " + 1);  " + col("// 또 1로", SY["com"], False), 26, rise(4)))
 o.append(tag(720, 880, "이번에 그릴 때 받은 qty는 0이라서 두 번 다 1로 바꿔 달래요", INK, 4, 26, lead=False, w=1100))
@@ -251,7 +251,7 @@ ip = [k for k, l in enumerate(ep.lines) if "prev + 1" in l]
 o.append(ep.tint(1, ip[0], 2, GR, 0.24))
 bp = Browser(BX, 190, BW, "prev1", h_css=300)
 o.append(bp.html())
-o.append(ring(3, *bp.rect(qty_span("prev", "prev1"), 8), GR, 5))
+o.append(box(3, *bp.rect(qty_span("prev", "prev1"), 4), GR, 4, 8))
 o.append(tag(BX, 190 + bp.h + 50, "+2를 한 번 누르니 2잔", GR, 3, 30, lead=False))
 # chain
 CY_ = 820
@@ -272,12 +272,12 @@ o.append(eh.html())
 i_push = eh.find("orders.push")
 o.append(eh.tint(1, i_push, 2, RED, 0.22))
 o.append(tag(eh.end(i_push) + 30, eh.cy(i_push), "같은 배열을 고쳐서 다시 넘김", RED, 1, 24))
-bh = Browser(BX, 190, BW, "push", h_css=250)
+bh = Browser(BX, 190, BW, "push", h_css=300)
 o.append(bh.html())
 ch_ = logs("push", "push")
 o.append(console(BX, 190 + bh.h + 30, BW, ch_, 21, rise(2)))
 o.append(sat_label(BX, 190 + bh.h + 30 + 48 + len(ch_) * 52 + 14, "라떼 담기를 두 번 누른 뒤", GRAY, rise(2)))
-o.append(ring(3, *bh.rect([x for x in dom("push", "push")["p"] if x["text"].startswith("주문")][0]["rect"], 6), RED, 5))
+o.append(box(3, *bh.rect([x for x in dom("push", "push")["p"] if x["text"].startswith("주문")][0]["rect"], 6), RED, 4, 8))
 o.append(tag(BX, 960, "배열에는 라떼 두 잔, 화면은 비어 있어요", RED, 3, 28, lead=False))
 W("push", o, "배열도 state에 담을 수 있어요. 주문한 메뉴를 쌓는 OrderLog를 만들어요. useState<string[]>([])로 글자 배열 칸을 만들고, 라떼 담기를 누르면 70에서 배운 push로 라떼를 넣은 뒤 setOrders에 넘겼어요. 두 번 누르니 Console의 배열에는 라떼가 두 개 들어 있어요. 그런데 화면은 주문 칸이 비어 있고 모두 0잔이에요. push는 원래 배열을 고쳐요. setOrders에 넘긴 것이 처음 받은 배열과 같은 배열이라서 React는 바뀐 게 없다고 보고 다시 그리지 않아요." + SHOT + PRET + CONS)
 
@@ -289,9 +289,9 @@ i_sp2 = ed_.find("setOrders([...orders")
 o.append(ed_.tint(1, i_sp2, 1, GR, 0.24))
 o.append(ed_.under(2, i_sp2, "...orders", GR, 5))
 o.append(tag(ed_.end(i_sp2) + 30, ed_.cy(i_sp2), "77의 펼치기", GR, 2, 26))
-bsd = Browser(BX, 190, BW, "spread", h_css=250)
+bsd = Browser(BX, 190, BW, "spread", h_css=300)
 o.append(bsd.html())
-o.append(ring(3, *bsd.rect([x for x in dom("spread", "spread")["p"] if x["text"].startswith("주문")][0]["rect"], 6), GR, 5))
+o.append(box(3, *bsd.rect([x for x in dom("spread", "spread")["p"] if x["text"].startswith("주문")][0]["rect"], 6), GR, 4, 8))
 # old/new array picture
 AY = 190 + bsd.h + 60
 o.append(p(f"position:absolute;left:{BX}px;top:{AY}px;padding:12px 20px;border-radius:12px;border:3px solid {GRAY};font-family:{MONO};font-size:24px;color:{GRAY};white-space:nowrap", '["라떼"]', rise(4)))
@@ -304,7 +304,7 @@ W("spread", o, "원래 배열은 그대로 두고 새 배열을 만들어 넘겨
 # angle brackets
 o = [sec("angle")] + head(P2, "빈 배열로 시작할 때는 꺾쇠 안에 타입을 적어요")
 msg, code, fl, ln, cl = tsc_msg("noangle")
-en_ = edf("noangle", "components/OrderLog.tsx", fs=22, w=1100, top=190, folds=None,
+en_ = edf("noangle", "components/OrderLog.tsx", fs=26, w=1100, top=190, folds=None,
           b=next(k for k, l in enumerate(L("noangle", "components/OrderLog.tsx")) if "return (" in l))
 i_ua = en_.find("useState([])")
 i_sq = en_.find("setOrders([...orders")
@@ -312,22 +312,22 @@ en_.squig = {i_sq: '"라떼"'}
 o.append(en_.html())
 o.append(en_.boxw(1, i_ua, "useState([])", RED))
 o.append(hover(en_.left + 300, en_.ly(i_sq) + en_.fs * 1.6, 760, msg, code, 2))
-o.append(tag(96, 720, "빈 배열 [ ]만 보고는 무엇을 담을지 몰라서 never(아무것도 못 담음)로 정해요", INK, 3, 26, lead=False))
-o.append(code_chip(96, 790, col("const ", SY["kw"], False) + "[orders, setOrders] = " + col("useState", SY["fn"], False) + f'<span style="color:{"#7EE0A1"};font-weight:700">&lt;string[]&gt;</span>' + "([]);", 34, rise(4)))
-o.append(tag(96 + 1060, 830, "글자를 담는 배열이라고 알려 줘요", GR, 4, 26))
+o.append(tag(96, 730, "빈 배열 [ ]만 보고는 무엇을 담을지 몰라서 never(아무것도 못 담음)로 정해요", INK, 3, 26, lead=False))
+o.append(code_chip(96, 800, col("const ", SY["kw"], False) + "[orders, setOrders] = " + col("useState", SY["fn"], False) + f'<span style="color:{"#7EE0A1"};font-weight:700">&lt;string[]&gt;</span>' + "([]);", 34, rise(4)))
+o.append(tag(96, 930, "글자를 담는 배열이라고 알려 줘요", GR, 4, 26, lead=False))
 W("angle", o, "빈 배열로 시작하는 state는 꺾쇠 안에 무엇을 담을지 적어요. 꺾쇠를 빼고 useState([])로 적으면 VS Code가 setOrders 줄의 \"라떼\"에 빨간 밑줄을 그어요. TypeScript는 빈 배열만 보고는 무엇을 담을 배열인지 몰라서 아무것도 담을 수 없는 never 배열로 정해요. 그래서 글자를 넣으려고 하면 오류예요. useState<string[]>([])처럼 꺾쇠 안에 string[], 곧 83에서 본 글자 배열 타입을 적으면 돼요. 처음 값이 0이나 \"\"처럼 내용이 있으면 TypeScript가 알아서 정하니 꺾쇠가 필요 없어요." + TSC + PRET)
 
 # object state
 o = [sec("object")] + head(P2, "객체도 펼치기로 새 객체를 만들어 바꿔요")
-LB = [("objbad", '    option.size = "L";\n    setOption(option);', RED, "직접 고침", "objbad"), ("objgood", '    setOption({ ...option, size: "L" });', GR, "새 객체", "objgood")]
+LB = [("objbad", 'option.size = "L";\nsetOption(option);', RED, "직접 고침", "objbad"), ("objgood", 'setOption({ ...option, size: "L" });', GR, "새 객체", "objgood")]
 for k, (stt, codeline, c_, lab, shot) in enumerate(LB):
     x = 96 + k * 880
     o.append(p(f"position:absolute;left:{x}px;top:200px;font-size:30px;font-weight:700;color:{c_}", e(lab), rise(1 + k * 2)))
     o.append(code_chip(x, 256, "<br>".join(tsx_lines(codeline.split("\n"))), 24, rise(1 + k * 2), w=840))
-    bo = Browser(x, 420, 520, shot, h_css=230)
+    bo = Browser(x, 420, 640, shot, h_css=300)
     o.append(f'<div{rise(1 + k * 2)}>' + bo.html() + '</div>')
     pr = [y for y in dom(stt, shot)["p"] if y["text"].startswith("라떼")][0]["rect"]
-    o.append(ring(2 + k * 2, *bo.rect(pr, 6), c_, 5))
+    o.append(box(2 + k * 2, *bo.rect(pr, 4), c_, 4, 8))
     o.append(tag(x, 420 + bo.h + 50, "L로 바꾸기를 누른 뒤 " + ("M 그대로" if k == 0 else "L로 바뀜"), c_, 2 + k * 2, 26, lead=False))
 o.append(tag(96, 960, "같은 객체를 넘기면 바뀐 줄 몰라요. 같은 키는 뒤에 적은 값이 이겨요(77)", INK, 5, 28, lead=False))
 W("object", o, "객체 state도 배열과 같아요. 라떼의 크기와 샷을 option 객체 하나에 담았어요. 왼쪽처럼 option.size에 L을 넣고 그 객체를 setOption에 넘기면 화면은 M 그대로예요. Console에 찍어 보면 객체 안은 L로 바뀌었지만, 넘긴 객체가 처음 받은 그 객체라서 React는 다시 그리지 않아요. 오른쪽처럼 77의 객체 펼치기로 { ...option, size: \"L\" }을 넘기면 샷은 그대로 두고 크기만 L인 새 객체가 돼요. 같은 키를 두 번 적으면 뒤에 적은 값이 이긴다는 것도 77에서 봤어요." + SHOT + PRET)
@@ -370,18 +370,18 @@ o.append(ei.under(2, i_val, "value={keyword}", VAL, 5))
 o.append(tag(ei.end(i_val) + 30, ei.cy(i_val), "칸에 보일 글자", VAL, 2, 24))
 o.append(ei.under(3, i_ch, "onChange={(e) => setKeyword(e.target.value)}", SET, 5))
 o.append(tag(ei.left + 60, ei.top + ei.h + 36, "onChange: 글자가 바뀔 때마다, e.target.value: 칸에 친 글자", SET, 3, 24, lead=False))
-bi = Browser(BX, 190, BW, "input1", h_css=200)
+bi = Browser(BX, 190, BW, "input1", h_css=230)
 o.append(bi.html())
 o.append(box(4, *bi.rect(dom("input", "input1")["input"][0]["rect"], 6), VAL, 4, 10))
-o.append(ring(4, *bi.rect([x for x in dom("input", "input1")["p"] if x["text"].startswith("찾는 말")][0]["rect"], 6), GR, 5))
+o.append(box(4, *bi.rect([x for x in dom("input", "input1")["p"] if x["text"].startswith("찾는 말")][0]["rect"], 4), GR, 4, 8))
 o.append(tag(BX, 190 + bi.h + 50, "라떼를 치면 아래 글자도 따라 바뀌어요", GR, 4, 26, lead=False))
 o.append(why("칸의 글자를 state에 두면 그 글자로 목록을 거르고, 비우는 일도 setKeyword 한 줄이에요", 5))
 W("input", o, "입력창에 친 글자도 state에 담아요. App에 keyword state를 만들고 처음 값은 빈 글자예요. input의 value에 keyword를 넣으면 칸에는 늘 keyword가 보여요. onChange는 칸의 글자가 바뀔 때마다 불리는 함수예요. 75에서 배운 input 이벤트와 같아요. e는 75의 이벤트 객체이고, e.target은 그 입력창, e.target.value는 지금 칸에 든 글자예요. 글자를 칠 때마다 setKeyword로 state를 바꾸니 App이 다시 그려지고 아래 찾는 말: 줄도 같이 바뀌어요. 이렇게 칸의 글자를 state가 쥐고 있는 입력창을 제어 컴포넌트라고 불러요. 16번 줄의 h1은 접어서 ⋯로 보여 줘요." + SHOT + PRET)
 
 # search
 o = [sec("search")] + head(P3, "친 글자로 메뉴를 걸러 map으로 그려요")
-eq = edf("search", "App.tsx", fs=20, w=1100, top=190, a=next(k for k, l in enumerate(L("search", "App.tsx")) if l.startswith("function")),
-         b=max(k for k, l in enumerate(L("search", "App.tsx")) if "))}" in l) + 1, folds=[(k, k + 3) for k, l in enumerate(L("search", "App.tsx")) if "<h1" in l])
+eq = edf("search", "App.tsx", fs=23, w=1100, top=190, a=next(k for k, l in enumerate(L("search", "App.tsx")) if l.startswith("function")),
+         b=max(k for k, l in enumerate(L("search", "App.tsx")) if "))}" in l) + 1, folds=[(k, k + 3) for k, l in enumerate(L("search", "App.tsx")) if "<h1" in l] + [(k, k + 6) for k, l in enumerate(L("search", "App.tsx")) if "<MenuCard" in l])
 o.append(eq.html())
 i_f = eq.find("menus.filter")
 i_m = eq.find("shown.map")
@@ -389,8 +389,8 @@ o.append(eq.tint(1, i_f, 1, GR, 0.22))
 o.append(tag(eq.end(i_f) + 24, eq.cy(i_f), "70의 filter", GR, 1, 24))
 o.append(eq.tint(2, i_m, 1, GR, 0.22))
 o.append(tag(eq.end(i_m) + 24, eq.cy(i_m), "87의 map", GR, 2, 24))
-bq = Browser(BX, 190, 520, "search1", h_css=330)
-bq2 = Browser(BX, 190, 520, "search2", h_css=330)
+bq = Browser(0, 0, 520, "search1", h_css=330)
+bq2 = Browser(0, 0, 520, "search2", h_css=330)
 o.append(compare("cmp-search", BX, 190, 520, bq.h, bq.html(), bq2.html(), 50))
 o.append(sat_label(BX, 190 + bq.h + 14, "← 라를 쳤을 때 | 카를 쳤을 때 →", GRAY, rise(3)))
 FL = ["글자를 쳐요", "setKeyword", "App이 다시 불려요", "filter로 걸러요", "map으로 그려요"]

@@ -73,6 +73,7 @@ def ed(state, f="components/MenuCard.tsx", left=96, top=196, w=1100, fs=22, a=No
     name = f.split("/")[-1]
     path = "my-cafe › src › " + " › ".join(f.split("/"))
     kw.setdefault("clip", True)
+    kw.setdefault("min_fs", fs - 1)
     return Ed(left, top, w, lines, fname=name, fs=fs, start=(a or 0) + 1, path=kw.pop("path", path), **kw)
 
 
@@ -130,6 +131,7 @@ def edf(state, f="components/MenuCard.tsx", a=None, b=None, folds="h2", left=96,
         lines.append(full[k]); nums.append(k + 1); k += 1
     name = f.split("/")[-1]
     kw.setdefault("clip", True)
+    kw.setdefault("min_fs", fs - 1)   # keep the chosen size; the long className line ends in … instead
     return Ed(left, top, w, lines, fname=name, fs=fs, nums=nums, path=kw.pop("path", "my-cafe › src › " + " › ".join(f.split("/"))), **kw)
 
 

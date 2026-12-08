@@ -367,7 +367,7 @@ class Browser:
     def img(self, state=None, attrs=""):
         st = state or self.state
         uri = img_uri(os.path.join(SHOTS, st + ".png"), (0, int(self.y0 * 2), 1120, int((self.y0 + self.h_css) * 2)))
-        return f'<img{attrs} src="{uri}" style="position:absolute;left:0;top:{BAR}px;width:{self.w}px;height:{self.h - BAR}px">'
+        return f'<img{attrs} src="{uri}" style="position:absolute;left:0;top:{BAR}px;width:{self.w}px;height:{self.h_css * self.s:.1f}px">'
 
     def html(self, extra=""):
         idt = f' id="{self.tid}"' if self.tid else ""

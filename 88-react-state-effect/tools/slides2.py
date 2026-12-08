@@ -30,8 +30,11 @@ o = [sec("shape")] + head(P4, "useEffect(할 일, [언제]) 두 칸을 넘겨요
 sk = (col("useEffect", SY["fn"], False) + "(" + f'<span style="color:#7EE0A1;font-weight:700">() =&gt; {{ 할 일 }}</span>' + ", "
       + f'<span style="color:#F28DC0;font-weight:700">[keyword]</span>' + ");")
 o.append(code_chip(96, 200, sk, 44, rise(1)))
-o.append(tag(96 + 26 + 0.6 * 44 * len("useEffect("), 330, "그린 다음에 실행할 함수", FX, 1, 26, lead=False))
-o.append(tag(96 + 26 + 0.6 * 44 * len("useEffect(() => { 할 일 }, ") - 20, 380, "이 값이 바뀐 다음에만 다시", DEP, 2, 26, lead=False))
+fx0, fx1, dp1 = 386, 764, 1055
+o.append(underline(1, fx0, fx1, 290, FX, 6))
+o.append(tag(fx0, 320, "그린 다음에 실행할 함수", FX, 1, 26, lead=False))
+o.append(underline(2, 817, dp1, 290, DEP, 6))
+o.append(tag(817, 320, "이 값이 바뀐 다음에만 다시", DEP, 2, 26, lead=False))
 et_ = edf("title", "App.tsx", fs=21, w=1100, top=440, a=next(k for k, l in enumerate(L("title", "App.tsx")) if l.startswith("function")),
           b=next(k for k, l in enumerate(L("title", "App.tsx")) if "}, [keyword]);" in l) + 1, folds=None)
 o.append(et_.html())
@@ -105,10 +108,10 @@ o.append(eb.html())
 i_si = eb.find("setInterval")
 o.append(eb.tint(1, i_si, 3, FX, 0.22))
 o.append(tag(eb.end(i_si) + 30, eb.cy(i_si), "1초마다 1 올려요", FX, 1, 26))
-bb = Browser(BX, 190, BW, "timerbad", h_css=220)
+bb = Browser(BX, 190, BW, "timerbad", h_css=260)
 o.append(bb.html())
 sec_p = [x for x in dom("timerbad", "timerbad")["p"] if x["text"].endswith("초")][0]["rect"]
-o.append(ring(2, *bb.rect(sec_p, 8), RED, 5))
+o.append(box(2, *bb.rect(sec_p, 4), RED, 4, 8))
 o.append(tag(BX, 190 + bb.h + 50, "열고 4초쯤 지났는데 " + dom("timerbad", "timerbad")["p"][-1]["text"], RED, 2, 28, lead=False))
 # two timers
 TY = 720
@@ -132,9 +135,9 @@ o.append(eg.under(1, i_id, "const id", FX, 5))
 o.append(tag(eg.end(i_id) + 30, eg.cy(i_id), "타이머 번호를 받아 둬요", FX, 1, 24))
 o.append(eg.tint(2, i_rt, 4, CLEAN, 0.22))
 o.append(tag(eg.end(i_rt + 2) + 30, eg.cy(i_rt + 2), "정리 함수: 그 번호의 타이머를 꺼요", CLEAN, 2, 24))
-bg_ = Browser(BX, 190, BW, "timergood", h_css=220)
+bg_ = Browser(BX, 190, BW, "timergood", h_css=260)
 o.append(bg_.html())
-o.append(ring(3, *bg_.rect([x for x in dom("timergood", "timergood")["p"] if x["text"].endswith("초")][0]["rect"], 8), GR, 5))
+o.append(box(3, *bg_.rect([x for x in dom("timergood", "timergood")["p"] if x["text"].endswith("초")][0]["rect"], 4), GR, 4, 8))
 cl = logs("cleanlog", "cleanlog")
 o.append(console(BX, 190 + bg_.h + 30, BW, cl, 21, rise(4)))
 o.append(sat_label(BX, 190 + bg_.h + 30 + 48 + len(cl) * 52 + 14, "열자마자 찍힌 줄", GRAY, rise(4)))
@@ -148,7 +151,7 @@ P5 = "5. 오류와 함정"
 o = [sec("eminus")] + head(P5, "빼기를 막지 않으면 -2잔이 돼요")
 bm1 = Browser(96, 200, 520, "minus", h_css=300)
 o.append(bm1.html())
-o.append(ring(1, *bm1.rect(qty_span("minus", "minus"), 8), RED, 5))
+o.append(box(1, *bm1.rect(qty_span("minus", "minus"), 4), RED, 4, 8))
 o.append(tag(96, 200 + bm1.h + 50, "−를 두 번 누르니 -2잔", RED, 1, 28, lead=False))
 eg2 = edf("guard", fs=21, w=1150, top=200, left=674, a=next(k for k, l in enumerate(L("guard")) if "useState(0)" in l),
           b=next(k for k, l in enumerate(L("guard")) if l.strip() == "return (") - 1, folds=None)
@@ -156,9 +159,9 @@ o.append(eg2.html())
 i_if = eg2.find("if (qty > 0)")
 o.append(eg2.tint(2, i_if, 3, GR, 0.22))
 o.append(tag(eg2.left, eg2.top + eg2.h + 40, "0보다 클 때만 빼요. 버튼은 onClick={() => minus()}", GR, 2, 26, lead=False))
-bm2 = Browser(674, 640, 520, "guard", h_css=220)
+bm2 = Browser(674, 620, 520, "guard", h_css=300)
 o.append(f'<div{rise(3)}>' + bm2.html() + '</div>')
-o.append(ring(3, *bm2.rect(qty_span("guard", "guard"), 8), GR, 5))
+o.append(box(3, *bm2.rect(qty_span("guard", "guard"), 4), GR, 4, 8))
 o.append(tag(674 + 560, 700, "+ 한 번, − 세 번을 눌러도 0잔에서 멈춰요", GR, 3, 26, lead=False, w=560))
 W("eminus", o, "− 버튼을 달고 setQty(qty - 1)만 적으면 오류 없이 -2잔까지 내려가요. state는 어떤 값이든 받아 주니 말이 안 되는 값은 직접 막아야 해요. minus 함수를 만들어 qty가 0보다 클 때만 setQty를 불러요. 67의 if예요. 버튼에서는 onClick={() => minus()}로 이 함수를 불러요. +를 한 번 누르고 −를 세 번 눌러도 0잔에서 멈춰요." + SHOT + PRET)
 
@@ -205,12 +208,12 @@ o.append(ev2.html())
 i_v2 = ev2.find("value={keyword}")
 o.append(ev2.tint(1, i_v2, 1, RED, 0.24))
 o.append(tag(ev2.end(i_v2) + 30, ev2.cy(i_v2), "onChange가 빠졌어요", RED, 1, 26))
-bn = Browser(BX, 190, BW, "novalue", h_css=200)
+bn = Browser(BX, 190, BW, "novalue", h_css=250)
 o.append(bn.html())
-o.append(ring(2, *bn.rect(dom("novalue", "novalue")["input"][0]["rect"], 6), RED, 5))
+o.append(box(2, *bn.rect(dom("novalue", "novalue")["input"][0]["rect"], 4), RED, 4, 8))
 o.append(tag(BX, 190 + bn.h + 46, "라를 쳤는데 칸이 비어 있어요", RED, 2, 26, lead=False))
 cn = logs("novalue", "novalue")
-o.append(console(96, ev2.top + ev2.h + 50, 1728, cn, 21, rise(3)))
+o.append(console(96, 640, 1728, cn, 21, rise(3)))
 o.append(tag(96, 960, "value를 쓰면 onChange로 setKeyword를 꼭 같이 적어요", GR, 4, 28, lead=False))
 W("enovalue", o, "input에 value={keyword}만 적고 onChange를 빠뜨리면 아무리 쳐도 칸이 비어 있어요. 칸에는 늘 keyword가 보이는데 keyword를 바꾸는 코드가 없으니까요. Console에는 onChange 없이 value를 주면 읽기만 하는 칸이 된다는 오류가 찍혀요. VS Code도 setKeyword를 한 번도 안 쓴다고 흐린 글씨로 알려 줘요. value를 쓰면 onChange에서 setKeyword를 같이 불러요." + SHOT + PRET + CONS)
 
@@ -233,9 +236,9 @@ W("enoimport", o, "useState를 쓰면서 맨 위의 import 줄을 빠뜨리면 V
 # =====================================================================================================================
 P6 = "6. 실제 상황"
 o = [sec("xmenu")] + head(P6, "메뉴판: 수량, 품절, 검색, 탭 제목을 한 화면에")
-bf1 = Tab(96, 190, 560, "final1", h_css=780, tab=dom("final", "final1")["title"])
+bf1 = Tab(96, 190, 520, "final1", h_css=720, tab=dom("final", "final1")["title"])
 o.append(bf1.html())
-bf2 = Tab(720, 190, 560, "final2", h_css=420, tab=dom("final", "final2")["title"])
+bf2 = Tab(680, 190, 560, "final2", h_css=420, tab=dom("final", "final2")["title"])
 o.append(f'<div{rise(4)}>' + bf2.html() + '</div>')
 d1 = dom("final", "final1")
 LBX = 1330
@@ -247,7 +250,7 @@ for od, t_, r_, c_, b_ in labels:
     o.append(box(od, x_, y_, w_, h_, c_, 4, 8))
 d2 = dom("final", "final2")
 o.append(box(4, *bf2.rect(d2["input"][0]["rect"], 6), SET, 4, 10))
-o.append(box(4, 720 + 14, 190 + 4, 470, 46, FX, 4, 10))
+o.append(box(4, 680 + 14, 190 + 4, 470, 46, FX, 4, 10))
 LST = [("useState", "카드마다 qty, App에 keyword", VAL), ("if", "0잔 밑으로 안 내려가게", GR), ("삼항", "품절 카드는 버튼 대신 안내", GRAY),
        ("value + onChange", "검색 칸의 글자", SET), ("filter + map", "찾는 메뉴만 그리기", GR), ("useEffect", "[keyword]가 바뀌면 탭 제목", FX)]
 for k, (a_, b_, c_) in enumerate(LST):
@@ -255,7 +258,7 @@ for k, (a_, b_, c_) in enumerate(LST):
     o.append(f'<div{rise(5)}{DELAY(k * 70)} style="position:absolute;left:{LBX}px;top:{y}px;width:494px;height:96px;border-top:2px solid {LINE}">'
              + p(f"margin-top:12px;font-family:{MONO};font-size:24px;font-weight:700;color:{c_}", e(a_))
              + p(f"margin-top:4px;font-size:22px;color:{SUB}", e(b_)) + '</div>')
-o.append(tag(720, 190 + bf2.h + 44, "모를 치니 모카만 남고 1잔도 그대로예요", INK, 4, 24, lead=False, w=560))
+o.append(tag(680, 190 + bf2.h + 44, "모를 치니 모카만 남고 1잔도 그대로예요", INK, 4, 24, lead=False, w=560))
 W("xmenu", o, "오늘 배운 것을 모두 모아 메뉴판을 완성해요. 카드마다 qty state가 있어서 아메리카노는 2잔, 모카는 1잔이에요. 라떼는 품절이라 87의 삼항으로 버튼 대신 오늘은 품절이에요를 보여 줘요. − 버튼은 if로 0잔 밑으로 안 내려가요. App에는 검색어 keyword state가 있고, filter와 map으로 찾는 메뉴만 그려요. useEffect는 keyword가 바뀔 때 탭 제목을 바꿔요. 모를 치니 모카만 남았는데 모카 카드는 그대로 화면에 있었으니 1잔이 남아 있어요. 오른쪽 목록은 화면의 어느 부분에 무엇을 썼는지예요. 코드 전문은 챕터 README의 실습에 있어요." + SHOT + " 탭 모양은 브라우저를 따라 그린 그림이고, 탭 글자는 그때 document.title을 읽은 실제 값이에요.", ("p6", "실제 상황"))
 
 o = [sec("xbanner")] + head(P6, "오늘의 추천: 3초마다 바뀌는 띠")
@@ -272,7 +275,7 @@ o.append(ex.under(2, i_dp, "[]", DEP, 5))
 SH = [("banner0", "열었을 때"), ("banner1", "3초 뒤"), ("banner2", "6초 뒤")]
 for k, (sh, lab) in enumerate(SH):
     y = 190 + k * 250
-    bb_ = Browser(1200, y, 624, sh, h_css=150)
+    bb_ = Browser(1200, y, 624, sh, h_css=92, y0=96)
     o.append(f'<div{rise(3 + k)}>' + bb_.html() + '</div>')
     o.append(sat_label(1200, y + bb_.h + 8, lab, GRAY, rise(3 + k), 22))
 W("xbanner", o, "메뉴판 맨 위에 오늘의 추천 띠를 달아요. 추천 메뉴 세 개를 배열에 두고, 몇 번째를 보여 줄지 index state에 담아요. 처음 그린 뒤 한 번만 타이머를 켜면 되니 대괄호는 비워요. 3초마다 setIndex((prev) => (prev + 1) % picks.length)로 다음 번호로 넘어가요. 67의 나머지 %라서 2 다음은 0으로 돌아가요. 지금 값으로 다음 값을 계산하니 prev 모양을 써요. 정리 함수에서 clearInterval로 타이머를 끄니 StrictMode에서도 3초에 한 칸씩만 넘어가요. 오른쪽은 열고 0초, 3초, 6초에 찍은 화면이에요." + SHOT + PRET)
@@ -290,7 +293,7 @@ TR = [("값은 바뀌는데 화면이 그대로", "그냥 변수이거나, 같�
       ("Console이 두 번씩 찍혀요", "개발 중 StrictMode예요", "그대로 둬요. 타이머는 정리 함수로")]
 rows_ = []
 for k, (a_, b_, c_) in enumerate(TR):
-    mono_a = a_[0].isascii()
+    mono_a = a_.isascii()
     rows_.append(f'<div style="height:96px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
                  + p(f"width:640px;box-sizing:border-box;padding-right:24px;font-family:{MONO if mono_a else SANS};font-size:{23 if mono_a else 26}px;font-weight:700;line-height:1.35;color:{RED}", e(a_))
                  + p(f"width:560px;box-sizing:border-box;padding-right:24px;font-size:24px;line-height:1.4;color:{SUB};word-break:keep-all", e(b_))
