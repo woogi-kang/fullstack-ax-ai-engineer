@@ -1,6 +1,8 @@
 import { useState } from "react";
-import MenuCard from "./components/MenuCard";
+import Header from "./components/Header";
+import MenuList from "./components/MenuList";
 import Cart, { type CartItem } from "./components/Cart";
+import Footer from "./components/Footer";
 import { menus } from "./data/menu";
 
 function App() {
@@ -26,13 +28,14 @@ function App() {
     setCart([]);
   }
 
+  const count = cart.reduce((sum, c) => sum + c.qty, 0);
+
   return (
     <main className="min-h-screen bg-amber-50 p-10">
-      <h1 className="text-center text-4xl font-bold text-amber-900">우리 카페 메뉴</h1>
-      {menus.map((m) => (
-        <MenuCard key={m.id} id={m.id} name={m.name} price={m.price} soldOut={m.soldOut} onAdd={handleAdd} />
-      ))}
+      <Header count={count} />
+      <MenuList onAdd={handleAdd} />
       <Cart items={cart} onRemove={handleRemove} onClear={handleClear} />
+      <Footer />
     </main>
   );
 }

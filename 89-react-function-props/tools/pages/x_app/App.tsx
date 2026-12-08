@@ -1,13 +1,12 @@
 import { useState } from "react";
 import Header from "./components/Header";
-import SearchBox from "./components/SearchBox";
-import MenuCard from "./components/MenuCard";
+import MenuList from "./components/MenuList";
 import Cart, { type CartItem } from "./components/Cart";
+import Footer from "./components/Footer";
 import { menus } from "./data/menu";
 
 function App() {
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [keyword, setKeyword] = useState("");
 
   function handleAdd(id: number) {
     const inCart = cart.find((c) => c.id === id);
@@ -29,17 +28,14 @@ function App() {
     setCart([]);
   }
 
-  const shown = menus.filter((m) => m.name.includes(keyword));
   const count = cart.reduce((sum, c) => sum + c.qty, 0);
 
   return (
     <main className="min-h-screen bg-amber-50 p-10">
       <Header count={count} />
-      <SearchBox keyword={keyword} onSearch={setKeyword} />
-      {shown.map((m) => (
-        <MenuCard key={m.id} id={m.id} name={m.name} price={m.price} soldOut={m.soldOut} onAdd={handleAdd} />
-      ))}
+      <MenuList onAdd={handleAdd} />
       <Cart items={cart} onRemove={handleRemove} onClear={handleClear} />
+      <Footer />
     </main>
   );
 }

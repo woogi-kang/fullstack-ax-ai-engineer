@@ -1,5 +1,7 @@
 import { useState } from "react";
-import MenuCard from "./components/MenuCard";
+import Header from "./components/Header";
+import MenuList from "./components/MenuList";
+import Footer from "./components/Footer";
 import { menus, type Menu } from "./data/menu";
 
 function App() {
@@ -16,13 +18,10 @@ function App() {
 
   return (
     <main className="min-h-screen bg-amber-50 p-10">
-      <h1 className="text-center text-4xl font-bold text-amber-900">우리 카페 메뉴</h1>
-      <p className="mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white">
-        장바구니 {cart.length}잔 · {total}원
-      </p>
-      {menus.map((m) => (
-        <MenuCard key={m.id} id={m.id} name={m.name} price={m.price} soldOut={m.soldOut} onAdd={handleAdd} />
-      ))}
+      <Header count={cart.length} />
+      <p className="mt-6 text-center text-xl font-bold text-amber-900">합계 {total}원</p>
+      <MenuList onAdd={handleAdd} />
+      <Footer />
     </main>
   );
 }

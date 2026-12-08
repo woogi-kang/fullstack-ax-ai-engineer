@@ -1,16 +1,18 @@
 """Generates every slide of the deck "React 10: 부모 함수를 자식에서 부르기" (89) and slides/deck.json.
 
-Story: 88 ended with every MenuCard counting its own cups with useState. The deck opens there: App wants
-"장바구니 3잔" and writes {qty}, but qty lives inside each card, so the page goes white (part 1). The count moves up
-to App, App hands each card a function (onAdd={handleAdd}), and the card calls it from its button (onClick={onAdd}).
-Part 2 reads the type `onAdd: () => void`, passes the function by name without parentheses (69 setTimeout, 75
-addEventListener), shows onAdd={handleAdd()} running while drawing ("Too many re-renders"), and the naming habit
-onAdd / handleAdd. Part 3: every card calls the same function, so the card sends its menu number with
-() => onAdd(id); the order of what runs after one click; a cart of menus and its total (find, spread, reduce).
-Part 4: who keeps the state (the closest parent of everyone who reads it), 88 and 89 side by side, and 75 and 69
-side by side. Part 5: onClick={onAdd(id)} in the card, a missing onAdd, onClick on MenuCard instead of onAdd, a
-function type that takes no argument. Part 6: a Cart that groups cups and removes them (onRemove, onClear), and the
-whole mini cafe (Header, SearchBox, MenuCard, Cart) tying 86 to 89 together.
+Story: 88 ended with App = Header, MenuList, Footer; MenuList keeps the search keyword and draws MenuCards, and every
+MenuCard counts its own cups with useState. The deck opens there: Header wants "장바구니 3잔" and writes {qty}, but qty
+lives inside each card (Cannot find name 'qty', part 1). The count moves up to App, App hands MenuList a function
+(onAdd={handleAdd}), MenuList passes the same function on to each card (onAdd={onAdd}), and the card calls it from its
+button (onClick={onAdd}). Part 2 reads the type `onAdd: () => void`, passes the function by name without parentheses
+(69 setTimeout, 75 addEventListener), shows onAdd={handleAdd()} running while drawing ("Too many re-renders"), and the
+naming habit onAdd / handleAdd. Part 3: every card calls the same function, so the card sends its menu number with
+() => onAdd(id); the order of what runs after one click, through MenuList; a cart of menus and its total (find,
+spread, reduce). Part 4: who keeps the state (the closest parent of everyone who reads it; the keyword stays in
+MenuList), 88 and 89 side by side, and 75 and 69 side by side. Part 5: onClick={onAdd(id)} in the card, MenuList not
+passing onAdd, onClick on MenuCard instead of onAdd, a function type that takes no argument. Part 6: a Cart that
+groups cups and removes them (onRemove, onClear), and the whole mini cafe (Header, MenuList with SearchBox and
+MenuCard, Cart, Footer) tying 86 to 89 together.
 
 Every code box is the file after Prettier 3.8.1 (tools/demo.js saves each one with prettier --write, the way VS Code
 saves). Every browser picture is a real Chromium screenshot of that project served by `npm run dev` (Node 26.14.0,
@@ -78,6 +80,11 @@ def ed(state, f="App.tsx", left=96, top=196, w=1100, fs=22, a=None, b=None, **kw
 
 def dom(shot):
     return SH[shot]["dom"]
+
+
+def bar(shot, word="장바구니"):
+    """The rect of the first <p> whose text starts with word (the cart bar in the Header, or the total line)."""
+    return next(x["rect"] for x in dom(shot)["p"] if x["text"].startswith(word))
 
 
 def fmt(text):

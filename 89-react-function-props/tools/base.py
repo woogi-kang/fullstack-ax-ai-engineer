@@ -349,6 +349,11 @@ def content_h(shot):
 def img_uri(path, crop=None):
     im = Image.open(path)
     if crop:
+        if crop[3] > im.size[1]:
+            # the page is shorter than the crop: fill below with the page's own bottom colour, not black
+            pad = Image.new(im.mode, (im.size[0], crop[3]), im.getpixel((2, im.size[1] - 1)))
+            pad.paste(im, (0, 0))
+            im = pad
         im = im.crop(crop)
     b = io.BytesIO()
     im.save(b, "PNG", optimize=True)

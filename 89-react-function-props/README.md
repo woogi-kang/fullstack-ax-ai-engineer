@@ -1,6 +1,6 @@
 # 89 · React 10: 부모 함수를 자식에서 부르기
 
-> 88에서는 카드마다 `useState`로 잔 수를 따로 셌어요. 그런데 화면 위쪽에 "장바구니 3잔"처럼 모두 합친 숫자를 띄우려니 아는 컴포넌트가 하나도 없어요. 이번에는 장바구니 state를 부모인 `App`에 두고, `App`이 만든 함수를 props로 카드에 넘겨요. 카드는 담기를 누르면 받은 함수를 불러 알리기만 해요. 끝에는 86의 props, 87의 `map`, 88의 `useState`를 모아 작은 카페 앱을 완성해요. 실습은 81에서 만든 `~/my-cafe`를 이어서 고쳐요.
+> 88에서는 카드마다 `useState`로 잔 수를 따로 셌어요. 그런데 `Header`에 "장바구니 3잔"처럼 모두 합친 숫자를 띄우려니 아는 컴포넌트가 하나도 없어요. 이번에는 장바구니 state를 부모인 `App`에 두고, `App`이 만든 함수를 props로 `MenuList`에 넘겨요. `MenuList`는 받은 함수를 그대로 카드에 건네요. 카드는 담기를 누르면 받은 함수를 불러 알리기만 해요. 끝에는 86의 props, 87의 `map`, 88의 `useState`를 모아 작은 카페 앱을 완성해요. 실습은 81에서 만든 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
@@ -34,25 +34,28 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 부모가 갖나요 | 3~7 | 카드마다 따로 센 잔 수, App에서 `qty`를 쓰면 나는 `Cannot find name 'qty'`, 값은 아래로 부탁은 위로 가는 큰 그림, App이 `count`와 `handleAdd`를 만들어 넘기기, 카드가 `onClick={onAdd}`로 붙이기 |
-| 2 · 함수를 props로 넘기기 | 8~11 | `onAdd: () => void` 읽기, 69 75와 같은 이름만 넘기기, `handleAdd()`로 괄호를 붙이면 나는 `Too many re-renders`, `on~`과 `handle~` 이름 약속 |
-| 3 · 값을 들고 부르기 | 12~16 | 세 카드가 같은 줄을 찍는 Console, `() => onAdd(id)`, 그릴 때와 누를 때 비교표, 한 번 누르면 일어나는 다섯 단계, 장바구니 배열과 합계 |
-| 4 · state는 누가 갖나요 | 17~19 | 카드와 장바구니가 같이 보는 값, 어디에 둘지 묻는 두 질문과 88 비교, 69 75 89 나란히 보기 |
-| 5 · 오류와 함정 | 20~23 | 카드에서 `onClick={onAdd(id)}`, 빠진 `onAdd`, `MenuCard`에 붙인 `onClick`, 타입의 빈 괄호 |
-| 6 · 실제 상황 | 24~26 | `Cart` 컴포넌트로 장바구니 목록 보여 주기, 빼기와 비우기, 86~89를 모은 작은 카페 앱 |
-| 정리 | 27~29 | 막힐 때, 이럴 때 이렇게, 한 장 요약 |
+| 1 · 왜 부모가 갖나요 | 3~8 | 카드마다 따로 센 잔 수, `Header`에서 `qty`를 쓰면 나는 `Cannot find name 'qty'`, 값은 아래로 부탁은 위로 가는 큰 그림, App이 `count`와 `handleAdd`를 만들어 넘기기, `MenuList`가 받은 `onAdd`를 카드에 그대로 건네기, 카드가 `onClick={onAdd}`로 붙이기 |
+| 2 · 함수를 props로 넘기기 | 9~12 | `onAdd: () => void` 읽기, 69 75와 같은 이름만 넘기기, `handleAdd()`로 괄호를 붙이면 나는 `Too many re-renders`, `on~`과 `handle~` 이름 약속 |
+| 3 · 값을 들고 부르기 | 13~17 | 세 카드가 같은 줄을 찍는 Console, `() => onAdd(id)`, 그릴 때와 누를 때 비교표, 한 번 누르면 일어나는 다섯 단계, 장바구니 배열과 합계 |
+| 4 · state는 누가 갖나요 | 18~20 | 카드와 장바구니가 같이 보는 값, 어디에 둘지 묻는 두 질문과 88 비교(검색어는 `MenuList`에 그대로), 69 75 89 나란히 보기 |
+| 5 · 오류와 함정 | 21~24 | 카드에서 `onClick={onAdd(id)}`, `MenuList`에서 빠뜨린 `onAdd`, `MenuCard`에 붙인 `onClick`, 타입의 빈 괄호 |
+| 6 · 실제 상황 | 25~27 | `Cart` 컴포넌트로 장바구니 목록 보여 주기, 빼기와 비우기, 86~89를 모은 작은 카페 앱 |
+| 정리 | 28~30 | 막힐 때, 이럴 때 이렇게, 한 장 요약 |
 
 ## 핵심 개념
 
 ```
-App            cart · handleAdd       (state와 바꾸는 함수는 부모에)
- │  ↓ name · price · onAdd={handleAdd}
- │  ↑ onAdd(id)                         (자식은 불러서 알리기만)
- └─ MenuCard × 4
+App            cart · handleAdd          (state와 바꾸는 함수는 부모에)
+ ├─ Header     ↓ count
+ ├─ MenuList   ↓ onAdd={handleAdd}       (검색어 keyword는 MenuList 안에)
+ │   └─ MenuCard × 4   ↓ onAdd={onAdd}   (받은 함수를 그대로 건네요)
+ │                     ↑ onAdd(id)         (카드는 불러서 알리기만)
+ └─ Footer
 ```
 
 - 자식 안에서 만든 state는 그 컴포넌트 함수 안의 변수라서 부모가 못 봐요(69의 지역 변수와 같아요). 여러 컴포넌트가 같이 보는 값은 그 컴포넌트들을 모두 그리는 가장 가까운 부모에 둬요.
 - 함수도 값이라서 props로 넘길 수 있어요. 넘길 때는 `onAdd={handleAdd}`처럼 괄호 없이 이름만 적어요. `handleAdd()`라고 적으면 그리는 순간 실행돼요.
+- 가운데 컴포넌트(`MenuList`)는 받은 함수를 `onAdd={onAdd}`로 그대로 아래에 넘겨요. 이 한 줄이 빠지면 카드는 함수를 못 받아요.
 - 받는 쪽 타입에는 함수 모양을 적어요. `() => void`는 넘기는 값도 돌려주는 값도 없는 함수, `(id: number) => void`는 숫자 하나를 받는 함수예요.
 - 값 없이 알릴 때는 `onClick={onAdd}`, 번호를 들고 알릴 때는 `onClick={() => onAdd(id)}`처럼 화살표 함수로 감싸요. 감싸지 않은 `onClick={onAdd(id)}`는 그리는 동안 실행돼요.
 - 받는 쪽 이름은 `on~`(`onAdd`, `onRemove`), 넘기는 함수는 `handle~`(`handleAdd`)로 지어요. `setKeyword`처럼 set 함수를 그대로 넘겨도 돼요.
@@ -67,16 +70,17 @@ cd ~/my-cafe
 npm run dev
 ```
 
-브라우저에서 `http://localhost:5173`을 열어 두고, 파일을 저장할 때마다 화면이 바뀌는지 봐요.
+브라우저에서 `http://localhost:5173`을 열어 두고, 파일을 저장할 때마다 화면이 바뀌는지 봐요. 88을 끝낸 `App.tsx`(`Header`, `MenuList`, `Footer`)에서 시작해요.
 
 ### 2. 함수를 넘기고 부르기 (1~2파트)
 
-`src/App.tsx`에서 숫자와 바꾸는 함수를 만들고 카드에 넘겨요.
+`src/App.tsx`에서 숫자와 바꾸는 함수를 만들고 `MenuList`에 넘겨요.
 
 ```tsx
 import { useState } from "react";
-import MenuCard from "./components/MenuCard";
-import { menus } from "./data/menu";
+import Header from "./components/Header";
+import MenuList from "./components/MenuList";
+import Footer from "./components/Footer";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -87,21 +91,9 @@ function App() {
 
   return (
     <main className="min-h-screen bg-amber-50 p-10">
-      <h1 className="text-center text-4xl font-bold text-amber-900">
-        우리 카페 메뉴
-      </h1>
-      <p className="mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white">
-        장바구니 {count}잔
-      </p>
-      {menus.map((m) => (
-        <MenuCard
-          key={m.id}
-          name={m.name}
-          price={m.price}
-          soldOut={m.soldOut}
-          onAdd={handleAdd}
-        />
-      ))}
+      <Header count={count} />
+      <MenuList onAdd={handleAdd} />
+      <Footer />
     </main>
   );
 }
@@ -109,11 +101,21 @@ function App() {
 export default App;
 ```
 
-`src/components/MenuCard.tsx`의 타입에 `onAdd: () => void;`를 더하고, 담기 버튼에 `onClick={onAdd}`를 붙여요. 아메리카노 담기를 두 번, 모카 담기를 한 번 누르면 위쪽 숫자가 3잔이 돼요.
+`src/components/Header.tsx`는 `type HeaderProps = { count: number };`를 더하고 `장바구니 {count}잔`을 보여 줘요. `src/components/MenuList.tsx`는 타입에 `onAdd: () => void;`를 적고, 카드를 그리는 줄에 `onAdd={onAdd}`를 더해요.
+
+```tsx
+type MenuListProps = {
+  onAdd: () => void;
+};
+
+function MenuList({ onAdd }: MenuListProps) {
+```
+
+`src/components/MenuCard.tsx`도 타입에 `onAdd: () => void;`를 더하고, 담기 버튼에 `onClick={onAdd}`를 붙여요. 아메리카노 담기를 두 번, 모카 담기를 한 번 누르면 위쪽 숫자가 3잔이 돼요.
 
 ### 3. 번호를 들고 부르기 (3파트)
 
-카드에 `id`를 넘기고, 타입을 `onAdd: (id: number) => void;`로 바꾼 뒤 버튼을 `onClick={() => onAdd(id)}`로 고쳐요. `App`은 `count` 대신 장바구니 배열을 가져요.
+`MenuList`에서 카드에 `id={m.id}`를 넘기고, `MenuList`와 `MenuCard`의 타입을 둘 다 `onAdd: (id: number) => void;`로 바꾼 뒤 카드 버튼을 `onClick={() => onAdd(id)}`로 고쳐요. `App`은 `count` 대신 장바구니 배열을 가져요.
 
 ```tsx
 const [cart, setCart] = useState<Menu[]>([]);
@@ -128,89 +130,16 @@ function handleAdd(id: number) {
 const total = cart.reduce((sum, m) => sum + m.price, 0);
 ```
 
-`Menu` 타입은 `import { menus, type Menu } from "./data/menu";`로 가져와요. 아메리카노, 모카, 녹차를 하나씩 담으면 이렇게 보여요.
+`Menu` 타입과 `menus`는 `import { menus, type Menu } from "./data/menu";`로 가져오고, `Header`에는 `count={cart.length}`를 넘겨요. 아메리카노, 모카, 녹차를 하나씩 담으면 이렇게 보여요.
 
 ```
-장바구니 3잔 · 14800원
+장바구니 3잔
+합계 14800원
 ```
 
 ### 4. 작은 카페 앱 완성 (6파트)
 
-`src/components`에 `Header.tsx`, `SearchBox.tsx`, `Cart.tsx`를 만들고 `App.tsx`에서 모아요. 아래는 실제로 실행한 전체 코드예요.
-
-`src/data/menu.ts`
-
-```tsx
-export type Menu = {
-  id: number;
-  name: string;
-  price: number;
-  soldOut: boolean;
-};
-
-export const menus: Menu[] = [
-  { id: 1, name: "아메리카노", price: 4500, soldOut: false },
-  { id: 2, name: "라떼", price: 5000, soldOut: true },
-  { id: 3, name: "모카", price: 5500, soldOut: false },
-  { id: 4, name: "녹차", price: 4800, soldOut: false },
-];
-```
-
-`src/components/MenuCard.tsx`
-
-```tsx
-type MenuCardProps = {
-  name: string;
-  price: number;
-  soldOut: boolean;
-  id: number;
-  onAdd: (id: number) => void;
-};
-
-function MenuCard({ id, name, price, soldOut, onAdd }: MenuCardProps) {
-  return (
-    <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md">
-      <h2 className="text-2xl font-bold text-amber-900">{name}</h2>
-      <p className="mt-2 text-lg text-amber-700">{price}원</p>
-      {soldOut ? (
-        <p className="mt-4 font-bold text-gray-500">오늘은 품절이에요</p>
-      ) : (
-        <button
-          className="mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white"
-          onClick={() => onAdd(id)}
-        >
-          담기
-        </button>
-      )}
-    </div>
-  );
-}
-
-export default MenuCard;
-```
-
-`src/components/Header.tsx`
-
-```tsx
-type HeaderProps = {
-  count: number;
-};
-
-function Header({ count }: HeaderProps) {
-  return (
-    <header>
-      <h1 className="text-center text-4xl font-bold text-amber-900">
-        우리 카페 메뉴
-      </h1>
-      <p className="mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white">
-        장바구니 {count}잔
-      </p>
-    </header>
-  );
-}
-
-export default Header;
-```
+`src/components`에 `SearchBox.tsx`, `Cart.tsx`를 만들고, `MenuList`의 검색 칸을 `SearchBox`로 바꿔요. `menu.ts`(87), `Footer.tsx`(85), `Header.tsx`(2번)는 그대로 쓰고, `MenuCard.tsx`는 3번에서 고친 모양이에요. 아래는 실제로 실행한 코드예요.
 
 `src/components/SearchBox.tsx`
 
@@ -223,7 +152,7 @@ type SearchBoxProps = {
 function SearchBox({ keyword, onSearch }: SearchBoxProps) {
   return (
     <input
-      className="mx-auto mt-6 block w-full max-w-sm rounded-xl border border-amber-300 bg-white p-3 text-lg"
+      className="mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2"
       placeholder="메뉴 찾기"
       value={keyword}
       onChange={(e) => onSearch(e.target.value)}
@@ -232,6 +161,49 @@ function SearchBox({ keyword, onSearch }: SearchBoxProps) {
 }
 
 export default SearchBox;
+```
+
+`src/components/MenuList.tsx`
+
+```tsx
+import { useEffect, useState } from "react";
+import MenuCard from "./MenuCard";
+import SearchBox from "./SearchBox";
+import { menus } from "../data/menu";
+
+type MenuListProps = {
+  onAdd: (id: number) => void;
+};
+
+function MenuList({ onAdd }: MenuListProps) {
+  const [keyword, setKeyword] = useState("");
+  const shown = menus.filter((m) => m.name.includes(keyword));
+
+  useEffect(() => {
+    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : "우리 카페";
+  }, [keyword]);
+
+  return (
+    <section>
+      <SearchBox keyword={keyword} onSearch={setKeyword} />
+      {shown.length === 0 && (
+        <p className="mt-4 text-center text-amber-700">찾는 메뉴가 없어요</p>
+      )}
+      {shown.map((m) => (
+        <MenuCard
+          key={m.id}
+          id={m.id}
+          name={m.name}
+          price={m.price}
+          soldOut={m.soldOut}
+          onAdd={onAdd}
+        />
+      ))}
+    </section>
+  );
+}
+
+export default MenuList;
 ```
 
 `src/components/Cart.tsx`
@@ -291,14 +263,13 @@ export default Cart;
 ```tsx
 import { useState } from "react";
 import Header from "./components/Header";
-import SearchBox from "./components/SearchBox";
-import MenuCard from "./components/MenuCard";
+import MenuList from "./components/MenuList";
 import Cart, { type CartItem } from "./components/Cart";
+import Footer from "./components/Footer";
 import { menus } from "./data/menu";
 
 function App() {
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [keyword, setKeyword] = useState("");
 
   function handleAdd(id: number) {
     const inCart = cart.find((c) => c.id === id);
@@ -323,24 +294,14 @@ function App() {
     setCart([]);
   }
 
-  const shown = menus.filter((m) => m.name.includes(keyword));
   const count = cart.reduce((sum, c) => sum + c.qty, 0);
 
   return (
     <main className="min-h-screen bg-amber-50 p-10">
       <Header count={count} />
-      <SearchBox keyword={keyword} onSearch={setKeyword} />
-      {shown.map((m) => (
-        <MenuCard
-          key={m.id}
-          id={m.id}
-          name={m.name}
-          price={m.price}
-          soldOut={m.soldOut}
-          onAdd={handleAdd}
-        />
-      ))}
+      <MenuList onAdd={handleAdd} />
       <Cart items={cart} onRemove={handleRemove} onClear={handleClear} />
+      <Footer />
     </main>
   );
 }
@@ -348,7 +309,7 @@ function App() {
 export default App;
 ```
 
-아메리카노를 두 번, 모카를 한 번 담고 검색 칸에 `라`를 치면 메뉴는 라떼만 남고 장바구니는 그대로예요.
+아메리카노를 두 번, 모카를 한 번 담고 검색 칸에 `라`를 치면 메뉴는 라떼만 남고 장바구니는 그대로예요. 검색어는 `MenuList` 안의 state라서 `App`의 장바구니와 따로 움직여요.
 
 ```
 장바구니 3잔
@@ -363,6 +324,7 @@ export default App;
 | --- | --- |
 | `npm run dev` | 개발 서버를 켜고 `http://localhost:5173`에서 화면을 봐요 |
 | `onAdd={handleAdd}` | 부모가 만든 함수를 괄호 없이 props로 넘겨요 |
+| `onAdd={onAdd}` | 가운데 컴포넌트가 받은 함수를 그대로 아래로 넘겨요 |
 | `onAdd: () => void;` | 값 없이 부르는 함수를 받는다고 타입에 적어요 |
 | `onAdd: (id: number) => void;` | 숫자 하나를 넣어 부르는 함수를 받는다고 적어요 |
 | `onClick={onAdd}` | 누르면 받은 함수를 값 없이 불러요 |
@@ -376,7 +338,7 @@ export default App;
 | `Cannot find name 'qty'.`(VS Code), `qty is not defined`(Console, 화면이 하얘요) | 자식 안에서 만든 state를 부모에서 썼어요 | state를 부모로 옮기고 자식에는 props로 넘겨요 |
 | `Too many re-renders. React limits the number of renders to prevent an infinite loop.` | `onAdd={handleAdd()}`처럼 괄호를 붙여 그리는 동안 실행했어요 | `onAdd={handleAdd}`로 괄호를 빼요 |
 | `` Cannot update a component (`App`) while rendering a different component (`MenuCard`) ``, Console이 멈추지 않아요 | 카드 버튼에 `onClick={onAdd(id)}`라고 적었어요 | `onClick={() => onAdd(id)}`로 감싸요 |
-| `Property 'onAdd' is missing in type ... but required in type 'MenuCardProps'.` | 카드에 넘길 함수를 빠뜨렸어요. 눌러도 아무 일이 없어요 | `onAdd={handleAdd}`를 넣어요 |
+| `Property 'onAdd' is missing in type ... but required in type 'MenuCardProps'.` | `MenuList`가 카드에 함수를 건네지 않았어요. 눌러도 아무 일이 없어요 | `MenuList`에서 `<MenuCard ... onAdd={onAdd} />`를 넣어요 |
 | `Property 'onClick' does not exist on type 'IntrinsicAttributes & MenuCardProps'.` | 타입에 없는 이름으로 넘겼어요 | 타입에 적은 이름 `onAdd`로 넘겨요 |
 | `Expected 0 arguments, but got 1.` | 타입은 `() => void`인데 `onAdd(id)`로 불렀어요 | 타입을 `(id: number) => void`로 고쳐요 |
 
@@ -401,7 +363,7 @@ react-function-props-slides.pdf    슬라이드 PDF
 - 화면 캡처, Console, VS Code 빨간 밑줄 메시지는 모두 `demo.js`가 실제로 실행한 값이에요. Node.js v26.14.0, Vite 8.4.1, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼어요.
 - 프로젝트는 `/Users/haneul/my-cafe`에 두고 실행했어요. VS Code 창 모양은 그림으로 그렸어요.
 - `onClick={onAdd(id)}` 장의 Console 줄 수는 페이지를 연 뒤 2초 남짓 동안 찍힌 수라서 실행할 때마다 달라요.
-- 86~88 덱이 아직 main에 없어서 이 덱은 86 `MenuCard`(name, price, soldOut), 87 `menu.ts`, 88 카드 안 `qty` state를 스레드끼리 맞춘 이름으로 썼어요. 86~88이 올라오면 이전 챕터 링크는 `python3 tools/build_readme.py`로 다시 만들어요.
+- 86~88 덱이 아직 main에 없어서 이 덱은 86 `MenuCard`(name, price, soldOut), 87 `menu.ts`, 88의 끝 코드(`Header`, `MenuList`에 검색어 state, `Footer`, 카드 안 `qty` state)를 스레드끼리 맞춘 이름으로 썼어요. 86~88이 올라오면 이전 챕터 링크는 `python3 tools/build_readme.py`로 다시 만들어요.
 
 ```bash
 python3 tools/pages.py

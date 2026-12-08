@@ -2,7 +2,11 @@
  "base88": {
   "files": [
    "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -26,7 +30,11 @@
  "why": {
   "files": [
    "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -36,7 +44,11 @@
  "min": {
   "files": [
    "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -60,7 +72,11 @@
  "min_log": {
   "files": [
    "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -83,7 +99,11 @@
  "call_parent": {
   "files": [
    "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -93,7 +113,11 @@
  "id": {
   "files": [
    "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -116,7 +140,11 @@
  "cart": {
   "files": [
    "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -140,7 +168,11 @@
  "e_call_child": {
   "files": [
    "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -150,7 +182,11 @@
  "e_missing": {
   "files": [
    "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -165,7 +201,11 @@
  "e_name": {
   "files": [
    "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -180,7 +220,11 @@
  "e_args": {
   "files": [
    "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -196,7 +240,11 @@
   "files": [
    "App.tsx",
    "components/Cart.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "data/menu.ts"
   ],
   "shots": {
@@ -261,8 +309,11 @@
   "files": [
    "App.tsx",
    "components/Cart.tsx",
+   "components/Footer.tsx",
    "components/Header.tsx",
    "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
    "components/SearchBox.tsx",
    "data/menu.ts"
   ],

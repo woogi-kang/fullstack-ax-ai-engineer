@@ -1,7 +1,8 @@
 """Writes every my-cafe state the deck (89) shows into tools/pages/NAME/ (only the files under src/ the student types;
 main.tsx and index.css stay as 81 and 84 left them). tools/demo.js copies each state into a real Vite project, saves
 the files through Prettier, runs tsc, opens the page in Chromium and presses the buttons each scenario lists.
-88 ends with every MenuCard counting its own cups (useState inside the card); 89 starts there."""
+88 ends with App = Header, MenuList, Footer; MenuList keeps the search keyword and maps the menus; every MenuCard
+counts its own cups (useState inside the card). 89 starts there."""
 import json, os, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -10,11 +11,14 @@ shutil.rmtree(OUT, ignore_errors=True)
 
 MAIN = "min-h-screen bg-amber-50 p-10"
 H1 = "text-center text-4xl font-bold text-amber-900"
-CARD = "mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md"
+CARD = "mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100"
 H2 = "text-2xl font-bold text-amber-900"
 PRICE = "mt-2 text-lg text-amber-700"
 BTN = "mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white"
-SOLD = "mt-4 font-bold text-gray-500"
+SOLD = "mt-4 font-bold text-gray-400"
+BADGE = "ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700"
+INPUT = "mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2"
+TOTAL = "mt-6 text-center text-xl font-bold text-amber-900"
 BAR = "mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white"
 QBTN = "rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
 
@@ -33,7 +37,8 @@ export const menus: Menu[] = [
 ];
 """
 
-# ---------- 88's last MenuCard: every card counts its own cups ----------
+
+# ---------- 88's last code ----------
 CARD88 = f"""import {{ useState }} from "react";
 
 type MenuCardProps = {{
@@ -52,14 +57,14 @@ function MenuCard({{ name, price, soldOut }}: MenuCardProps) {{
   }}
 
   return (
-    <div className="{CARD} hover:bg-amber-100">
+    <div className="{CARD}">
       <h2 className="{H2}">
         {{name}}
-        {{soldOut && <span className="ml-2 rounded-full bg-gray-200 px-3 py-1 text-sm text-gray-600">품절</span>}}
+        {{soldOut && <span className="{BADGE}">품절</span>}}
       </h2>
       <p className="{PRICE}">{{price}}원</p>
       {{soldOut ? (
-        <p className="mt-4 font-bold text-gray-500">오늘은 품절이에요</p>
+        <p className="{SOLD}">오늘은 품절이에요</p>
       ) : (
         <div className="mt-4">
           <button className="{QBTN}" onClick={{() => minus()}}>
@@ -78,34 +83,91 @@ function MenuCard({{ name, price, soldOut }}: MenuCardProps) {{
 export default MenuCard;
 """
 
-APP_IMPORTS = 'import MenuCard from "./components/MenuCard";\nimport { menus } from "./data/menu";\n\n'
-H1_LINE = f'      <h1 className="{H1}">우리 카페 메뉴</h1>\n'
+FOOTER_TS = """function Footer() {
+  return (
+    <footer className="mt-10 text-center text-sm text-amber-700">
+      우리구 커피로 1 · 전화 02-123-4567
+    </footer>
+  );
+}
+
+export default Footer;
+"""
+ORDER_TS = f"""function OrderButton() {{
+  return <button className="{BTN}">담기</button>;
+}}
+
+export default OrderButton;
+"""
+HOURS = '      <p className="mt-2 text-center text-amber-700">매일 9시부터 21시까지 열어요</p>\n'
 
 
-def app(body, before="", imports=APP_IMPORTS, state=""):
-    return (f"{imports}function App() {{\n{state}  return (\n    <main className=\"{MAIN}\">\n{H1_LINE}{body}    </main>\n  );\n}}\n\nexport default App;\n")
+def header(props=False, extra=""):
+    if not props:
+        return ("export default function Header() {\n  return (\n    <header>\n"
+                f'      <h1 className="{H1}">우리 카페 메뉴</h1>\n' + HOURS + extra + "    </header>\n  );\n}\n")
+    return ("type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n"
+            f'      <h1 className="{H1}">우리 카페 메뉴</h1>\n' + HOURS + f'      <p className="{BAR}">장바구니 {{count}}잔</p>\n' + "    </header>\n  );\n}\n")
 
 
-MAP88 = "      {menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />\n      ))}\n"
+HEADER88 = header()
+SEARCH_BLOCK = (f'      <input\n        className="{INPUT}"\n        placeholder="메뉴 찾기"\n        value={{keyword}}\n'
+                '        onChange={(e) => setKeyword(e.target.value)}\n      />\n')
+EMPTY = '      {shown.length === 0 && <p className="mt-4 text-center text-amber-700">찾는 메뉴가 없어요</p>}\n'
+EFFECT = ('  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : "우리 카페";\n  }, [keyword]);\n\n')
+CARD_PROPS0 = "name={m.name} price={m.price} soldOut={m.soldOut}"
+
+
+def menulist2(props_type, before="", after=""):
+    """MenuList that passes onAdd on: <MenuCard key {before}name price soldOut{after} />"""
+    imp = 'import { useEffect, useState } from "react";\nimport MenuCard from "./MenuCard";\nimport { menus } from "../data/menu";\n\n'
+    sig = f"type MenuListProps = {{\n  onAdd: {props_type};\n}};\n\nfunction MenuList({{ onAdd }}: MenuListProps) {{\n"
+    st = '  const [keyword, setKeyword] = useState("");\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n' + EFFECT
+    return (imp + sig + st + "  return (\n    <section>\n" + SEARCH_BLOCK + EMPTY + "      {shown.map((m) => (\n"
+            + f"        <MenuCard key={{m.id}} {before}{CARD_PROPS0}{after} />\n" + "      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n")
+
+
+MENULIST88 = ('import { useEffect, useState } from "react";\nimport MenuCard from "./MenuCard";\nimport { menus } from "../data/menu";\n\n'
+              "function MenuList() {\n" + '  const [keyword, setKeyword] = useState("");\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n' + EFFECT
+              + "  return (\n    <section>\n" + SEARCH_BLOCK + EMPTY + "      {shown.map((m) => (\n"
+              + f"        <MenuCard key={{m.id}} {CARD_PROPS0} />\n" + "      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n")
+
+
+def app(body, imports="", state=""):
+    imp = imports + 'import Header from "./components/Header";\nimport MenuList from "./components/MenuList";\n'
+    if "<Cart" in body:
+        imp += 'import Cart, { type CartItem } from "./components/Cart";\n'
+    imp += 'import Footer from "./components/Footer";\n'
+    if "menus." in state:
+        imp += 'import { menus' + (", type Menu" if "Menu[]" in state else "") + ' } from "./data/menu";\n'
+    return (imp + "\nfunction App() {\n" + state + "  return (\n" + f'    <main className="{MAIN}">\n' + body
+            + "      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n")
+
+
+COMMON = {"components/Footer.tsx": FOOTER_TS, "components/OrderButton.tsx": ORDER_TS, "data/menu.ts": MENU_TS}
 S = {}
-S["base88"] = {"App.tsx": app(MAP88), "components/MenuCard.tsx": CARD88, "data/menu.ts": MENU_TS}
-# App wants the total, but qty lives inside each card
-S["why"] = {"App.tsx": app(f'      <p className="{BAR}">장바구니 {{qty}}잔</p>\n' + MAP88), "components/MenuCard.tsx": CARD88, "data/menu.ts": MENU_TS}
+S["base88"] = dict(COMMON, **{"App.tsx": app("      <Header />\n      <MenuList />\n"), "components/Header.tsx": HEADER88,
+                              "components/MenuList.tsx": MENULIST88, "components/MenuCard.tsx": CARD88})
+# Header wants the total, but qty lives inside each card
+S["why"] = dict(S["base88"], **{"components/Header.tsx": header(extra=f'      <p className="{BAR}">장바구니 {{qty}}잔</p>\n')})
 
 
 # ---------- MenuCard that only tells (onAdd) ----------
 def card(props_type, args, button, extra_types=""):
     return f"""type MenuCardProps = {{
-  name: string;
+{extra_types}  name: string;
   price: number;
   soldOut: boolean;
-{extra_types}  onAdd: {props_type};
+  onAdd: {props_type};
 }};
 
 function MenuCard({{ {args} }}: MenuCardProps) {{
   return (
     <div className="{CARD}">
-      <h2 className="{H2}">{{name}}</h2>
+      <h2 className="{H2}">
+        {{name}}
+        {{soldOut && <span className="{BADGE}">품절</span>}}
+      </h2>
       <p className="{PRICE}">{{price}}원</p>
       {{soldOut ? (
         <p className="{SOLD}">오늘은 품절이에요</p>
@@ -122,26 +184,25 @@ export default MenuCard;
 
 CARD_MIN = card("() => void", "name, price, soldOut, onAdd", f'<button className="{BTN}" onClick={{onAdd}}>담기</button>')
 CARD_ID = card("(id: number) => void", "id, name, price, soldOut, onAdd", f'<button className="{BTN}" onClick={{() => onAdd(id)}}>담기</button>', "  id: number;\n")
+LIST_MIN = menulist2("() => void", after=" onAdd={onAdd}")
+LIST_ID = menulist2("(id: number) => void", before="id={m.id} ", after=" onAdd={onAdd}")
 
+IMP_STATE = 'import { useState } from "react";\n'
 STATE_MIN = "  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n"
-IMP_STATE = 'import { useState } from "react";\n' + APP_IMPORTS
-BAR_COUNT = f'      <p className="{BAR}">장바구니 {{count}}잔</p>\n'
-MAP_MIN = "      {menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} onAdd={handleAdd} />\n      ))}\n"
-S["min"] = {"App.tsx": app(BAR_COUNT + MAP_MIN, imports=IMP_STATE, state=STATE_MIN), "components/MenuCard.tsx": CARD_MIN, "data/menu.ts": MENU_TS}
-# the same with a log: which card was it?
+BODY_MIN = "      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n"
+HEADER_C = header(props=True)
+MIN_FILES = dict(COMMON, **{"components/Header.tsx": HEADER_C, "components/MenuList.tsx": LIST_MIN, "components/MenuCard.tsx": CARD_MIN})
+S["min"] = dict(MIN_FILES, **{"App.tsx": app(BODY_MIN, IMP_STATE, STATE_MIN)})
 STATE_LOG = '  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    console.log("담기를 눌렀어요");\n    setCount(count + 1);\n  }\n\n'
-S["min_log"] = {"App.tsx": app(BAR_COUNT + MAP_MIN, imports=IMP_STATE, state=STATE_LOG), "components/MenuCard.tsx": CARD_MIN, "data/menu.ts": MENU_TS}
-# onAdd={handleAdd()}: called while drawing
-S["call_parent"] = {"App.tsx": app(BAR_COUNT + MAP_MIN.replace("onAdd={handleAdd}", "onAdd={handleAdd()}"), imports=IMP_STATE, state=STATE_MIN),
-                    "components/MenuCard.tsx": CARD_MIN, "data/menu.ts": MENU_TS}
+S["min_log"] = dict(MIN_FILES, **{"App.tsx": app(BODY_MIN, IMP_STATE, STATE_LOG)})
+S["call_parent"] = dict(MIN_FILES, **{"App.tsx": app(BODY_MIN.replace("onAdd={handleAdd}", "onAdd={handleAdd()}"), IMP_STATE, STATE_MIN)})
 
 # ---------- with the id ----------
 STATE_ID = '  const [count, setCount] = useState(0);\n\n  function handleAdd(id: number) {\n    console.log("담은 메뉴 번호:", id);\n    setCount(count + 1);\n  }\n\n'
-MAP_ID = "      {menus.map((m) => (\n        <MenuCard key={m.id} id={m.id} name={m.name} price={m.price} soldOut={m.soldOut} onAdd={handleAdd} />\n      ))}\n"
-S["id"] = {"App.tsx": app(BAR_COUNT + MAP_ID, imports=IMP_STATE, state=STATE_ID), "components/MenuCard.tsx": CARD_ID, "data/menu.ts": MENU_TS}
+ID_FILES = dict(COMMON, **{"components/Header.tsx": HEADER_C, "components/MenuList.tsx": LIST_ID, "components/MenuCard.tsx": CARD_ID})
+S["id"] = dict(ID_FILES, **{"App.tsx": app(BODY_MIN, IMP_STATE, STATE_ID)})
 
 # ---------- a cart of menus and its total ----------
-IMP_CART = 'import { useState } from "react";\nimport MenuCard from "./components/MenuCard";\nimport { menus, type Menu } from "./data/menu";\n\n'
 STATE_CART = """  const [cart, setCart] = useState<Menu[]>([]);
 
   function handleAdd(id: number) {
@@ -154,14 +215,15 @@ STATE_CART = """  const [cart, setCart] = useState<Menu[]>([]);
   const total = cart.reduce((sum, m) => sum + m.price, 0);
 
 """
-BAR_CART = f'      <p className="{BAR}">\n        장바구니 {{cart.length}}잔 · {{total}}원\n      </p>\n'
-S["cart"] = {"App.tsx": app(BAR_CART + MAP_ID, imports=IMP_CART, state=STATE_CART), "components/MenuCard.tsx": CARD_ID, "data/menu.ts": MENU_TS}
+BODY_CART = f"      <Header count={{cart.length}} />\n      <p className=\"{TOTAL}\">합계 {{total}}원</p>\n      <MenuList onAdd={{handleAdd}} />\n"
+S["cart"] = dict(ID_FILES, **{"App.tsx": app(BODY_CART, IMP_STATE, STATE_CART)})
 
 # ---------- errors ----------
 S["e_call_child"] = dict(S["id"], **{"components/MenuCard.tsx": CARD_ID.replace("onClick={() => onAdd(id)}", "onClick={onAdd(id)}")})
-S["e_missing"] = dict(S["min"], **{"App.tsx": S["min"]["App.tsx"].replace(" onAdd={handleAdd}", "")})
-S["e_name"] = dict(S["min"], **{"App.tsx": S["min"]["App.tsx"].replace("onAdd={handleAdd}", "onClick={handleAdd}")})
+S["e_missing"] = dict(S["min"], **{"components/MenuList.tsx": LIST_MIN.replace(" onAdd={onAdd}", "")})
+S["e_name"] = dict(S["min"], **{"components/MenuList.tsx": LIST_MIN.replace(" onAdd={onAdd}", " onClick={onAdd}")})
 S["e_args"] = dict(S["id"], **{"components/MenuCard.tsx": CARD_ID.replace("onAdd: (id: number) => void;", "onAdd: () => void;")})
+
 # ---------- real situations ----------
 CART_TS = f"""export type CartItem = {{
   id: number;
@@ -199,7 +261,6 @@ function Cart({{ items, onRemove, onClear }}: CartProps) {{
 
 export default Cart;
 """
-IMP_X = 'import { useState } from "react";\nimport MenuCard from "./components/MenuCard";\nimport Cart, { type CartItem } from "./components/Cart";\nimport { menus } from "./data/menu";\n\n'
 STATE_X = """  const [cart, setCart] = useState<CartItem[]>([]);
 
   function handleAdd(id: number) {
@@ -223,26 +284,12 @@ STATE_X = """  const [cart, setCart] = useState<CartItem[]>([]);
   }
 
 """
-CART_LINE = "      <Cart items={cart} onRemove={handleRemove} onClear={handleClear} />\n"
-S["x_cart"] = {"App.tsx": app(MAP_ID + CART_LINE, imports=IMP_X, state=STATE_X),
-               "components/MenuCard.tsx": CARD_ID, "components/Cart.tsx": CART_TS, "data/menu.ts": MENU_TS}
 
-# the whole mini cafe: header count, search (88), menu cards, cart
-HEADER_TS = f"""type HeaderProps = {{
-  count: number;
-}};
+BODY_X = "      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Cart items={cart} onRemove={handleRemove} onClear={handleClear} />\n"
+COUNT_LINE = "  const count = cart.reduce((sum, c) => sum + c.qty, 0);\n\n"
+S["x_cart"] = dict(ID_FILES, **{"App.tsx": app(BODY_X, IMP_STATE, STATE_X + COUNT_LINE), "components/Cart.tsx": CART_TS})
 
-function Header({{ count }}: HeaderProps) {{
-  return (
-    <header>
-      <h1 className="{H1}">우리 카페 메뉴</h1>
-      <p className="{BAR}">장바구니 {{count}}잔</p>
-    </header>
-  );
-}}
-
-export default Header;
-"""
+# the whole mini cafe: the search box becomes its own component inside MenuList (keyword stays in MenuList)
 SEARCH_TS = """type SearchBoxProps = {
   keyword: string;
   onSearch: (text: string) => void;
@@ -251,7 +298,7 @@ SEARCH_TS = """type SearchBoxProps = {
 function SearchBox({ keyword, onSearch }: SearchBoxProps) {
   return (
     <input
-      className="mx-auto mt-6 block w-full max-w-sm rounded-xl border border-amber-300 bg-white p-3 text-lg"
+      className="mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2"
       placeholder="메뉴 찾기"
       value={keyword}
       onChange={(e) => onSearch(e.target.value)}
@@ -261,15 +308,10 @@ function SearchBox({ keyword, onSearch }: SearchBoxProps) {
 
 export default SearchBox;
 """
-IMP_APP = ('import { useState } from "react";\nimport Header from "./components/Header";\nimport SearchBox from "./components/SearchBox";\n'
-           'import MenuCard from "./components/MenuCard";\nimport Cart, { type CartItem } from "./components/Cart";\nimport { menus } from "./data/menu";\n\n')
-STATE_APP = STATE_X.replace("  const [cart, setCart] = useState<CartItem[]>([]);\n", '  const [cart, setCart] = useState<CartItem[]>([]);\n  const [keyword, setKeyword] = useState("");\n') + \
-    "  const shown = menus.filter((m) => m.name.includes(keyword));\n  const count = cart.reduce((sum, c) => sum + c.qty, 0);\n\n"
-APP_FULL = (IMP_APP + "function App() {\n" + STATE_APP + "  return (\n" + f'    <main className="{MAIN}">\n'
-            + "      <Header count={count} />\n      <SearchBox keyword={keyword} onSearch={setKeyword} />\n"
-            + MAP_ID.replace("menus.map", "shown.map") + CART_LINE + "    </main>\n  );\n}\n\nexport default App;\n")
-S["x_app"] = {"App.tsx": APP_FULL, "components/Header.tsx": HEADER_TS, "components/SearchBox.tsx": SEARCH_TS,
-              "components/MenuCard.tsx": CARD_ID, "components/Cart.tsx": CART_TS, "data/menu.ts": MENU_TS}
+LIST_APP = menulist2("(id: number) => void", before="id={m.id} ", after=" onAdd={onAdd}").replace(
+    'import MenuCard from "./MenuCard";\n', 'import MenuCard from "./MenuCard";\nimport SearchBox from "./SearchBox";\n').replace(
+    SEARCH_BLOCK, "      <SearchBox keyword={keyword} onSearch={setKeyword} />\n")
+S["x_app"] = dict(S["x_cart"], **{"components/MenuList.tsx": LIST_APP, "components/SearchBox.tsx": SEARCH_TS})
 
 # what demo.js presses: shot name -> list of steps; a step is [css selector, index among matches] or ["type", selector, text]
 ADD = "button:text-is('담기')"
