@@ -228,7 +228,15 @@
      "commands": "`npm create vite@latest my-cafe -- --template react-ts` `npm install` `npm run dev` `npm run lint`", "slides": "vite-react-slides.html"},
     {"dir": "82-react-structure", "title": "React 3: 프로젝트 구조 읽기", "track": "React",
      "goal": "Vite로 만든 React 프로젝트에서 index.html, main.tsx, App.tsx로 화면이 만들어지는 길을 따라가고 고칠 파일과 그대로 둘 파일을 나눠요",
-     "commands": "`npm run dev` `npm run build` `createRoot(document.getElementById('root')!).render(<App />)` `export default App`", "slides": "react-structure-slides.html"}
+     "commands": "`npm run dev` `npm run build` `createRoot(document.getElementById('root')!).render(<App />)` `export default App`", "slides": "react-structure-slides.html"},
+    {"dir": "83-ts-basics", "title": "React 4: TypeScript 기초, 실행하기 전에 오류 잡기", "track": "React", "goal": "JS 코드에 타입을 적어 실행하기 전에 VS Code와 tsc가 틀린 곳을 빨간 줄로 알려 주게 하고, type으로 메뉴와 주문의 모양을 정해요",
+     "commands": "`npm install -D typescript` `npx tsc --noEmit main.ts` `node main.ts` `type Menu = { name: string; price: number };`", "slides": "ts-basics-slides.html"},
+    {"dir": "84-tailwind-css", "title": "React 5: Tailwind CSS로 꾸미기", "track": "React",
+     "goal": "Vite 프로젝트에 Tailwind CSS를 넣고, 클래스 이름을 공식 문서와 Tailwind Play에서 찾아 붙여 우리 카페 메뉴 카드를 꾸며요",
+     "commands": "`npm install tailwindcss @tailwindcss/vite` `@import \"tailwindcss\";` `className=\"p-6 rounded-2xl\"` `hover:bg-amber-100`", "slides": "tailwind-css-slides.html"},
+    {"dir": "85-react-components", "title": "React 6: 컴포넌트 만들고 나누기", "track": "React",
+     "goal": "화면을 머리말, 메뉴 목록, 담기 버튼 같은 컴포넌트로 나눠 파일에 담고, export default와 import로 다시 모아 한 곳만 고쳐도 같은 조각이 모두 바뀌게 해요",
+     "commands": "`function OrderButton() { return (...); }` `<OrderButton />` `export default OrderButton;` `import OrderButton from \"./OrderButton\";` `import { Footer } from \"./components/Footer\";`", "slides": "react-components-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
