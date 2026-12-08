@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/81-vite-react/vite-react-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/81-vite-react/vite-react-slides.pdf) | [78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/81-vite-react/vite-react-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/81-vite-react/vite-react-slides.pdf) | [80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기](../80-nvm-npm) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -230,6 +230,6 @@ node ../tools/export.js slides vite-react-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) · [커리큘럼](../README.md)
+[← 이전: 80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기](../80-nvm-npm) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
