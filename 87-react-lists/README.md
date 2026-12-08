@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/87-react-lists/react-lists-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/87-react-lists/react-lists-slides.pdf) | [86 · React 7: props로 값 넘기기](../86-react-props) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/87-react-lists/react-lists-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/87-react-lists/react-lists-slides.pdf) | [86 · React 7: props로 값 넘기기](../86-react-props) | [88 · React 9: useState와 useEffect](../88-react-state-effect) |
 
 <!-- /curriculum:top -->
 
@@ -265,6 +265,6 @@ node ../tools/export.js slides react-lists-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 86 · React 7: props로 값 넘기기](../86-react-props) · [커리큘럼](../README.md)
+[← 이전: 86 · React 7: props로 값 넘기기](../86-react-props) · [커리큘럼](../README.md) · [다음: 88 · React 9: useState와 useEffect →](../88-react-state-effect)
 
 <!-- /curriculum:nav -->
