@@ -25,7 +25,7 @@
 - 66에서 brew나 winget으로 Node.js를 깔았어요. Mac은 그대로 두고 nvm을 더 깔아도 돼요. Windows는 nvm-windows를 깔기 전에 66의 Node.js를 먼저 지워요.
 - 터미널은 VS Code의 Terminal 메뉴 New Terminal로 열어요. Mac은 zsh, Windows는 관리자 권한으로 연 Git Bash예요.
 - 72의 `require`와 JSON 모양, 09의 uv(`uv init`, `uv add`, `.venv`)를 비교에 써요.
-- 수업 기준 Node 버전은 22예요.
+- 수업 기준 Node 버전은 26(v26.14.0, npm 11.21.3)이에요.
 
 ## 구성
 
@@ -34,10 +34,10 @@
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 버전이 하나뿐이면 | 3~5 | Node 18에서 멈추는 `npm create vite`, 지우고 다시 깔기를 되풀이하는 장면, nvm과 npm 큰 그림 |
 | 2 · nvm으로 Node 버전 고르기 | 6~12 | nvm 설치, `nvm install`과 `--lts`, `nvm ls`, `nvm use`, `nvm alias default`, `.nvmrc`, Mac과 Windows 비교 |
-| 3 · npm init과 package.json | 13~15 | `npm init` 질문 아홉 개, `package.json` 칸마다 읽기, `npm init -y` |
+| 3 · npm init과 package.json | 13~15 | `npm init` 질문 열 개(npm 11의 `type` 포함), `package.json` 칸마다 읽기, `npm init -y` |
 | 4 · 패키지 받고 실행하기 | 16~22 | `npm install dayjs`, `require`로 불러 쓰기, `scripts`와 `npm start`, `npm run`, `node_modules` 지우고 되살리기, `.gitignore`, 09의 uv와 비교 |
 | 5 · 자주 나는 오류 | 23~27 | `nvm: command not found`, `ENOENT`, `Missing script`, 대문자 이름, `404 Not Found` |
-| 6 · 실제 상황 | 28~29 | 친구 프로젝트를 받아 켜기, Node 22로 바꾸고 `npm create vite` 다시 치기 |
+| 6 · 실제 상황 | 28~29 | 친구 프로젝트를 받아 켜기, Node 26으로 바꾸고 `npm create vite` 다시 치기 |
 | 정리 | 30~32 | 막혔을 때 보는 표, 언제 무엇을 쓰는지, 한 장 요약 |
 
 ## 핵심 개념
@@ -46,15 +46,15 @@
 nvm (컴퓨터에 하나)                       npm (프로젝트마다)
 ~/.nvm/versions/node/                     npm 저장소 (registry.npmjs.org)
   v18.20.8   npm 10.8.2                         │ npm install dayjs
-  v22.23.5   npm 10.9.9   ◀ nvm use 22          ▼
-  v26.14.0   npm 11.21.3                  npm-practice/
+  v22.23.5   npm 10.9.9                         ▼
+  v26.14.0   npm 11.21.3  ◀ nvm use 26    npm-practice/
                                             package.json        필요한 패키지 목록
                                             package-lock.json   받은 정확한 버전
                                             node_modules/       받은 코드 (GitHub에 안 올려요)
 ```
 
 - nvm은 Node를 버전별 서랍에 나눠 두고, `nvm use`로 지금 터미널이 쓸 서랍을 골라요. npm은 Node와 같은 서랍에 들어 있어서 Node를 바꾸면 npm 버전도 같이 바뀌어요.
-- `nvm use`는 지금 연 터미널에만 적용돼요. 새 터미널은 `default` 버전으로 시작해요. `nvm alias default 22`로 바꿔요.
+- `nvm use`는 지금 연 터미널에만 적용돼요. 새 터미널은 `default` 버전으로 시작해요. `nvm alias default 26`으로 바꿔요.
 - `.nvmrc`는 프로젝트가 쓰는 Node 버전을 적은 파일이에요. 그 폴더에서 `nvm use`만 치면 적힌 버전으로 바뀌어요. GitHub에 같이 올려요.
 - `package.json`은 프로젝트 정보 파일이에요. 이름(소문자, 띄어쓰기 없이), 처음 실행할 파일(`main`), 줄여 부를 명령(`scripts`), 필요한 패키지(`dependencies`)가 적혀요.
 - `npm install 이름`은 받은 코드를 `node_modules`에 넣고 `package.json`과 `package-lock.json`에 적어요. 이름 없이 `npm install`만 치면 적힌 목록대로 다시 받아요.
@@ -99,25 +99,25 @@ winget install -e --id CoreyButler.NVMforWindows
 ### 2. Node 받고 바꾸기
 
 ```bash
-nvm install 22
+nvm install 26
 nvm ls
-nvm use 22 && node -v && npm -v
+nvm use 26 && node -v && npm -v
 ```
 
 ```
-Now using node v22.23.5 (npm v10.9.9)
-v22.23.5
-10.9.9
+Now using node v26.14.0 (npm v11.21.3)
+v26.14.0
+11.21.3
 ```
 
-새 터미널도 22로 시작하게 default를 정해요. Windows는 `nvm use`가 컴퓨터 전체에 남아서 이 단계가 없어요.
+새 터미널도 26으로 시작하게 default를 정해요. Windows는 `nvm use`가 컴퓨터 전체에 남아서 이 단계가 없어요.
 
 ```bash
-nvm alias default 22
+nvm alias default 26
 ```
 
 ```
-default -> 22 (-> v22.23.5)
+default -> 26 (-> v26.14.0)
 ```
 
 ### 3. 프로젝트 만들기
@@ -125,16 +125,16 @@ default -> 22 (-> v22.23.5)
 ```bash
 mkdir ~/npm-practice
 cd ~/npm-practice
-echo 22 > .nvmrc
+echo 26 > .nvmrc
 nvm use
 ```
 
 ```
-Found '/Users/haneul/npm-practice/.nvmrc' with version <22>
-Now using node v22.23.5 (npm v10.9.9)
+Found '/Users/haneul/npm-practice/.nvmrc' with version <26>
+Now using node v26.14.0 (npm v11.21.3)
 ```
 
-`npm init`을 치고 질문에 답해요. description은 `우리 카페 연습 프로젝트`, entry point는 `main.js`, author는 내 이름이에요. 나머지는 Enter만 눌러요.
+`npm init`을 치고 질문에 답해요. description은 `우리 카페 연습 프로젝트`, entry point는 `main.js`, author는 내 이름이에요. 나머지는 Enter만 눌러요. npm 11부터 나오는 마지막 질문 `type: (commonjs)`도 Enter예요.
 
 ```bash
 npm init
@@ -148,7 +148,7 @@ npm install dayjs
 
 ```
 
-added 1 package, and audited 2 packages in 713ms
+added 1 package, and audited 2 packages in 482ms
 
 found 0 vulnerabilities
 ```
@@ -195,11 +195,11 @@ npm start
 | 명령 | 하는 일 |
 | --- | --- |
 | `nvm -v` | nvm이 깔렸는지 버전으로 봐요 |
-| `nvm install 22` | 22번대 최신 Node를 받아요 |
+| `nvm install 26` | 26번대 최신 Node를 받아요 |
 | `nvm install --lts` | 오래 고쳐 주는 버전(LTS) 가운데 최신을 받아요. Windows는 `nvm install lts` |
 | `nvm ls` | 깔아 둔 버전을 봐요. Windows는 `nvm list` |
-| `nvm use 22` | 이 터미널에서 쓸 Node를 바꿔요 |
-| `nvm alias default 22` | 새 터미널이 쓸 버전을 정해요 (Mac) |
+| `nvm use 26` | 이 터미널에서 쓸 Node를 바꿔요 |
+| `nvm alias default 26` | 새 터미널이 쓸 버전을 정해요 (Mac) |
 | `nvm current` | 지금 쓰는 버전을 봐요 |
 | `nvm use` | `.nvmrc`에 적힌 버전으로 바꿔요 (Mac) |
 | `npm init` | 질문에 답해 `package.json`을 만들어요 |
@@ -214,14 +214,14 @@ npm start
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `SyntaxError: The requested module 'node:util' does not provide an export named 'styleText'` | Node 18에서 `npm create vite`를 쳤어요 | `node -v`로 보고 `nvm use 22` |
+| `SyntaxError: The requested module 'node:util' does not provide an export named 'styleText'` | Node 18에서 `npm create vite`를 쳤어요 | `node -v`로 보고 `nvm use 26` |
 | `nvm: command not found` | 설치 전부터 열려 있던 터미널이에요 | 터미널을 닫고 새로 열어요. 그래도 안 되면 `tail -3 ~/.zshrc` |
-| 새 터미널마다 18로 돌아가요 | default가 처음 받은 18이에요 | `nvm alias default 22` |
+| 새 터미널마다 18로 돌아가요 | default가 처음 받은 18이에요 | `nvm alias default 26` |
 | `npm error enoent Could not read package.json` | `package.json`이 없는 폴더에서 쳤어요 | `pwd`로 보고 `cd`로 프로젝트 폴더에 들어가요 |
 | `npm error Missing script: "dev"` | `scripts`에 그 이름이 없어요 | `npm run`으로 쓸 수 있는 이름을 봐요 |
 | `Sorry, name can only contain URL-friendly characters and name can no longer contain capital letters.` | 이름에 대문자나 띄어쓰기를 썼어요 | 소문자와 빼기표로 적어요. 예: `cafe-shop` |
 | `Error: Cannot find module 'dayjs'` | `node_modules`가 없어요 | `npm install` |
-| `npm error 404 'dayjss@*' is not in this registry.` | 패키지 이름 철자가 틀렸어요 | npmjs.com에서 이름을 찾아 그대로 적어요 |
+| `npm error 404  The requested resource 'dayjss@*' could not be found` | 패키지 이름 철자가 틀렸어요 | npmjs.com에서 이름을 찾아 그대로 적어요 |
 
 ## 강사용
 
@@ -241,7 +241,7 @@ nvm-npm-slides.html   배포용 HTML
 nvm-npm-slides.pdf    슬라이드 PDF
 ```
 
-- 출력은 리눅스(linux-x64)에서 nvm 0.41.0, Node v22.23.5(npm 10.9.9), v18.20.8, v26.14.0으로 실제로 실행해서 옮겼어요. 경로는 `/Users/haneul`로 맞췄어요. Mac에서는 다운로드 파일 이름이 `darwin-arm64`로 나와요.
+- 출력은 리눅스(linux-x64)에서 nvm 0.41.0, Node v26.14.0(npm 11.21.3), v22.23.5(npm 10.9.9), v18.20.8(npm 10.8.2)로 실제로 실행해서 옮겼어요. 경로는 `/Users/haneul`로 맞췄어요. Mac에서는 다운로드 파일 이름이 `darwin-arm64`로 나와요.
 - Windows 칸(nvm-windows)은 안내 글대로 적은 명령이고 실행해 보지 않았어요. nvm-windows는 `.nvmrc`를 읽지 않고, `nvm use`에 관리자 권한이 필요해요.
 - create-vite 9.4.0과 vite 8.4.1은 Node `^20.19.0 || >=22.12.0`을 바라요.
 

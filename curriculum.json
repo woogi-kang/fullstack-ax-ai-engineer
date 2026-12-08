@@ -222,7 +222,7 @@
      "commands": "`new Promise((resolve, reject) => ...)` `bell.then(...).catch(...).finally(...)` `async function order() { }` `await makeCoffee(\"라떼\")` `await Promise.all([a, b])`", "slides": "js-async-slides.html"},
     {"dir": "80-nvm-npm", "title": "React 1: nvm과 npm, Node 버전 고르고 패키지 받기", "track": "React",
      "goal": "nvm으로 프로젝트에 맞는 Node 버전을 골라 쓰고 npm으로 package.json을 만들어 패키지를 받고 실행해요",
-     "commands": "`nvm install 22` `nvm use 22` `nvm alias default 22` `npm init` `npm install dayjs` `npm start` `npm run`", "slides": "nvm-npm-slides.html"}
+     "commands": "`nvm install 26` `nvm use 26` `nvm alias default 26` `npm init` `npm install dayjs` `npm start` `npm run`", "slides": "nvm-npm-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],

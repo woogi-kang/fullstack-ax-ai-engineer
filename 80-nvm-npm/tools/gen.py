@@ -5,10 +5,10 @@ Node 18, and with one Node from brew or winget the only fix is to uninstall and 
 versions side by side and switches between them (install, ls, use, alias default, .nvmrc). npm comes with each Node:
 npm init writes package.json, npm install puts a package's code in node_modules and its name in package.json,
 scripts give a command a short name (npm start, npm run name), and node_modules is rebuilt by npm install so it
-stays out of git. Then 09's uv side by side, five errors, a friend's project and the Vite command again on 22.
+stays out of git. Then 09's uv side by side, five errors, a friend's project and the Vite command again on 26 (the class baseline).
 
 Every terminal line is what the command printed: tools/demo.py ran each one in a real terminal (bash, nvm v0.41.0
-in /Users/haneul/.nvm, Node v18.20.8, v22.23.5 and v26.14.0 from nodejs.org, npm 10.9.9) and tools/clean.py kept
+in /Users/haneul/.nvm, Node v18.20.8, v22.23.5 and v26.14.0 from nodejs.org, npm 10.8.2, 10.9.9 and 11.21.3) and tools/clean.py kept
 what the screen showed after spinners and progress bars redrew. The run was on Linux, so download file names say
 linux-x64 where a Mac says darwin-arm64.
 
@@ -515,8 +515,8 @@ for k, (v, c) in enumerate([("v18.20.8", "#9FB0C8"), ("v22.23.5", "#6FD49A"), ("
     y = 296 + k * 120
     cov.append(f'<div{rise(2)}{DELAY(k * 110)} style="position:absolute;left:{CX}px;top:{y}px;width:420px;height:96px;box-sizing:border-box;border-radius:14px;background:#2B3242;border:3px solid {c};display:flex;align-items:center;padding:0 28px">'
                + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{c}", v) + '</div>')
-cov.append(p(f"position:absolute;left:{CX + 470}px;top:{296 + 120 + 26}px;font-family:{MONO};font-size:34px;font-weight:700;color:#6FD49A;white-space:nowrap", "← node", rise(3)))
-cov.append(p(f"position:absolute;left:{CX}px;top:690px;font-family:{MONO};font-size:30px;font-weight:700;color:#7FD4C9", "nvm use 22", rise(3)))
+cov.append(p(f"position:absolute;left:{CX + 470}px;top:{296 + 240 + 26}px;font-family:{MONO};font-size:34px;font-weight:700;color:#8FB4F5;white-space:nowrap", "← node", rise(3)))
+cov.append(p(f"position:absolute;left:{CX}px;top:690px;font-family:{MONO};font-size:30px;font-weight:700;color:#7FD4C9", "nvm use 26", rise(3)))
 cov.append(p(f"position:absolute;left:{CX}px;top:760px;font-family:{MONO};font-size:30px;font-weight:700;color:#E0A24A", "npm install dayjs", rise(4)))
 cov.append(shine(5, "cov-h1"))
 W("cover", cov, "Node 버전을 골라 쓰는 nvm과 패키지를 받는 npm을 배워요. 다음 시간부터 React 프로젝트를 만들어요. React 프로젝트는 정해진 Node 버전 이상에서만 만들어지고, 필요한 코드를 npm으로 받아 와요. 그 두 가지를 오늘 먼저 손에 익혀요.")
@@ -550,30 +550,30 @@ o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:220px;width:560p
 o.append(f'<div id="slot"{rise(1)} style="position:absolute;left:150px;top:380px;width:452px;height:120px;box-sizing:border-box;border-radius:16px;border:4px dashed {GRAY};display:flex;align-items:center;justify-content:center">'
          + p(f"font-family:{MONO};font-size:40px;font-weight:700;color:{V18}", "Node 18") + '</div>')
 o.append(p(f"position:absolute;left:150px;top:540px;width:452px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "자리가 하나라 한 번에 한 버전만 있어요", rise(1)))
-for k, (title, need, ok, col) in enumerate([("옛 카페 주문 프로젝트", "Node 18에 맞춰 만듦", True, V18), ("새 React 프로젝트 (81)", "Node 20.19 이상이 필요", False, V22)]):
+for k, (title, need, ok, col) in enumerate([("옛 카페 주문 프로젝트", "Node 18에 맞춰 만듦", True, V18), ("새 React 프로젝트 (81)", "Node 20.19 이상이 필요", False, V26)]):
     y = 230 + k * 260
     o.append(f'<div{rise(2 + k)} style="position:absolute;left:760px;top:{y}px;width:560px;height:200px;box-sizing:border-box;border-radius:18px;background:#FFFFFF;border:3px solid {col};padding:30px 34px;display:flex;flex-direction:column;gap:12px">'
              + p(f"font-size:32px;font-weight:700;color:{INK}", title) + p(f"font-family:{SANS};font-size:26px;color:{col};font-weight:700", need)
              + p(f"font-size:26px;color:{GR if ok else RED};font-weight:700", "지금 Node로 돌아가요" if ok else "지금 Node로는 멈춰요") + '</div>')
     o.append(arrow(612, 440, 748, y + 100, GR if ok else RED, 2 + k, 4, 16))
-LOOP = [("18 지우기", RED), ("22 깔기", V22), ("옛 프로젝트를 고치려면 22 지우고 18 다시 깔기", RED)]
+LOOP = [("18 지우기", RED), ("26 깔기", V26), ("옛 프로젝트를 고치려면 26 지우고 18 다시 깔기", RED)]
 for k, (t_, c_) in enumerate(LOOP):
     y = 250 + k * 150
     o.append(f'<div{rise(4)}{DELAY(k * 120)} style="position:absolute;left:1420px;top:{y}px;width:404px;display:flex;flex-direction:row;align-items:center;gap:20px">'
              + num(k + 1, c_, 36) + p(f"font-size:28px;font-weight:700;line-height:1.35;color:{INK};word-break:keep-all", t_) + '</div>')
 o.append(p(f"position:absolute;left:1420px;top:700px;width:404px;font-size:26px;line-height:1.5;color:{RED};font-weight:700;word-break:keep-all", "프로젝트를 오갈 때마다 1~3을 되풀이해요", rise(5)))
 o.append(caption("버전 여러 개를 나란히 깔아 두고, 프로젝트마다 골라 쓰는 도구가 nvm이에요.", 900, 6))
-W("why-one", o, "66에서 brew나 winget으로 Node를 깔았어요. 이렇게 깔면 컴퓨터에 Node가 한 버전만 있어요. 옛 카페 주문 프로젝트가 Node 18에 맞춰 만들어졌다면 지금 컴퓨터로 잘 돌아가요. 그런데 다음 시간에 만들 React 프로젝트는 20.19 이상이 필요해요. 18을 지우고 22를 깔면 이번엔 옛 프로젝트가 걱정이에요. 프로젝트를 오갈 때마다 지우고 다시 깔 수는 없어요. 그래서 Node를 버전별로 여러 개 깔아 두고 골라 쓰는 도구를 써요. 그게 nvm, Node Version Manager예요.")
+W("why-one", o, "66에서 brew나 winget으로 Node를 깔았어요. 이렇게 깔면 컴퓨터에 Node가 한 버전만 있어요. 옛 카페 주문 프로젝트가 Node 18에 맞춰 만들어졌다면 지금 컴퓨터로 잘 돌아가요. 그런데 다음 시간에 만들 React 프로젝트는 20.19 이상이 필요해요. 18을 지우고 26을 깔면 이번엔 옛 프로젝트가 걱정이에요. 프로젝트를 오갈 때마다 지우고 다시 깔 수는 없어요. 그래서 Node를 버전별로 여러 개 깔아 두고 골라 쓰는 도구를 써요. 그게 nvm, Node Version Manager예요.")
 
 o = [sec("big")] + head(P1, "nvm은 Node 버전을 고르고, npm은 필요한 코드를 받아 와요")
 o.append(p(f"position:absolute;left:96px;top:210px;font-size:34px;font-weight:900;color:{NVM}", "nvm", rise(1)))
 o.append(p(f"position:absolute;left:200px;top:218px;font-size:26px;color:{SUB}", "Node 버전 고르기 · 컴퓨터에 하나", rise(1)))
 o.append(p(f"position:absolute;left:96px;top:286px;font-family:{MONO};font-size:24px;color:{GRAY}", "~/.nvm/versions/node/", rise(1)))
 for k, (v, n_, c) in enumerate([("v18.20.8", "10.8.2", V18), ("v22.23.5", "10.9.9", V22), ("v26.14.0", "11.21.3", V26)]):
-    o.append(drawer(96 + k * 300, 336, 270, 120, v, n_, c, rise(1) + DELAY(k * 90), active=(k == 1), fs=28))
-o.append(arrow(396 + 135, 560, 396 + 135, 470, V22, 2, 5, 18))
-o.append(p(f"position:absolute;left:{396 + 135 - 200}px;top:572px;width:400px;text-align:center;font-family:{MONO};font-size:30px;font-weight:700;color:{V22}", "nvm use 22", rise(2)))
-o.append(p(f"position:absolute;left:{396 + 135 - 260}px;top:626px;width:520px;text-align:center;font-size:24px;color:{SUB}", "터미널의 node가 22 서랍을 가리켜요", rise(2)))
+    o.append(drawer(96 + k * 300, 336, 270, 120, v, n_, c, rise(1) + DELAY(k * 90), active=(k == 2), fs=28))
+o.append(arrow(696 + 135, 560, 696 + 135, 470, V26, 2, 5, 18))
+o.append(p(f"position:absolute;left:{696 + 135 - 200}px;top:572px;width:400px;text-align:center;font-family:{MONO};font-size:30px;font-weight:700;color:{V26}", "nvm use 26", rise(2)))
+o.append(p(f"position:absolute;left:456px;top:626px;width:520px;text-align:right;font-size:24px;color:{SUB}", "터미널의 node가 26 서랍을 가리켜요", rise(2)))
 o.append(f'<div{rise(3)} style="position:absolute;left:1000px;top:200px;width:4px;height:700px;background:{LINE}"></div>')
 o.append(p(f"position:absolute;left:1060px;top:210px;font-size:34px;font-weight:900;color:{NPM}", "npm", rise(3)))
 o.append(p(f"position:absolute;left:1160px;top:218px;font-size:26px;color:{SUB}", "패키지 받기 · 프로젝트마다", rise(3)))
@@ -621,16 +621,16 @@ W("nvm-install", o, "nvm을 설치해요. Mac은 nvm 공식 설치 명령을 터
 
 o = [sec("nvm-install-node")] + head(P2, "nvm install 버전으로 Node를 받아요. --lts는 오래 고쳐 주는 최신 버전이에요")
 BAR = lambda ls: [("#" * 73 + " 100.0%") if l.startswith("####") else l for l in ls]
-sh = Sh(96, 196, 1240, [(H, "nvm install --lts", BAR(out("install-lts"))), (H, "nvm install 22", BAR(out("install-22")))], fs=22, prompt=H)
+sh = Sh(96, 196, 1240, [(H, "nvm install 22", BAR(out("install-22"))), (H, "nvm install --lts", BAR(out("install-lts")))], fs=22, prompt=H)
 o.append(sh.html())
 TX = 1376
-for b, j, txt, col, od in [(0, 0, "LTS = Long Term Support", NVM, 1), (0, 1, "지금 LTS는 26번대예요", V26, 1), (0, 3, "nodejs.org에서 받아요", GRAY, 2),
-                           (0, 6, "지금 쓰는 Node와 함께 온 npm", V26, 3), (1, 0, "22라고만 쓰면 22번대 최신", V22, 4), (1, 5, "다시 받으면 지금 쓰는 버전이 22로", V22, 4)]:
+for b, j, txt, col, od in [(0, 0, "22라고만 쓰면 22번대 최신", V22, 1), (0, sh.find(0, "Downloading https"), "nodejs.org에서 받아요", GRAY, 1),
+                           (1, 0, "LTS = Long Term Support", NVM, 3), (1, 1, "지금 LTS는 26번대, 수업 기준이에요", V26, 3), (1, 6, "지금 쓰는 Node와 함께 온 npm", V26, 4)]:
     o.append(tag(TX, sh.cy(b, j), txt, col, od, 24))
-o.append(sh.under(3, 0, 6, "Now using node ", "v26.14.0", V26))
-o.append(sh.under(4, 1, 5, "Now using node ", "v22.23.5", V22))
+o.append(sh.under(2, 0, 5, "Now using node ", "v22.23.5", V22))
+o.append(sh.under(4, 1, 6, "Now using node ", "v26.14.0", V26))
 o.append(caption("받을 때마다 '지금 쓰는 버전'이 방금 받은 버전으로 바뀌어요.", 960, 5))
-W("nvm-install-node", o, "nvm install 뒤에 버전을 적으면 Node를 받아요. --lts는 LTS, Long Term Support의 줄임말이에요. 오래 고쳐 주는 버전 가운데 가장 새 버전을 받아요. 지금은 26번대가 LTS예요. 22처럼 큰 번호만 적으면 22번대 가운데 가장 새 버전을 받아요. 받고 나면 Now using 줄이 나오고, 지금 쓰는 Node가 방금 받은 버전으로 바뀌어요. 괄호 안의 npm은 그 Node와 함께 온 npm 버전이에요. 수업에서는 22를 기준으로 써요. 1파트의 Node 18도 nvm install 18로 먼저 받아 둔 상태예요." + REAL + LINUX + " 다운로드 막대는 마지막 모습만 남겼고, 터미널 폭 80칸일 때의 길이로 옮겼어요.")
+W("nvm-install-node", o, "nvm install 뒤에 버전을 적으면 Node를 받아요. --lts는 LTS, Long Term Support의 줄임말이에요. 오래 고쳐 주는 버전 가운데 가장 새 버전을 받아요. 지금은 26번대가 LTS예요. 22처럼 큰 번호만 적으면 22번대 가운데 가장 새 버전을 받아요. 받고 나면 Now using 줄이 나오고, 지금 쓰는 Node가 방금 받은 버전으로 바뀌어요. 괄호 안의 npm은 그 Node와 함께 온 npm 버전이에요. 수업에서는 26을 기준으로 써요. 1파트의 Node 18도 nvm install 18로 먼저 받아 둔 상태예요." + REAL + LINUX + " 다운로드 막대는 마지막 모습만 남겼고, 터미널 폭 80칸일 때의 길이로 옮겼어요.")
 
 o = [sec("nvm-ls")] + head(P2, "nvm ls로 깔아 둔 버전을 봐요. 화살표가 지금 쓰는 버전이에요")
 LS = out("ls")
@@ -638,9 +638,9 @@ LSHOW = LS[:5] + [f"\x1b[90m… 버전 이름 목록 {len(LS) - 5}줄 (lts/argon
 sh = Sh(96, 210, 1000, [(H, "nvm ls", LSHOW)], fs=30, prompt=H)
 o.append(sh.html())
 TX = 1150
-for j, txt, col, od in [(1, "지금 쓰는 버전 (->)", V22, 1), (0, "깔아 둔 다른 버전", V18, 2), (3, "system: 66에서 brew, winget으로 깐 Node", GRAY, 3), (4, "default: 새 터미널을 열면 쓰는 버전", NVM, 4)]:
+for j, txt, col, od in [(2, "지금 쓰는 버전 (->)", V26, 1), (0, "깔아 둔 다른 버전", V18, 2), (3, "system: 66에서 brew, winget으로 깐 Node", GRAY, 3), (4, "default: 새 터미널을 열면 쓰는 버전", NVM, 4)]:
     o.append(tag(TX, sh.cy(0, j), txt, col, od, 26))
-o.append(sh.mark(1, 0, 1, "", "->     v22.23.5", V22))
+o.append(sh.mark(1, 0, 2, "", "->     v26.14.0", V26))
 o.append(sh.mark(4, 0, 4, "", "default -> 18 (-> v18.20.8)", NVM))
 o.append(caption("default가 처음 받은 18이에요. 새 터미널을 열면 18로 시작해요.", 960, 5))
 W("nvm-ls", o, "nvm ls로 깔아 둔 버전을 한눈에 봐요. 맨 위 세 줄이 nvm으로 받은 Node예요. 화살표가 붙은 줄이 지금 이 터미널에서 쓰는 버전이에요. system은 nvm 말고 다른 방법으로 깐 Node예요. 66에서 brew나 winget으로 깐 Node가 있으면 여기에 보여요. default는 새 터미널을 열 때 쓰는 버전이에요. nvm으로 처음 받은 버전이 default가 돼요. 여기서는 1파트를 위해 18을 먼저 받아서 default가 18이에요. 그 아래 lts로 시작하는 줄들은 버전마다 붙은 이름 목록이라 오늘은 넘어가요." + REAL + f" 아래쪽 lts 이름 목록 {len(LS) - 5}줄은 한 줄로 줄였어요.")
@@ -662,8 +662,8 @@ W("nvm-use", o, "nvm use 뒤에 버전을 적으면 이 터미널에서 쓰는 N
 o = [sec("alias")] + head(P2, "새 터미널은 default 버전으로 시작해요. nvm alias default로 바꿔요")
 W3 = 540
 cols = [("새 터미널", [(H, "node -v", out("newtab0"))], V18, "default인 18로 시작"),
-        ("기본 버전 바꾸기", [(H, "nvm alias default 22", out("alias"))], NVM, "default가 22로"),
-        ("다시 새 터미널", [(H, "node -v", out("newtab")), (H, "nvm current", out("current"))], V22, "이제 22로 시작")]
+        ("기본 버전 바꾸기", [(H, "nvm alias default 26", out("alias"))], NVM, "default가 26으로"),
+        ("다시 새 터미널", [(H, "node -v", out("newtab")), (H, "nvm current", out("current"))], V26, "이제 26으로 시작")]
 for k, (t_, blocks, c, sub) in enumerate(cols):
     x = 96 + k * (W3 + 54)
     o.append(p(f"position:absolute;left:{x}px;top:230px;font-size:30px;font-weight:700;color:{INK}", f"{k + 1}. {t_}", rise(1 + k)))
@@ -673,30 +673,30 @@ for k, (t_, blocks, c, sub) in enumerate(cols):
     if k < 2:
         o.append(arrow(x + W3 + 8, 390, x + W3 + 46, 390, GRAY, 2 + k, 4, 14))
 o.append(note(96, 740, 1728, "nvm use는 지금 연 터미널에서만 바꿔요. 터미널을 새로 열 때마다 쓸 버전은 default로 정해요.", INK, 30, rise(4)))
-W("alias", o, "nvm use로 바꾼 버전은 지금 연 터미널에만 적용돼요. 터미널을 닫고 새로 열면 default 버전으로 돌아가요. 처음 받은 18이 default라서 새 터미널에서 node -v를 치면 18이 나와요. nvm alias default 22로 default를 22로 바꿔요. 그다음 새 터미널을 열면 node -v가 22예요. nvm current는 지금 쓰는 버전을 한 줄로 알려 줘요. VS Code의 터미널도 새로 열 때마다 default로 시작해요." + REAL)
+W("alias", o, "nvm use로 바꾼 버전은 지금 연 터미널에만 적용돼요. 터미널을 닫고 새로 열면 default 버전으로 돌아가요. 처음 받은 18이 default라서 새 터미널에서 node -v를 치면 18이 나와요. nvm alias default 26으로 default를 26으로 바꿔요. 그다음 새 터미널을 열면 node -v가 26이에요. nvm current는 지금 쓰는 버전을 한 줄로 알려 줘요. VS Code의 터미널도 새로 열 때마다 default로 시작해요." + REAL)
 
 o = [sec("nvmrc")] + head(P2, ".nvmrc에 버전을 적어 두면 그 폴더에서 nvm use만 쳐도 돼요")
-ed = Ed(96, 200, 620, ["22"], fname=".nvmrc", fs=34, attrs=rise(1))
+ed = Ed(96, 200, 620, ["26"], fname=".nvmrc", fs=34, attrs=rise(1))
 o.append(ed.html())
 o.append(tag(96, ed.top + ed.h + 40, "프로젝트 폴더 맨 위에 두는 글자 파일", NVM, 1, 26, lead=False))
-sh = Sh(780, 200, 1044, [(PR, "echo 22 > .nvmrc && cat .nvmrc && nvm use", out("nvmrc"))], fs=24, attrs=rise(2), prompt=PR)
+sh = Sh(780, 200, 1044, [(PR, "echo 26 > .nvmrc && cat .nvmrc && nvm use", out("nvmrc"))], fs=24, attrs=rise(2), prompt=PR)
 o.append(sh.html())
 o.append(sh.mark(3, 0, 1, "Found '/Users/haneul/npm-practice/", ".nvmrc", NVM))
-o.append(sh.under(3, 0, 2, "Now using node ", "v22.23.5", V22))
-o.append(note(780, sh.top + sh.h + 40, 1044, "echo 22 > .nvmrc는 .nvmrc 파일을 만들고 22를 적는 명령이에요. VS Code에서 새 파일로 만들어도 같아요.", SUB, 26, rise(3)))
-o.append(note(96, 700, 1728, "Windows의 nvm-windows는 .nvmrc를 읽지 않아요. 파일을 열어 보고 nvm use 22처럼 직접 쳐요.", INK, 28, rise(4)))
+o.append(sh.under(3, 0, 2, "Now using node ", "v26.14.0", V26))
+o.append(note(780, sh.top + sh.h + 40, 1044, "echo 26 > .nvmrc는 .nvmrc 파일을 만들고 26을 적는 명령이에요. VS Code에서 새 파일로 만들어도 같아요.", SUB, 26, rise(3)))
+o.append(note(96, 700, 1728, "Windows의 nvm-windows는 .nvmrc를 읽지 않아요. 파일을 열어 보고 nvm use 26처럼 직접 쳐요.", INK, 28, rise(4)))
 o.append(whybox("프로젝트마다 맞는 버전을 외우지 않고 폴더에 적어 둬요. 받은 사람도 같은 버전을 써요."))
-W("nvmrc", o, "프로젝트 폴더 맨 위에 .nvmrc라는 파일을 만들고 버전 번호를 적어 둬요. 그 폴더에서 nvm use만 치면 nvm이 파일을 찾아 그 버전으로 바꿔 줘요. 터미널을 보면 Found 줄에서 .nvmrc를 찾았고, 그 안의 22로 바꿨다고 나와요. 이 파일은 GitHub에도 같이 올려요. 프로젝트를 받은 친구도 같은 버전을 쓸 수 있어요. 파일 이름이 점으로 시작해서 Mac의 Finder에서는 숨겨져 보여요. VS Code 탐색기와 ls -a로는 보여요. Windows의 nvm-windows는 이 파일을 읽지 않아서 파일을 열어 보고 nvm use 22처럼 직접 쳐요." + REAL + " 실행하기 전에는 26을 쓰고 있었어요.")
+W("nvmrc", o, "프로젝트 폴더 맨 위에 .nvmrc라는 파일을 만들고 버전 번호를 적어 둬요. 그 폴더에서 nvm use만 치면 nvm이 파일을 찾아 그 버전으로 바꿔 줘요. 터미널을 보면 Found 줄에서 .nvmrc를 찾았고, 그 안의 26으로 바꿨다고 나와요. 이 파일은 GitHub에도 같이 올려요. 프로젝트를 받은 친구도 같은 버전을 쓸 수 있어요. 파일 이름이 점으로 시작해서 Mac의 Finder에서는 숨겨져 보여요. VS Code 탐색기와 ls -a로는 보여요. Windows의 nvm-windows는 이 파일을 읽지 않아서 파일을 열어 보고 nvm use 26처럼 직접 쳐요." + REAL + " 실행하기 전에는 22를 쓰고 있었어요.")
 
 o = [sec("mac-win")] + head(P2, "Mac과 Windows는 하는 일이 같고 명령 몇 개만 달라요")
 rows = [("설치", "공식 설치 명령 (curl … | bash)", "winget install -e --id CoreyButler.NVMforWindows"),
-        ("받기", "nvm install 22", "nvm install 22"),
+        ("받기", "nvm install 26", "nvm install 26"),
         ("LTS 받기", "nvm install --lts", "nvm install lts"),
-        ("바꾸기", "nvm use 22", "nvm use 22 (관리자 권한 Git Bash)"),
+        ("바꾸기", "nvm use 26", "nvm use 26 (관리자 권한 Git Bash)"),
         ("목록", "nvm ls", "nvm list"),
         ("지금 버전", "nvm current", "nvm current"),
-        ("기본 버전", "nvm alias default 22", "마지막에 nvm use 한 버전이 계속 남아요"),
-        (".nvmrc", "nvm use", "읽지 않아요, nvm use 22")]
+        ("기본 버전", "nvm alias default 26", "마지막에 nvm use 한 버전이 계속 남아요"),
+        (".nvmrc", "nvm use", "읽지 않아요, nvm use 26")]
 o.append(table(96, 200, 1728, ["할 일", "Mac (nvm)", "Windows (nvm-windows)"], [(e(a), e(b), e(c)) for a, b, c in rows], [280, 620, 828], fs=28, rowh=82, mono=[1, 2], attrs=STAGGER(1)))
 W("mac-win", o, "Mac의 nvm과 Windows의 nvm-windows는 다른 프로그램이지만 하는 일은 같아요. 받기, 바꾸기, 지금 버전 보기는 명령이 같아요. LTS는 Windows에서 빼기표 두 개 없이 lts라고 적어요. 목록은 Windows에서 nvm list예요. Windows는 nvm use가 컴퓨터 전체의 Node를 바꿔서, 터미널을 새로 열어도 마지막에 고른 버전이 그대로 남아요. 그래서 default를 따로 정하지 않아요. .nvmrc는 Windows에서 읽지 않으니 파일을 열어 보고 직접 쳐요." + " Windows 칸은 nvm-windows 안내 글에 적힌 명령이고, 이 덱을 만들 때 실행해 보지는 않았어요.")
 
@@ -712,7 +712,7 @@ ILS = [f"\x1b[90m… 안내 글 {k0}줄\x1b[39m"] + IL[k0:k1] + ["\x1b[90m… �
 sh = Sh(96, 196, 1000, [(PR, "npm init", ILS)], fs=26)
 o.append(sh.html())
 EXPL = {"package name": "프로젝트 이름 (괄호 안은 폴더 이름)", "version": "버전", "description": "설명, 직접 적었어요", "entry point": "처음 실행할 파일, main.js로", "test command": "테스트 명령, 비워 둬요",
-        "git repository": "GitHub 주소, 비워 둬요", "keywords": "찾을 때 쓰는 낱말", "author": "만든 사람", "license": "쓰게 허락하는 조건", "Is this OK": "Enter면 파일을 만들어요"}
+        "git repository": "GitHub 주소, 비워 둬요", "keywords": "찾을 때 쓰는 낱말", "author": "만든 사람", "license": "쓰게 허락하는 조건", "type": "코드를 불러오는 방식, 기본값 그대로", "Is this OK": "Enter면 파일을 만들어요"}
 for j, l in enumerate(sh.blocks[0][2]):
     key = next((k for k in EXPL if _plain(l).startswith(k)), None)
     if key:
@@ -720,17 +720,17 @@ for j, l in enumerate(sh.blocks[0][2]):
 o.append(sh.mark(2, 0, 1, "package name: ", "(npm-practice)", NPM))
 o.append(sh.mark(2, 0, 9, "license: ", "(ISC)", NPM))
 o.append(caption("괄호 안은 기본값이에요. 아무것도 안 치고 Enter를 누르면 그 값이 들어가요.", 960, 3))
-W("init", o, "프로젝트 폴더를 만들고 그 안에서 npm init을 쳐요. 질문이 하나씩 나와요. 괄호 안에 적힌 값은 기본값이에요. 아무것도 안 치고 Enter만 누르면 그 값이 들어가요. package name은 프로젝트 이름이고 기본값은 폴더 이름이에요. description에는 우리 카페 연습 프로젝트라고 적었어요. entry point는 처음 실행할 파일이에요. 66부터 main.js를 써 왔으니 main.js로 적었어요. test command, git repository, keywords는 비워 둬도 돼요. author에는 내 이름을, license는 기본값 ISC 그대로 둬요. 마지막에 만들 파일 내용을 보여 주고 Is this OK라고 물어요. Enter를 누르면 package.json이 생겨요." + REAL + f" 맨 위 안내 글 {k0}줄과 미리 보여 주는 package.json은 한 줄로 줄였어요. 그 내용은 다음 장에 있어요.", ("p3", "npm init과 package.json"))
+W("init", o, "프로젝트 폴더를 만들고 그 안에서 npm init을 쳐요. 질문이 하나씩 나와요. 괄호 안에 적힌 값은 기본값이에요. 아무것도 안 치고 Enter만 누르면 그 값이 들어가요. package name은 프로젝트 이름이고 기본값은 폴더 이름이에요. description에는 우리 카페 연습 프로젝트라고 적었어요. entry point는 처음 실행할 파일이에요. 66부터 main.js를 써 왔으니 main.js로 적었어요. test command, git repository, keywords는 비워 둬도 돼요. author에는 내 이름을, license는 기본값 ISC 그대로 둬요. npm 11부터는 type 질문이 하나 더 나와요. 코드를 불러오는 방식을 정하는 칸인데, 72에서 쓴 require 방식인 기본값 commonjs 그대로 Enter를 눌러요. 마지막에 만들 파일 내용을 보여 주고 Is this OK라고 물어요. Enter를 누르면 package.json이 생겨요." + REAL + f" 맨 위 안내 글 {k0}줄과 미리 보여 주는 package.json은 한 줄로 줄였어요. 그 내용은 다음 장에 있어요.", ("p3", "npm init과 package.json"))
 
 o = [sec("pkg-json")] + head(P3, "package.json에는 프로젝트 이름, 실행할 파일, 실행 명령이 적혀요")
 PJ = [_plain(l) for l in out("cat-pkg0")]
 ed = Ed(96, 196, 1160, PJ, fname="package.json", fs=28)
 o.append(ed.html())
 TX = 1300
-for i, txt, col, od in [(1, "이름: 소문자, 띄어쓰기 없이", PKG, 1), (2, "버전", SUB, 1), (4, "처음 실행할 파일", PKG, 2), (5, "scripts: 줄여 부를 명령 (4파트)", NPM, 3),
-                        (8, "만든 사람", SUB, 1), (9, "쓰게 허락하는 조건", SUB, 1)]:
+for i, txt, col, od in [(1, "이름: 소문자, 띄어쓰기 없이", PKG, 1), (2, "버전", SUB, 1), (4, "쓰게 허락하는 조건", SUB, 1), (5, "만든 사람", SUB, 1),
+                        (6, "require 방식 (기본값)", SUB, 1), (7, "처음 실행할 파일", PKG, 2), (8, "scripts: 줄여 부를 명령 (4파트)", NPM, 3)]:
     o.append(tag(TX, ed.cy(i), txt, col, od, 26))
-o.append(ed.ringw(3, 5, '  ', '"scripts"', NPM))
+o.append(ed.ringw(3, 8, '  ', '"scripts"', NPM))
 o.append(caption("72에서 배운 JSON 모양이에요. 키는 큰따옴표, 줄 끝에 쉼표예요.", 960, 4))
 W("pkg-json", o, "npm init이 만든 package.json을 VS Code에서 열어요. 72에서 배운 JSON 모양이에요. name은 프로젝트 이름이에요. 소문자로, 띄어쓰기 없이 적어요. main은 처음 실행할 파일이고, scripts에는 줄여 부를 명령을 적어요. 지금 있는 test는 npm init이 넣어 둔 예시예요. 4파트에서 start를 직접 더해요. 이 파일은 프로젝트를 소개하는 정보 파일이에요. 다른 사람이 프로젝트를 받으면 이 파일부터 읽어요." + " 파일 내용은 npm init이 실제로 만든 package.json 그대로예요.")
 
@@ -757,7 +757,7 @@ o.append(sh.under(1, 0, 1, "", "added 1 package", NPM))
 PJ = [_plain(l) for l in out("cat-pkg1")]
 ed = Ed(1000, 196, 824, PJ, fname="package.json", fs=20, attrs=rise(2))
 o.append(ed.html())
-o.append(tint(3, ed.left + ed.gut - 8, ed.ly(10), ed.w - ed.gut, 3 * ed.fs * ed.lh, PKG, 0.28))
+o.append(tint(3, ed.left + ed.gut - 8, ed.ly(11), ed.w - ed.gut, 3 * ed.fs * ed.lh, PKG, 0.28))
 o.append(tag(ed.left, ed.top + ed.h + 36, "dependencies: 이 프로젝트에 필요한 패키지 목록", PKG, 3, 26, lead=False))
 o.append(tag(ed.left, ed.top + ed.h + 80, "^1.11.23: 1.11.23 이상, 1번대 안에서", SUB, 4, 24, lead=False, mono=False))
 TY = sh.top + sh.h + 40
@@ -785,13 +785,13 @@ o = [sec("scripts")] + head(P4, "scripts에 명령을 적어 두면 npm start로
 PJ = [_plain(l) for l in out("cat-pkg2")]
 ed = Ed(96, 196, 940, PJ, fname="package.json", fs=23)
 o.append(ed.html())
-o.append(f'<span{MARK(1)} style="position:absolute;left:{ed.left + ed.gut - 8:.0f}px;top:{ed.ly(6):.0f}px;width:{ed.w - ed.gut:.0f}px;height:{ed.fs * ed.lh:.0f}px;border-radius:6px;background:rgba(162,59,114,0.28)"></span>')
+o.append(f'<span{MARK(1)} style="position:absolute;left:{ed.left + ed.gut - 8:.0f}px;top:{ed.ly(9):.0f}px;width:{ed.w - ed.gut:.0f}px;height:{ed.fs * ed.lh:.0f}px;border-radius:6px;background:rgba(162,59,114,0.28)"></span>')
 o.append(tag(ed.left, ed.top + ed.h + 36, "직접 더한 줄: 이름 start, 명령 node main.js", NPM, 1, 26, lead=False))
 sh = Sh(1080, 196, 744, [(PR, "npm start", out("npm-start"))], fs=24, attrs=rise(2), prompt=PR)
 o.append(sh.html())
 o.append(sh.mark(3, 0, 2, "> ", "node main.js", NPM))
 o.append(tag(1080, sh.top + sh.h + 36, "npm이 scripts를 읽고 대신 친 명령", NPM, 3, 24, lead=False))
-o.append(link(3, ed.left + ed.end(6) + 12, ed.cy(6), sh.x("> ") - 8, sh.cy(0, 2), NPM))
+o.append(link(3, ed.left + ed.end(9) + 12, ed.cy(9), sh.x("> ") - 8, sh.cy(0, 2), NPM))
 o.append(note(1080, sh.top + sh.h + 96, 744, "start 말고 다른 이름은 npm run 이름으로 쳐요. npm run start도 npm start와 같아요.", INK, 28, rise(4)))
 o.append(whybox("긴 명령을 외우지 않고, 어느 프로젝트든 npm start로 켜요."))
 W("scripts", o, "package.json의 scripts 칸에 명령을 이름 붙여 적어 둘 수 있어요. start라는 이름으로 node main.js를 적었어요. 쉼표를 빼먹지 않게 조심해요. 이제 터미널에서 npm start를 치면 npm이 scripts를 읽고 node main.js를 대신 쳐 줘요. 꺾쇠로 시작하는 두 줄이 npm이 보여 주는 안내예요. 첫 줄은 어느 프로젝트의 어떤 이름인지, 둘째 줄은 실제로 친 명령이에요. start는 자주 써서 npm start로 줄여 쳐요. 다른 이름은 npm run 뒤에 이름을 적어요. 다음 시간 React 프로젝트에서는 npm run dev를 쳐요. dev도 scripts에 적힌 이름이에요." + REAL)
@@ -894,7 +894,7 @@ errslide("e-cap", "패키지 이름에 대문자나 띄어쓰기를 쓰면 다�
          "package name에 Cafe Shop처럼 대문자와 띄어쓰기를 넣으면 Sorry로 시작하는 줄이 나오고 같은 질문을 다시 해요. 패키지 이름은 주소에 들어갈 수 있는 글자로, 소문자만 써요. 띄어쓰기 대신 빼기표를 써요. 폴더 이름이 Cafe-Shop이라도 npm이 괄호 안 기본값을 소문자 cafe-shop으로 바꿔서 보여 줘요. Enter만 눌러도 돼요." + REAL + " 안내 글은 빼고 질문 줄만 남겼어요. 다시 물을 때 Ctrl+C로 나왔어요.", fs=22)
 
 errslide("e-404", "404 Not Found는 npm 저장소에 그 이름의 패키지가 없다는 뜻이에요",
-         [(PR, "npm install dayjss", drop_log(out("typo")))], (0, 3, "npm error 404  ", "'dayjss@*' is not in this registry."),
+         [(PR, "npm install dayjss", drop_log(out("typo")))], (0, 3, "npm error 404  The requested resource ", "'dayjss@*' could not be found"),
          [(None, "패키지 이름 철자를 봐요. dayjss가 아니라 dayjs예요."), (None, "npmjs.com에서 이름을 검색해 보고 그대로 복사해요.")],
          "패키지 이름을 dayjss로 잘못 쳤어요. npm 저장소에 그런 이름이 없어서 404 Not Found가 나요. 404는 31에서 nginx가 없는 파일을 찾았을 때 본 번호와 같은 뜻이에요. 철자를 고쳐서 다시 쳐요. 이름이 헷갈리면 npmjs.com에서 검색해서 그대로 복사해요. 비슷한 이름의 엉뚱한 패키지를 받지 않게 철자를 꼭 확인해요." + REAL + LOG, fs=24)
 
@@ -908,12 +908,12 @@ sh = Sh(96, 196, 1160, blocks, fs=24, block_attrs={1: rise(1), 2: rise(2), 3: ri
 o.append(sh.html())
 o.append(sh.mark(4, 0, 0, ".  ..  .gitignore  ", ".nvmrc", NVM))
 TX = 1290
-for b, txt, col, od in [(0, "node_modules가 없어요", NM, None), (1, ".nvmrc대로 22로", V22, 1), (2, "package.json대로 받기", NPM, 2), (3, "scripts의 start 실행", GR, 3)]:
+for b, txt, col, od in [(0, "node_modules가 없어요", NM, None), (1, ".nvmrc대로 26으로", V26, 1), (2, "package.json대로 받기", NPM, 2), (3, "scripts의 start 실행", GR, 3)]:
     o.append(tag(TX, sh.cy(b, -1), txt, col, od, 26))
-W("x-friend", o, "친구가 GitHub에 올린 카페 프로젝트를 받았다고 해 봐요. ls -a로 보면 node_modules는 없고 .nvmrc, .gitignore, package.json, package-lock.json, main.js가 있어요. 먼저 nvm use로 .nvmrc에 적힌 22로 바꿔요. 그다음 npm install로 package.json에 적힌 패키지를 받아요. 마지막으로 npm start로 실행해요. 어떤 Node 프로젝트를 받아도 이 세 줄로 시작해요. 무엇을 실행할지 모르면 npm run으로 scripts부터 봐요." + REAL + " 받은 프로젝트는 연습 폴더의 파일을 friend-cafe 폴더로 옮겨서 만들었어요.", ("p6", "실제 상황"))
+W("x-friend", o, "친구가 GitHub에 올린 카페 프로젝트를 받았다고 해 봐요. ls -a로 보면 node_modules는 없고 .nvmrc, .gitignore, package.json, package-lock.json, main.js가 있어요. 먼저 nvm use로 .nvmrc에 적힌 26으로 바꿔요. 그다음 npm install로 package.json에 적힌 패키지를 받아요. 마지막으로 npm start로 실행해요. 어떤 Node 프로젝트를 받아도 이 세 줄로 시작해요. 무엇을 실행할지 모르면 npm run으로 scripts부터 봐요." + REAL + " 받은 프로젝트는 연습 폴더의 파일을 friend-cafe 폴더로 옮겨서 만들었어요.", ("p6", "실제 상황"))
 
-o = [sec("x-vite")] + head(P6, "Node 22로 바꾸면 1파트에서 멈춘 명령이 첫 질문까지 가요")
-VT = [l for l in out("vite22")]
+o = [sec("x-vite")] + head(P6, "Node 26으로 바꾸면 1파트에서 멈춘 명령이 첫 질문까지 가요")
+VT = [l for l in out("vite26")]
 while VT and not _plain(VT[0]).strip():
     VT.pop(0)
 VT2 = []
@@ -923,26 +923,26 @@ for l in VT:
     VT2.append(l)
 sh = Sh(96, 196, 1240, [("vite-test", "node -v", out("newtab")), ("vite-test", "npm create vite@latest my-cafe -- --template react-ts", VT2)], fs=24)
 o.append(sh.html())
-o.append(sh.mark(1, 0, 0, "", "v22.23.5", V22))
+o.append(sh.mark(1, 0, 0, "", "v26.14.0", V26))
 jq = sh.find(1, "Which linter")
-o.append(sh.mark(2, 1, jq, "◆  ", "Which linter to use?", RC))
-o.append(tag(1370, sh.cy(0, 0), "default를 22로 바꿔 둔 터미널", V22, 1, 26))
+o.append(sh.mark(2, 1, jq, "◆  ", "Which linter to use? ", RC))
+o.append(tag(1370, sh.cy(0, 0), "default를 26으로 바꿔 둔 터미널", V26, 1, 26))
 o.append(tag(1370, sh.cy(1, jq), "첫 질문. 81에서 하나씩 풀어요", RC, 2, 26))
 o.append(caption("같은 명령인데 Node 버전만 바꿨더니 멈추지 않아요. 81은 여기서 시작해요.", 960, 3))
-W("x-vite", o, "1파트에서 Node 18 때문에 멈춘 명령을 다시 쳐요. 앞에서 default를 22로 바꿔 두었으니 새 터미널은 22로 시작해요. 이번에는 create-vite 9.4.0이 실행되고, 어떤 검사 도구를 쓸지 묻는 첫 질문이 나와요. 명령은 그대로이고 Node 버전만 바꿨어요. 질문마다 무엇을 고르는지는 다음 시간에 하나씩 풀어요. 오늘은 여기서 Ctrl+C로 멈춰요." + REAL + " 질문이 나온 뒤 Ctrl+C로 멈췄어요. 빈 줄은 하나로 줄였어요.")
+W("x-vite", o, "1파트에서 Node 18 때문에 멈춘 명령을 다시 쳐요. 앞에서 default를 26으로 바꿔 두었으니 새 터미널은 26으로 시작해요. 이번에는 create-vite 9.4.0이 실행되고, 어떤 검사 도구를 쓸지 묻는 첫 질문이 나와요. 명령은 그대로이고 Node 버전만 바꿨어요. 질문마다 무엇을 고르는지는 다음 시간에 하나씩 풀어요. 오늘은 여기서 Ctrl+C로 멈춰요." + REAL + " 질문이 나온 뒤 Ctrl+C로 멈췄어요. 빈 줄은 하나로 줄였어요.")
 
 # =====================================================================================================================
 # end
 # =====================================================================================================================
 o = [sec("trouble")] + head("정리", "막혔을 때 보는 표")
-rows = [("npm create vite가 SyntaxError로 멈춰요", "node -v로 버전 보기, nvm use 22"), ("nvm: command not found", "터미널 닫고 새로 열기"), ("새 터미널마다 버전이 돌아가요", "nvm alias default 22"),
+rows = [("npm create vite가 SyntaxError로 멈춰요", "node -v로 버전 보기, nvm use 26"), ("nvm: command not found", "터미널 닫고 새로 열기"), ("새 터미널마다 버전이 돌아가요", "nvm alias default 26"),
         ("Could not read package.json", "pwd로 폴더 보고 cd로 프로젝트 폴더에"), ('Missing script: "dev"', "npm run으로 이름 보기"), ("Cannot find module '이름'", "npm install"),
         ("404 Not Found", "패키지 이름 철자 보기")]
 o.append(table(96, 196, 1728, ["이런 게 보이면", "이렇게 해요"], [(e(a), e(b)) for a, b in rows], [860, 868], fs=28, rowh=86, mono=[1], attrs=STAGGER(1)))
 W("trouble", o, "막혔을 때 보는 표예요. 무언가 멈추면 먼저 node -v로 지금 Node 버전을 봐요. nvm이 없다고 하면 터미널을 새로 열어요. 새 터미널마다 버전이 돌아가면 default를 정해요. npm 오류는 지금 폴더가 프로젝트 폴더인지부터 봐요. 받은 코드가 없다고 하면 npm install을 쳐요.", ("end", "정리"))
 
 o = [sec("recap")] + head("정리", "오늘 배운 명령을 언제 쓰는지")
-rows = [("Node를 새로 받을 때", "nvm install 22", NVM), ("버전을 바꿀 때", "nvm use 22", NVM), ("새 터미널의 버전 정하기", "nvm alias default 22", NVM), ("프로젝트 버전 적어 두기", ".nvmrc", NVM),
+rows = [("Node를 새로 받을 때", "nvm install 26", NVM), ("버전을 바꿀 때", "nvm use 26", NVM), ("새 터미널의 버전 정하기", "nvm alias default 26", NVM), ("프로젝트 버전 적어 두기", ".nvmrc", NVM),
         ("새 프로젝트 시작", "npm init (-y)", NPM), ("패키지 받기", "npm install 이름", NPM), ("받은 프로젝트 준비", "npm install", NPM), ("실행", "npm start · npm run 이름", NPM)]
 for k, (a, b_, c) in enumerate(rows):
     y = 200 + k * 76
@@ -954,7 +954,7 @@ o.append(f'<div{rise(2)} style="position:absolute;left:1280px;top:200px;width:54
 W("recap", o, "오늘 배운 명령을 언제 쓰는지로 정리해요. nvm은 컴퓨터에 하나 깔고 Node 버전을 받고 바꿔요. 새 터미널의 버전은 default로, 프로젝트의 버전은 .nvmrc로 정해요. npm은 프로젝트마다 써요. npm init으로 package.json을 만들고, npm install로 패키지를 받고, scripts에 적은 이름으로 실행해요. 다음 시간에는 npm create vite로 React 프로젝트를 만들어요. 오늘 본 package.json, node_modules, npm install, npm run이 그대로 나와요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "nvm과 npm에서 자주 쓰는 줄")
-CA = [("설치 확인", "nvm -v"), ("받기", "nvm install 22"), ("LTS 받기", "nvm install --lts"), ("바꾸기", "nvm use 22"), ("목록", "nvm ls"), ("지금 버전", "nvm current"), ("기본 버전", "nvm alias default 22"), ("폴더 버전", "nvm use (.nvmrc)")]
+CA = [("설치 확인", "nvm -v"), ("받기", "nvm install 26"), ("LTS 받기", "nvm install --lts"), ("바꾸기", "nvm use 26"), ("목록", "nvm ls"), ("지금 버전", "nvm current"), ("기본 버전", "nvm alias default 26"), ("폴더 버전", "nvm use (.nvmrc)")]
 CB = [("만들기", "npm init"), ("묻지 않고", "npm init -y"), ("받기", "npm install dayjs"), ("다시 받기", "npm install"), ("실행", "npm start"), ("다른 이름", "npm run 이름"), ("scripts 목록", "npm run"), ("안 올리기", ".gitignore에 node_modules")]
 
 

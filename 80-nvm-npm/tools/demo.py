@@ -29,8 +29,10 @@ def step(name, cmd, cwd=H, **kw):
 def setup():
     if only:
         return
+    run("nvm unalias default; nvm deactivate; nvm uninstall 18; nvm uninstall 22; nvm uninstall 26; nvm cache clear", H, timeout=120)
     for d in (P, H + "/my-cafe", H + "/friend-cafe", H + "/vite-test"):
         shutil.rmtree(d, ignore_errors=True)
+    run("nvm install 18", H, timeout=300)  # part 1's computer already has Node 18
 
 
 setup()
@@ -38,67 +40,70 @@ os.makedirs(H + "/vite-test", exist_ok=True)
 # Part 1: an old Node can't run today's Vite
 step("vite18", "npm create vite@latest my-cafe -- --template react-ts", H + "/vite-test", answers=[(r"Ok to proceed", "y\r")], node="18")
 step("v18", "node -v", node="18")
+if not only:  # part 2 starts on a computer with no nvm Node yet
+    run("nvm unalias default; nvm deactivate; nvm uninstall 18; nvm cache clear", H, timeout=120)
 # Part 2: nvm
 step("nvmv", "nvm -v")
 step("nonvm", 'PS1="$ " exec bash --norc --noprofile -i', nvm=False, answers=[(r"\$ ", "nvm -v\r"), (r"\$ ", "exit\r")], timeout=20)
 step("install-18", "nvm install 18")
-step("install-lts", "nvm install --lts")
 step("install-22", "nvm install 22")
-step("ls", "nvm ls", node="22")
+step("install-lts", "nvm install --lts")
+step("ls", "nvm ls", node="26")
 step("use22", "nvm use 22 && node -v && npm -v")
 step("which22", "which node", node="22")
 step("use26", "nvm use 26 && node -v && npm -v")
 step("which26", "which node", node="26")
 step("newtab0", "node -v")
-step("alias", "nvm alias default 22")
+step("alias", "nvm alias default 26")
 step("newtab", "node -v")
 step("current", "nvm current")
 os.makedirs(P, exist_ok=True)
-step("nvmrc", "echo 22 > .nvmrc && cat .nvmrc && nvm use", P, node="26")
+step("nvmrc", "echo 26 > .nvmrc && cat .nvmrc && nvm use", P, node="22")
 # Part 3: npm init
-step("npmv", "node -v && npm -v", P, node="22")
-step("init", "npm init", P, node="22", answers=[(r"package name:", "\r"), (r"version:", "\r"), (r"description:", "우리 카페 연습 프로젝트\r"),
+step("npmv", "node -v && npm -v", P, node="26")
+step("init", "npm init", P, node="26", answers=[(r"package name:", "\r"), (r"version:", "\r"), (r"description:", "우리 카페 연습 프로젝트\r"),
                                                   (r"entry point:", "main.js\r"), (r"test command:", "\r"), (r"git repository:", "\r"),
-                                                  (r"keywords:", "\r"), (r"author:", "haneul\r"), (r"license:", "\r"), (r"Is this OK\?", "\r")])
+                                                  (r"keywords:", "\r"), (r"author:", "haneul\r"), (r"license:", "\r"), (r"type:", "\r"), (r"Is this OK\?", "\r")])
 step("cat-pkg0", "cat package.json", P, nvm=False)
 os.makedirs(H + "/quick-init", exist_ok=True)
-step("init-y", "npm init -y", H + "/quick-init", node="22")
+step("init-y", "npm init -y", H + "/quick-init", node="26")
 os.makedirs(H + "/Cafe-Shop", exist_ok=True)
-step("init-cap", "npm init", H + "/Cafe-Shop", node="22", answers=[(r"package name:", "Cafe Shop\r"), (r"package name:", "\x03")])
+step("init-cap", "npm init", H + "/Cafe-Shop", node="26", answers=[(r"package name:", "Cafe Shop\r"), (r"package name:", "\x03")])
 # Part 4: install, require, scripts
-step("install", "npm install dayjs", P, node="22")
+step("install", "npm install dayjs", P, node="26")
 step("ls-after", "ls && ls node_modules", P, nvm=False)
 step("cat-pkg1", "cat package.json", P, nvm=False)
 MAIN = ('const dayjs = require("dayjs");\n\nconst today = dayjs("2026-12-07");\nconst open = today.add(30, "day");\n\nconsole.log("오늘:", today.format("YYYY-MM-DD"));\nconsole.log("30일 뒤 2호점 오픈:", open.format("YYYY-MM-DD"));\n')
 for f in (P + "/main.js", OUT + "/main.js"):
     open(f, "w").write(MAIN)
-step("run-main", "node main.js", P, node="22")
+step("run-main", "node main.js", P, node="26")
 pk = json.load(open(P + "/package.json"))
 pk["scripts"] = {"start": "node main.js", "test": pk["scripts"]["test"]}
 open(P + "/package.json", "w").write(json.dumps(pk, indent=2, ensure_ascii=False) + "\n")
 step("cat-pkg2", "cat package.json", P, nvm=False)
-step("npm-start", "npm start", P, node="22")
-step("npm-run-start", "npm run start", P, node="22")
-step("npm-run", "npm run", P, node="22")
+step("npm-start", "npm start", P, node="26")
+step("npm-run-start", "npm run start", P, node="26")
+step("npm-run", "npm run", P, node="26")
 step("du", "du -sh node_modules", P, nvm=False)
 step("rm-nm", "rm -rf node_modules && ls", P, nvm=False)
-step("nomod", "node main.js", P, node="22")
-step("reinstall", "npm install", P, node="22")
-step("start-again", "npm start", P, node="22")
+step("nomod", "node main.js", P, node="26")
+step("reinstall", "npm install", P, node="26")
+step("start-again", "npm start", P, node="26")
 # errors
-step("nopkg", "npm start", H, node="22")
-step("nodev", "npm run dev", P, node="22")
-step("typo", "npm install dayjss", P, node="22")
-# real cases: a friend's project, then Vite on 22
+step("nopkg", "npm start", H, node="26")
+step("nodev", "npm run dev", P, node="26")
+step("typo", "npm install dayjss", P, node="26")
+# real cases: a friend's project, then Vite on 26
 F = H + "/friend-cafe"
 os.makedirs(F, exist_ok=True)
 for f in ("package.json", "package-lock.json", "main.js"):
     shutil.copy(P + "/" + f, F + "/" + f)
-open(F + "/.nvmrc", "w").write("22\n")
+open(F + "/.nvmrc", "w").write("26\n")
+pf = json.load(open(F + "/package.json")); pf["name"] = "friend-cafe"; open(F + "/package.json", "w").write(json.dumps(pf, indent=2, ensure_ascii=False) + "\n")
 open(F + "/.gitignore", "w").write("node_modules\n")
 step("friend-ls", "ls -a", F, nvm=False)
-step("friend-use", "nvm use", F, node="26")
-step("friend-install", "npm install", F, node="22")
-step("friend-start", "npm start", F, node="22")
-step("vite22", "npm create vite@latest my-cafe -- --template react-ts", H + "/vite-test", node="22", answers=[(r"Ok to proceed", "y\r"), (r"Use Vite|Install with npm|lint|◆", "\x03")], timeout=60)
+step("friend-use", "nvm use", F, node="22")
+step("friend-install", "npm install", F, node="26")
+step("friend-start", "npm start", F, node="26")
+step("vite26", "npm create vite@latest my-cafe -- --template react-ts", H + "/vite-test", node="26", answers=[(r"Ok to proceed", "y\r"), (r"Use Vite|Install with npm|lint|◆", "\x03")], timeout=60)
 json.dump(res, open(OUT + "/all.json", "w"), ensure_ascii=False, indent=1)
