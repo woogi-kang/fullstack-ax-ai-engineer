@@ -58,7 +58,7 @@ PUB = GR           # public
 DOMC = PUR         # the DOM (#root) in the browser
 VITE = OR          # the Vite dev server
 SHOT = " 브라우저 그림은 개발 서버(npm run dev, Vite 8.4.1)를 띄우고 실제 Chromium으로 연 캡처예요(리눅스 글꼴이라 수강생 화면과 글꼴이 조금 달라요)."
-TERMN = " 터미널 줄은 /Users/haneul/my-cafe에서 Node.js v22.23.5로 실제로 실행한 출력이에요."
+TERMN = " 터미널 줄은 /Users/haneul/my-cafe에서 Node.js 22로 실제로 실행한 출력이에요. 화면과 출력에 Node 버전 줄은 나오지 않아요."
 TPL = " 코드는 create-vite 9.4.0이 만든 파일 그대로예요. 칸을 넘는 긴 줄은 끝을 …로 줄여 보여 줘요."
 PRET = " 고친 파일은 저장할 때 Prettier가 정리한 모양이라 큰따옴표와 세미콜론이 붙어 있어요."
 
