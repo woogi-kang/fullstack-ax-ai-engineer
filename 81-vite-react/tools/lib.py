@@ -7,7 +7,7 @@ translates and serves them at localhost:5173 and swaps in every saved change. Pa
 same mistake. Part 5 is four real errors, part 6 three real situations.
 
 Every terminal screen is what tools/demo.py recorded in a pseudo terminal (100 columns, colors kept) in
-/Users/haneul with Node.js v22.23.5 and npm 10.9.9; every browser picture is a Playwright Chromium shot (tools/shots.js).
+/Users/haneul with Node.js v26.14.0 and npm 11.21.3; every browser picture is a Playwright Chromium shot (tools/shots.js).
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills: SKILL.md and references/craft, framing, annotations,
 motion, teaching, verify, review read for this deck):

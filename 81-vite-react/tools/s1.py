@@ -26,17 +26,17 @@ ORDER.append("toc")
 # =====================================================================================================================
 # setup
 # =====================================================================================================================
-o = [sec("setup")] + head("들어가기", "80에서 맞춘 Node 22로, 홈 폴더에서 시작해요", RCT)
+o = [sec("setup")] + head("들어가기", "80에서 맞춘 Node 26으로, 홈 폴더에서 시작해요", RCT)
 st = TT(96, 230, 860, [cmd("~", "node -v"), ("line", [[V["node"], "default", False, False]]), cmd("~", "npm -v"), ("line", [[V["npm"], "default", False, False]]), cmd("~", "pwd"), ("line", [["/Users/haneul", "default", False, False]])], 30, attrs=rise(1))
 o.append(st.html())
-o.append(tag(96, st.top + st.h + 44, "node가 v22로 시작하면 준비 끝이에요. 낮으면 80의 nvm use 22", GRAY, 1, 26, lead=False))
+o.append(tag(96, st.top + st.h + 44, "node가 v26으로 시작하면 준비 끝이에요. 다르면 80의 nvm use 26", GRAY, 1, 26, lead=False))
 STEPS = [("VS Code 터미널 열기", "Terminal > New Terminal · Windows Ctrl+` · Mac control+`"), ("홈 폴더로 가기", "cd ~ 를 치고 pwd로 확인해요"),
          ("프로젝트 폴더는 만들지 않기", "오늘 명령이 my-cafe 폴더를 직접 만들어요"), ("다 만든 뒤 my-cafe 폴더 열기", "File > Open Folder로 열면 파일이 왼쪽에 보여요")]
 for i, (t_, s2) in enumerate(STEPS):
     y = 240 + i * 160
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1040px;top:{y}px;width:790px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, RCT, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:24px;color:{GRAY};word-break:keep-all", e(s2)) + '</div></div>')
-W("setup", o, "오늘은 80에서 nvm으로 맞춘 Node 22를 써요. VS Code에서 Terminal 메뉴의 New Terminal로 터미널을 열고 node -v를 쳐서 v22로 시작하는지 봐요. 낮은 버전이면 80에서 배운 nvm use 22로 바꿔요. npm -v도 숫자가 나오면 돼요. 이번에는 폴더를 미리 만들지 않아요. 홈 폴더에서 명령을 치면 그 명령이 my-cafe 폴더를 만들어 줘요. 다 만든 뒤에 VS Code로 my-cafe 폴더를 열어요." + REAL)
+W("setup", o, "오늘은 80에서 nvm으로 맞춘 Node 26을 써요. VS Code에서 Terminal 메뉴의 New Terminal로 터미널을 열고 node -v를 쳐서 v26으로 시작하는지 봐요. 다른 버전이면 80에서 배운 nvm use 26으로 바꿔요. npm -v도 숫자가 나오면 돼요. 이번에는 폴더를 미리 만들지 않아요. 홈 폴더에서 명령을 치면 그 명령이 my-cafe 폴더를 만들어 줘요. 다 만든 뒤에 VS Code로 my-cafe 폴더를 열어요." + REAL)
 
 # =====================================================================================================================
 # part 1: why
@@ -138,7 +138,7 @@ for k, (t_, c_, lab, side) in enumerate(PIECES):
 o.insert(3, p(f"position:absolute;left:{CX0}px;top:{CY0}px;font-family:{MONO};font-size:{FS_C}px;font-weight:700;line-height:66px;white-space:nowrap", " ".join(spans)))
 tn = TT(96, 760, 760, [cmd("~", "npm create vite@latest my-cafe -- --template react-ts")] + lines(LN("c_linter", after="> npx")[:2]), 22, prompt=False, attrs=rise(6))
 o.append(tn.html())
-o.append(tn.boxw(6, tn.find("> cva"), "cva my-cafe --template react-ts", NPMC))
+o.append(tn.boxw(6, tn.find("> 'cva'"), "'cva' my-cafe --template react-ts", NPMC))
 o.append(note(900, 790, 900, "npm이 실제로 친 명령이에요. npm create vite는 npx create-vite와 같고, cva는 create-vite의 짧은 이름이에요.", SUB, 26, rise(6)))
 o.append(whybox("손으로 만들 파일과 설정 열 몇 개를 명령 한 줄이 대신 만들어 줘요", 7))
 W("anatomy", o, "명령 한 줄을 다섯 조각으로 읽어요. npm create는 프로젝트를 만드는 도구를 내려받아서 바로 실행하라는 뜻이에요. 그 도구 이름이 vite 쪽이에요. 정확히는 create-vite라는 패키지이고, 골뱅이 latest는 가장 새 판을 쓰라는 뜻이에요. my-cafe는 새로 만들 폴더 이름이에요. 빼기 두 개는 경계선이에요. 그 뒤 옵션은 npm이 아니라 create-vite에게 넘기라는 표시예요. 마지막 --template react-ts는 React와 TypeScript 틀로 만들라는 옵션이에요. 아래 터미널은 실제로 친 결과의 첫 두 줄이에요. npm이 이 명령을 npx와 cva로 바꿔서 실행한 게 보여요. cva는 create-vite의 짧은 이름이에요." + REAL)
@@ -148,14 +148,15 @@ o = [sec("dashdash")] + head("2 · 만들기 명령과 선택 화면", "-- 를 �
 tl = TT(96, 214, 840, [cmd("~", "npm create vite@latest my-cafe -- --template react-ts")] + lines(LN("c_linter", after="> npx")), 22, prompt=False, minfs=19)
 tr = TT(984, 214, 840, [cmd("~", "npm create vite@latest test-cafe --template react-ts")] + lines(LN("nodash", after="> npx")), 22, lh=1.28, prompt=False, minfs=19)
 o += [tl.html(), tr.html()]
-o.append(tl.boxw(1, tl.find("> cva"), "--template react-ts", GR))
+o.append(tl.boxw(1, tl.find("> 'cva'"), "--template react-ts", GR))
 o.append(tl.boxw(2, tl.find("Which linter"), "Which linter to use?", GR))
-o.append(tr.boxw(3, tr.find("> cva"), "react-ts", RED))
+o.append(tr.boxw(3, tr.find("> 'create-vite'"), "react-ts", RED))
 o.append(tr.boxw(4, tr.find("Select a framework"), "Select a framework:", RED))
 o.append(p(f"position:absolute;left:96px;top:{max(tl.top + tl.h, 0) + 24}px;width:840px;font-size:26px;font-weight:700;line-height:1.45;color:{GR};word-break:keep-all", "create-vite가 --template을 받아서 바로 린터를 물어요", rise(2)))
 o.append(p(f"position:absolute;left:96px;top:{tl.top + tl.h + 90}px;width:840px;font-size:26px;font-weight:700;line-height:1.45;color:{RED};word-break:keep-all", "react-ts만 남아서 프레임워크부터 다시 물어요", rise(4)))
+o.append(p(f"position:absolute;left:96px;top:{tl.top + tl.h + 170}px;width:840px;font-size:24px;line-height:1.5;color:{GRAY};word-break:keep-all", f'npm 11은 이때 맨 위에 경고 두 줄도 찍어요. 그중 하나가 <span style="font-family:{MONO}">Unknown cli config "--template"</span>이에요.', rise(4)))
 o.append(whybox("-- 가 없으면 npm이 옵션을 가져가서, 고른 틀이 사라지고 질문이 처음부터 나와요", 5))
-W("dashdash", o, "빼기 두 개가 왜 필요한지 직접 비교했어요. 바뀐 것은 빼기 두 개 하나뿐이에요. 왼쪽은 빼기 두 개를 넣었어요. npm이 친 명령을 보면 cva 뒤에 --template react-ts가 그대로 붙어서, create-vite가 틀을 알고 바로 린터를 물어요. 오른쪽은 빼기 두 개를 뺐어요. npm은 --template을 자기 옵션으로 알고 가져가 버려요. create-vite에게는 react-ts라는 글자만 남아서, 프레임워크부터 다시 물어요. 오류는 안 나지만 고른 틀이 사라진 거예요. 이렇게 되면 Ctrl+C로 멈추고 빼기 두 개를 넣어서 다시 쳐요. 빼기 두 개는 npm으로 다른 도구를 실행할 때 옵션을 그 도구에게 넘기는 약속이에요." + REAL)
+W("dashdash", o, "빼기 두 개가 왜 필요한지 직접 비교했어요. 바뀐 것은 빼기 두 개 하나뿐이에요. 왼쪽은 빼기 두 개를 넣었어요. npm이 친 명령을 보면 cva 뒤에 --template react-ts가 그대로 붙어서, create-vite가 틀을 알고 바로 린터를 물어요. 오른쪽은 빼기 두 개를 뺐어요. npm은 --template을 자기 옵션으로 알고 가져가 버려요. create-vite에게는 react-ts라는 글자만 남아서, 프레임워크부터 다시 물어요. 오류는 안 나지만 고른 틀이 사라진 거예요. npm 11은 맨 위에 react-ts를 그냥 글자로 읽었다는 경고와 --template을 모르는 옵션이라는 경고 두 줄도 찍어요. 이렇게 되면 Ctrl+C로 멈추고 빼기 두 개를 넣어서 다시 쳐요. 빼기 두 개는 npm으로 다른 도구를 실행할 때 옵션을 그 도구에게 넘기는 약속이에요." + REAL)
 
 # ---- what react-ts stands for ----
 o = [sec("variant")] + head("2 · 만들기 명령과 선택 화면", "react-ts는 React와 TypeScript를 고른 것과 같아요", RCT)

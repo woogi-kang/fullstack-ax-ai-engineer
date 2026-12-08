@@ -1,6 +1,6 @@
 # 81 · React 2: Vite로 React 프로젝트 만들기
 
-> 80에서 nvm으로 Node.js 22를 맞추고 `npm init`으로 `package.json`을 만들어 봤어요. 그런데 React 코드(TypeScript와 JSX로 쓴 `App.tsx`)는 74처럼 `script` 태그로 불러오면 브라우저가 첫 줄에서 멈춰요. 이번에는 `npm create vite@latest` 명령 한 줄로 React 프로젝트를 만들고, 만들 때 나오는 질문 세 개의 뜻을 하나씩 읽어요. `npm install`로 부품을 받고 `npm run dev`로 내 컴퓨터에서 켜 본 뒤, 기본 검사기 Oxlint와 ESLint를 같은 실수에 대 보고 차이를 봐요.
+> 80에서 nvm으로 Node.js 26을 맞추고 `npm init`으로 `package.json`을 만들어 봤어요. 그런데 React 코드(TypeScript와 JSX로 쓴 `App.tsx`)는 74처럼 `script` 태그로 불러오면 브라우저가 첫 줄에서 멈춰요. 이번에는 `npm create vite@latest` 명령 한 줄로 React 프로젝트를 만들고, 만들 때 나오는 질문 세 개의 뜻을 하나씩 읽어요. `npm install`로 부품을 받고 `npm run dev`로 내 컴퓨터에서 켜 본 뒤, 기본 검사기 Oxlint와 ESLint를 같은 실수에 대 보고 차이를 봐요.
 
 <!-- curriculum:top -->
 
@@ -22,7 +22,7 @@
 
 ## 시작하기 전에
 
-- 80에서 맞춘 Node.js 22를 써요. VS Code에서 Terminal 메뉴의 New Terminal로 터미널을 열고 `node -v`가 `v22`로 시작하는지 봐요. 낮으면 80처럼 `nvm use 22`를 쳐요.
+- 80에서 맞춘 Node.js 26을 써요. VS Code에서 Terminal 메뉴의 New Terminal로 터미널을 열고 `node -v`가 `v26`으로 시작하는지 봐요. 다르면 80처럼 `nvm use 26`을 쳐요.
 - 터미널은 홈 폴더(`~`)에서 시작해요. 프로젝트 폴더는 미리 만들지 않아요. 명령이 `my-cafe` 폴더를 직접 만들어요.
 - 처음 한 번은 인터넷으로 create-vite와 부품을 받아요. 인터넷이 연결된 곳에서 해요.
 - 만들어진 파일 하나하나(`index.html`, `main.tsx`, `App.tsx`, 설정 파일)는 82에서 읽어요. 이 챕터는 `package.json`만 봐요.
@@ -31,7 +31,7 @@
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
-| 들어가기 | 1~3 | 표지, 순서, Node 22와 홈 폴더에서 시작하기 |
+| 들어가기 | 1~3 | 표지, 순서, Node 26과 홈 폴더에서 시작하기 |
 | 1 · 왜 필요한가 | 4~5 | `script`로 부른 `App.tsx`가 첫 줄에서 멈추는 장면, Vite가 번역해서 보내는 큰 그림 |
 | 2 · 만들기 명령과 선택 화면 | 6~15 | 명령 네 줄, 다섯 조각 읽기, `--`를 빼면 생기는 일, `react-ts`의 뜻, 처음 한 번 묻는 `Ok to proceed?`, 선택 화면 읽기, 질문 세 개, `Done. Now run:`과 만들어진 폴더 |
 | 3 · 설치하고 켜기 | 16~21 | `package.json`, `npm install`과 `node_modules`, `npm run dev`와 localhost:5173, 저장하면 바로 바뀌는 HMR, `Ctrl+C`로 끄기, 09의 uv와 비교 |
@@ -65,7 +65,7 @@ npm create   vite@latest   my-cafe   --   --template react-ts
 
 ## 실습
 
-출력은 Node.js v22.23.5, npm 10.9.9, create-vite 9.4.0, Vite 8.4.1로 실제로 실행한 결과예요. 걸린 시간과 숫자는 컴퓨터마다 조금 달라요.
+출력은 Node.js v26.14.0, npm 11.21.3, create-vite 9.4.0, Vite 8.4.1로 실제로 실행한 결과예요. 걸린 시간과 숫자는 컴퓨터마다 조금 달라요.
 
 ### 1. 프로젝트 만들기
 
@@ -81,9 +81,8 @@ Need to install the following packages:
 create-vite@9.4.0
 Ok to proceed? (y) y
 
-
 > npx
-> cva my-cafe --template react-ts
+> 'cva' my-cafe --template react-ts
 
 
 create-vite v9.4.0
@@ -115,7 +114,7 @@ npm install
 ```
 
 ```
-added 28 packages, and audited 29 packages in 9s
+added 28 packages, and audited 29 packages in 6s
 
 9 packages are looking for funding
   run `npm fund` for details
@@ -132,7 +131,7 @@ npm run dev
 ```
 
 ```
-  VITE v8.4.1  ready in 155 ms
+  VITE v8.4.1  ready in 229 ms
 
   ➜  Local:   http://localhost:5173/
   ➜  Network: use --host to expose
@@ -210,8 +209,7 @@ vite-react-slides.pdf    슬라이드 PDF
 
 - 터미널 줄은 `HOME=/Users/haneul`로 실제로 친 명령의 출력(색 포함)이고, 터미널 창과 VS Code 편집기는 그 출력으로 그린 그림이에요. npm 캐시는 `/tmp`에 두고 돌려서, 26쪽 로그 경로만 npm 기본값(`~/.npm`)으로 바꿔 적었어요.
 - `npm install` 전 오류는 리눅스에서 실행해서 `sh: 1: vite: not found`로 나와요. Mac 문구는 노트와 문제 해결 표에 적었어요.
-- 30쪽 친구 프로젝트는 `my-cafe`를 `git clone`해서 만들었어요. 리눅스용 부품이 더 들어가 31개가 나와요.
-- Oxlint는 AI 에이전트 환경 변수가 있으면 짧은 출력으로 바뀌어서, `demo.py`가 그런 변수를 지우고 실행해요.
+- - Oxlint는 AI 에이전트 환경 변수가 있으면 짧은 출력으로 바뀌어서, `demo.py`가 그런 변수를 지우고 실행해요.
 - Oxlint 규칙 수(885개 넘게)와 "50~100배 빠름"은 oxc.rs의 Oxlint 문서(2026-12 확인)에서 옮겼어요. 검사 시간은 `node_modules/.bin`의 oxlint와 eslint를 다섯 번씩 돌려 가장 짧은 값이에요.
 - 81은 `index.html`에서 `main.tsx`, `App.tsx`로 이어지는 흐름과 파일마다의 역할, `npm run build`와 `dist`를 다루지 않아요(82). nvm, `npm init`, `package.json` 기초, `.gitignore`의 `node_modules`는 80에서 다뤄요.
 

@@ -1,7 +1,7 @@
 {
  "versions": {
-  "node": "v22.23.5",
-  "npm": "10.9.9"
+  "node": "v26.14.0",
+  "npm": "11.21.3"
  },
  "c_install": {
   "lines": [
@@ -30,7 +30,7 @@
     ]
    ]
   ],
-  "t": 1.4
+  "t": 1.5
  },
  "c_linter": {
   "lines": [
@@ -59,7 +59,6 @@
     ]
    ],
    [],
-   [],
    [
     [
      "> npx",
@@ -70,7 +69,7 @@
    ],
    [
     [
-     "> cva my-cafe --template react-ts",
+     "> 'cva' my-cafe --template react-ts",
      "default",
      false,
      false
@@ -214,7 +213,7 @@
     ]
    ]
   ],
-  "t": 3.4
+  "t": 3.5
  },
  "c_devtools": {
   "lines": [
@@ -243,7 +242,6 @@
     ]
    ],
    [],
-   [],
    [
     [
      "> npx",
@@ -254,7 +252,7 @@
    ],
    [
     [
-     "> cva my-cafe --template react-ts",
+     "> 'cva' my-cafe --template react-ts",
      "default",
      false,
      false
@@ -440,7 +438,7 @@
     ]
    ]
   ],
-  "t": 4.8
+  "t": 4.9
  },
  "c_start": {
   "lines": [
@@ -469,7 +467,6 @@
     ]
    ],
    [],
-   [],
    [
     [
      "> npx",
@@ -480,7 +477,7 @@
    ],
    [
     [
-     "> cva my-cafe --template react-ts",
+     "> 'cva' my-cafe --template react-ts",
      "default",
      false,
      false
@@ -668,7 +665,7 @@
     ]
    ]
   ],
-  "t": 6.3
+  "t": 6.4
  },
  "c_start_no": {
   "lines": [
@@ -697,7 +694,6 @@
     ]
    ],
    [],
-   [],
    [
     [
      "> npx",
@@ -708,7 +704,7 @@
    ],
    [
     [
-     "> cva my-cafe --template react-ts",
+     "> 'cva' my-cafe --template react-ts",
      "default",
      false,
      false
@@ -902,7 +898,7 @@
     ]
    ]
   ],
-  "t": 7.4
+  "t": 7.5
  },
  "c_done": {
   "lines": [
@@ -931,7 +927,6 @@
     ]
    ],
    [],
-   [],
    [
     [
      "> npx",
@@ -942,7 +937,7 @@
    ],
    [
     [
-     "> cva my-cafe --template react-ts",
+     "> 'cva' my-cafe --template react-ts",
      "default",
      false,
      false
@@ -1155,7 +1150,7 @@
     ]
    ]
   ],
-  "t": 7.8
+  "t": 7.9
  },
  "tree0": [
   ".gitignore",
@@ -1175,6 +1170,70 @@
  "gitignore": "# Logs\nlogs\n*.log\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\npnpm-debug.log*\nlerna-debug.log*\n\nnode_modules\ndist\ndist-ssr\n*.local\n\n# Editor directories and files\n.vscode/*\n!.vscode/extensions.json\n.idea\n.DS_Store\n*.suo\n*.ntvs*\n*.njsproj\n*.sln\n*.sw?\n",
  "nodash": {
   "lines": [
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "warn",
+     "brown",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "\"react-ts\" is being parsed as a normal command line argument.",
+     "brightblue",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "warn",
+     "brown",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Unknown cli config \"--template\". This will stop working in the next major version of npm.",
+     "brightblue",
+     false,
+     false
+    ]
+   ],
    [],
    [
     [
@@ -1186,7 +1245,7 @@
    ],
    [
     [
-     "> cva test-cafe react-ts",
+     "> 'create-vite' test-cafe react-ts",
      "default",
      false,
      false
@@ -1650,10 +1709,74 @@
     ]
    ]
   ],
-  "t": 1.5
+  "t": 1.4
  },
  "nodash_cancel": {
   "lines": [
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "warn",
+     "brown",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "\"react-ts\" is being parsed as a normal command line argument.",
+     "brightblue",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "warn",
+     "brown",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Unknown cli config \"--template\". This will stop working in the next major version of npm.",
+     "brightblue",
+     false,
+     false
+    ]
+   ],
    [],
    [
     [
@@ -1665,7 +1788,7 @@
    ],
    [
     [
-     "> cva test-cafe react-ts",
+     "> 'create-vite' test-cafe react-ts",
      "default",
      false,
      false
@@ -1753,7 +1876,7 @@
     ]
    ]
   ],
-  "t": 2.0
+  "t": 1.9
  },
  "variant": {
   "lines": [
@@ -1768,7 +1891,7 @@
    ],
    [
     [
-     "> cva test-cafe",
+     "> 'create-vite' test-cafe",
      "default",
      false,
      false
@@ -2246,7 +2369,7 @@
     ]
    ]
   ],
-  "t": 3.7
+  "t": 3.8
  },
  "notempty": {
   "lines": [
@@ -2261,7 +2384,7 @@
    ],
    [
     [
-     "> cva my-cafe --template react-ts",
+     "> 'create-vite' my-cafe --template react-ts",
      "default",
      false,
      false
@@ -2437,7 +2560,7 @@
     ]
    ]
   ],
-  "t": 1.3
+  "t": 1.4
  },
  "notempty_cancel": {
   "lines": [
@@ -2452,7 +2575,7 @@
    ],
    [
     [
-     "> cva my-cafe --template react-ts",
+     "> 'create-vite' my-cafe --template react-ts",
      "default",
      false,
      false
@@ -2540,7 +2663,7 @@
     ]
    ]
   ],
-  "t": 1.8
+  "t": 1.9
  },
  "dev_home": {
   "lines": [
@@ -2838,7 +2961,7 @@
      false
     ],
     [
-     " A complete log of this run can be found in: /tmp/npm-cache-81/_logs/2026-12-07T15_00_22_29",
+     " A complete log of this run can be found in: /tmp/npm-cache-81/_logs/2026-12-08T00_14_10_14",
      "default",
      false,
      false
@@ -2846,7 +2969,7 @@
    ],
    [
     [
-     "5Z-debug-0.log",
+     "9Z-debug-0.log",
      "default",
      false,
      false
@@ -2893,7 +3016,7 @@
    [],
    [
     [
-     "added 28 packages, and audited 29 packages in 9s",
+     "added 28 packages, and audited 29 packages in 6s",
      "default",
      false,
      false
@@ -2938,8 +3061,8 @@
     ]
    ]
   ],
-  "t": 9.4,
-  "secs": 9.4
+  "t": 6.5,
+  "secs": 6.5
  },
  "tree1": [
   ".gitignore",
@@ -2993,7 +3116,7 @@
      true
     ],
     [
-     "155",
+     "229",
      "default",
      true,
      false
@@ -3127,13 +3250,13 @@
     ]
    ]
   ],
-  "t": 1.3
+  "t": 1.4
  },
  "dev_hmr": {
   "lines": [
    [
     [
-     "3:00:36 PM",
+     "12:14:22 AM",
      "default",
      false,
      true
@@ -3182,7 +3305,7 @@
     ]
    ]
   ],
-  "t": 6.5
+  "t": 7.2
  },
  "dev2": {
   "lines": [
@@ -3214,7 +3337,7 @@
    ],
    [
     [
-     "Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 7375).",
+     "Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 509).",
      "red",
      false,
      false
@@ -3333,13 +3456,13 @@
     ]
    ]
   ],
-  "t": 0.2
+  "t": 0.4
  },
  "dev_help": {
   "lines": [
    [
     [
-     "3:00:36 PM",
+     "12:14:22 AM",
      "default",
      false,
      true
@@ -3505,13 +3628,13 @@
     ]
    ]
   ],
-  "t": 9.2
+  "t": 10.0
  },
  "dev_stop": {
   "lines": [
    [
     [
-     "3:00:36 PM",
+     "12:14:22 AM",
      "default",
      false,
      true
@@ -3685,7 +3808,7 @@
     ]
    ]
   ],
-  "t": 9.6
+  "t": 10.5
  },
  "lint_ox": {
   "lines": [
@@ -3877,15 +4000,15 @@
    ],
    [
     [
-     "Finished in 8ms on 3 files with 116 rules using 4 threads.",
+     "Finished in 11ms on 3 files with 116 rules using 4 threads.",
      "default",
      false,
      false
     ]
    ]
   ],
-  "t": 0.2,
-  "secs": 0.2
+  "t": 0.3,
+  "secs": 0.3
  },
  "lint_ox_ok": {
   "lines": [
@@ -3917,7 +4040,7 @@
    ],
    [
     [
-     "Finished in 11ms on 3 files with 116 rules using 4 threads.",
+     "Finished in 8ms on 3 files with 116 rules using 4 threads.",
      "default",
      false,
      false
@@ -3925,7 +4048,7 @@
    ]
   ],
   "t": 0.2,
-  "secs": 0.1
+  "secs": 0.2
  },
  "c_linter_es": {
   "lines": [
@@ -3940,7 +4063,7 @@
    ],
    [
     [
-     "> cva lint-es --template react-ts",
+     "> 'create-vite' lint-es --template react-ts",
      "default",
      false,
      false
@@ -4138,8 +4261,8 @@
     ]
    ]
   ],
-  "t": 9.4,
-  "secs": 9.4
+  "t": 9.1,
+  "secs": 9.1
  },
  "lint_es": {
   "lines": [
@@ -4218,11 +4341,11 @@
     ]
    ]
   ],
-  "t": 0.9,
-  "secs": 0.9
+  "t": 1.4,
+  "secs": 1.4
  },
- "time_ox": 0.04,
- "time_es": 0.74,
+ "time_ox": 0.05,
+ "time_es": 0.84,
  "nm_count_es": 112,
  "nm_size_es": "127M",
  "c_yes_install": {
@@ -4238,7 +4361,7 @@
    ],
    [
     [
-     "> cva quick-cafe --template react-ts",
+     "> 'create-vite' quick-cafe --template react-ts",
      "default",
      false,
      false
@@ -4428,7 +4551,7 @@
    [],
    [
     [
-     "added 28 packages, and audited 29 packages in 3s",
+     "added 28 packages, and audited 29 packages in 2s",
      "default",
      false,
      false
@@ -4495,7 +4618,7 @@
     ]
    ]
   ],
-  "t": 7.1
+  "t": 6.7
  },
  "c_yes": {
   "lines": [
@@ -4532,7 +4655,7 @@
      true
     ],
     [
-     "129",
+     "242",
      "default",
      true,
      false
@@ -4666,7 +4789,7 @@
     ]
    ]
   ],
-  "t": 8.3
+  "t": 8.1
  },
  "oneshot": {
   "lines": [
@@ -4681,7 +4804,7 @@
    ],
    [
     [
-     "> cva admin-page --template react-ts --no-interactive",
+     "> 'create-vite' admin-page --template react-ts --no-interactive",
      "default",
      false,
      false
@@ -4768,8 +4891,8 @@
     ]
    ]
   ],
-  "t": 0.3,
-  "secs": 0.3
+  "t": 0.4,
+  "secs": 0.4
  },
  "tree_admin": [
   ".gitignore",
@@ -4827,7 +4950,7 @@
    [],
    [
     [
-     "added 31 packages, and audited 32 packages in 1s",
+     "added 28 packages, and audited 29 packages in 1s",
      "default",
      false,
      false
@@ -4836,7 +4959,7 @@
    [],
    [
     [
-     "10 packages are looking for funding",
+     "9 packages are looking for funding",
      "default",
      false,
      false
@@ -4872,8 +4995,8 @@
     ]
    ]
   ],
-  "t": 1.5,
-  "secs": 1.5
+  "t": 1.2,
+  "secs": 1.2
  },
  "dev_port": {
   "lines": [
@@ -4936,7 +5059,7 @@
      true
     ],
     [
-     "133",
+     "243",
      "default",
      true,
      false
@@ -5070,6 +5193,6 @@
     ]
    ]
   ],
-  "t": 1.3
+  "t": 1.4
  }
 }

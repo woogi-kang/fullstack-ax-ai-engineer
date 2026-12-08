@@ -2,7 +2,7 @@
 
 Each scene is a real command in a pseudo terminal (100 columns), answered key by key the way a student would,
 read through pyte so colors stay (dim text is kept as "dim"). Folder: /Users/haneul (HOME), so paths read like
-a Mac. Needs node 22, npm, network (npm registry). Usage: python3 tools/demo.py
+a Mac. Needs node 26 (the class version), npm, network (npm registry). Usage: python3 tools/demo.py
 """
 import json, os, re, shutil, subprocess, sys, time
 import pexpect, pyte
