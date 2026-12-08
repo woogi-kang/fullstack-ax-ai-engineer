@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/84-tailwind-css/tailwind-css-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/84-tailwind-css/tailwind-css-slides.pdf) | [78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/84-tailwind-css/tailwind-css-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/84-tailwind-css/tailwind-css-slides.pdf) | [83 · React 4: TypeScript 기초, 실행하기 전에 오류 잡기](../83-ts-basics) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -223,6 +223,6 @@ node ../tools/export.js slides tailwind-css-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) · [커리큘럼](../README.md)
+[← 이전: 83 · React 4: TypeScript 기초, 실행하기 전에 오류 잡기](../83-ts-basics) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
