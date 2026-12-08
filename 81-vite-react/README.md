@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/81-vite-react/vite-react-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/81-vite-react/vite-react-slides.pdf) | [80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기](../80-nvm-npm) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/81-vite-react/vite-react-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/81-vite-react/vite-react-slides.pdf) | [80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기](../80-nvm-npm) | [82 · React 3: 프로젝트 구조 읽기](../82-react-structure) |
 
 <!-- /curriculum:top -->
 
@@ -230,6 +230,6 @@ node ../tools/export.js slides vite-react-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기](../80-nvm-npm) · [커리큘럼](../README.md)
+[← 이전: 80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기](../80-nvm-npm) · [커리큘럼](../README.md) · [다음: 82 · React 3: 프로젝트 구조 읽기 →](../82-react-structure)
 
 <!-- /curriculum:nav -->
