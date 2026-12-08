@@ -237,6 +237,9 @@
     {"dir": "85-react-components", "title": "React 6: 컴포넌트 만들고 나누기", "track": "React",
      "goal": "화면을 머리말, 메뉴 목록, 담기 버튼 같은 컴포넌트로 나눠 파일에 담고, export default와 import로 다시 모아 한 곳만 고쳐도 같은 조각이 모두 바뀌게 해요",
      "commands": "`function OrderButton() { return (...); }` `<OrderButton />` `export default OrderButton;` `import OrderButton from \"./OrderButton\";` `import { Footer } from \"./components/Footer\";`", "slides": "react-components-slides.html"},
+    {"dir": "86-react-props", "title": "React 7: props로 값 넘기기", "track": "React",
+     "goal": "부모 컴포넌트가 태그에 이름과 가격을 넘기고 MenuCard가 props로 받아, 카드 하나로 메뉴마다 다른 카드를 그려요",
+     "commands": "`<MenuCard name=\"라떼\" price={5000} />` `type MenuCardProps = { name: string; price: number };` `function MenuCard({ name, price }: MenuCardProps)` `size = \"M\"` `children: ReactNode`", "slides": "react-props-slides.html"},
     {"dir": "89-react-function-props", "title": "React 10: 부모 함수를 자식에서 부르기", "track": "React",
      "goal": "장바구니 같은 state는 부모가 갖고, 부모가 만든 함수를 props로 넘겨 자식 버튼이 눌렸을 때 그 함수를 불러 알리게 해요",
      "commands": "`onAdd={handleAdd}` `onAdd: (id: number) => void;` `onClick={onAdd}` `onClick={() => onAdd(id)}`", "slides": "react-function-props-slides.html"}

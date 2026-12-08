@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/85-react-components/react-components-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/85-react-components/react-components-slides.pdf) | [84 · React 5: Tailwind CSS로 꾸미기](../84-tailwind-css) | [89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/85-react-components/react-components-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/85-react-components/react-components-slides.pdf) | [84 · React 5: Tailwind CSS로 꾸미기](../84-tailwind-css) | [86 · React 7: props로 값 넘기기](../86-react-props) |
 
 <!-- /curriculum:top -->
 
@@ -273,6 +273,6 @@ node ../tools/export.js slides react-components-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 84 · React 5: Tailwind CSS로 꾸미기](../84-tailwind-css) · [커리큘럼](../README.md) · [다음: 89 · React 10: 부모 함수를 자식에서 부르기 →](../89-react-function-props)
+[← 이전: 84 · React 5: Tailwind CSS로 꾸미기](../84-tailwind-css) · [커리큘럼](../README.md) · [다음: 86 · React 7: props로 값 넘기기 →](../86-react-props)
 
 <!-- /curriculum:nav -->
