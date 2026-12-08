@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/83-ts-basics/ts-basics-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/83-ts-basics/ts-basics-slides.pdf) | [78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/83-ts-basics/ts-basics-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/83-ts-basics/ts-basics-slides.pdf) | [82 · React 3: 프로젝트 구조 읽기](../82-react-structure) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -271,6 +271,6 @@ node ../tools/export.js slides ts-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) · [커리큘럼](../README.md)
+[← 이전: 82 · React 3: 프로젝트 구조 읽기](../82-react-structure) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
