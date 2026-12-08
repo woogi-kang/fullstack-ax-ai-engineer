@@ -21,7 +21,7 @@
 
 ## 시작하기 전에
 
-- 80의 `npm init -y`와 Node.js(nvm)를 써요. `node main.ts`로 TypeScript 파일을 바로 실행하려면 Node.js 22.18 이상이 필요해요. `node -v`로 확인해요.
+- 80의 `npm init -y`와 Node.js(nvm)를 써요. `node main.ts`로 TypeScript 파일을 바로 실행하려면 Node.js 22.18 이상이 필요해요(수업은 Node.js 26). `node -v`로 확인해요.
 - 66~78의 JS 문법(`let` `const`, 함수, 화살표 함수, 배열 메서드, 객체, `?.` `??`, `JSON.parse`)을 그대로 써요. TypeScript는 그 위에 타입만 더해요.
 - 81에서 만든 `my-cafe` 프로젝트는 26쪽에서 한 번 열어 봐요.
 - 클래스는 아직 배우지 않아서 이 챕터에 넣지 않았어요.
@@ -54,7 +54,7 @@ main.ts (JS 문법 + 타입)
 
 ## 실습
 
-아래 명령과 출력은 Node.js v22.23.5와 TypeScript 7.0.2로 실제로 실행한 결과예요.
+아래 명령과 출력은 Node.js v26.14.0과 TypeScript 7.0.2로 실제로 실행한 결과예요.
 
 ### 1. 연습 폴더 만들기
 
@@ -218,7 +218,7 @@ console.log(`합계 ${cartTotal(cart)}원`);
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `node main.ts`가 오류를 내요 | Node.js가 22.18보다 낮아요 | `node -v`를 보고 80의 nvm으로 최신 LTS를 써요 |
+| `node main.ts`가 오류를 내요 | Node.js가 22.18보다 낮아요 | `node -v`를 보고 80의 nvm으로 수업 버전(26)으로 바꿔요 |
 | `npx tsc`가 TypeScript를 못 찾아요 | 그 폴더에 설치하지 않았어요 | `cd ~/ts-basics` 뒤 `npm install -D typescript` |
 | 빨간 줄이 있는데 실행은 돼요 | `node`와 `npm run dev`는 검사를 안 해요 | 빨간 줄부터 고치고 `npx tsc --noEmit`으로 확인해요 |
 | `Parameter 'price' implicitly has an 'any' type.` | 매개변수에 타입을 안 적었어요 | `price: number`처럼 적어요 |
@@ -249,7 +249,7 @@ ts-basics-slides.html   배포용 HTML
 ts-basics-slides.pdf    슬라이드 PDF
 ```
 
-- 터미널 줄은 TypeScript 7.0.2의 `npx tsc --noEmit main.ts`(색 포함)와 Node.js v22.23.5의 `node main.ts`를 실제로 실행한 출력이에요. 터미널 창과 VS Code 편집기는 그 결과로 그린 그림이에요.
+- 터미널 줄은 TypeScript 7.0.2의 `npx tsc --noEmit main.ts`(색 포함)와 Node.js v26.14.0의 `node main.ts`를 실제로 실행한 출력이에요. 터미널 창과 VS Code 편집기는 그 결과로 그린 그림이에요.
 - VS Code의 빨간 물결선, 말풍선, PROBLEMS 칸은 `tsc`가 알려 준 줄, 칸, 메시지 그대로 그렸어요. 이름에 마우스를 올린 타입 말풍선(`let price: number` 등)과 고를 값 목록은 VS Code 모양으로 그린 그림이에요.
 - 1파트의 JS 장은 같은 폴더에서 `node main.js`로 실행하고, 폴더 이름만 `js-basics`로 바꿔 적었어요. 오류 아래 Node 안쪽 `at` 줄은 한 줄로 줄였어요.
 - 81 Vite 템플릿의 `App.tsx`는 Prettier를 거치지 않은 템플릿 모양 그대로예요.

@@ -8,7 +8,7 @@ union, interface. Part 5: function parameter and return types, callbacks, then a
 error, `any`, the runtime TypeError tsc can't see, Vite dev vs build, three real fixes, a trouble table, recap.
 
 Every code box is the file after Prettier 3.8.1. Every tsc and node line is what `npx tsc --noEmit main.ts`
-(TypeScript 7.0.2) and `node main.ts` (Node.js v22.23.5) printed in ~/ts-basics: tools/demo.js formats each snippet,
+(TypeScript 7.0.2) and `node main.ts` (Node.js v26.14.0) printed in ~/ts-basics: tools/demo.js formats each snippet,
 copies it in and runs it. VS Code red underlines, hover cards and the PROBLEMS panel are drawn at the positions and
 with the messages tsc reported.
 
@@ -44,7 +44,7 @@ WEB = "#E8590C"    # web chapters' eyebrow color
 PYC = "#3F5873"    # Python satellite
 IDX, KEY, VAL = BL, PUR, TEAL   # index numbers, object keys, values
 OBJ, TXT = BL, OR   # an object in memory (blue), JSON text (orange): the same two colors on every slide
-REAL = " 터미널 줄은 ~/js-basics에서 node main.js(Node.js v22.23.5)로 이 main.js를 실제로 실행한 출력 그대로이고, 터미널 창은 그 출력으로 그린 그림이에요."
+REAL = " 터미널 줄은 ~/js-basics에서 node main.js(Node.js v26.14.0)로 이 main.js를 실제로 실행한 출력 그대로이고, 터미널 창은 그 출력으로 그린 그림이에요."
 PRET = " 코드는 저장할 때 Prettier가 정리한 모양 그대로예요."
 FOLDED = " 앞 장에서 본 함수는 VS Code에서 접어 둔 모양으로 보여 줘요. 줄 번호 옆의 꺾쇠를 누르면 접히고 펴져요."
 FOLD = " 오류 아래의 회색 at 줄(Node 안쪽 기록)은 한 줄로 줄였어요."
