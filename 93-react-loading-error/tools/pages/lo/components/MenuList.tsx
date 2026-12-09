@@ -1,0 +1,39 @@
+import { useEffect, useState } from "react";
+import MenuCard from "./MenuCard";
+import type { Menu } from "../data/menu";
+
+function MenuList() {
+  const [keyword, setKeyword] = useState("");
+  const [menus, setMenus] = useState<Menu[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadMenus() {
+      const res = await fetch("/api/menus.json");
+      const data = await res.json();
+      setMenus(data);
+      setLoading(false);
+    }
+    loadMenus();
+  }, []);
+
+  const shown = menus.filter((m) => m.name.includes(keyword));
+
+  return (
+    <section>
+      <input
+        className="mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2"
+        placeholder="메뉴 찾기"
+        value={keyword}
+        onChange={(e) => setKeyword(e.target.value)}
+      />
+      {loading && <p className="mt-6 text-center text-lg text-amber-700">메뉴를 불러오는 중이에요…</p>}
+      {!loading && shown.length === 0 && <p className="mt-4 text-center text-amber-700">찾는 메뉴가 없어요</p>}
+      {shown.map((m) => (
+        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />
+      ))}
+    </section>
+  );
+}
+
+export default MenuList;

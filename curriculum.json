@@ -248,7 +248,10 @@
      "commands": "`const [count, setCount] = useState(0);` `setCount(count + 1)` `setCount((prev) => prev + 1)` `setCart([...cart, menu])` `value={keyword} onChange={(e) => setKeyword(e.target.value)}` `useEffect(() => { ... }, [keyword]);` `return () => clearInterval(id);`", "slides": "react-state-effect-slides.html"},
     {"dir": "89-react-function-props", "title": "React 10: 부모 함수를 자식에서 부르기", "track": "React",
      "goal": "장바구니 같은 state는 부모가 갖고, 부모가 만든 함수를 props로 넘겨 자식 버튼이 눌렸을 때 그 함수를 불러 알리게 해요",
-     "commands": "`onAdd={handleAdd}` `onAdd: (id: number) => void;` `onClick={onAdd}` `onClick={() => onAdd(id)}`", "slides": "react-function-props-slides.html"}
+     "commands": "`onAdd={handleAdd}` `onAdd: (id: number) => void;` `onClick={onAdd}` `onClick={() => onAdd(id)}`", "slides": "react-function-props-slides.html"},
+    {"dir": "93-react-loading-error", "title": "React 14: 서버 데이터의 loading과 error 다루기", "track": "React",
+     "goal": "서버가 느리거나 꺼져도 loading과 error state로 불러오는 중, 실패, 성공 화면을 나누고, try catch finally를 async 함수 안 await 둘레에 넣어요",
+     "commands": "`useState(true)` `useState<string | null>(null)` `if (!res.ok) { throw new Error(...) }` `} finally { setLoading(false); }` `useEffect(..., [tryCount])`", "slides": "react-loading-error-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],

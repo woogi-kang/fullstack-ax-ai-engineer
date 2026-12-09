@@ -1,0 +1,262 @@
+# Slides of deck 93, cover to part 3. Run through gen.py, which defines the helpers.
+BX, BW = 1340, 480     # where the browser satellite sits on most slides
+P1, P2, P3, P4, P5, P6 = "1. 왜 필요한가", "2. loading state", "3. try / catch / finally", "4. 수업에서 막혔던 곳", "5. 오류와 함정", "6. 실제 상황"
+
+
+def pr(shot, word):
+    """The rect of the first <p> whose text starts with word, in css px of that screenshot."""
+    return next(x["rect"] for x in dom(shot)["p"] if x["text"].startswith(word))
+
+
+def rowy(top, k, h=52):
+    """Center y of Console row k (single line rows) of console(x, top, ...)."""
+    return top + 48 + k * h + h / 2
+
+
+# =====================================================================================================================
+# cover
+# =====================================================================================================================
+cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 93</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">서버를 기다리고<br>실패해도 안내해요</h1>',
+       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">loading과 error state,<br>try / catch / finally로 이어 붙여요</p>']
+CX = 1180
+for k, (t, c, sub) in enumerate([("불러오는 중…", "#E79A2C", "loading"), ("메뉴 카드 4장", "#5BC48A", "menus"), ("불러오지 못했어요", "#F08A8A", "error")]):
+    y = 190 + k * 210
+    cov.append(nbox(CX, y, 560, 150, t, c, sub, 2 + k, fs=36, fill="#252C3A", subc="#C9D2E3"))
+cov.append(f'<svg{fade(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible"><path d="M{CX - 50},190 L{CX - 50},820" stroke="#8D97AA" stroke-width="4" fill="none" stroke-dasharray="10 10"/></svg>')
+cov.append(p(f"position:absolute;left:{CX - 40}px;top:870px;font-family:{MONO};font-size:26px;color:#8D97AA", "서버 요청 하나, 화면 세 갈래", fade(2)))
+W("cover", cov, "오늘은 서버에서 데이터를 받아 올 때 기다리는 동안과 실패했을 때의 화면을 만들어요. 92에서 파이썬 서버의 menus.json을 fetch로 받아 왔어요. 서버가 빠르게 답할 때는 잘 돌아가요. 서버가 느리거나 꺼져 있으면 손님은 빈 화면만 봐요. 그래서 loading과 error state를 하나씩 더하고, 76에서 배운 try, catch, finally를 fetch에 붙여요. 수업에서 try와 catch를 async 함수 밖에 두었더니 오류가 잡히지 않았던 일도 시간 순서로 풀어 봐요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
+ORDER.append("toc")
+
+# =====================================================================================================================
+# Part 1: why
+# =====================================================================================================================
+o = [sec("why")] + head(P1, "서버가 느리면 3초 동안 '찾는 메뉴가 없어요'가 떠요")
+ew = ed("base92", a=8, b=16, top=196, w=1230, fs=30)
+o.append(ew.html())
+i_f = ew.find("await fetch")
+o.append(ew.tint(1, i_f, 1, WAIT, 0.30))
+o.append(tag(ew.end(i_f) + 26, ew.cy(i_f), "서버를 기다려요", WAIT, 1, 24))
+i_m = ew.find("setMenus")
+o.append(ew.tint(2, i_m, 1, OKC, 0.26))
+o.append(tag(ew.end(i_m) + 26, ew.cy(i_m), "답이 와야 채워져요", OKC, 2, 24))
+bs = Browser(BX, 196, BW, "base92_slow", h_css=470)
+o.append(bs.html())
+o.append(spot(3, *bs.rect(pr("base92_slow", "찾는"), 14), pad=8))
+o.append(spot_off(4))
+o.append(tag(96, 196 + ew.h + 50, "menus가 빈 배열인 동안은 '메뉴가 없다'와 '아직 안 왔다'를 구별할 수 없어요", INK, 3, 34, lead=False))
+o.append(sat_label(BX, 196 + bs.h + 18, "서버가 3초 늦게 답하는 중 (실제 캡처)", GRAY, fade(3), 22))
+W("why", o, "92에서 만든 MenuList예요. useEffect 안에서 loadMenus를 불러서 서버의 menus.json을 받아 와요. await fetch 줄에서 서버의 답을 기다리고, 답이 오면 setMenus로 메뉴를 채워요. 서버가 빠르면 아무 문제가 없어요. 서버가 3초 늦게 답하도록 해 봤어요. 그 3초 동안 menus는 아직 빈 배열이라서 화면에 찾는 메뉴가 없어요라는 글이 떠요. 손님은 메뉴가 정말 없는 건지, 아직 오는 중인 건지 알 수 없어요. 이 글은 88에서 검색 결과가 0개일 때 보여 주려고 만든 안내예요." + SHOT + PRET)
+
+o = [sec("why2")] + head(P1, "서버가 꺼져 있으면 같은 화면이 계속 떠요")
+bd = Browser(96, 196, 620, "base92_down", h_css=480)
+o.append(bd.html())
+o.append(spot(1, *bd.rect(pr("base92_down", "찾는"), 14), pad=8))
+o.append(spot_off(2))
+o.append(sat_label(96, 196 + bd.h + 18, "서버를 끈 채로 연 화면 (실제 캡처)", GRAY, fade(1), 22))
+rows = con_rows("base92_down", "base92")
+cx0, cw = 800, 1024
+CFS = 24
+o.append(console(cx0, 196, cw, rows, 24, rise(3)))
+o.append(box(4, cx0 - 8, 196 + 48 - 4, cw + 16, 56 + 14, RED, 4, 12))
+o.append(box(5, cx0 - 8, 196 + 48 + 56 + 14 - 4, cw + 16, 118, RED, 4, 12))
+o.append(tag(cx0, 196 + 48 + len(rows) * 66 + 90, "오류는 F12 Console에만 있어요. 화면에는 한 마디도 없어요", INK, 6, 30, lead=False))
+W("why2", o, "이번에는 파이썬 서버를 꺼 두고 앱을 열었어요. 브라우저는 Vite를 거쳐 서버에 물어보지만 아무도 대답하지 않아서 502 Bad Gateway가 와요. 그러면 res.json()이 빈 답을 JSON으로 읽으려다 Unexpected end of JSON input 오류를 내요. 이 오류는 await 줄에서 터져서 아래 줄의 setMenus까지 못 가요. 화면은 서버가 느릴 때와 똑같이 찾는 메뉴가 없어요예요. 개발자는 F12의 Console을 보면 알지만, 손님은 알 길이 없어요. 오늘은 기다리는 중과 실패를 화면에 나눠 보여 줘요." + SHOT + CONS)
+
+# big picture: one request, three states
+o = [sec("big")] + head(P1, "요청 하나에 상태가 셋이에요: 기다리는 중, 성공, 실패")
+o.append(nbox(96, 440, 360, 150, "fetch 보내기", INK, "서버에 물어봐요", 1, fs=34))
+o.append(nbox(640, 440, 420, 150, "기다리는 중", WAIT, "loading = true", 2, fs=36))
+o.append(arrow(460, 515, 636, 515, GRAY, 2, 5, 18))
+OKB = (1280, 250)
+BDB = (1280, 630)
+o.append(nbox(*OKB, 520, 150, "성공", OKC, "setMenus(data)", 3, fs=36))
+o.append(nbox(*BDB, 520, 150, "실패", BADC, "setError(안내 글)", 3, fs=36))
+o.append(arrow(1064, 480, 1276, 340, OKC, 3, 5, 18))
+o.append(arrow(1064, 550, 1276, 700, BADC, 3, 5, 18))
+o.append(label(1170, 380, "답이 왔어요", OKC, 3, 24, mono=False))
+o.append(label(1170, 670, "서버 꺼짐 · 404", BADC, 3, 24, mono=False))
+o.append(tag(96, 250, "세 화면이 모두 필요해요", INK, 4, 34, lead=False))
+for k, (t, c) in enumerate([("불러오는 중이에요…", WAIT), ("메뉴 카드", OKC), ("불러오지 못했어요", BADC)]):
+    o.append(chip(96 + k * 330, 300, t, c, rise(4) + DELAY(k * 120), 24, mono=False))
+o.append(tag(96, 860, "끝나면 반드시 loading을 꺼요. 성공이든 실패든 기다림은 끝난 거예요", INK, 5, 30, lead=False))
+W("big", o, "요청 하나에는 상태가 셋 있어요. 서버에 물어본 뒤에는 기다리는 중이에요. 서버가 답하면 성공이고, 서버가 꺼졌거나 404가 오면 실패예요. 지금 코드에는 메뉴가 담긴 menus 하나뿐이라서 세 상태가 모두 빈 화면이에요. 그래서 화면에는 세 갈래가 필요해요. 기다리는 중에는 불러오는 중이에요, 성공하면 메뉴 카드, 실패하면 불러오지 못했어요라는 안내예요. 이 세 갈래를 loading과 error라는 state 두 개와 menus로 나눠요. 기다림이 끝나면 성공이든 실패든 loading은 꺼야 해요. 이 마지막 규칙이 3파트의 finally로 이어져요.")
+
+# =====================================================================================================================
+# Part 2: loading
+# =====================================================================================================================
+o = [sec("lo1")] + head(P2, "loading을 true로 시작하고, 그 동안 안내 글을 그려요")
+e1 = ed("lo", a=5, b=8, top=196, w=1150, fs=26)
+o.append(e1.html())
+i_l = e1.find("loading")
+o.append(e1.tint(1, i_l, 1, WAIT, 0.30))
+o.append(tag(e1.end(i_l) + 26, e1.cy(i_l), "처음엔 true", WAIT, 1, 24))
+e2 = ed("lo", a=28, b=36, top=e1.top + e1.h + 24, w=1150, fs=24)
+o.append(e2.html())
+i_j = e2.find("{loading && (")
+o.append(e2.tint(2, i_j, 3, WAIT, 0.26))
+o.append(tag(e2.end(i_j + 1) + 26, e2.cy(i_j + 1), "true면 보여요", WAIT, 2, 24))
+i_n = e2.find("!loading &&")
+o.append(e2.boxw(3, i_n, "!loading", BADC))
+o.append(tag(e2.end(i_n) + 26, e2.cy(i_n), "기다림이 끝난 뒤에만 '없어요'", BADC, 3, 24))
+bl = Browser(BX, 196, BW, "lo_slow", h_css=300)
+o.append(bl.html())
+o.append(spot(4, *bl.rect(pr("lo_slow", "메뉴를"), 14), pad=8))
+o.append(spot_off(5))
+o.append(sat_label(BX, 196 + bl.h + 18, "서버가 늦게 답하는 동안", GRAY, fade(4), 22))
+o.append(why("state가 menus 하나뿐이면 '아직 안 왔다'를 적을 자리가 없어서, true와 false를 가진 loading을 따로 둬요.", 6))
+W("lo1", o, "loading이라는 state를 하나 더 만들어요. true와 false 중 하나를 담는 값이라서 useState에 true를 넣어요. 페이지가 열리면 곧바로 요청을 보내니까 처음부터 기다리는 중이에요. 화면에는 두 줄을 더해요. loading이 true일 때만 메뉴를 불러오는 중이에요를 보여 줘요. 그리고 88에서 만든 찾는 메뉴가 없어요에는 loading이 아닐 때만이라는 조건을 붙여요. 그러지 않으면 기다리는 동안에도 메뉴가 없다고 말해요. 이제 서버가 늦게 답하는 3초 동안 불러오는 중이에요가 떠요." + SHOT + PRET + CLIP)
+
+o = [sec("lo2")] + head(P2, "답을 받은 다음 줄에서 loading을 꺼요")
+e3 = ed("lo", a=9, b=17, top=196, w=1280, fs=34)
+o.append(e3.html())
+for od, needle, txt, c in [(1, "await fetch", "기다려요", WAIT), (2, "setMenus", "메뉴를 담아요", OKC), (3, "setLoading(false)", "이제 기다림이 끝났어요", WAIT)]:
+    i_ = e3.find(needle)
+    o.append(e3.lsp(od, i_))
+    o.append(tag(e3.end(i_) + 26, e3.cy(i_), txt, c, od, 28))
+o.append(lspot_off(4))
+bo = Browser(1440, 196, 380, "lo_ok", h_css=700)
+o.append(bo.html())
+o.append(fade_tag := tag(1400, 196 + bo.h + 36, "3초 뒤 메뉴가 나와요", OKC, 4, 28, lead=False))
+o.append(tag(96, e3.top + e3.h + 50, "loading은 true로 시작해서 false로 끝나요", INK, 5, 30, lead=False))
+W("lo2", o, "loadMenus 함수를 한 줄씩 읽어요. await fetch에서 서버의 답을 기다려요. 답이 오면 res.json으로 꺼낸 데이터를 setMenus로 담아요. 마지막 줄에서 setLoading(false)로 기다림이 끝났다고 알려요. 그러면 React가 화면을 다시 그리면서 불러오는 중이에요는 사라지고 메뉴 카드가 나와요. 서버가 3초 늦게 답해도 이제 3초 동안은 불러오는 중이에요가 보여요. 여기까지는 서버가 정상일 때만 잘 돌아가요." + SHOT + PRET)
+
+o = [sec("lo3")] + head(P2, "서버가 꺼지면 계속 '불러오는 중'이에요")
+e4 = ed("lo", a=9, b=17, top=196, w=1100, fs=30)
+o.append(e4.html())
+i_json = e4.find("res.json()")
+o.append(e4.tint(1, i_json, 1, BADC, 0.34))
+o.append(e4.boxw(1, i_json, "res.json()", BADC))
+for k in (e4.find("setMenus"), e4.find("setLoading(false)")):
+    o.append(tint(2, e4.band(k)[0], e4.band(k)[1], e4.band(k)[2], e4.band(k)[3], GRAY, 0.40))
+o.append(tag(e4.end(e4.find("setLoading(false)")) + 26, e4.cy(e4.find("setLoading(false)")), "실행되지 않아요", GRAY, 2, 24))
+o.append(tag(e4.end(i_json) + 26, e4.cy(i_json), "여기서 오류가 나요", BADC, 1, 24))
+bk = Browser(1240, 196, 540, "lo_down", h_css=300)
+o.append(bk.html())
+o.append(spot(3, *bk.rect(pr("lo_down", "메뉴를"), 14), pad=8))
+o.append(spot_off(4))
+rows = con_rows("lo_down", "lo")
+o.append(console(1240, 196 + bk.h + 28, 584, rows, 20, rise(3)))
+o.append(tag(96, e4.top + e4.h + 50, "오류가 난 줄 아래는 실행되지 않아서, loading을 끄는 줄까지 못 가요", INK, 4, 30, lead=False))
+W("lo3", o, "이번에는 서버를 껐어요. 서버가 안 받으니 502가 오고, res.json()이 빈 답을 읽다가 오류를 내요. 오류가 난 줄 아래는 실행되지 않아요. setMenus도, 맨 아래 setLoading(false)도 못 가요. loading은 처음 값 true 그대로라서 화면에는 영원히 불러오는 중이에요가 떠요. 기다림이 끝나지 않은 것처럼 보이는 것은 앞 장의 빈 화면보다 더 나쁠 수도 있어요. 실패해도 loading을 끄고 실패를 알려 주려면 오류를 붙잡아야 해요. 76에서 배운 try, catch, finally가 그 일을 해요." + SHOT + CONS + PRET)
+
+# =====================================================================================================================
+# Part 3: try / catch / finally
+# =====================================================================================================================
+o = [sec("tc1")] + head(P3, "76에서 배운 try, catch, finally를 fetch에 붙여요")
+TCL = ["try {", "  // 해 볼 일: 서버에 물어보기", "} catch (err) {", "  // 실패하면: 안내 글 남기기", "} finally {", "  // 마지막에: loading 끄기", "}"]
+et = Ed(96, 200, 940, TCL, fname="모양만 보기", fs=40, lh=1.6, folder="try / catch / finally", path="loadMenus 안에 이 모양으로 넣어요")
+o.append(et.html())
+for k, (a, n, c, t, od) in enumerate([(0, 2, TRYC, "try", 1), (2, 2, BADC, "catch", 2), (4, 2, FINC, "finally", 3)]):
+    o.append(et.tint(od, a, n, c, 0.22))
+RLS = [("try", "해 볼 일", "오류가 나면 그 줄 아래는 건너뛰고 catch로 가요", TRYC, 1), ("catch", "실패했을 때", "오류가 나지 않으면 건너뛰어요", BADC, 2),
+       ("finally", "마지막에 꼭", "성공해도 실패해도 한 번 실행돼요", FINC, 3)]
+for k, (nm, a_, b_, c, od) in enumerate(RLS):
+    y = 220 + k * 250
+    o.append(f'<div{rise(od)} style="position:absolute;left:1100px;top:{y}px;width:724px;height:220px;border-left:6px solid {c};padding-left:28px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px">'
+             + p(f"font-family:{MONO};font-size:40px;font-weight:700;color:{c}", nm) + p(f"font-size:30px;font-weight:700;color:{INK}", a_) + p(f"font-size:26px;color:{SUB}", b_) + '</div>')
+o.append(tag(96, et.top + et.h + 50, "76에서는 JSON.parse를 감쌌고, 오늘은 서버 요청을 감싸요", INK, 4, 30, lead=False))
+W("tc1", o, "76에서 배운 모양을 다시 봐요. try 안에는 실패할 수도 있는 일을 적어요. 오류가 나면 그 줄 아래는 건너뛰고 catch로 가요. catch는 실패했을 때만 실행돼요. finally는 성공해도 실패해도 마지막에 한 번 실행돼요. 76에서는 깨진 설정 파일을 JSON.parse로 읽을 때 이 모양을 썼어요. 오늘은 서버에 물어보는 fetch와 res.json을 try에 넣어요. 서버가 꺼지거나 답이 이상한 것이 바로 실패할 수도 있는 일이에요.")
+
+o = [sec("tc2")] + head(P3, "loadMenus 안에 세 블록을 한 번에 넣어요")
+e5 = ed("full", a=10, b=28, top=196, w=1250, fs=25)
+o.append(e5.html())
+blocks = [("try {", "} catch", 1, TRYC, "해 보기"), ("} catch", "} finally", 2, BADC, "실패하면"), ("} finally", "    }\n", 3, FINC, "마지막에")]
+i_try, i_cat, i_fin = e5.find("try {"), e5.find("} catch"), e5.find("} finally")
+i_end = e5.find("    loadMenus();") - 1
+for (a_, b_, od, c, t) in [(i_try, i_cat, 1, TRYC, "try: 서버에 물어봐요"), (i_cat, i_fin, 2, BADC, "catch: 안내 글을 남겨요"), (i_fin, i_end, 3, FINC, "finally: loading을 꺼요")]:
+    o.append(e5.tint(od, a_, b_ - a_, c, 0.20 if c != BADC else 0.22))
+    o.append(tag(1400, e5.cy(a_) + 6, t, c, od, 26, lead=False))
+o.append(why("실패해도 loading을 꺼야 해서, 그 줄을 try와 catch에 따로 적지 않고 finally에 한 번만 적어요.", 4))
+W("tc2", o, "loadMenus 함수 안에 세 블록을 넣었어요. try 안에는 서버에 물어보고 답을 꺼내 담는 줄을 그대로 옮겨요. catch에는 console.error로 오류를 개발자용으로 남기고, setError로 손님에게 보일 안내 글을 담아요. finally에는 setLoading(false)를 한 번만 적어요. 성공하면 try를 끝까지 달리고 finally로 가요. 실패하면 오류 난 줄에서 catch로 가고 finally로 가요. 어느 쪽이든 마지막에 loading이 꺼져요. error는 문자열이거나 없는 값이라서 꺾쇠로 string | null이라고 적었어요." + PRET)
+
+# two paths
+o = [sec("tc3")] + head(P3, "성공한 길과 실패한 길은 이렇게 갈라져요")
+ES = dict(top=230, fs=21, a=11, b=25)
+eL = ed("full", left=96, w=840, **ES)
+eR = ed("full", left=984, w=840, **ES)
+o.append(eL.html() + eR.html())
+o.append(p(f"position:absolute;left:96px;top:176px;font-size:30px;font-weight:900;color:{OKC}", "성공했을 때 (서버가 켜져 있어요)", fade(1)))
+o.append(p(f"position:absolute;left:984px;top:176px;font-size:30px;font-weight:900;color:{BADC}", "실패했을 때 (서버가 꺼져 있어요)", fade(1)))
+
+
+def rl(ed_, needle, nth=0):
+    return ed_.find(needle, nth)
+
+
+def num(ed_, i, n, c, od):
+    return p(f"position:absolute;left:{ed_.left + ed_.w - 58}px;top:{ed_.cy(i) - 17:.0f}px;width:34px;height:34px;border-radius:50%;background:{c};color:#FFFFFF;font-size:20px;font-weight:900;line-height:34px;text-align:center", str(n), rise(od))
+
+
+gl = [("try {", OKC), ("await fetch", OKC), ("if (!res.ok)", OKC), ("await res.json", OKC), ("setMenus", OKC), ("} finally", FINC)]
+for k, (nd, c) in enumerate(gl):
+    i = rl(eL, nd)
+    o.append(eL.tint(2 + k, i, 1, c, 0.26)) if k < 5 else o.append(eL.tint(2 + k, i, 2, c, 0.26))
+    o.append(num(eL, i, k + 1, c, 2 + k))
+for nd in ("} catch", "console.error", "setError"):
+    i = rl(eL, nd)
+    o.append(tint(1, *eL.band(i), GRAY, 0.34))
+bl_ = [("try {", TRYC), ("await fetch", TRYC), ("if (!res.ok)", TRYC), ("throw new Error", BADC), ("} catch", BADC), ("} finally", FINC)]
+for k, (nd, c) in enumerate(bl_):
+    i = rl(eR, nd)
+    o.append(eR.tint(2 + k, i, 2 if nd == "} catch" else 1, c, 0.26))
+    o.append(num(eR, i, k + 1, c, 2 + k))
+for nd in ("await res.json", "setMenus"):
+    i = rl(eR, nd)
+    o.append(tint(2, *eR.band(i), GRAY, 0.34))
+o.append(tag(96, 230 + eL.h + 40, "catch는 건너뛰어요. finally까지 모두 실행돼요", OKC, 3, 28, lead=False))
+o.append(tag(984, 230 + eR.h + 40, "throw에서 catch로 건너뛰어요. 회색 줄은 실행되지 않아요", BADC, 3, 28, lead=False))
+W("tc3", o, "같은 코드를 두 번 따라가 봐요. 서버가 켜져 있으면 try를 위에서 아래로 끝까지 달려요. 응답이 정상이라 if 안의 throw는 건너뛰고, json을 꺼내 setMenus로 담아요. catch 블록은 통째로 건너뛰고 finally가 실행돼요. 서버가 꺼져 있으면 응답은 오지만 ok가 false예요. if 안의 throw가 오류를 던지고, 그 아래 json과 setMenus는 실행되지 않아요. 곧바로 catch로 가서 안내 글을 담고, 마지막에 finally가 실행돼요. 회색으로 칠한 줄이 건너뛴 줄이에요. 번호는 실행된 순서예요." + PRET)
+
+# res.ok
+o = [sec("tc4")] + head(P3, "404도 '답이 왔다'고 해서 res.ok로 직접 확인해요")
+o.append(p(f"position:absolute;left:96px;top:176px;font-size:28px;color:{SUB}", "주소를 /api/menu.json으로 잘못 적었어요 (menus가 아니라 menu). 서버는 404를 돌려줘요", fade(1)))
+eA = Ed(96, 236, 820, ['const res = await fetch("/api/menu.json");', "const data = await res.json();"], fname="MenuList.tsx", fs=26, folder="res.ok 없이", path="res.ok 없이")
+eB = Ed(984, 236, 840, ['const res = await fetch("/api/menu.json");', "if (!res.ok) {", "  throw new Error(`서버 응답 오류: ${res.status}`);", "}", "const data = await res.json();"], fname="MenuList.tsx", fs=24, folder="res.ok 확인", path="res.ok 확인")
+o.append(eA.html() + eB.html())
+o.append(p(f"position:absolute;left:96px;top:{eA.top + eA.h + 24}px;font-size:28px;font-weight:900;color:{BADC}", "확인하지 않으면", fade(2)))
+o.append(p(f"position:absolute;left:984px;top:{eB.top + eB.h + 24}px;font-size:28px;font-weight:900;color:{OKC}", "확인하고 던지면", fade(2)))
+ra = con_rows("nook", "e_nook", skip_net=True)
+rb = con_rows("e404", "e_404", skip_net=True)
+o.append(console(96, 520, 820, ra[-1:], 22, rise(2)))
+o.append(console(984, eB.top + eB.h + 76, 840, rb[-1:], 22, rise(3)))
+o.append(tag(96, 520 + 48 + 90 + 30, "원인이 '404'가 아니라 'JSON이 이상해요'로 보여요", BADC, 2, 26, lead=False))
+o.append(tag(984, eB.top + eB.h + 76 + 48 + 90 + 30, "원인이 그대로 보여요", OKC, 3, 26, lead=False))
+o.append(ring(4, *eB.band(eB.find("if (!res.ok)"))[:2], 360, 40, OKC, 5))
+o.append(why("fetch는 404와 500에도 '답이 왔다'며 끝나서, 직접 ok를 확인해 throw해야 catch가 받아요.", 5))
+W("tc4", o, "주소를 일부러 틀렸어요. menus.json이 아니라 menu.json이에요. 파이썬 서버는 그런 파일이 없다는 404 페이지를 돌려줘요. 이 페이지는 JSON이 아니라 HTML이에요. fetch는 404나 500이어도 서버가 답은 했으니 성공으로 끝나요. fetch가 실패하는 때는 서버에 닿지 못한 경우뿐이에요. 그래서 res.ok를 확인하지 않으면 다음 줄 res.json이 HTML을 읽으려다 Unexpected token 오류를 내요. 사람은 404가 원인인데 JSON이 이상하다고만 보여요. res.ok가 false면 직접 throw new Error로 원인을 적어 던져요. 그러면 catch가 받고, Console에도 서버 응답 오류 404가 그대로 찍혀요." + CONS + PRET)
+
+# error screen
+o = [sec("tc5")] + head(P3, "실패하면 error 글이 화면에 나와요")
+e6 = ed("full", a=43, b=52, top=196, w=1140, fs=24)
+o.append(e6.html())
+i_e = e6.find("{error && (")
+o.append(e6.lsp(1, i_e, 5))
+o.append(tag(e6.end(i_e + 2) + 26, e6.cy(i_e + 2), "error에 글이 있을 때만 보여요", BADC, 1, 24))
+o.append(lspot_off(2))
+bf = Browser(1340, 196, 480, "full_down", h_css=300)
+o.append(bf.html())
+o.append(spot(3, *bf.rect(pr("full_down", "메뉴를"), 14), pad=8))
+o.append(spot_off(4))
+rows = con_rows("full_down", "full")
+o.append(console(96, e6.top + e6.h + 30, 1140, rows, 21, rise(4)))
+o.append(tag(1340, 196 + bf.h + 30, "손님에게는 안내 글, 개발자에게는 Console", INK, 5, 26, lead=False))
+W("tc5", o, "서버를 끈 채로 다시 열어 봐요. 이제 화면에 메뉴를 불러오지 못했어요가 나와요. 불러오는 중이에요는 finally 덕분에 사라졌어요. 아래 Console에는 console.error가 남긴 Error: 서버 응답 오류 502가 있어요. 두 곳에 다르게 보여 주는 이유가 있어요. 손님에게는 쉬운 안내 글을, 개발자에게는 정확한 원인을 남겨요. 그래서 setError에는 고정된 안내 글을 넣고, 오류 자체는 console.error로 찍어요. 첫 줄의 Failed to load resource는 브라우저가 502 응답을 보고 스스로 남긴 줄이에요." + SHOT + CONS + PRET + CLIP)
+
+# where finally goes
+o = [sec("tc6")] + head(P3, "loading을 끄는 줄은 finally 한 곳이 가장 안전해요")
+VA = [("A. 성공한 줄 끝에만", ["try {", "  const data = await res.json();", "  setMenus(data);", "  setLoading(false);", "} catch (err) {", '  setError("…");', "}"], BADC, "실패하면 영원히 로딩이에요", [3]),
+      ("B. try와 catch 끝에 둘 다", ["try {", "  setMenus(data);", "  setLoading(false);", "} catch (err) {", '  setError("…");', "  setLoading(false);", "}"], WAIT, "되지만 두 곳이에요. 하나 빼먹기 쉬워요", [2, 5]),
+      ("C. finally에 한 번", ["try {", "  setMenus(data);", "} catch (err) {", '  setError("…");', "} finally {", "  setLoading(false);", "}"], OKC, "성공도 실패도 한 번에 끝나요", [5])]
+for k, (t, lines, c, verdict, hl) in enumerate(VA):
+    x = 96 + k * 584
+    od = 1 + k
+    eV = Ed(x, 250, 560, lines, fname="MenuList.tsx", fs=24, folder=t, path=t, attrs=rise(od), lh=1.5)
+    o.append(eV.html())
+    for h_ in hl:
+        o.append(eV.tint(od, h_, 1, c, 0.30))
+    o.append(p(f"position:absolute;left:{x}px;top:176px;width:560px;font-size:28px;font-weight:900;color:{c}", e(t), rise(od)))
+    o.append(p(f"position:absolute;left:{x}px;top:{eV.top + eV.h + 24}px;width:560px;font-size:28px;font-weight:700;line-height:1.4;color:{c}", e(verdict), rise(od)))
+
+W("tc6", o, "loading을 끄는 줄을 어디에 둘지 세 가지로 비교해요. A는 성공한 줄 끝에만 적은 거예요. 지난 장 코드와 같아서, 실패하면 setLoading(false)에 닿지 못하고 영원히 로딩이에요. B는 try와 catch 끝에 둘 다 적은 거예요. 되기는 하지만 같은 줄을 두 번 적어서, 나중에 하나를 빼먹기 쉬워요. 코드를 고치다 try 안에 return을 넣으면 한쪽은 건너뛰기도 해요. C는 finally에 한 번만 적은 거예요. 성공해도 실패해도 반드시 실행돼서 가장 안전해요. 지금부터 C를 써요.")
