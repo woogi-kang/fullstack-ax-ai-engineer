@@ -39,13 +39,35 @@ const two = menus.filter((m) => m.price <= 5000).filter((m) => !m.soldOut);
 console.log(one.map((m) => m.name));
 console.log(two.map((m) => m.name));
 `,
+  truth: `const menus = [
+  { name: "아메리카노", soldOut: false, category: "커피" },
+  { name: "라떼", soldOut: true, category: "커피" },
+  { name: "모카", soldOut: false, category: "커피" },
+  { name: "녹차", soldOut: false, category: "차" },
+  { name: "유자차", soldOut: false, category: "차" },
+  { name: "치즈케이크", soldOut: false, category: "디저트" },
+  { name: "마들렌", soldOut: true, category: "디저트" },
+  { name: "쿠키", soldOut: false, category: "디저트" },
+];
+const keyword = "";
+const category = "커피";
+const hideSold = true;
+
+for (const m of menus) {
+  const matchName = m.name.includes(keyword.trim());
+  const matchCategory = category === "전체" || m.category === category;
+  const matchSold = !hideSold || !m.soldOut;
+  console.log(m.name, matchName, matchCategory, matchSold);
+}
+`,
 };
 const out = {};
-fs.mkdirSync('out', { recursive: true });
+const OUTD = path.join(__dirname, 'out');
+fs.mkdirSync(OUTD, { recursive: true });
 for (const [k, code] of Object.entries(S)) {
   fs.writeFileSync('/tmp/_s.js', code);
   out[k] = { code, out: execFileSync('node', ['/tmp/_s.js']).toString() };
 }
 out.node = process.version;
-fs.writeFileSync('out/node.json', JSON.stringify(out, null, 1));
+fs.writeFileSync(path.join(OUTD, 'node.json'), JSON.stringify(out, null, 1));
 for (const k of Object.keys(S)) console.log('--', k, '\n' + out[k].out);

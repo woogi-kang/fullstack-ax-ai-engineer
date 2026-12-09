@@ -242,6 +242,75 @@
    ]
   }
  },
+ "min_log": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "minlog0": [],
+   "minlog_tea": [
+    [
+     "button",
+     2
+    ]
+   ]
+  }
+ },
+ "lag": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "lag_mo": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "모"
+    ]
+   ],
+   "lag_back": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "모"
+    ],
+    [
+     "press",
+     "input:not([type=checkbox])",
+     "Backspace"
+    ]
+   ]
+  }
+ },
+ "picks": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "picks0": [],
+   "picks_tea": [
+    [
+     "button",
+     2
+    ]
+   ]
+  }
+ },
  "board": {
   "files": [
    "App.tsx",

@@ -105,10 +105,34 @@ for k, st in ((1, 1), (5, 2)):
 o.append(tag(96, ew.top + ew.h + 40, "목록을 복사해 둘수록 고칠 곳이 늘어서, 한 곳을 빠뜨려요", INK, 3, 30, lead=False))
 W("why", o, "목록을 복사해 두면 고칠 때마다 모든 복사본을 찾아야 해요. 메뉴 전체 목록 menus에서 라떼를 품절로 바꿨어요. 그런데 커피만 모아 둔 coffeeMenus는 복사본이라 그대로 남았어요. 화면의 전체 목록에서는 라떼에 품절이 붙고, 커피만 목록에서는 주문할 수 있는 것처럼 보여요. 분류가 차, 디저트로 늘어나면 복사본도 그만큼 늘어나요. 원본은 하나만 두고, 보여 줄 때 걸러 내는 방법이 필요해요." + SHOT + PRET)
 
+o = [sec("why2")] + head(P1, "분류와 품절 빼기마다 목록을 만들면 끝이 없어요")
+LISTS = [("전체", "all", 8, 6), ("커피", "coffee", 3, 2), ("차", "tea", 2, 2), ("디저트", "dessert", 3, 2)]
+cells = []
+for r, suf in enumerate(("Menus", "OnSale")):
+    for nm, vn, n1, n2 in LISTS:
+        col = DATA if r == 0 else TEAL
+        cells.append(f'<div style="width:270px;height:196px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {col};padding:20px 22px;display:flex;flex-direction:column;gap:8px">'
+                     + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{col}", vn + suf)
+                     + p(f"font-size:24px;color:{SUB}", nm + (" · 품절 빼기" if r else ""))
+                     + p(f"margin-top:auto;font-size:40px;font-weight:900;color:{INK}", f"{n2 if r else n1}개") + '</div>')
+o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:96px;top:220px;width:1170px;display:flex;flex-direction:row;flex-wrap:wrap;gap:30px">' + "".join(cells) + '</div>')
+RX2 = 1360
+o.append(p(f"position:absolute;left:{RX2}px;top:230px;font-size:36px;font-weight:700;color:{INK}", "분류 4가지", fade(2)))
+o.append(p(f"position:absolute;left:{RX2}px;top:290px;font-size:36px;font-weight:700;color:{INK}", "× 품절 빼기 2가지", fade(2)))
+o.append(p(f"position:absolute;left:{RX2}px;top:340px;font-size:120px;font-weight:900;line-height:1.45;color:{DATA}", "8개", COUNT(2) + DELAY(200)))
+o.append(p(f"position:absolute;left:{RX2}px;top:520px;font-size:28px;color:{SUB}", "목록 8개를 따로 고쳐야 해요", fade(2)))
+YK = 700
+for k, t_ in enumerate(('keyword "라" · 또 8개', 'keyword "모" · 또 8개', "글자마다 또 …")):
+    o.append(f'<div{rise(3)}{DELAY(k * 120)} style="position:absolute;left:{96 + k * 400}px;top:{YK}px;width:370px;height:110px;box-sizing:border-box;border-radius:14px;border:3px dashed {ERRC};background:#FFFFFF;display:flex;align-items:center;justify-content:center">'
+             + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{ERRC}", e(t_)) + '</div>')
+o.append(p(f"position:absolute;left:{RX2}px;top:{YK - 4}px;width:464px;font-size:30px;font-weight:700;line-height:1.45;color:{ERRC};word-break:keep-all", "검색어까지 더하면 손님이 칠 글자만큼 늘어나서 셀 수 없어요", fade(3)))
+o.append(tag(96, 900, "목록은 menus 하나만 두고, 손님이 고른 조건을 기억해 둬요", INK, 4, 32, lead=False))
+W("why2", o, "목록을 조건마다 미리 만들어 두는 방법은 조건이 늘면 감당할 수 없어요. 분류가 전체, 커피, 차, 디저트 네 가지이고 품절 빼기를 켜고 끄는 두 가지면 목록이 여덟 개 필요해요. 라떼 하나를 품절로 바꾸면 라떼가 든 목록을 모두 찾아 고쳐야 해요. 검색어까지 더하면 손님이 어떤 글자를 칠지 모르니 미리 만들 수가 없어요. 그래서 목록은 원본 하나만 두고, 손님이 고른 조건을 state로 기억해 둔 다음 그릴 때 걸러요.")
+
 o = [sec("big")] + head(P1, "원본은 하나, 조건에 맞는 것만 걸러 그려요")
 Y = 380
 o.append(nbox(96, Y, 340, 190, "menus", DATA, "원본 8개 · 그대로", 1, fs=40, tid="bg-menus"))
-o.append(arrow(446, Y + 95, 546, Y + 95, GRAY, 2, 5, 18))
+o.append(arrow(446, Y + 95, 546, Y + 95, GRAY, 2, 5, 18, wipe=True))
 o.append(f'<div{rise(2)} style="position:absolute;left:556px;top:{Y - 70}px;width:560px;height:330px;box-sizing:border-box;border-radius:16px;border:4px solid {FN};background:#FFFFFF"></div>')
 o.append(p(f"position:absolute;left:556px;top:{Y - 52}px;width:560px;text-align:center;font-family:{MONO};font-size:34px;font-weight:700;color:{FN}", "filter", fade(2)))
 for k, (nm, sub) in enumerate((("keyword", "이름에 글자가 있나"), ("category", "고른 분류인가"), ("hideSold", "품절을 뺄까"))):
@@ -116,11 +140,12 @@ for k, (nm, sub) in enumerate((("keyword", "이름에 글자가 있나"), ("cate
     o.append(chip(580, yy, nm, BL, fade(3), 28, tid=f"bg-c{k}"))
     o.append(p(f"position:absolute;left:790px;top:{yy + 8}px;font-size:26px;color:{SUB}", sub, fade(3)))
 o.append(p(f"position:absolute;left:556px;top:{Y + 270}px;width:560px;text-align:center;font-size:24px;font-weight:700;color:{BL}", "세 값은 모두 state", fade(3)))
-o.append(arrow(1126, Y + 95, 1226, Y + 95, GRAY, 4, 5, 18))
+o.append(arrow(1126, Y + 95, 1226, Y + 95, GRAY, 4, 5, 18, wipe=True))
 o.append(nbox(1236, Y, 280, 190, "shown", SHOWN, "걸러 낸 결과", 4, fs=40))
-o.append(arrow(1526, Y + 95, 1596, Y + 95, GRAY, 5, 5, 18))
+o.append(arrow(1526, Y + 95, 1596, Y + 95, GRAY, 5, 5, 18, wipe=True))
 o.append(nbox(1606, Y, 218, 190, "map", CARDC, "카드로", 5, fs=36))
 o.append(tag(96, 840, "원본 menus는 고치지 않아요. 조건이 바뀌면 shown만 새로 만들어요", INK, 6, 30, lead=False))
+o.append(pulse(6, "bg-menus"))
 W("big", o, "오늘의 큰 그림이에요. 메뉴 원본 menus는 하나만 두고 건드리지 않아요. 검색어 keyword, 분류 category, 품절 빼기 hideSold 세 값을 state로 두고, 그 값으로 filter를 돌려서 조건에 맞는 shown을 만들어요. shown을 map으로 카드로 그려요. 조건이 바뀌면 다시 그리면서 shown도 새로 만들어요. 그래서 복사본이 없고 고칠 곳은 menus 한 곳이에요.")
 
 o = [sec("smallest")] + head(P1, "분류를 state로 두고 filter 한 번이면 돼요")
@@ -148,6 +173,38 @@ o.append(tag(BX, 196 + bm.h + 30, "차를 누르면 차 2개만 남아요", SHOW
 o.append(why('분류가 바뀌면 목록을 새로 만들지 말고, 같은 menus에서 shown만 다시 걸러요.', 4))
 W("smallest", o, "가장 작은 예제로 분류만 걸러 봐요. MenuList에 category state를 만들고 처음 값은 전체로 둬요. shown은 menus.filter로 만들어요. 전체를 골랐거나 메뉴의 category가 고른 분류와 같으면 통과해요. 버튼을 누르면 setCategory로 분류가 바뀌고, 다시 그리면서 shown도 새로 만들어져요. 차를 누르면 녹차와 유자차 두 장만 남아요. 아래 menus 원본은 하나도 바뀌지 않았어요." + SHOT + PRET + CLIP)
 
+o = [sec("rerender")] + head(P1, "버튼을 누르면 MenuList가 다시 불려서 shown을 새로 걸러요")
+er = edm("min_log", "components/MenuList.tsx", "const [category", "console.log", top=196, w=1150, fs=26)
+o.append(er.html())
+i_sh = er.find("const shown")
+o.append(er.tint(3, 0, len(er.lines), DATA, 0.16))
+o.append(er.tint(4, i_sh, 3, FN, 0.30))
+i_lg = er.find("console.log")
+o.append(er.tint(5, i_lg, 1, SHOWN, 0.30))
+FLOW = [("1", "차를 눌러요"), ("2", "setCategory로 차를 담아요"), ("3", "MenuList를 처음부터 다시 불러요"), ("4", "filter가 shown을 2개로"), ("5", "카드 2장을 그려요")]
+FY = er.top + er.h + 60
+fc = [GRAY, DATA, DATA, FN, CARDC]
+for k, (n_, t_) in enumerate(FLOW):
+    x = 96 + k * 232
+    o.append(f'<div{rise(k + 1)}{DIM("flow")} style="position:absolute;left:{x}px;top:{FY}px;width:206px;height:200px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {fc[k]};padding:18px 14px;display:flex;flex-direction:column;gap:10px">'
+             + p(f"font-size:36px;font-weight:900;color:{fc[k]}", n_)
+             + p(f"font-size:24px;font-weight:700;line-height:1.4;color:{INK};word-break:keep-all;overflow-wrap:anywhere", e(t_)) + '</div>')
+    if k < 4:
+        o.append(arrow(x + 208, FY + 100, x + 230, FY + 100, GRAY, k + 2, 4, 10))
+logs = [x["text"] for x in SH["minlog_tea"]["console"] if x["type"] == "log"]
+src = f"MenuList.tsx:{er.start + i_lg}"
+CXR, CWR = 1290, 534
+o.append(console(CXR, 196, CWR, [("info", t_, src) for t_ in logs], fs=20))
+o.append(box(5, CXR + 4, 196 + 48 + 2 * 50, CWR - 8, 2 * 50 + 4, SHOWN, 4, 10))
+bmr, html_ = swap(CXR, 196 + 48 + 4 * 50 + 30, CWR, "minlog0", "minlog_tea", 1, 370)
+o.append(html_)
+btr = btn_rect("minlog0", 2)
+cx, cy = bmr.pt(btr[0] + btr[2] / 2, btr[1] + btr[3] / 2)
+o.append(cursor(1, cx, cy))
+o.append(cursor_off(2))
+o.append(tag(96, FY + 270, "누를 때마다 함수가 맨 위부터 다시 돌아서, shown도 그때마다 새로 만들어져요", INK, 5, 28, lead=False))
+W("rerender", o, "버튼을 누르면 함수 전체가 다시 실행되고, 그때마다 shown을 새로 걸러요. 차 버튼을 누르면 setCategory로 category가 차로 바뀌어요. React는 MenuList 함수를 처음부터 다시 불러요. 이번에는 category가 차라서 filter가 녹차와 유자차 두 개만 남기고, 카드도 두 장만 그려요. 오른쪽 Console에 다시 불릴 때마다 찍은 줄이 보여요. 같은 줄이 두 번씩 찍힌 것은 86에서 본 것처럼 개발 중에 React가 한 번 더 그려 보며 실수를 찾기 때문이에요." + SHOT + PRET + CONS)
+
 # =====================================================================================================================
 # Part 2
 # =====================================================================================================================
@@ -158,21 +215,26 @@ et = jsed(code, 96, 196, 1000, fs=22)
 o.append(et.html())
 iF = et.find("const flags")
 o.append(et.lsp(1, iF, 2))
-o.append(et.lsp(2, et.find("const cheap"), 2))
-o.append(lspot_off(3))
+o.append(et.lsp(5, et.find("const cheap"), 2))
+o.append(lspot_off(6))
 h1, t1 = term(96, et.top + et.h + 24, 1000, [r for r in NODE["table"]["out"].strip().split("\n")], 22)
 o.append(t1)
-# the four rows on the right
+# the four rows on the right: a run band walks down them and each gets its answer
 menus4 = [("아메리카노", "4500", True), ("라떼", "5000", True), ("모카", "5500", False), ("녹차", "4800", True)]
 RXr = 1220
-o.append(p(f"position:absolute;left:{RXr}px;top:200px;font-size:26px;font-weight:700;color:{GRAY}", "price &lt;= 5000", fade(1)))
+o.append(p(f"position:absolute;left:{RXr}px;top:200px;font-family:{MONO};font-size:26px;font-weight:700;color:{FN}", "(m) =&gt; m.price &lt;= 5000"))
 for k, (nm, pr, ok) in enumerate(menus4):
     yy = 260 + k * 112
-    c = SHOWN if ok else GRAY
-    o.append(f'<div{rise(1)}{DELAY(k * 120)} id="tb-r{k}" style="position:absolute;left:{RXr}px;top:{yy}px;width:604px;height:90px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {c};display:flex;flex-direction:row;align-items:center;padding:0 24px;gap:20px">'
+    c = SHOWN if ok else RED
+    o.append(f'<div id="tb-r{k}" style="position:absolute;left:{RXr}px;top:{yy}px;width:604px;height:90px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {LINE};display:flex;flex-direction:row;align-items:center;padding:0 24px;gap:20px">'
              + p(f"flex:1;font-size:30px;font-weight:700;color:{INK}", nm) + p(f"font-family:{MONO};font-size:26px;color:{SUB}", pr)
-             + p(f"width:110px;text-align:center;padding:4px 0;border-radius:999px;background:{c};font-family:{MONO};font-size:26px;font-weight:700;color:#FFFFFF", "true" if ok else "false") + '</div>')
-o.append(p(f"position:absolute;left:{RXr}px;top:730px;width:604px;font-size:28px;font-weight:700;color:{SHOWN}", "true인 세 칸만 새 배열에 담겨요", fade(2)))
+             + p(f"width:110px;text-align:center;padding:4px 0;border-radius:999px;background:{c};font-family:{MONO};font-size:26px;font-weight:700;color:#FFFFFF", "true" if ok else "false", fade(k + 1)) + '</div>')
+    o.append(run(k + 1, RXr - 8, yy - 8, 620, 106))
+o.append(run_off(5))
+o.append(p(f"position:absolute;left:{RXr}px;top:730px;font-family:{MONO};font-size:26px;font-weight:700;color:{FN}", "cheap", fade(5)))
+for j, k in enumerate((0, 1, 3)):
+    o.append(chip(RXr + (0, 188, 298)[j], 780, menus4[k][0], SHOWN, fly(5, f"tb-r{k}"), 26, mono=False))
+o.append(p(f"position:absolute;left:{RXr}px;top:870px;width:604px;font-size:26px;font-weight:700;color:{SHOWN}", "true인 세 칸만 새 배열에 담겨요", fade(5)))
 W("table", o, "filter는 배열 칸마다 함수를 한 번씩 불러서 true가 나온 칸만 새 배열에 담아요. 위 코드는 같은 조건을 두 가지로 보여 줘요. map으로 칸마다 결과만 뽑으면 true, true, false, true가 나와요. 그 조건을 filter에 넣으면 true인 세 칸만 남아요. 이름에 쓴 m은 칸 하나를 부르는 이름이에요. 모카는 5500원이라 false가 나와서 빠졌어요." + NODEV + PRET)
 
 o = [sec("prices")] + head(P2, "filter는 새 배열을 돌려주고, 원본은 그대로예요")
@@ -198,14 +260,14 @@ o.append(tag(96, 900, "그래서 menus를 여러 번 걸러도 원본은 안 줄
 W("prices", o, "filter는 원본을 고치지 않고 새 배열을 만들어 돌려줘요. 4500, 5000, 5500, 4800에서 5000 이하만 걸렀더니 cheap에는 세 개가 담겨요. 그런데 prices를 다시 찍으면 네 개가 그대로 있어요. 그래서 화면에서 분류를 바꿔 가며 계속 걸러도 menus는 줄어들지 않아요. 이 성질이 오늘 구조의 바탕이에요. 원본을 고치는 경우는 5파트 오류 장에서 봐요." + NODEV + PRET)
 
 o = [sec("includes")] + head(P2, "includes는 빈 글자와 공백 때문에 결과가 달라져요")
-ei = jsed(NODE["empty"]["code"], 96, 196, 900, fs=26)
+ei = jsed(NODE["empty"]["code"], 96, 196, 960, fs=26, lh=2.6)
 o.append(ei.html())
 outs = NODE["empty"]["out"].strip().split("\n")
 notes_ = ["이름에 라가 있어요", "빈 글자는 늘 true예요", "끝의 공백도 글자라서 false", "trim()으로 공백을 지우면 true", "대문자 L이 달라서 false", "소문자로 바꾸면 true"]
 for k in range(6):
     o.append(ei.tint(k + 1, k, 1, TEAL if outs[k] == "true" else RED, 0.22))
-    o.append(p(f"position:absolute;left:{ei.left + ei.w + 28}px;top:{ei.cy(k) - 20:.0f}px;width:100px;text-align:center;padding:2px 0;border-radius:999px;background:{TEAL if outs[k] == 'true' else RED};font-family:{MONO};font-size:24px;font-weight:700;color:#FFFFFF", outs[k], fade(k + 1)))
-    o.append(tag(ei.left + ei.w + 150, ei.cy(k), notes_[k], INK, k + 1, 24, lead=False))
+    o.append(p(f"position:absolute;left:{ei.left + ei.w + 28}px;top:{ei.cy(k) - 20:.0f}px;width:100px;text-align:center;padding:2px 0;border-radius:999px;background:{TEAL if outs[k] == 'true' else RED};font-family:{MONO};font-size:26px;font-weight:700;color:#FFFFFF", outs[k], fade(k + 1)))
+    o.append(tag(ei.left + ei.w + 150, ei.cy(k), notes_[k], INK, k + 1, 28, lead=False))
 o.append(why('검색어가 비어 있어도 includes("")가 true라서, 검색칸이 비면 전부 나와요. 따로 if를 쓰지 않아요.', 2))
 W("includes", o, "includes는 글자 안에 그 글자가 들어 있는지 true, false로 알려 줘요. 빈 글자를 찾으면 늘 true예요. 그래서 검색칸이 비어 있으면 모든 메뉴가 통과해서, 검색어가 없을 때 따로 처리하지 않아도 돼요. 반대로 끝에 공백이 하나 붙은 라 는 false가 나와요. trim을 하면 앞뒤 공백이 지워져서 true가 돼요. 영어는 대문자와 소문자를 다르게 봐서, 비교하기 전에 toLowerCase로 맞춰요. 우리 메뉴는 한글이라 trim만 써요." + NODEV + PRET)
 
@@ -290,6 +352,35 @@ o.append(tag(BX, 196 + bf.h + 30, "커피 + 품절 빼기: 2개", SHOWN, 4, 28, 
 o.append(why("조건마다 이름을 붙이면 return 한 줄이 문장처럼 읽혀서, 조건을 더하거나 뺄 때 한 줄만 고쳐요.", 4))
 W("full", o, "세 조건을 한 callback에 모아요. 조건마다 true나 false를 담는 변수를 만들고, 마지막에 &&로 이어서 돌려줘요. 세 개가 모두 true인 메뉴만 남아요. 커피를 누르고 품절 빼기를 체크하면 아메리카노와 모카 두 장이 남아요. 조건을 하나 더 넣고 싶으면 변수 한 줄과 && 뒤에 이름 하나만 더하면 돼요. 중괄호를 쓴 callback은 반드시 return을 써야 해요. 오류 장에서 다시 봐요." + SHOT + PRET + CLIP)
 
+o = [sec("truth")] + head(P3, "메뉴마다 세 질문에 답하고, 모두 true인 것만 남아요")
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:26px;font-weight:700;color:{GRAY}", "지금 조건"))
+for k, (t_, x) in enumerate((('keyword ""', 240), ('category "커피"', 470), ("hideSold true", 770))):
+    o.append(chip(x, 190, e(t_), FN, fs=24))
+TR8 = [l.split() for l in NODE["truth"]["out"].strip().split("\n")]
+TCX = [96, 430, 790, 1190, 1520]
+TCW = [334, 360, 400, 330, 304]
+heads_ = [("메뉴", INK), ("matchName", DATA), ("matchCategory", FN), ("matchSold", TEAL), ("return", INK)]
+TY0 = 270
+o.append(f'<div style="position:absolute;left:96px;top:{TY0}px;width:1728px;height:58px;border-radius:12px;background:#ECEAE3"></div>')
+for ci, (h_, col) in enumerate(heads_):
+    o.append(p(f"position:absolute;left:{TCX[ci] + 20}px;top:{TY0 + 12}px;font-family:{MONO if ci else SANS};font-size:25px;font-weight:700;color:{col}", h_, fade(ci) if ci else ""))
+for r, row in enumerate(TR8):
+    yy = TY0 + 66 + r * 70
+    nm, vals = row[0], row[1:]
+    res = all(v == "true" for v in vals)
+    o.append(f'<div style="position:absolute;left:96px;top:{yy}px;width:1728px;height:62px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:2px solid {LINE}"></div>')
+    o.append(p(f"position:absolute;left:{TCX[0] + 20}px;top:{yy + 12}px;font-size:26px;font-weight:700;color:{INK}", nm))
+    for ci, v in enumerate(vals + ["true" if res else "false"]):
+        c_ = TEAL if v == "true" else RED
+        o.append(p(f"position:absolute;left:{TCX[ci + 1] + 20}px;top:{yy + 12}px;width:96px;text-align:center;padding:1px 0;border-radius:999px;background:{c_};font-family:{MONO};font-size:22px;font-weight:700;color:#FFFFFF", v, fade(ci + 1)))
+    if res:
+        o.append(outline(4, 90, yy - 6, 1740, 74, SHOWN, 4, 14))
+lat = next(k for k, row in enumerate(TR8) if row[0] == "라떼")
+o.append(box(3, TCX[3] + 10, TY0 + 66 + lat * 70 + 5, 116, 52, ERRC, 4, 12))
+o.append(tag(TCX[3] + 140, TY0 + 66 + lat * 70 + 31, "품절이라 false", ERRC, 3, 24))
+o.append(tag(96, TY0 + 66 + 8 * 70 + 50, "세 칸이 모두 true인 아메리카노와 모카만 shown에 남아요", INK, 4, 30, lead=False))
+W("truth", o, "커피와 품절 빼기를 고른 순간, filter가 메뉴마다 묻는 세 질문의 답을 표로 모았어요. 검색어가 비어 있어서 matchName은 모두 true예요. matchCategory는 커피 세 개만 true예요. matchSold는 품절인 라떼와 마들렌만 false예요. return은 셋을 &&로 이으니까 한 칸이라도 false면 false가 돼요. 그래서 아메리카노와 모카 두 개만 남아요. 앞 장의 화면에서 본 2개와 같아요. 표의 값은 같은 조건을 Node.js에서 메뉴마다 찍어 본 실제 출력이에요." + NODEV)
+
 o = [sec("chain")] + head(P3, "한 번에 && 로 쓰든 filter를 이어 쓰든 결과가 같아요")
 ea = edm("full", "components/MenuList.tsx", "const shown", "});", top=250, w=1230, fs=26)
 eb = edm("chain", "components/MenuList.tsx", "const shown", "!m.soldOut);", top=ea.top + ea.h + 70, w=1230, fs=26)
@@ -317,6 +408,11 @@ nt = txt_in("full_none", "p", "찾는")
 o.append(box(3, *bn.rect(nt, 8), FN, 4, 12))
 o.append(tag(BX, 196 + bn.h + 30, "쿠키쿠키를 쳤더니 0개", FN, 3, 28, lead=False))
 o.append(tag(96, en.top + en.h + 40, "shown은 그냥 배열이라서 length로 바로 셀 수 있어요", INK, 3, 30, lead=False))
+CN = [("처음 열었어요", "8개", GRAY), ("커피 + 품절 빼기", "2개", FN), ('"쿠키쿠키"를 쳤어요', "0개 · 찾는 메뉴가 없어요", ERRC)]
+CNY = en.top + en.h + 120
+rows_c = "".join(f'<div style="height:96px;display:flex;flex-direction:row;align-items:center;gap:30px;border-bottom:2px solid {LINE}">'
+                 + p(f"width:420px;font-size:30px;font-weight:700;color:{INK}", e(a_)) + p(f"font-size:30px;font-weight:700;color:{c_}", e(b_)) + '</div>' for a_, b_, c_ in CN)
+o.append(f'<div{STAGGER(4, 120)} style="position:absolute;left:96px;top:{CNY}px;width:1150px;display:flex;flex-direction:column;border-top:2px solid {LINE}">' + rows_c + '</div>')
 W("count", o, "shown은 걸러 낸 결과를 담은 평범한 배열이에요. 그래서 shown.length로 몇 개인지 바로 알 수 있어요. 0개일 때는 찾는 메뉴가 없어요라는 안내를 보여 줘요. 아무 안내가 없으면 목록이 비었는지 안 불러졌는지 손님이 알 수 없어요. 쿠키쿠키처럼 없는 이름을 치면 0개가 되고 안내 글이 나와요. 숫자를 따로 state로 두지 않아도 돼요." + SHOT + PRET + CLIP)
 
 # =====================================================================================================================
@@ -342,6 +438,37 @@ o.append(box(3, *bs4.rect(card_rect("e_shownstate", 0), 6), ERRC, 4, 18))
 o.append(tag(BX, 196 + bs4.h + 30, "라를 쳤는데 8장이 그대로예요", ERRC, 3, 28, lead=False))
 o.append(tag(96, e4.top + e4.h + 40, "88에서 본 것처럼 set 바로 다음 줄의 값은 아직 옛 값이에요", INK, 3, 30, lead=False))
 W("shownstate", o, "걸러 낸 결과를 state에 따로 담으면 한 글자씩 늦어요. 글자를 칠 때 setKeyword로 keyword를 바꾸고, 바로 다음 줄에서 keyword로 filter를 돌렸어요. 그런데 set을 불러도 이 줄의 keyword는 아직 옛 값이에요. 그래서 라를 쳤는데 빈 글자로 걸러서 여덟 장이 그대로 보여요. 한 글자를 더 치면 그제야 라로 걸러서 한 글자 늦게 따라와요. state를 두 개로 나눠 맞추려 하지 말고, 있는 값으로 만들 수 있는 것은 그릴 때 계산해요." + SHOT + PRET + CLIP)
+
+o = [sec("lag")] + head(P4, "화면은 늘 한 번 전의 검색어로 걸러져요")
+LCX = [96, 380, 640, 900]
+LCW = [284, 260, 260, 196]
+o.append(f'<div style="position:absolute;left:96px;top:200px;width:1000px;height:58px;border-radius:12px;background:#ECEAE3"></div>')
+for ci, (h_, col) in enumerate((("한 일", INK), ("keyword", DATA), ("filter에 쓴 값", ERRC), ("카드", SHOWN))):
+    o.append(p(f"position:absolute;left:{LCX[ci] + 18}px;top:212px;font-size:25px;font-weight:700;color:{col}", h_))
+LROWS = [("처음 열었어요", '""', '""', "8장"), ("모를 쳤어요", '"모"', '""', "8장"), ("모를 지웠어요", '""', '"모"', "모카 1장")]
+for r, row in enumerate(LROWS):
+    yy = 266 + r * 84
+    bad = r > 0
+    o.append(f'<div{rise(r) if r else ""} style="position:absolute;left:96px;top:{yy}px;width:1000px;height:74px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:2px solid {ERRC if bad else LINE}">'
+             + "".join(p(f"position:absolute;left:{LCX[ci] - 96 + 18}px;top:18px;font-family:{MONO if ci in (1, 2) else SANS};font-size:26px;font-weight:700;color:{(ERRC if (ci == 2 and bad) else (DATA if ci == 1 else INK))}", e(v)) for ci, v in enumerate(row)) + '</div>')
+el = edm("e_shownstate", "components/MenuList.tsx", "function handleSearch", n=4, top=560, w=1000, fs=24)
+o.append(el.html())
+ik = el.find("setKeyword")
+iS = el.find("setShown")
+o.append(el.tint(1, ik, 1, DATA, 0.26))
+o.append(el.tint(1, iS, 1, ERRC, 0.26))
+o.append(el.boxw(3, iS, "keyword", ERRC))
+o.append(tag(96, el.top + el.h + 40, "set 바로 다음 줄의 keyword는 아직 옛 값이에요", ERRC, 3, 28, lead=False))
+b1 = Browser(1130, 200, 330, "lag_mo", h_css=600)
+b2 = Browser(1500, 200, 330, "lag_back", h_css=600)
+o.append(b1.html(b1.img(None, "")) if False else b1.html())
+o.append(b2.html())
+o.append(f'<div{fade(1)} style="position:absolute;left:1124px;top:194px;width:342px;height:{b1.h + 12}px;border-radius:18px;border:4px solid {ERRC};box-sizing:border-box"></div>')
+o.append(f'<div{fade(2)} style="position:absolute;left:1494px;top:194px;width:342px;height:{b2.h + 12}px;border-radius:18px;border:4px solid {ERRC};box-sizing:border-box"></div>')
+o.append(tag(1130, 200 + b1.h + 36, "모를 쳤는데 8장", ERRC, 1, 26, lead=False))
+o.append(tag(1500, 200 + b2.h + 36, "다 지웠는데 모카만", ERRC, 2, 26, lead=False))
+o.append(note(1130, 200 + b1.h + 90, 694, "keyword로 만들 수 있는 shown은 state에 담지 말고 그릴 때 계산해요.", INK, 28, fade(4)))
+W("lag", o, "shown을 state로 두면 화면이 한 번씩 늦게 따라와요. 처음에는 keyword도 shown도 전체라서 여덟 장이에요. 모를 치면 keyword는 모가 되지만, 같은 함수 안의 다음 줄은 아직 옛 값인 빈 글자로 걸러서 여덟 장이 그대로예요. 그다음 모를 지우면 keyword는 빈 글자가 되는데, 이번에는 옛 값인 모로 걸러서 모카 한 장만 남아요. 검색칸은 비었는데 모카만 보이는 이상한 화면이에요. 오른쪽 두 화면은 실제로 모를 치고 지운 뒤 찍은 캡처예요." + SHOT + PRET)
 
 o = [sec("derived")] + head(P4, "바뀌는 값만 state에 두고, 나머지는 그릴 때 계산해요")
 SX = 96
@@ -375,7 +502,7 @@ for r, row in enumerate(CMP):
     for k in range(3):
         w_ = [580, 520, 574][k]
         o.append(f'<div{fade(r + 1)} style="position:absolute;left:{cx0[k]}px;top:{yy + 30}px;width:{w_}px;height:200px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {heads[k][1]};padding:22px 24px;overflow:hidden">'
-                 + p(f"font-family:{MONO};font-size:{[21, 22, 21][k]}px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:{INK}", e(row[k + 1])) + '</div>')
+                 + p(f"font-family:{MONO};font-size:{[24, 24, 24][k]}px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:{INK}", e(row[k + 1])) + '</div>')
 o.append(tag(96, 900, "도구는 달라도 조건에 true인 줄만 남긴다는 생각은 같아요", INK, 3, 30, lead=False))
 W("compare", o, "도구는 달라도 하는 일이 같아요. 자바스크립트의 filter는 칸마다 조건을 물어서 true인 칸만 남겨요. pandas에서 df에 조건을 넣어 고르는 것도 같고, SQL의 WHERE도 같아요. 조건 두 개를 이을 때 자바스크립트는 &&, pandas는 괄호를 씌운 &, SQL은 AND를 써요. 이름에 글자가 들어 있는지 볼 때는 includes, str.contains, LIKE를 써요. 코드는 각 챕터에서 배운 모양을 나란히 적은 것이고, 이 장에서는 실행하지 않았어요.")
 
@@ -396,8 +523,9 @@ yb = en2.top + en2.h + 24 + h5 + 40
 o.append(tag(96, yb, "a: return이 없어서 0개", ERRC, 1, 30, lead=False))
 o.append(tag(96, yb + 60, "b: return이 있어서 3개", SHOWN, 2, 30, lead=False))
 o.append(tag(96, yb + 120, "오류 메시지도, VS Code의 빨간 줄도 없어요", INK, 3, 30, lead=False))
-bre = Browser(BX, 196, BW, "e_return", h_css=330)
+bre = Browser(BX, 196, BW, "e_return", h_css=330, tid="re-b")
 o.append(bre.html())
+o.append(shake(3, "re-b"))
 o.append(tag(BX, 196 + bre.h + 20, "카드가 하나도 안 나와요", ERRC, 3, 26, lead=False, w=BW))
 o.append(why("화살표 함수는 중괄호를 열면 return을 직접 써야 해요. 한 줄로 쓰면 return이 저절로 붙어요.", 3))
 W("ereturn", o, "중괄호를 열고 return을 빼면 filter는 모든 칸을 false로 봐요. a는 중괄호 안에 조건만 적고 return이 없어서 undefined가 돌아와요. undefined는 false처럼 읽혀서 0개가 남아요. b는 return을 썼더니 세 개가 남아요. 오류 메시지가 없어서 화면은 그냥 비어 있어요. 고치는 방법은 두 가지예요. return을 쓰거나, 중괄호를 빼고 한 줄로 써요. 87의 map에서 본 것과 같은 함정이에요." + NODEV + SHOT + PRET)
@@ -497,6 +625,28 @@ o.append(sat_label(RXX, 200, "고칠 곳은 한 곳", GRAY))
 o.append(note(RXX, 250, 1824 - RXX, "원본 menus는 8개 그대로예요. 조건만 바꿔서 shown을 다시 걸러요.", INK, 28))
 W("board2", o, "세 번 눌러 본 화면이에요. 처음에는 여덟 장이에요. 디저트와 5000원 이하를 고르면 두 장이 남아요. 조건 지우기를 누르면 여덟 장으로 돌아와요. 걸러 내는 동안 원본 menus는 한 번도 고치지 않았기 때문에 돌아올 수 있어요. 5파트에서 본 덮어쓰기 오류와 비교해 보세요. 같은 화면이라도 원본을 지키면 되돌릴 수 있어요." + SHOT)
 
+o = [sec("picks")] + head(P6, "오늘의 추천도 같은 menus에서 따로 걸러요")
+ep_ = edm("picks", "components/MenuList.tsx", "const shown", "</p>", top=196, w=1150, fs=22, clip=True)
+o.append(ep_.html())
+ipk = ep_.find("const picks")
+o.append(ep_.tint(1, 0, ipk, DATA, 0.16))
+o.append(ep_.tint(1, ipk, 1, FN, 0.32))
+o.append(tag(96, ep_.top + ep_.h + 40, "picks는 품절이 아니고 4500원 이하인 메뉴, shown과 다른 조건이에요", FN, 1, 28, lead=False))
+iu = ep_.find("picks.map")
+xw, yw, ww, hw = ep_.word(iu, "picks.map((m) => m.name).join(\", \")")
+o.append(box(2, xw - 10, yw + 3, ww + 14, hw - 6, SHOWN, 4, 8))
+o.append(tag(96, ep_.top + ep_.h + 96, '화면에는 70의 map과 join으로 이름만 이어 적어요', SHOWN, 2, 28, lead=False))
+bp, html_ = swap(BX, 196, BW, "picks0", "picks_tea", 3, 560)
+o.append(html_)
+btp = btn_rect("picks0", 2)
+cx, cy = bp.pt(btp[0] + btp[2] / 2, btp[1] + btp[3] / 2)
+o.append(cursor(3, cx, cy))
+o.append(cursor_off(4))
+o.append(box(4, *bp.rect(txt_in("picks_tea", "p", "오늘의"), 6), SHOWN, 4, 12))
+o.append(tag(BX, 196 + bp.h + 30, "차를 눌러도 추천은 그대로예요", SHOWN, 4, 28, lead=False))
+o.append(tag(96, ep_.top + ep_.h + 152, "원본이 그대로라서 걸러 낸 목록을 몇 개든 만들 수 있어요", INK, 4, 30, lead=False))
+W("picks", o, "같은 menus에서 다른 조건으로 한 번 더 걸러도 돼요. 오늘의 추천은 품절이 아니고 4500원 이하인 메뉴예요. picks는 menus.filter로 따로 만들어서 아메리카노와 쿠키가 담겨요. 화면에는 map으로 이름만 뽑고 join으로 쉼표를 넣어 한 줄로 적어요. 차를 누르면 shown은 차 두 장으로 바뀌지만 picks는 분류 조건을 쓰지 않아서 그대로예요. filter가 원본을 고치지 않기 때문에, 걸러 낸 목록을 여러 개 만들어도 서로 섞이지 않아요." + SHOT + PRET + CLIP)
+
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
@@ -527,17 +677,17 @@ o.append(p(f"position:absolute;left:96px;top:930px;font-size:28px;color:{SUB}", 
 W("recap", o, "오늘 쓴 줄을 한 장에 모았어요. 원본 menus는 하나만 두고 고치지 않아요. 바뀌는 값인 검색어, 분류, 품절 빼기는 state로 둬요. 그 값으로 filter를 돌려 shown을 그릴 때마다 만들어요. 조건이 여럿이면 true를 담는 변수를 만들어 &&로 이어요. 그리기와 개수, 없을 때 안내도 모두 shown을 써요. 서버에서 메뉴를 받는 일은 아직 배우지 않았어요.")
 
 # ---------- order and toc ----------
-PARTS = [("Lightbulb", FN, "왜 필요한가", "why", "smallest"), ("Search", DATA, "filter 하나씩", "table", "search"),
+PARTS = [("Lightbulb", FN, "왜 필요한가", "why", "rerender"), ("Search", DATA, "filter 하나씩", "table", "search"),
          ("Wrench", CARDC, "조건 넓히기", "cat", "count"), ("Key", SHOWN, "state가 아니라 계산", "shownstate", "compare"),
-         ("Warning", ERRC, "오류와 함정", "ereturn", "etrim"), ("Star", TEAL, "실제 상황", "board", "board2")]
+         ("Warning", ERRC, "오류와 함정", "ereturn", "etrim"), ("Star", TEAL, "실제 상황", "board", "picks")]
 SECTIONS["p2"] = {"description": "filter 하나씩", "start": "table"}
 SECTIONS["p3"] = {"description": "조건 넓히기", "start": "cat"}
 SECTIONS["p4"] = {"description": "state가 아니라 계산", "start": "shownstate"}
 SECTIONS["p5"] = {"description": "오류와 함정", "start": "ereturn"}
 SECTIONS["p6"] = {"description": "실제 상황", "start": "board"}
 SECTIONS["wrap"] = {"description": "정리", "start": "trouble"}
-want = ["cover", "toc", "why", "big", "smallest", "table", "prices", "includes", "search", "cat", "hide", "full", "chain", "count",
-        "shownstate", "derived", "compare", "ereturn", "emap", "eover", "etrim", "board", "board2", "trouble", "recap"]
+want = ["cover", "toc", "why", "why2", "big", "smallest", "rerender", "table", "prices", "includes", "search", "cat", "hide", "full", "truth", "chain", "count",
+        "shownstate", "lag", "derived", "compare", "ereturn", "emap", "eover", "etrim", "board", "board2", "picks", "trouble", "recap"]
 if sorted(want) == sorted(ORDER):
     ORDER[:] = want
 else:
@@ -554,7 +704,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("recap", 0)}쪽은 막힐 때와 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 복사한 목록이 어긋나는 장면에서 시작해서, 원본 하나와 조건으로 걸러 그리는 큰 그림을 봐요. 2파트는 filter가 true와 false로 고르는 방법과 새 배열을 돌려주는 성질, includes와 trim을 실제 출력으로 봐요. 3파트는 분류 버튼, 품절 빼기, 조건 셋을 모으는 방법과 개수와 안내예요. 4파트는 걸러 낸 결과를 state에 담으면 안 되는 까닭이에요. 5파트는 자주 나는 오류 네 가지, 6파트는 가격 조건과 지우기 버튼을 더한 메뉴판이에요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 복사한 목록이 어긋나는 장면과 조건마다 목록이 늘어나는 장면에서 시작해요. 원본 하나와 조건으로 걸러 그리는 큰 그림을 보고, 버튼을 누르면 함수가 다시 불리는 순서를 Console로 확인해요. 2파트는 filter가 true와 false로 고르는 방법과 새 배열을 돌려주는 성질, includes와 trim을 실제 출력으로 봐요. 3파트는 분류 버튼, 품절 빼기, 조건 셋을 모으는 방법을 메뉴마다 표로 따라가요. 4파트는 걸러 낸 결과를 state에 담으면 화면이 한 칸씩 밀리는 까닭이에요. 5파트는 자주 나는 오류 네 가지, 6파트는 가격 조건과 지우기 버튼, 오늘의 추천을 더한 메뉴판이에요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-09T05:00:00Z"}, "lists": "js", "title": "React 11: filter로 메뉴 걸러 보여 주기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

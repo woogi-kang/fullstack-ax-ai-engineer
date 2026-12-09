@@ -192,6 +192,14 @@ SHOWN_BOARD = SHOWN_ALL.replace("    return matchName", "    const matchPrice = 
 RESET_BTN = f'      <button className="mx-auto mt-4 block rounded-lg border border-amber-300 px-4 py-1 text-amber-900" onClick={{reset}}>\n        조건 지우기\n      </button>\n'
 ML_BOARD = ml(BTN_CONST, KW + CAT + SOLD + PRC, SHOWN_BOARD + "\n" + RESET, SEARCH_INPUT + BTNS + PRICE_BTNS + CHECK + COUNT + RESET_BTN + EMPTY + CARDS)
 
+# ---- re-render proof: MenuList logs every time React calls it ----
+ML_MIN_LOG = ML_MIN.replace("\n  return (", '  console.log("MenuList를 그려요:", category, shown.length);\n\n  return (', 1)
+# ---- lag: shown kept in state ----
+# ---- picks: a second filter on the same menus ----
+PICKS = "  const picks = menus.filter((m) => !m.soldOut && m.price <= 4500);\n"
+PICKS_UI = '      <p className="mx-auto mt-4 max-w-sm rounded-xl bg-amber-100 px-4 py-2 text-center font-bold text-amber-900">\n        오늘의 추천: {picks.map((m) => m.name).join(", ")}\n      </p>\n'
+ML_PICKS = ml(BTN_CONST, KW + CAT + SOLD, SHOWN_ALL + PICKS, PICKS_UI + SEARCH_INPUT + BTNS + CHECK + COUNT + EMPTY + CARDS)
+
 WHY_MENU = MENU_TS.replace("  category: string;\n", "").replace(', category: "커피"', "").replace(', category: "차"', "").replace(', category: "디저트"', "")
 WHY_MENU = WHY_MENU[:WHY_MENU.index("  { id: 5")] + "];\n\n" + """// 커피만 모아 둔 목록을 복사해서 따로 만들었어요
 export const coffeeMenus: Menu[] = [
@@ -238,6 +246,9 @@ STATES = {
     "e_mapmenus": (files(MENU_TS, ML_E_MAPMENUS), {"e_mapmenus": [["type", TXT, "라"]]}),
     "e_overwrite": (files(MENU_TS, ML_E_OVERWRITE), {"e_overwrite0": [["type", TXT, "라떼"]], "e_overwrite": [["type", TXT, "라떼"], ["press", TXT, "Backspace"], ["press", TXT, "Backspace"]]}),
     "e_trim": (files(MENU_TS, ML_FULL_NOTRIM), {"e_trim": [["type", TXT, "라떼 "]]}),
+    "min_log": (files(MENU_TS, ML_MIN_LOG), {"minlog0": [], "minlog_tea": [["button", 2]]}),
+    "lag": (files(MENU_TS, ML_SHOWNSTATE), {"lag_mo": [["type", TXT, "모"]], "lag_back": [["type", TXT, "모"], ["press", TXT, "Backspace"]]}),
+    "picks": (files(MENU_TS, ML_PICKS), {"picks0": [], "picks_tea": [["button", 2]]}),
     "board": (files(MENU_TS, ML_BOARD), {"board0": [], "board_set": [["button", 3], ["button", 5]], "board_reset": [["button", 3], ["button", 5], ["button", 6]]}),
 }
 sc = {}

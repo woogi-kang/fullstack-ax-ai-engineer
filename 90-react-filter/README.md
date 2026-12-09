@@ -18,6 +18,7 @@
 - 분류 버튼(`categories.map`), 품절 빼기(`!hideSold || !m.soldOut`), 가격 조건을 한 `filter` 안에서 `&&`로 이을 수 있어요.
 - 한 번에 `&&`로 쓰는 방법과 `filter`를 이어 쓰는 방법이 같은 결과라는 것을 알아요.
 - `shown.length`로 개수를 보여 주고, 0개일 때 안내 글을 보여 줄 수 있어요.
+- 버튼을 누르면 컴포넌트 함수가 다시 불려 `shown`을 새로 거른다는 순서를 말할 수 있어요.
 - 걸러 낸 결과를 state에 담지 않고 그릴 때 계산하는 까닭을 말할 수 있어요.
 - 중괄호에 `return`이 없는 `filter`, `shown` 대신 `menus`를 그리기, 원본 덮어쓰기, 공백 때문에 0개가 되는 경우를 알아보고 고칠 수 있어요.
 
@@ -34,13 +35,13 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~5 | 복사해 둔 커피 목록에서 라떼만 어긋나는 장면, 원본 하나와 조건이 `filter`를 지나 `shown`이 되는 큰 그림, 분류 state 하나로 걸러 보기 |
-| 2 · filter 하나씩 | 6~9 | 칸마다 `true`와 `false`, 새 배열을 돌려주고 원본은 그대로, `includes`와 `trim`, 88의 검색 다시 보기 |
-| 3 · 조건 넓히기 | 10~14 | 분류 버튼, 품절 빼기, 조건 셋을 `&&`로 모으기, `filter`를 이어 쓰기 비교, 개수와 안내 글 |
-| 4 · state가 아니라 계산 | 15~17 | `shown`을 state에 담으면 한 글자 늦는 까닭, state와 계산 나누기, pandas와 SQL 비교 |
-| 5 · 오류와 함정 | 18~21 | `return`이 없는 `filter`, `menus`를 그리기, 원본 덮어쓰기, 끝의 공백 |
-| 6 · 실제 상황 | 22~23 | 가격 조건과 조건 지우기 버튼으로 메뉴판 완성하기 |
-| 정리 | 24~25 | 이렇게 보이면 이렇게 살펴봐요, 한 장 요약 |
+| 1 · 왜 필요한가 | 3~7 | 복사해 둔 커피 목록에서 라떼만 어긋나는 장면, 조건마다 목록을 만들면 끝이 없는 장면, 원본 하나와 조건이 `filter`를 지나 `shown`이 되는 큰 그림, 분류 state 하나로 걸러 보기, 버튼을 누르면 함수가 다시 불려 `shown`을 새로 거르는 순서(Console) |
+| 2 · filter 하나씩 | 8~11 | 칸마다 `true`와 `false`, 새 배열을 돌려주고 원본은 그대로, `includes`와 `trim`, 88의 검색 다시 보기 |
+| 3 · 조건 넓히기 | 12~17 | 분류 버튼, 품절 빼기, 조건 셋을 `&&`로 모으기, 메뉴마다 세 조건의 답을 모은 표, `filter`를 이어 쓰기 비교, 개수와 안내 글 |
+| 4 · state가 아니라 계산 | 18~21 | `shown`을 state에 담으면 한 글자 늦는 까닭, 화면이 한 번 전의 검색어로 걸러지는 표, state와 계산 나누기, pandas와 SQL 비교 |
+| 5 · 오류와 함정 | 22~25 | `return`이 없는 `filter`, `menus`를 그리기, 원본 덮어쓰기, 끝의 공백 |
+| 6 · 실제 상황 | 26~28 | 가격 조건과 조건 지우기 버튼으로 메뉴판 완성하기, 같은 `menus`에서 오늘의 추천 따로 거르기 |
+| 정리 | 29~30 | 이렇게 보이면 이렇게 살펴봐요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -144,6 +145,20 @@ function reset() {
 
 디저트와 5000원 이하를 고르면 마들렌과 쿠키 두 장이 남고, 조건 지우기를 누르면 여덟 장이 돌아와요.
 
+같은 `menus`에서 다른 조건으로 한 번 더 걸러 오늘의 추천을 만들어요. 원본이 그대로라서 걸러 낸 목록을 여러 개 만들어도 서로 섞이지 않아요.
+
+```tsx
+const picks = menus.filter((m) => !m.soldOut && m.price <= 4500);
+```
+
+```tsx
+<p className="…">
+  오늘의 추천: {picks.map((m) => m.name).join(", ")}
+</p>
+```
+
+추천에는 아메리카노와 쿠키가 나오고, 차를 눌러도 추천은 그대로예요.
+
 ## 명령어 요약
 
 | 명령 | 하는 일 |
@@ -187,14 +202,16 @@ react-filter-slides.pdf    슬라이드 PDF
 ```
 
 - 화면 캡처와 VS Code 밑줄 메시지는 `demo.js`가 실제로 실행한 값이에요. Vite 8.4.2, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼어요. Node.js는 v22.23.5로 돌렸고 수업은 Node.js 26이에요.
-- 프로젝트는 `/tmp/work/my-cafe`에서 실행했어요. VS Code 창 모양은 그림으로 그렸어요. 코드 칸은 저장할 때 Prettier가 정리한 모양이고, 긴 `className` 문자열은 `"…"`로 줄여 보여 줘요.
+- 프로젝트는 `/Users/haneul/my-cafe`에서 실행했어요. VS Code 창 모양은 그림으로 그렸어요. 코드 칸은 저장할 때 Prettier가 정리한 모양이고, 긴 `className` 문자열은 `"…"`로 줄여 보여 줘요.
 - 88, 89의 끝 코드와 달리 90의 카드는 `qty`, 담기 버튼, `onAdd` 없이 `name`, `price`, `soldOut`만 받는 86의 모양이에요. 89의 `onAdd`와 합칠 때는 `MenuList`에서 `onAdd={onAdd}`를 더하면 돼요.
-- pandas와 SQL 비교 장(17쪽)의 코드는 45, 36에서 배운 모양을 나란히 적은 것이고 실행 결과는 넣지 않았어요.
+- pandas와 SQL 비교 장(21쪽)의 코드는 45, 36에서 배운 모양을 나란히 적은 것이고 실행 결과는 넣지 않았어요.
+- 7쪽 Console 줄이 두 번씩 찍히는 것은 개발 중 `StrictMode` 때문이에요(86에서 설명).
+- 15쪽 조건 표는 `node_demo.js`의 `truth` 예제를 Node.js로 실행한 출력이에요.
 - 5파트 `return` 빠진 `filter`는 TypeScript가 오류로 알려 주지 않아요. 화면이 비는 것과 Node 출력 `0 3`으로 보여 줘요.
 
 ```bash
 python3 tools/pages.py
-PROJ=/tmp/work/my-cafe node tools/demo.js
+node tools/demo.js
 node tools/node_demo.js
 python3 tools/gen.py slides
 node ../tools/check.js slides shots
