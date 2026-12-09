@@ -4,7 +4,7 @@
 # Part 4: the class issue
 # =====================================================================================================================
 o = [sec("ob1")] + head(P4, "try로 감쌌는데 catch가 한 번도 안 불려요")
-eo = ed("e_outside", a=25, b=37, top=196, w=1080, fs=26)
+eo = ed("e_outside", a=25, b=37, top=196, w=1110, fs=26)
 o.append(eo.html())
 i_c = eo.find("loadMenus();")
 o.append(eo.boxw(1, i_c, "loadMenus();", BADC))
@@ -37,35 +37,86 @@ o.append(tag(1200, CT + 48 + 4 * RH + 96, "4번은 서버가 답한 뒤에야 �
 o.append(tag(1200, CT + 48 + 4 * RH + 170, "finally는 이미 끝났어요. 서버 답은 아직인데 loading이 꺼졌어요", INK, 3, 26, lead=False, w=620))
 W("ob2", o, "순서를 눈으로 보려고 console.log에 번호를 붙였어요. 1번은 try 안에서 loadMenus를 부르기 직전, 2번은 loadMenus 부르기가 끝난 직후, 3번은 finally 안이에요. 4번은 loadMenus 안에서 서버의 답이 온 뒤에 찍어요. Console에는 1, 2, 3이 먼저 찍히고 4가 그다음에 찍혀요. 서버가 답하기도 전에 try와 finally가 모두 끝났다는 뜻이에요. 그래서 finally 안의 setLoading(false)도 너무 일찍 실행돼서, 아직 메뉴가 안 왔는데 loading이 꺼졌어요. 개발 중에는 effect가 두 번 실행돼서 줄이 두 번씩 찍히지만, 슬라이드에는 한 번씩만 옮겼어요." + CONS + PRET)
 
-# time line animation
-o = [sec("ob3")] + head(P4, "오류는 try가 끝난 뒤에 터져요")
-X0, X1, AXY = 340, 1560, 800
-o.append(arrow(X0 - 30, AXY, 1790, AXY, GRAY, 1, 4, 16))
-o.append(p(f"position:absolute;left:1700px;top:{AXY + 14}px;font-size:24px;color:{GRAY}", "시간", fade(1)))
-LANES = [("try 블록", 290, TRYC), ("loadMenus 안", 460, WAIT), ("loading", 630, FINC)]
-for nm, y, c in LANES:
-    o.append(p(f"position:absolute;left:96px;top:{y + 8}px;width:230px;font-family:{MONO};font-size:26px;font-weight:700;color:{c}", e(nm), rise(1)))
-BARH = 54
+# time line: the same picture twice, outside then inside (magic move between them)
+X0, XE = 380, 1800
+LY = {"try": 280, "wait": 420, "con": 566, "load": 712}
+AXY2 = 840
+BH = 54
 
 
-def bar_(x, y, w, color, txt, od, tc="#FFFFFF", fs=24, attrs=""):
-    return p(f"position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{BARH}px;border-radius:12px;background:{color};color:{tc};font-size:{fs}px;font-weight:700;line-height:{BARH}px;text-align:center;white-space:nowrap;overflow:hidden", e(txt), WIPE(od) + attrs)
+def lane_labels(names):
+    out = []
+    for key, (nm, c) in names.items():
+        out.append(p(f"position:absolute;left:96px;top:{LY[key] + 10}px;width:260px;font-family:{SANS if key == "con" else MONO};font-size:26px;font-weight:700;color:{c}", e(nm), f' id="ob-l-{key}"'))
+    return out
 
 
-TE = 560
-o.append(bar_(X0, 290, TE - X0, TRYC, "try 실행", 2))
-for k, (t, x) in enumerate([("1", X0 + 14), ("2", X0 + 100), ("3", TE - 30)]):
-    o.append(f'<div{rise(2)}{DELAY(300 + k * 250)} style="position:absolute;left:{x}px;top:{290 - 40}px;width:34px;height:34px;border-radius:50%;background:{OKC if k < 2 else FINC};color:#FFFFFF;font-size:20px;font-weight:900;line-height:34px;text-align:center">{t}</div>')
-o.append(bar_(X0, 630, TE - X0, WAIT, "true", 2))
-o.append(bar_(TE, 630, 1790 - TE, GRAY, "false: 아직 데이터가 없는데 꺼졌어요", 2))
-o.append(bar_(X0 + 6, 460, X1 - X0, "#F0DDB8", "서버를 기다려요 (await fetch)", 3, tc=WAIT))
-o.append(p(f"position:absolute;left:{X1 - 2}px;top:{460 - 6}px;width:66px;height:66px;border-radius:50%;background:{BADC};color:#FFFFFF;font-size:40px;font-weight:900;line-height:66px;text-align:center", "✕", rise(4)))
-o.append(p(f"position:absolute;left:{X1 - 120}px;top:{460 + 68}px;width:320px;font-size:26px;font-weight:700;line-height:1.35;color:{BADC}", "오류가 터져요<br>(Uncaught in promise)", fade(4)))
-o.append(p(f"position:absolute;left:{TE + 10}px;top:{290 + 6}px;width:640px;font-size:26px;line-height:1.35;color:{SUB}", "여기서 try 블록이 끝나서 catch는 이미 닫혔어요", fade(4)))
-o.append(f'<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible"><path id="ob3-p" d="M{X0},{AXY} L{X1},{AXY}" fill="none" stroke="none"/></svg>')
-o.append(f'<div{PATH(3, "ob3-p", 2600)} style="position:absolute;left:{X1 - 3}px;top:250px;width:6px;height:{AXY - 250}px;background:{BADC};opacity:.7;border-radius:3px"></div>')
-o.append(tag(96, 900, "try가 기다려 주지 않으면 catch가 받을 수 없어요", INK, 5, 32, lead=False))
-W("ob3", o, "시간 순서로 보면 이렇게 돼요. 위에서부터 세 줄은 try 블록, loadMenus 함수 안, loading 값이에요. try 블록은 loadMenus를 부르는 순간 바로 끝나요. loadMenus 함수는 서버를 기다리느라 오래 걸려요. 그동안 try의 finally가 먼저 실행돼서 loading은 아직 데이터가 없는데 false로 꺼져요. 서버가 502를 돌려주고 throw가 실행되는 건 한참 뒤예요. 그때는 try가 이미 끝난 뒤라서 받아 줄 catch가 없어요. 그래서 붙잡히지 않은 오류가 Console에 Uncaught in promise로 남아요. 왼쪽 시간 흐름대로 선을 따라가 봐요.")
+def bar2(tid, x1, x2, key, color, attrs=""):
+    return f'<div id="{tid}"{attrs} style="position:absolute;left:{x1}px;top:{LY[key]}px;width:{x2 - x1}px;height:{BH}px;border-radius:12px;background:{color}"></div>'
+
+
+def bar_txt(x1, x2, key, txt, color, attrs="", fs=24):
+    return p(f"position:absolute;left:{x1}px;top:{LY[key]}px;width:{x2 - x1}px;height:{BH}px;font-size:{fs}px;font-weight:700;line-height:{BH}px;text-align:center;white-space:nowrap;color:{color}", txt, attrs)
+
+
+def axis2(order=None):
+    at = fade(order) if order else ""
+    return [arrow(X0 - 20, AXY2, XE + 10, AXY2, GRAY, order, 4, 16).replace("<svg", '<svg id="ob-axis"', 1),
+            p(f"position:absolute;left:{XE - 60}px;top:{AXY2 + 14}px;font-size:24px;color:{GRAY}", "시간 →", ' id="ob-axl"' + at)]
+
+
+def net(x1, x2, color, label, attrs=""):
+    return [f'<div id="ob-net"{attrs} style="position:absolute;left:{x1}px;top:{LY["try"] - 46}px;width:{x2 - x1}px;height:{LY["wait"] + BH + 18 - LY["try"] + 46}px;box-sizing:border-box;border:4px dashed {color};border-radius:16px;background:rgba(36,89,201,0.07)"></div>',
+            p(f"position:absolute;left:{x1 + 14}px;top:{LY['try'] - 40}px;font-size:22px;font-weight:700;color:{color};white-space:nowrap", label, attrs)]
+
+
+XX = 1480    # where the server's answer arrives and throw runs
+NAMES = {"try": ("try 블록", TRYC), "wait": ("loadMenus 안", WAIT), "con": ("오류가 간 곳", RED), "load": ("loading", FINC)}
+# ---- before: try around the call
+TE = 640
+o = [sec("ob3")] + head(P4, "try가 먼저 끝나고, 오류는 한참 뒤에 터져요")
+o += lane_labels(NAMES)
+o += axis2()
+o += net(X0 - 10, TE + 10, TRYC, "catch가 받아 주는 구간", rise(1))
+o.append(bar2("ob-try", X0, TE, "try", TRYC, rise(1)))
+o.append(bar_txt(X0, TE, "try", "1 · 부르기 · 2 · 3", "#FFFFFF", rise(1)))
+o.append(bar2("ob-lt", X0, TE, "load", WAIT, rise(1)))
+o.append(bar_txt(X0, TE, "load", "true", "#FFFFFF", rise(1)))
+o.append(bar2("ob-lf", TE, XE, "load", "#9AA1AE", rise(1)))
+o.append(bar_txt(TE, XE, "load", "false: 메뉴가 오기 전에 꺼졌어요", "#FFFFFF", rise(1)))
+o.append(bar2("ob-wait", X0 + 20, XX, "wait", "#F3E2BF", WIPE(2)))
+o.append(bar_txt(X0 + 20, XX, "wait", "await fetch: 서버를 기다려요 …", WAIT, WIPE(2)))
+o.append(f'<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible"><path id="ob3-p" d="M{X0},0 L{XX},0" fill="none" stroke="none"/></svg>')
+o.append(f'<div{PATH(2, "ob3-p", 2400)} style="position:absolute;left:{XX - 3}px;top:{LY["try"] - 40}px;width:6px;height:{LY["wait"] + BH + 20 - LY["try"] + 40}px;border-radius:3px;background:{RED};opacity:.55"></div>')
+o.append(p(f"position:absolute;left:{XX - 33}px;top:{LY['wait'] - 6}px;width:66px;height:66px;border-radius:50%;background:{BADC};color:#FFFFFF;font-size:38px;font-weight:900;line-height:66px;text-align:center", "✕", ' id="ob-x"' + rise(3)))
+o.append(arrow(XX, LY["wait"] + 64, XX, LY["con"] - 6, BADC, 3, 5, 16))
+o.append(p(f"position:absolute;left:{XE - 640}px;top:{LY['con']}px;width:640px;height:{BH}px;box-sizing:border-box;border-radius:12px;background:#FCEBEB;border:2px solid #F5C6C6;font-family:{MONO};font-size:22px;line-height:{BH - 4}px;text-align:center;color:#C5221F;white-space:nowrap", "Uncaught (in promise) Error: … 502", ' id="ob-con"' + rise(3)))
+o.append(shake(3, "ob-net"))
+o.append(tag(96, 960, "오류가 터질 때 try는 이미 끝났어요. 받아 줄 catch가 없어요", INK, 4, 32, lead=False))
+W("ob3", o, "앞 장의 Console 순서를 시간 위에 그렸어요. 맨 위가 try 블록이에요. loadMenus를 부르고 1, 2, 3을 찍기까지 순식간에 끝나요. 파란 점선 상자가 catch가 오류를 받아 줄 수 있는 구간이에요. 그 짧은 구간이 끝나면 finally가 loading을 false로 꺼요. 메뉴는 아직 안 왔는데 말이에요. 그동안 loadMenus 안에서는 await fetch가 서버를 기다려요. 서버가 502를 돌려주고 throw가 실행되는 건 한참 뒤예요. 빨간 표시가 오류가 터지는 순간인데, 점선 상자 밖이라서 받아 줄 catch가 없어요. 그래서 Console에 Uncaught in promise가 남아요.")
+
+# ---- after: try inside, around the await
+TI = 1600
+o = [sec("ob3b", transition="magic")] + head(P4, "try를 await 둘레로 옮기면, 오류가 구간 안에서 터져요")
+NAMES2 = dict(NAMES)
+NAMES2["try"] = ("try (함수 안)", TRYC)
+o += lane_labels(NAMES2)
+o += axis2()
+o += net(X0 - 10, TI + 10, TRYC, "catch가 받아 주는 구간: 서버가 답할 때까지")
+o.append(bar2("ob-try", X0, TI, "try", TRYC))
+o.append(bar_txt(X0, XX - 40, "try", "try { await fetch … }", "#FFFFFF"))
+o.append(bar2("ob-wait", X0 + 20, XX, "wait", "#F3E2BF"))
+o.append(bar_txt(X0 + 20, XX, "wait", "await fetch: 서버를 기다려요 …", WAIT))
+o.append(p(f"position:absolute;left:{XX - 33}px;top:{LY['wait'] - 6}px;width:66px;height:66px;border-radius:50%;background:{BADC};color:#FFFFFF;font-size:38px;font-weight:900;line-height:66px;text-align:center", "✕", ' id="ob-x"'))
+o.append(bar2("ob-lt", X0, TI, "load", WAIT))
+o.append(bar_txt(X0, TI, "load", "true: 기다리는 동안 '불러오는 중이에요…'", "#FFFFFF"))
+o.append(bar2("ob-lf", TI, XE, "load", "#9AA1AE"))
+o.append(bar_txt(TI, XE, "load", "false", "#FFFFFF"))
+o.append(arrow(XX, LY["wait"] + 64, XX, LY["con"] - 6, OKC, 1, 5, 16))
+o.append(p(f"position:absolute;left:{XE - 840}px;top:{LY['con']}px;width:840px;height:{BH}px;box-sizing:border-box;border-radius:12px;background:#E6F4EC;border:2px solid #B5DEC5;font-size:24px;font-weight:700;line-height:{BH - 4}px;text-align:center;color:{OKC};white-space:nowrap", "catch가 받아요: setError(\"메뉴를 불러오지 못했어요\")", ' id="ob-con"' + rise(1)))
+o.append(p(f"position:absolute;left:{TI - 150}px;top:{LY['load'] + BH + 14}px;width:300px;text-align:center;font-size:24px;font-weight:700;color:{FINC}", "finally가 여기서 꺼요", rise(2)))
+o.append(tag(96, 960, "바뀐 것은 try의 자리 하나예요. 이제 오류도 loading도 제때 처리돼요", INK, 3, 32, lead=False))
+W("ob3b", o, "같은 시간표에서 try의 자리만 바꿨어요. try와 catch를 loadMenus 함수 안, await fetch 둘레로 옮긴 모양이에요. await가 있는 줄에서 함수가 멈춰 서버를 기다리는 동안 try도 계속 열려 있어요. 그래서 파란 점선 상자가 서버가 답할 때까지 늘어나요. 502가 와서 throw가 실행되는 순간이 상자 안이라서 catch가 받아요. catch는 setError로 안내 글을 담아요. finally도 그다음에 실행되니까 loading은 기다리는 내내 true였다가 답이 온 뒤에 꺼져요. 바뀐 것은 try의 자리 하나예요.")
 
 # await ties the error to the try
 o = [sec("ob4")] + head(P4, "await가 있어야 try가 열린 채로 기다려요")
@@ -120,7 +171,7 @@ W("ob6", o, "수업에서 이런 시도도 나올 수 있어요. 안에서 await
 # Part 5: errors
 # =====================================================================================================================
 o = [sec("er1")] + head(P5, "catch에서 setError를 빼면 '없어요'로 보여요")
-e7 = ed("e_swallow", a=11, b=30, top=196, w=1130, fs=22, squig={1: "setError"})
+e7 = ed("e_swallow", a=11, b=30, top=196, w=1110, fs=22, squig={1: "setError"})
 o.append(e7.html())
 msg, code_, _, _, _ = tsc_msg("e_swallow")
 i_se = e7.find("const [error")
@@ -136,16 +187,16 @@ o.append(tag(BX, 196 + bsw.h + 30, "실패했는데 '메뉴가 없어요'라고 
 W("er1", o, "console.error만 적고 setError를 빼먹으면 어떻게 될까요. 서버를 끄면 catch는 실행돼서 Console에는 오류가 찍히지만 error는 계속 null이에요. 화면은 loading이 꺼졌고 error도 없고 menus는 비어 있으니 찾는 메뉴가 없어요가 떠요. 서버가 고장 난 건데 메뉴가 없다고 거짓말하는 셈이에요. 이 코드는 오류 메시지가 하나도 안 나서 찾기 어려워요. 다행히 VS Code가 setError를 만들었는데 한 번도 읽지 않았다고 알려 줘요. 이런 회색, 빨간 줄은 그냥 넘기지 말고 읽어 봐요." + TSC + SHOT + PRET)
 
 o = [sec("er2")] + head(P5, "다시 시도할 때 error를 비우지 않으면 옛 오류가 남아요")
-e8 = ed("e_noreset", a=16, b=22, top=196, w=1130, fs=30)
+e8 = ed("e_noreset", a=16, b=22, top=196, w=1110, fs=30)
 o.append(e8.html())
 i_sl = e8.find("setLoading(true)")
 o.append(e8.tint(1, i_sl, 1, WAIT, 0.28))
 o.append(tag(e8.end(i_sl) + 26, e8.cy(i_sl), "기다리는 중으로 되돌려요", WAIT, 1, 24))
 o.append(tag(96, e8.top + e8.h + 40, "빠진 줄: setError(null);", BADC, 2, 32, lead=False))
-bnr = Browser(BX, 196, BW, "nr", h_css=560)
+bnr = Browser(BX, 196, BW, "nr", h_css=560, y0=180)
 o.append(bnr.html())
 o.append(box(3, *bnr.rect(pr("nr", "메뉴를 불러오지"), 10), BADC, 4, 14))
-o.append(tag(BX, 196 + bnr.h + 30, "서버를 켜고 다시 시도했어요. 메뉴도 나오고 오류도 남았어요", BADC, 3, 24, lead=False, w=480))
+o.append(tag(BX, 196 + bnr.h + 30, "서버를 켜고 다시 시도했어요. 메뉴도 나오고 오류도 남았어요", BADC, 3, 26, lead=False, w=574))
 o.append(tag(96, e8.top + e8.h + 110, "성공해도 error에 옛 글이 남아 있으면 조건이 계속 참이에요", INK, 4, 30, lead=False))
 W("er2", o, "다시 시도 버튼을 만들면 함정이 하나 더 있어요. 다시 시도를 누르면 loading을 true로 되돌려요. 그런데 error를 비우는 setError(null)을 빼먹었어요. 서버를 켜고 다시 시도하면 메뉴는 잘 오는데 아까의 불러오지 못했어요 안내가 그대로 위에 남아요. error 값이 그대로라서 error && 조건이 아직 참이기 때문이에요. 새로 시작할 때는 loading은 true로, error는 null로 되돌려요. 이 오류도 Console에는 아무것도 안 찍혀요." + SHOT + PRET)
 
@@ -296,7 +347,7 @@ SECTIONS["p4"] = {"description": "수업에서 막혔던 곳", "start": "ob1"}
 SECTIONS["p5"] = {"description": "오류와 함정", "start": "er1"}
 SECTIONS["p6"] = {"description": "실제 상황", "start": "rt1"}
 SECTIONS["wrap"] = {"description": "정리", "start": "trouble"}
-want = ["cover", "toc", "why", "why2", "big", "lo1", "lo2", "lo3", "tc1", "tc2", "tc3", "tc4", "tc5", "tc6", "ob1", "ob2", "ob3", "ob4", "ob5", "ob6",
+want = ["cover", "toc", "why", "why2", "big", "lo1", "lo2", "lo3", "tc1", "tc2", "tc3", "tc4", "tc5", "tc6", "ob1", "ob2", "ob3", "ob3b", "ob4", "ob5", "ob6",
         "er1", "er2", "rt1", "rt2", "rt3", "rt4", "trouble", "recap", "cheatsheet"]
 if sorted(want) == sorted(ORDER):
     ORDER[:] = want
