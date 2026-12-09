@@ -9,13 +9,13 @@ o.append(eo.html())
 i_c = eo.find("loadMenus();")
 o.append(eo.boxw(1, i_c, "loadMenus();", BADC))
 o.append(tag(eo.end(i_c) + 26, eo.cy(i_c), "부르기만 해요", BADC, 1, 24))
-bo1 = Browser(BX, 196, BW, "eo_down", h_css=300)
+bo1 = Browser(BX, 196, BW, "eo_down", h_css=326)
 o.append(bo1.html())
 o.append(spot(2, *bo1.rect(pr("eo_down", "찾는"), 14), pad=8))
 o.append(spot_off(3))
 rows = con_rows("eo_down", "e_outside", skip_net=True)[-1:]
 o.append(console(BX, 196 + bo1.h + 24, BW, rows, 21, rise(3)))
-o.append(ring(4, *eo.band(eo.find("} catch"))[:2], 330, 40, BADC, 5))
+o.append(eo.boxw(4, eo.find("} catch"), "} catch (err) {", BADC))
 o.append(tag(96, eo.top + eo.h + 50, "서버는 꺼졌는데 안내도 없고, catch의 setError도 실행되지 않았어요", INK, 4, 30, lead=False))
 o.append(sat_label(BX, 196 + bo1.h + 24 + 140, "loadMenus 함수 안에서 throw해도 같아요", GRAY, fade(3), 22))
 W("ob1", o, "수업에서 겪은 문제예요. try와 catch로 감쌌는데 서버를 끄니 catch가 한 번도 실행되지 않았어요. 화면에는 메뉴를 불러오지 못했어요 대신 찾는 메뉴가 없어요가 떠요. error에 글이 담기지 않았다는 뜻이에요. Console에는 Uncaught in promise라는 빨간 줄이 남아요. 붙잡히지 않은 오류가 나중에 터졌다는 뜻이에요. 이 코드에서 try는 loadMenus 함수를 부르기만 해요. 그 함수 안의 await는 try 바깥에 있어요. 이게 왜 안 되는지 시간 순서로 따라가 봐요." + SHOT + CONS + PRET)
@@ -120,15 +120,15 @@ W("ob3b", o, "같은 시간표에서 try의 자리만 바꿨어요. try와 catch
 
 # await ties the error to the try
 o = [sec("ob4")] + head(P4, "await가 있어야 try가 열린 채로 기다려요")
-EA = Ed(96, 230, 760, ["try {", "  loadMenus();", "} catch (err) {", '  setError("…");', "}"], fname="바깥", fs=30, folder="함수 밖에서 부르면", path="함수 밖에서 부르면", lh=1.55)
-EB = Ed(984, 230, 840, ["try {", '  const res = await fetch("/api/menus.json");', "  const data = await res.json();", "  setMenus(data);", "} catch (err) {", '  setError("…");', "}"], fname="안쪽", fs=24, folder="함수 안에서 await하면", path="함수 안에서 await하면", lh=1.55)
+EA = Ed(96, 230, 760, ["try {", "  loadMenus();", "} catch (err) {", '  setError("…");', "}"], fname="바깥", fs=36, folder="함수 밖에서 부르면", path="함수 밖에서 부르면", lh=1.55)
+EB = Ed(984, 230, 840, ["try {", '  const res = await fetch("/api/menus.json");', "  const data = await res.json();", "  setMenus(data);", "} catch (err) {", '  setError("…");', "}"], fname="안쪽", fs=28, folder="함수 안에서 await하면", path="함수 안에서 await하면", lh=1.55)
 o.append(EA.html() + EB.html())
 o.append(EA.tint(1, 0, 3, BADC, 0.22))
 o.append(EB.tint(2, 0, 5, OKC, 0.22))
 o.append(p(f"position:absolute;left:96px;top:{EA.top + EA.h + 28}px;width:760px;font-size:30px;font-weight:900;line-height:1.4;color:{BADC}", "try가 열려 있는 시간: 순식간", fade(1)))
 o.append(p(f"position:absolute;left:96px;top:{EA.top + EA.h + 84}px;width:760px;font-size:26px;line-height:1.45;color:{SUB}", "loadMenus()는 Promise만 돌려주고 바로 다음 줄로 가요. 78의 Promise { &lt;pending&gt; }가 바로 이거예요", fade(1)))
 o.append(p(f"position:absolute;left:984px;top:{EB.top + EB.h + 28}px;width:840px;font-size:30px;font-weight:900;line-height:1.4;color:{OKC}", "try가 열려 있는 시간: 서버가 답할 때까지", fade(2)))
-o.append(p(f"position:absolute;left:984px;top:{EB.top + EB.h + 84}px;width:840px;font-size:26px;line-height:1.45;color:{SUB}", "await가 있는 줄에서 함수가 멈춰 기다리니까, 오류가 나도 그 자리의 try가 받아요", fade(2)))
+o.append(p(f"position:absolute;left:984px;top:{EB.top + EB.h + 84}px;width:840px;font-size:26px;line-height:1.45;color:{SUB}", "await 줄에서 함수가 멈춰 기다려요. 그 사이 오류가 나면 try가 받아요", fade(2)))
 o.append(why("오류가 터지는 줄이 try 안에 있어야 해서, try를 부르는 곳이 아니라 await가 있는 곳에 둬요.", 3))
 W("ob4", o, "왼쪽은 함수를 부르는 곳에 try를 둔 모양이에요. loadMenus 함수를 부르면 함수는 서버를 기다리지 않고 약속, 즉 Promise만 돌려줘요. 78에서 본 Promise 대기 중이 바로 이거예요. try는 그 Promise를 받자마자 다음 줄로 가서 끝나 버려요. 오른쪽은 함수 안에서 await를 쓴 모양이에요. await가 있는 줄에서 함수가 멈춰서 서버의 답을 기다리고, 그동안 try는 열려 있어요. 오류가 나면 그 자리에서 바로 catch로 가요. 오류가 터지는 줄이 try 안에 있느냐가 기준이에요." + PRET)
 
@@ -179,7 +179,7 @@ o.append(hover(e7.left + 560, e7.ly(i_se) + 70, 520, msg, code_, 1, 18))
 i_cat = e7.find("console.error")
 o.append(e7.tint(2, i_cat, 1, BADC, 0.28))
 o.append(tag(e7.end(i_cat) + 26, e7.cy(i_cat), "여기에 setError가 없어요", BADC, 2, 24))
-bsw = Browser(BX, 196, BW, "sw_down", h_css=300)
+bsw = Browser(BX, 196, BW, "sw_down", h_css=326)
 o.append(bsw.html())
 o.append(spot(3, *bsw.rect(pr("sw_down", "찾는"), 14), pad=8))
 o.append(spot_off(4))
@@ -193,7 +193,7 @@ i_sl = e8.find("setLoading(true)")
 o.append(e8.tint(1, i_sl, 1, WAIT, 0.28))
 o.append(tag(e8.end(i_sl) + 26, e8.cy(i_sl), "기다리는 중으로 되돌려요", WAIT, 1, 24))
 o.append(tag(96, e8.top + e8.h + 40, "빠진 줄: setError(null);", BADC, 2, 32, lead=False))
-bnr = Browser(BX, 196, BW, "nr", h_css=560, y0=180)
+bnr = Browser(BX, 196, BW, "nr", h_css=560, y0=206)
 o.append(bnr.html())
 o.append(box(3, *bnr.rect(pr("nr", "메뉴를 불러오지"), 10), BADC, 4, 14))
 o.append(tag(BX, 196 + bnr.h + 30, "서버를 켜고 다시 시도했어요. 메뉴도 나오고 오류도 남았어요", BADC, 3, 26, lead=False, w=574))
@@ -222,7 +222,7 @@ W("trouble", o, "막혔을 때 보는 표예요. 앞의 다섯은 Console이나 
 # Part 6: real situations
 # =====================================================================================================================
 o = [sec("rt1")] + head(P6, "다시 시도 버튼은 숫자 하나를 올려서 effect를 다시 불러요")
-e9 = ed("retry", a=16, b=37, top=196, w=1100, fs=22)
+e9 = ed("retry", a=16, b=37, top=196, w=1100, fs=20)
 o.append(e9.html())
 i_d = e9.find("[tryCount]")
 o.append(e9.boxw(1, i_d, "[tryCount]", TRYC))
@@ -281,16 +281,29 @@ for k, (a_, b_, c_, c, od) in enumerate(TB):
 o.append(tag(1190, 250 + 4 * 150 + 20, "한 번에 한 화면만 나와요", INK, 5, 28, lead=False))
 W("rt3", o, "완성한 MenuList의 화면 부분이에요. 네 덩어리가 각자 자기 조건이 참일 때만 나와요. loading이 true면 불러오는 중이에요, error에 글이 있으면 안내와 다시 시도 버튼이 나와요. 둘 다 아니고 검색 결과가 0개면 찾는 메뉴가 없어요가 나오고, 아니면 메뉴 카드가 나와요. 오른쪽 표처럼 loading, error, 메뉴 값 조합이 화면을 정해요. finally가 loading을 반드시 끄고, catch가 error에 글을 담고, 성공하면 menus가 채워지기 때문에 세 값이 서로 어긋나지 않아요." + PRET + CLIP)
 
-o = [sec("rt4")] + head(P6, "느린 서버와 실패한 서버는 이렇게 만들어 봐요")
-WAYS = [("서버를 꺼요", "터미널에서 Ctrl+C", "502가 와요. 화면에 안내 글과 다시 시도가 나와요", BADC),
-        ("주소를 틀려요", 'fetch("/api/menu.json")', "404가 와요. res.ok가 막아 줘요", WAIT),
-        ("크롬에서 느리게 해요", "F12의 Network 탭에서 Throttling 고르기", "느린 네트워크를 흉내 내서 불러오는 중이에요를 오래 볼 수 있어요", TRYC)]
-for k, (t, code_, note_, c) in enumerate(WAYS):
-    y = 220 + k * 220
-    o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:190px;box-sizing:border-box;border-left:6px solid {c};padding-left:32px;display:flex;flex-direction:column;justify-content:center;gap:10px">'
-             + p(f"font-size:38px;font-weight:900;color:{c}", e(t)) + p(f"font-family:{MONO if k < 2 else SANS};font-size:28px;color:{INK}", e(code_)) + p(f"font-size:26px;color:{SUB}", e(note_)) + '</div>')
-o.append(tag(96, 910, "만든 화면은 눈으로 한 번씩 봐야 믿을 수 있어요", INK, 4, 30, lead=False))
-W("rt4", o, "직접 만든 로딩과 오류 화면은 한 번씩 눈으로 봐야 해요. 서버를 끄는 건 터미널에서 Ctrl+C만 치면 돼요. 주소를 한 글자 틀리면 404가 와요. 느린 서버는 크롬 F12의 Network 탭에서 Throttling 목록을 바꾸면 흉내 낼 수 있어요. 메뉴 이름은 크롬 버전에 따라 조금 달라서 이 장에는 그림을 그리지 않았어요. 수업 화면에서 직접 열어 봐요. 이 덱의 느린 서버 캡처는 개발자 도구 대신 3초 늦게 답하도록 만든 실제 요청으로 찍었어요.")
+o = [sec("rt4")] + head(P6, "세 화면은 직접 만들어 봐야 믿을 수 있어요")
+WAYS = [("서버를 꺼요", "파이썬 서버 터미널에서 Ctrl+C", "full_down", "502가 와요. 안내 글이 나와요", BADC, None),
+        ("주소를 틀려요", 'fetch("/api/menu.json")', "e404", "404가 와요. res.ok가 막아 줘요", WAIT, None),
+        ("서버가 늦게 답해요", "기다리는 동안 보이는 화면", "full_slow", "불러오는 중이에요가 떠요", TRYC, None)]
+CW_ = 548
+for k, (t, how, shot, res_, c, _) in enumerate(WAYS):
+    x = 96 + k * (CW_ + 42)
+    od = k + 1
+    o.append(p(f"position:absolute;left:{x}px;top:196px;width:{CW_}px;font-size:36px;font-weight:900;color:{c}", e(t), rise(od)))
+    o.append(p(f"position:absolute;left:{x}px;top:250px;width:{CW_}px;font-family:{MONO if k == 1 else SANS};font-size:26px;color:{INK};white-space:nowrap", e(how), rise(od)))
+    if shot == "e404":
+        rr = con_rows("e404", "e_404")
+        o.append(console(x, 310, CW_, [rr[0], rr[1]], 21, rise(od)))
+    else:
+        bb = Browser(x, 310, CW_, shot, h_css=168, y0=206)
+        o.append(bb.html().replace(f"<div style=\"position:absolute;left:{x}px", "<div" + rise(od) + f" style=\"position:absolute;left:{x}px", 1))
+    o.append(p(f"position:absolute;left:{x}px;top:580px;width:{CW_}px;font-size:28px;font-weight:700;line-height:1.4;color:{c}", e(res_), rise(od)))
+o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:700px;width:1728px;box-sizing:border-box;padding:30px 36px;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:36px">'
+         + p(f"flex:none;font-size:30px;font-weight:900;color:{RC}", "확인 순서")
+         + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px 30px;flex:1">'
+         + "".join(p(f"font-size:26px;line-height:1.4;color:{INK}", f'<b style="color:{RC}">{i}</b>&nbsp; ' + e(t)) for i, t in enumerate(["서버를 끄고 새로고침해요", "안내 글과 다시 시도를 봐요", "서버를 켜고 다시 시도해요", "메뉴가 나오는지 봐요", "주소를 틀려 404를 봐요", "주소를 원래대로 고쳐요"], 1))
+         + '</div></div>')
+W("rt4", o, "직접 만든 로딩과 오류 화면은 한 번씩 눈으로 봐야 해요. 서버를 끄는 건 파이썬 서버를 켠 터미널에서 Ctrl+C만 치면 돼요. 그러면 502가 오고 안내 글이 나와요. 주소를 한 글자 틀리면 404가 와요. res.ok 확인 덕분에 Console에 서버 응답 오류 404가 그대로 찍혀요. 서버가 늦게 답하면 그동안 불러오는 중이에요가 떠요. 아래 순서대로 한 번씩 해 보고, 마지막에는 주소를 원래대로 고쳐 둬요. 느린 서버 화면은 이 덱을 만들 때 요청을 3초 늦게 답하게 해서 찍었어요." + SHOT + CONS)
 
 # =====================================================================================================================
 # wrap up
@@ -304,14 +317,11 @@ RCP = [("서버를 기다리는 동안 안내하고 싶어요", "loading state",
        ("다시 시도 버튼이 필요해요", "숫자를 deps에", "useEffect(…, [tryCount]) · setTryCount(tryCount + 1)", TRYC)]
 rows_ = []
 for k, (when, what, code_, c) in enumerate(RCP):
-    rows_.append(f'<div style="height:84px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
-                 + p(f"width:580px;font-size:28px;color:{INK}", e(when))
-                 + p(f"width:340px;font-size:28px;font-weight:700;color:{c}", e(what))
-                 + p(f"flex:1;font-family:{MONO};font-size:23px;color:{SUB};white-space:pre", light(code_)) + '</div>')
+    rows_.append(f'<div style="height:120px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
+                 + p(f"width:560px;font-size:30px;color:{INK}", e(when))
+                 + p(f"width:340px;font-size:30px;font-weight:700;color:{c}", e(what))
+                 + p(f"flex:1;font-family:{MONO};font-size:24px;color:{SUB};white-space:pre", light(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
-         + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "88과 92를 이어서")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "88의 state와 effect, 92의 fetch에 loading과 error를 붙여요.") + '</div>')
 W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 서버를 기다리는 동안 안내하려면 loading state를 만들어요. 실패했을 때 안내하려면 error state를 만들어요. 실패할 수 있는 await는 async 함수 안에서 try로 감싸요. 404나 500도 실패로 다루려면 res.ok를 확인하고 throw해요. 성공해도 실패해도 loading은 finally에서 한 번에 꺼요. 다시 시도 버튼은 숫자 state를 의존성 배열에 넣어서 만들어요. 88의 useState와 useEffect, 92의 fetch와 async await에 이어서 붙이는 내용이에요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "서버 데이터 loading과 error를 다룰 때 쓰는 줄")

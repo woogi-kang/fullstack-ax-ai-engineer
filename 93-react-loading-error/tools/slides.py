@@ -122,7 +122,7 @@ o.append(tag(e2.end(i_j + 1) + 26, e2.cy(i_j + 1), "true면 보여요", WAIT, 2,
 i_n = e2.find("!loading &&")
 o.append(e2.boxw(3, i_n, "!loading", BADC))
 o.append(tag(e2.end(i_n) + 26, e2.cy(i_n), "기다림이 끝난 뒤에만 '없어요'", BADC, 3, 24))
-bl = Browser(BX, 196, BW, "lo_slow", h_css=360)
+bl = Browser(BX, 196, BW, "lo_slow", h_css=326)
 o.append(bl.html())
 o.append(spot(4, *bl.rect(pr("lo_slow", "메뉴를"), 14), pad=8))
 o.append(spot_off(5))
@@ -131,14 +131,14 @@ o.append(why("state가 menus 하나뿐이면 '아직 안 왔다'를 적을 자�
 W("lo1", o, "loading이라는 state를 하나 더 만들어요. true와 false 중 하나를 담는 값이라서 useState에 true를 넣어요. 페이지가 열리면 곧바로 요청을 보내니까 처음부터 기다리는 중이에요. 화면에는 두 줄을 더해요. loading이 true일 때만 메뉴를 불러오는 중이에요를 보여 줘요. 그리고 88에서 만든 찾는 메뉴가 없어요에는 loading이 아닐 때만이라는 조건을 붙여요. 그러지 않으면 기다리는 동안에도 메뉴가 없다고 말해요. 이제 서버가 늦게 답하는 3초 동안 불러오는 중이에요가 떠요." + SHOT + PRET + CLIP)
 
 o = [sec("lo2")] + head(P2, "답을 받은 다음 줄에서 loading을 꺼요")
-e3 = ed("lo", a=14, b=23, top=196, w=1110, fs=31)
+e3 = ed("lo", a=14, b=23, top=196, w=1110, fs=28)
 o.append(e3.html())
 for od, needle, txt, c in [(1, "await fetch", "기다려요", WAIT), (2, "setMenus", "메뉴를 담아요", OKC), (3, "setLoading(false)", "이제 기다림이 끝났어요", WAIT)]:
     i_ = e3.find(needle)
     o.append(e3.lsp(od, i_))
     o.append(tag(e3.end(i_) + 26, e3.cy(i_), txt, c, od, 28))
 o.append(lspot_off(4))
-bo = Browser(BX, 196, BW, "lo_ok", h_css=520, y0=180)
+bo = Browser(BX, 196, BW, "lo_ok", h_css=520, y0=206)
 o.append(bo.html())
 o.append(tag(BX, 196 + bo.h + 40, "3초 뒤 메뉴가 나와요", OKC, 4, 28, lead=False))
 o.append(tag(96, e3.top + e3.h + 50, "loading은 true로 시작해서 false로 끝나요", INK, 5, 30, lead=False))
@@ -234,18 +234,21 @@ W("tc3", o, "같은 코드를 두 번 따라가 봐요. 서버가 켜져 있으�
 # res.ok
 o = [sec("tc4")] + head(P3, "404도 '답이 왔다'고 해서 res.ok로 직접 확인해요")
 o.append(p(f"position:absolute;left:96px;top:176px;font-size:28px;color:{SUB}", "주소를 /api/menu.json으로 잘못 적었어요 (menus가 아니라 menu). 서버는 404를 돌려줘요", fade(1)))
-eA = Ed(96, 236, 820, ['const res = await fetch("/api/menu.json");', "const data = await res.json();"], fname="MenuList.tsx", fs=26, folder="res.ok 없이", path="res.ok 없이")
-eB = Ed(984, 236, 840, ['const res = await fetch("/api/menu.json");', "if (!res.ok) {", "  throw new Error(`서버 응답 오류: ${res.status}`);", "}", "const data = await res.json();"], fname="MenuList.tsx", fs=24, folder="res.ok 확인", path="res.ok 확인")
+eA = Ed(96, 236, 820, ['const res = await fetch("/api/menu.json");', "const data = await res.json();"], fname="MenuList.tsx", fs=28, folder="res.ok 없이", path="res.ok 없이")
+eB = Ed(984, 236, 840, ['const res = await fetch("/api/menu.json");', "if (!res.ok) {", "  throw new Error(`서버 응답 오류: ${res.status}`);", "}", "const data = await res.json();"], fname="MenuList.tsx", fs=25, folder="res.ok 확인", path="res.ok 확인")
 o.append(eA.html() + eB.html())
-o.append(p(f"position:absolute;left:96px;top:{eA.top + eA.h + 24}px;font-size:28px;font-weight:900;color:{BADC}", "확인하지 않으면", fade(2)))
-o.append(p(f"position:absolute;left:984px;top:{eB.top + eB.h + 24}px;font-size:28px;font-weight:900;color:{OKC}", "확인하고 던지면", fade(2)))
+CY4 = max(eA.top + eA.h, eB.top + eB.h) + 90
+o.append(p(f"position:absolute;left:96px;top:{CY4 - 56}px;font-size:30px;font-weight:900;color:{BADC}", "확인하지 않으면", fade(2)))
+o.append(p(f"position:absolute;left:984px;top:{CY4 - 56}px;font-size:30px;font-weight:900;color:{OKC}", "확인하고 던지면", fade(3)))
 ra = con_rows("nook", "e_nook", skip_net=True)
 rb = con_rows("e404", "e_404", skip_net=True)
-o.append(console(96, 520, 820, ra[-1:], 22, rise(2)))
-o.append(console(984, eB.top + eB.h + 76, 840, rb[-1:], 22, rise(3)))
-o.append(tag(96, 520 + 48 + 90 + 30, "원인이 '404'가 아니라 'JSON이 이상해요'로 보여요", BADC, 2, 26, lead=False))
-o.append(tag(984, eB.top + eB.h + 76 + 48 + 90 + 30, "원인이 그대로 보여요", OKC, 3, 26, lead=False))
-o.append(ring(4, *eB.band(eB.find("if (!res.ok)"))[:2], 360, 40, OKC, 5))
+o.append(console(96, CY4, 820, ra[-1:], 23, rise(2)))
+o.append(console(984, CY4, 840, rb[-1:], 23, rise(3)))
+o.append(tag(96, CY4 + 160, "원인이 '404'가 아니라 'JSON이 이상해요'로 보여요", BADC, 2, 28, lead=False))
+o.append(tag(984, CY4 + 160, "원인이 그대로 보여요: 404", OKC, 3, 28, lead=False))
+i_ok = eB.find("if (!res.ok)")
+o.append(eB.boxw(4, i_ok, "if (!res.ok) {", OKC))
+o.append(eA.tint(1, 1, 1, BADC, 0.26))
 o.append(why("fetch는 404와 500에도 '답이 왔다'며 끝나서, 직접 ok를 확인해 throw해야 catch가 받아요.", 5))
 W("tc4", o, "주소를 일부러 틀렸어요. menus.json이 아니라 menu.json이에요. 파이썬 서버는 그런 파일이 없다는 404 페이지를 돌려줘요. 이 페이지는 JSON이 아니라 HTML이에요. fetch는 404나 500이어도 서버가 답은 했으니 성공으로 끝나요. fetch가 실패하는 때는 서버에 닿지 못한 경우뿐이에요. 그래서 res.ok를 확인하지 않으면 다음 줄 res.json이 HTML을 읽으려다 Unexpected token 오류를 내요. 사람은 404가 원인인데 JSON이 이상하다고만 보여요. res.ok가 false면 직접 throw new Error로 원인을 적어 던져요. 그러면 catch가 받고, Console에도 서버 응답 오류 404가 그대로 찍혀요." + CONS + PRET)
 
@@ -274,11 +277,12 @@ VA = [("A. 성공한 줄 끝에만", ["try {", "  const data = await res.json();
 for k, (t, lines, c, verdict, hl) in enumerate(VA):
     x = 96 + k * 584
     od = 1 + k
-    eV = Ed(x, 250, 560, lines, fname="MenuList.tsx", fs=28, folder=t, path=t, attrs=rise(od), lh=1.6)
+    eV = Ed(x, 260, 560, lines, fname="MenuList.tsx", fs=28, folder=t, path=t, attrs=rise(od), lh=1.6)
     o.append(eV.html())
     for h_ in hl:
         o.append(eV.tint(od, h_, 1, c, 0.30))
     o.append(p(f"position:absolute;left:{x}px;top:176px;width:560px;font-size:28px;font-weight:900;color:{c}", e(t), rise(od)))
     o.append(p(f"position:absolute;left:{x}px;top:{eV.top + eV.h + 24}px;width:560px;font-size:28px;font-weight:700;line-height:1.4;color:{c}", e(verdict), rise(od)))
 
+o.append(tag(96, 900, "지금부터는 C 모양으로 써요. 성공해도 실패해도 loading이 한 번 꺼져요", INK, 4, 32, lead=False))
 W("tc6", o, "loading을 끄는 줄을 어디에 둘지 세 가지로 비교해요. A는 성공한 줄 끝에만 적은 거예요. 지난 장 코드와 같아서, 실패하면 setLoading(false)에 닿지 못하고 영원히 로딩이에요. B는 try와 catch 끝에 둘 다 적은 거예요. 되기는 하지만 같은 줄을 두 번 적어서, 나중에 하나를 빼먹기 쉬워요. 코드를 고치다 try 안에 return을 넣으면 한쪽은 건너뛰기도 해요. C는 finally에 한 번만 적은 거예요. 성공해도 실패해도 반드시 실행돼서 가장 안전해요. 지금부터 C를 써요.")
