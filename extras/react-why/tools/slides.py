@@ -142,10 +142,10 @@ o.append(card(96, 210, 840, 520, p(f"font-size:30px;font-weight:700;color:{IMP}"
 o.append(card(984, 210, 840, 520, p(f"font-size:30px;font-weight:700;color:{DEC}", "선언형 · 무엇이 되어야 하는지 말해요")
               + p(f"margin-top:90px;font-size:48px;font-weight:900;line-height:1.3;color:{INK};text-align:center", "“시청역 2번 출구로<br>가 주세요”")
               + p(f"margin-top:72px;font-size:26px;color:{SUB};text-align:center", "길은 기사님이 찾아요"), DEC, rise(2)))
-o.append(p(f"position:absolute;left:96px;top:770px;width:840px;font-size:30px;line-height:1.5;color:{INK}", f'<b style="color:{IMP}">DOM 직접 고치기</b><br>배지를 고치고, li를 붙이고, 합계를 고쳐요', rise(3)))
-o.append(p(f"position:absolute;left:984px;top:770px;width:840px;font-size:30px;line-height:1.5;color:{INK}", f'<b style="color:{DEC}">React</b><br>장바구니가 이러면 화면은 이 모양이에요', rise(3)))
+o.append(p(f"position:absolute;left:96px;top:770px;width:840px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", f'<b style="color:{IMP}">DOM 직접 고치기</b><br>배지를 고치고, li를 붙이고, 합계를 고치라고 차례로 시켜요', rise(3)))
+o.append(p(f"position:absolute;left:984px;top:770px;width:840px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", f'<b style="color:{DEC}">React</b><br>“cart에 두 잔이 있으면 배지 2잔, 목록 두 줄, 합계 9500원”처럼 결과 화면만 적어요', rise(3)))
 o.append(svgp("M960,780 L960,880", LINE, 3, 3))
-W("two", o, "택시를 탈 때 말하는 방법이 두 가지 있어요. 왼쪽처럼 직진, 우회전, 좌회전을 하나하나 시키는 방법이 명령형이에요. 오른쪽처럼 어디로 가야 하는지만 말하고 길은 기사님께 맡기는 방법이 선언형이에요. 화면도 같아요. 74와 75의 코드는 배지를 고치고 li를 붙이고 합계를 고치라고 순서를 시켜요. React에서는 장바구니가 이러면 화면은 이 모양이라고 목적지만 적어요. 어느 쪽이 더 똑똑한 게 아니라, 누가 길을 찾느냐가 달라요.")
+W("two", o, "택시를 탈 때 말하는 방법이 두 가지 있어요. 왼쪽처럼 직진, 우회전, 좌회전을 하나하나 시키는 방법이 명령형이에요. 오른쪽처럼 어디로 가야 하는지만 말하고 길은 기사님께 맡기는 방법이 선언형이에요. 화면도 같아요. 74와 75의 코드는 배지를 고치고 li를 붙이고 합계를 고치라고 순서를 시켜요. React에서는 cart에 두 잔이 있으면 배지는 2잔, 목록은 두 줄, 합계는 두 값을 더한 것이라고 결과 모양만 적어요. 어떻게 고칠지는 React가 정해요. 어느 쪽이 더 똑똑한 게 아니라, 누가 길을 찾느냐가 달라요.")
 
 o = [sec("ufs")] + head(P2, "화면은 state를 넣으면 나오는 결과예요")
 o.append(p(f"position:absolute;left:96px;top:196px;width:1728px;text-align:center;font-family:{MONO};font-size:68px;font-weight:700;color:{INK};white-space:nowrap",
