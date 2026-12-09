@@ -269,9 +269,9 @@
     {"dir": "agent-harness", "title": "AI 에이전트 하네스 만들기", "related": ["09-python-uv"],
      "summary": "Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름",
      "slides": "agent-harness-slides.html"},
-    {"dir": "react-state-design", "title": "React 번외 3: 상태 관리 설계", "related": ["88-react-state-effect", "89-react-function-props", "90-react-filter", "91-react-localstorage", "92-react-fetch", "93-react-loading-error"],
-     "summary": "카페 앱의 값을 지역 state, 가까운 부모, 계산하는 값, 서버 데이터, 주소(URL), localStorage 중 어디에 둘지 다섯 질문으로 정하기. 함정 셋과 앱이 커질 때 쓰는 도구 이름(React Router, TanStack Query, Zustand)",
-     "slides": "react-state-design-slides.html"}
+    {"dir": "react-why", "title": "React 번외 2: 왜 React인가", "related": ["74-js-dom", "75-js-events", "85-react-components", "88-react-state-effect", "89-react-function-props"],
+     "summary": "명령형에서 선언형으로. DOM을 직접 고치던 방법의 한계, 화면 = f(state), 웹 화면을 바꾸는 방법의 역사(jQuery, 양방향 연결, 통째로 다시 그리기), 컴포넌트와 단방향 흐름, React가 대신 치르는 비용",
+     "slides": "react-why-slides.html"}
   ],
   "updates": [
     {"dir": "2026-11-28-copyright", "date": "2026-11-28", "title": "슬라이드와 PDF에 저작권 안내가 추가되었어요",
