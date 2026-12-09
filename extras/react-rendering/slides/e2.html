@@ -1,0 +1,35 @@
+<section id="e2" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#087EA4">5. useEffect의 시간표</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">대괄호는 '어느 렌더 뒤에 effect를 돌릴까'를 정해요</h2>
+<p style="position:absolute;left:620px;top:250px;width:300px;text-align:center;font-size:30px;font-weight:700;color:#2459C9">렌더 1</p>
+<p style="position:absolute;left:620px;top:294px;width:300px;text-align:center;font-size:24px;color:#4A5262">처음 열 때</p>
+<p style="position:absolute;left:920px;top:250px;width:300px;text-align:center;font-size:30px;font-weight:700;color:#2459C9">렌더 2</p>
+<p style="position:absolute;left:920px;top:294px;width:300px;text-align:center;font-size:24px;color:#4A5262">count가 바뀜</p>
+<p style="position:absolute;left:1220px;top:250px;width:300px;text-align:center;font-size:30px;font-weight:700;color:#2459C9">렌더 3</p>
+<p style="position:absolute;left:1220px;top:294px;width:300px;text-align:center;font-size:24px;color:#4A5262">keyword가 바뀜</p>
+<p style="position:absolute;left:1520px;top:250px;width:300px;text-align:center;font-size:30px;font-weight:700;color:#2459C9">렌더 4</p>
+<p style="position:absolute;left:1520px;top:294px;width:300px;text-align:center;font-size:24px;color:#4A5262">count가 또 바뀜</p>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:370px;width:1728px;height:150px;border-top:2px solid #E1DED6"></div>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:400px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#0F7C86">useEffect(fn)</p>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:450px;font-size:24px;color:#4A5262">대괄호 없음</p>
+<div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:734px;top:408px;width:72px;height:72px;border-radius:50%;background:#0F7C86;display:flex;align-items:center;justify-content:center"><p style="font-size:20px;font-weight:900;color:#FFFFFF">실행</p></div>
+<div data-build-in="rise order 1" data-delay="80" style="position:absolute;left:1034px;top:408px;width:72px;height:72px;border-radius:50%;background:#0F7C86;display:flex;align-items:center;justify-content:center"><p style="font-size:20px;font-weight:900;color:#FFFFFF">실행</p></div>
+<div data-build-in="rise order 1" data-delay="160" style="position:absolute;left:1334px;top:408px;width:72px;height:72px;border-radius:50%;background:#0F7C86;display:flex;align-items:center;justify-content:center"><p style="font-size:20px;font-weight:900;color:#FFFFFF">실행</p></div>
+<div data-build-in="rise order 1" data-delay="240" style="position:absolute;left:1634px;top:408px;width:72px;height:72px;border-radius:50%;background:#0F7C86;display:flex;align-items:center;justify-content:center"><p style="font-size:20px;font-weight:900;color:#FFFFFF">실행</p></div>
+<div data-build-in="rise order 2" style="position:absolute;left:96px;top:540px;width:1728px;height:150px;border-top:2px solid #E1DED6"></div>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:570px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#0F7C86">useEffect(fn, [])</p>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:620px;font-size:24px;color:#4A5262">빈 대괄호</p>
+<div data-build-in="rise order 2" data-delay="0" style="position:absolute;left:734px;top:578px;width:72px;height:72px;border-radius:50%;background:#0F7C86;display:flex;align-items:center;justify-content:center"><p style="font-size:20px;font-weight:900;color:#FFFFFF">실행</p></div>
+<div data-build-in="rise order 2" style="position:absolute;left:1034px;top:578px;width:72px;height:72px;box-sizing:border-box;border-radius:50%;border:3px dashed #C9CED6"></div>
+<div data-build-in="rise order 2" style="position:absolute;left:1334px;top:578px;width:72px;height:72px;box-sizing:border-box;border-radius:50%;border:3px dashed #C9CED6"></div>
+<div data-build-in="rise order 2" style="position:absolute;left:1634px;top:578px;width:72px;height:72px;box-sizing:border-box;border-radius:50%;border:3px dashed #C9CED6"></div>
+<div data-build-in="rise order 3" style="position:absolute;left:96px;top:710px;width:1728px;height:150px;border-top:2px solid #E1DED6"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:740px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#0F7C86">useEffect(fn, [keyword])</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:790px;font-size:24px;color:#4A5262">keyword만</p>
+<div data-build-in="rise order 3" data-delay="0" style="position:absolute;left:734px;top:748px;width:72px;height:72px;border-radius:50%;background:#0F7C86;display:flex;align-items:center;justify-content:center"><p style="font-size:20px;font-weight:900;color:#FFFFFF">실행</p></div>
+<div data-build-in="rise order 3" style="position:absolute;left:1034px;top:748px;width:72px;height:72px;box-sizing:border-box;border-radius:50%;border:3px dashed #C9CED6"></div>
+<div data-build-in="rise order 3" data-delay="160" style="position:absolute;left:1334px;top:748px;width:72px;height:72px;border-radius:50%;background:#0F7C86;display:flex;align-items:center;justify-content:center"><p style="font-size:20px;font-weight:900;color:#FFFFFF">실행</p></div>
+<div data-build-in="rise order 3" style="position:absolute;left:1634px;top:748px;width:72px;height:72px;box-sizing:border-box;border-radius:50%;border:3px dashed #C9CED6"></div>
+<p data-build-in="fade order 4" style="position:absolute;left:96px;top:890px;width:1728px;font-size:28px;font-weight:700;line-height:1.45;color:#1D2330">React는 렌더가 끝날 때마다 대괄호 안의 값을 지난번과 견줘서, 달라졌을 때만 effect를 돌려요</p>
+<aside>88에서 본 대괄호 세 가지를 렌더 시간표로 다시 그렸어요. 가로가 렌더 순서예요. 대괄호가 없으면 렌더가 끝날 때마다 effect가 돌아요. 빈 대괄호면 처음 한 번만 돌아요. keyword를 적으면 keyword가 바뀐 렌더 뒤에만 돌아요. 렌더 2와 4처럼 count만 바뀌었을 때는 건너뛰어요. React는 렌더가 끝날 때마다 대괄호 안의 값을 지난번 값과 견줘 봐요. 3파트의 비교와 같은 생각이에요. 92와 93의 fetch가 빈 대괄호였던 까닭이 이거예요. 메뉴는 처음 한 번만 받아 오면 되니까요. 이 장은 규칙을 그린 그림이고, 개발 중 StrictMode가 처음에 한 번 더 돌려 보는 것은 4파트에서 봤어요.</aside>
+</section>

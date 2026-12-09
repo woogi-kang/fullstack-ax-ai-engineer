@@ -8,6 +8,7 @@
 | --- | --- | --- | --- |
 | [터미널 환경에 적응하기](./terminal-path-help) | 탐색기와 터미널 맞춰 보기(`cd ..` `cd -` `cd ~`), 위치에 따라 달라지는 명령, `-h`와 `--help`, origin과 main 이름의 관례, git과 uv 도움말 읽기 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/terminal-path-help/terminal-path-help-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/terminal-path-help/terminal-path-help-slides.pdf) |
 | [AI 에이전트 하네스 만들기](./agent-harness) | Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/agent-harness/agent-harness-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/agent-harness/agent-harness-slides.pdf) |
+| [React 번외 2: React 렌더링 원리](./react-rendering) | 버튼 한 번에 일어나는 계기, 렌더, 비교, 반영, effect 다섯 단계. 렌더는 함수를 다시 부르는 일, 바뀐 DOM만 고치기, key, 누가 다시 렌더링되나, StrictMode, useEffect 시간표와 93의 try, React DevTools | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/react-rendering/react-rendering-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/react-rendering/react-rendering-slides.pdf) |
 
 <!-- /curriculum:extras -->
 

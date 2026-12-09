@@ -1,0 +1,7044 @@
+{
+ "prettier": "3.8.1",
+ "node": "v22.23.5",
+ "vite": "8.4.2",
+ "react": "19.3.1",
+ "typescript": "Version 7.0.2",
+ "tailwind": "4.3.5",
+ "states": {
+  "log": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  console.log(\"App 렌더\", count);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  console.log(\"Footer 렌더\");\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  console.log(\"Header 렌더\", count);\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  console.log(\"MenuCard 렌더\", name);\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n  console.log(\"MenuList 렌더\", keyword);\n\n  useEffect(() => {\n    async function loadMenus() {\n      try {\n        const res = await fetch(\"/api/menus.json\");\n        if (!res.ok) {\n          throw new Error(`서버 응답 오류: ${res.status}`);\n        }\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, []);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "log_load": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 204
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 217
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 230
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 230
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 231
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 231
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 235
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 235
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 237
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 237
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 305
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 316
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 316
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 317
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 317
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 317
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 317
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 317
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 318
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 318
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 318
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 336
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 336
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 336
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 336
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 336
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 336
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 336
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 336
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 336
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 336
+      }
+     ],
+     "t0": 1796808579794,
+     "steps": [],
+     "loadMuts": 10,
+     "loadConsole": 31,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       }
+      ],
+      "footer": [
+       {
+        "tag": "footer",
+        "text": "우리구 커피로 1 · 전화 02-123-4567",
+        "rect": [
+         40,
+         1078,
+         480,
+         20
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1138
+        ]
+       }
+      ],
+      "body": 1138,
+      "values": [
+       ""
+      ],
+      "focus": "BODY"
+     },
+     "consoleTotal": 31
+    },
+    "log_type": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 66
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 75
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 103
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 115
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 115
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 116
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 116
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 119
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 119
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 121
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 121
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 156
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 156
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 156
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 157
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 157
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 157
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 157
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 158
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 158
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 158
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 167
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 167
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 167
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 167
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 167
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 167
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 167
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 167
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 167
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 167
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 모",
+       "t": 1765
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 모",
+       "t": 1766
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 1766
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 1767
+      }
+     ],
+     "t0": 1796808582090,
+     "steps": [
+      {
+       "step": [
+        "type",
+        "input[placeholder=\"메뉴 찾기\"]",
+        "모"
+       ],
+       "muts": [
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "value",
+         "old": "",
+         "now": "모"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "remove",
+         "parent": "section",
+         "node": "div",
+         "text": "아메리카노4500원담기"
+        },
+        {
+         "type": "remove",
+         "parent": "section",
+         "node": "div",
+         "text": "라떼품절5000원오늘은 품절이에요"
+        },
+        {
+         "type": "remove",
+         "parent": "section",
+         "node": "div",
+         "text": "녹차4800원담기"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": "",
+         "now": null
+        }
+       ],
+       "console": [
+        31,
+        35
+       ]
+      }
+     ],
+     "loadMuts": 10,
+     "loadConsole": 31,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "모카5500원담기",
+        "rect": [
+         40,
+         220,
+         480,
+         240
+        ]
+       }
+      ],
+      "footer": [
+       {
+        "tag": "footer",
+        "text": "우리구 커피로 1 · 전화 02-123-4567",
+        "rect": [
+         40,
+         500,
+         480,
+         20
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔모카5500원담",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [
+       "모"
+      ],
+      "focus": "INPUT"
+     },
+     "consoleTotal": 35
+    },
+    "log_add": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 77
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 85
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 100
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 112
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 112
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 114
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 114
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 118
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 118
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 120
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 120
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 174
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 175
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 176
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 176
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 177
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 177
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 178
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 178
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 178
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 179
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 1",
+       "t": 1734
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 1",
+       "t": 1735
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 1",
+       "t": 1735
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 1",
+       "t": 1735
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 1735
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 1735
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 1735
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 1735
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 1735
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 1736
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 1736
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 1736
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 1736
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 1736
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 1737
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 1737
+      }
+     ],
+     "t0": 1796808585188,
+     "steps": [
+      {
+       "step": [
+        "button:has-text(\"담기\")",
+        0
+       ],
+       "muts": [
+        {
+         "type": "text",
+         "parent": "p",
+         "old": "0",
+         "now": "1"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": "",
+         "now": null
+        }
+       ],
+       "console": [
+        21,
+        37
+       ]
+      }
+     ],
+     "loadMuts": 8,
+     "loadConsole": 21,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 1잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       }
+      ],
+      "footer": [
+       {
+        "tag": "footer",
+        "text": "우리구 커피로 1 · 전화 02-123-4567",
+        "rect": [
+         40,
+         1078,
+         480,
+         20
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 1잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 1잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1138
+        ]
+       }
+      ],
+      "body": 1138,
+      "values": [
+       ""
+      ],
+      "focus": "BUTTON"
+     },
+     "consoleTotal": 37
+    },
+    "log_fiber": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 57
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 62
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 77
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 84
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 85
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 86
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 86
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 88
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 89
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 89
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 90
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 110
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 110
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 110
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 111
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 111
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 111
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 111
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 111
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 112
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 112
+      }
+     ],
+     "t0": 1796808588249,
+     "steps": [],
+     "loadMuts": 8,
+     "loadConsole": 21,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       }
+      ],
+      "footer": [
+       {
+        "tag": "footer",
+        "text": "우리구 커피로 1 · 전화 02-123-4567",
+        "rect": [
+         40,
+         1078,
+         480,
+         20
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1138
+        ]
+       }
+      ],
+      "body": 1138,
+      "values": [
+       ""
+      ],
+      "focus": "BODY"
+     },
+     "fiber": [
+      {
+       "depth": 0,
+       "name": "App",
+       "key": null,
+       "props": {},
+       "hooks": [
+        {
+         "kind": "State",
+         "value": 0
+        }
+       ]
+      },
+      {
+       "depth": 1,
+       "name": "Header",
+       "key": null,
+       "props": {
+        "count": 0
+       },
+       "hooks": []
+      },
+      {
+       "depth": 1,
+       "name": "MenuList",
+       "key": null,
+       "props": {
+        "onAdd": "ƒ handleAdd"
+       },
+       "hooks": [
+        {
+         "kind": "State",
+         "value": [
+          {
+           "id": 1,
+           "name": "아메리카노",
+           "price": 4500,
+           "soldOut": false
+          },
+          {
+           "id": 2,
+           "name": "라떼",
+           "price": 5000,
+           "soldOut": true
+          },
+          {
+           "id": 3,
+           "name": "모카",
+           "price": 5500,
+           "soldOut": false
+          },
+          {
+           "id": 4,
+           "name": "녹차",
+           "price": 4800,
+           "soldOut": false
+          }
+         ]
+        },
+        {
+         "kind": "State",
+         "value": ""
+        },
+        {
+         "kind": "State",
+         "value": false
+        },
+        {
+         "kind": "State",
+         "value": null
+        },
+        {
+         "kind": "Effect"
+        },
+        {
+         "kind": "Effect"
+        }
+       ]
+      },
+      {
+       "depth": 2,
+       "name": "MenuCard",
+       "key": "1",
+       "props": {
+        "name": "아메리카노",
+        "price": 4500,
+        "soldOut": false,
+        "onAdd": "ƒ handleAdd"
+       },
+       "hooks": []
+      },
+      {
+       "depth": 2,
+       "name": "MenuCard",
+       "key": "2",
+       "props": {
+        "name": "라떼",
+        "price": 5000,
+        "soldOut": true,
+        "onAdd": "ƒ handleAdd"
+       },
+       "hooks": []
+      },
+      {
+       "depth": 2,
+       "name": "MenuCard",
+       "key": "3",
+       "props": {
+        "name": "모카",
+        "price": 5500,
+        "soldOut": false,
+        "onAdd": "ƒ handleAdd"
+       },
+       "hooks": []
+      },
+      {
+       "depth": 2,
+       "name": "MenuCard",
+       "key": "4",
+       "props": {
+        "name": "녹차",
+        "price": 4800,
+        "soldOut": false,
+        "onAdd": "ƒ handleAdd"
+       },
+       "hooks": []
+      },
+      {
+       "depth": 1,
+       "name": "Footer",
+       "key": null,
+       "props": {},
+       "hooks": []
+      }
+     ],
+     "consoleTotal": 21
+    },
+    "log_prod": {
+     "console": [
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 39
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 40
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 41
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 41
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 71
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 71
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 75
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 75
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 75
+      }
+     ],
+     "t0": 1796808592160,
+     "steps": [],
+     "loadMuts": 8,
+     "loadConsole": 9,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       }
+      ],
+      "footer": [
+       {
+        "tag": "footer",
+        "text": "우리구 커피로 1 · 전화 02-123-4567",
+        "rect": [
+         40,
+         1078,
+         480,
+         20
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1138
+        ]
+       }
+      ],
+      "body": 1138,
+      "values": [
+       ""
+      ],
+      "focus": "BODY"
+     },
+     "consoleTotal": 9
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 333 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n",
+   "build": "\n> my-cafe@0.0.0 build\n> tsc -b && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 20 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-DP8wd6Pp.css   10.85 kB │ gzip:  2.86 kB\ndist/assets/index-B4ipxlJ3.js   221.79 kB │ gzip: 69.66 kB\n\n✓ built in 127ms\n",
+   "previewLog": "\n> my-cafe@0.0.0 preview\n> vite preview --port 4173 --strictPort\n\n  ➜  Local:   http://localhost:4173/\n  ➜  Network: use --host to expose\n"
+  },
+  "counter": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  console.log(\"App 렌더\", count);\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페\n      </h1>\n      <p className=\"mt-6 text-center text-2xl text-amber-900\">\n        아메리카노 {count}잔\n      </p>\n      <div className=\"mt-4 text-center\">\n        <button\n          className=\"rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={() => setCount(count + 1)}\n        >\n          한 잔 더\n        </button>\n      </div>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "counter_0": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 170
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 178
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 181
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 189
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 190
+      }
+     ],
+     "t0": 1796808597152,
+     "steps": [],
+     "loadMuts": 1,
+     "loadConsole": 5,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [
+       {
+        "tag": "button",
+        "text": "한 잔 더",
+        "rect": [
+         232.203125,
+         152,
+         95.578125,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "아메리카노 0잔",
+        "rect": [
+         40,
+         104,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페아메리카노 0잔한 잔 더",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BODY"
+     },
+     "consoleTotal": 5
+    },
+    "counter_1": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 67
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 76
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 101
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 112
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 112
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 1",
+       "t": 1650
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 1",
+       "t": 1650
+      }
+     ],
+     "t0": 1796808599266,
+     "steps": [
+      {
+       "step": [
+        "button:has-text(\"한 잔 더\")",
+        0
+       ],
+       "muts": [
+        {
+         "type": "text",
+         "parent": "p",
+         "old": "0",
+         "now": "1"
+        }
+       ],
+       "console": [
+        5,
+        7
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 5,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [
+       {
+        "tag": "button",
+        "text": "한 잔 더",
+        "rect": [
+         232.203125,
+         152,
+         95.578125,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "아메리카노 1잔",
+        "rect": [
+         40,
+         104,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페아메리카노 1잔한 잔 더",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BUTTON"
+     },
+     "consoleTotal": 7
+    },
+    "counter_3": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 69
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 72
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 91
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 99
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 99
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 1",
+       "t": 1640
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 1",
+       "t": 1640
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 2",
+       "t": 2570
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 2",
+       "t": 2570
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 3",
+       "t": 3504
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 3",
+       "t": 3504
+      }
+     ],
+     "t0": 1796808602210,
+     "steps": [
+      {
+       "step": [
+        "button:has-text(\"한 잔 더\")",
+        0
+       ],
+       "muts": [
+        {
+         "type": "text",
+         "parent": "p",
+         "old": "0",
+         "now": "1"
+        }
+       ],
+       "console": [
+        5,
+        7
+       ]
+      },
+      {
+       "step": [
+        "button:has-text(\"한 잔 더\")",
+        0
+       ],
+       "muts": [
+        {
+         "type": "text",
+         "parent": "p",
+         "old": "1",
+         "now": "2"
+        }
+       ],
+       "console": [
+        7,
+        9
+       ]
+      },
+      {
+       "step": [
+        "button:has-text(\"한 잔 더\")",
+        0
+       ],
+       "muts": [
+        {
+         "type": "text",
+         "parent": "p",
+         "old": "2",
+         "now": "3"
+        }
+       ],
+       "console": [
+        9,
+        11
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 5,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [
+       {
+        "tag": "button",
+        "text": "한 잔 더",
+        "rect": [
+         232.203125,
+         152,
+         95.578125,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "아메리카노 3잔",
+        "rect": [
+         40,
+         104,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페아메리카노 3잔한 잔 더",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BUTTON"
+     },
+     "consoleTotal": 11
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 208 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "letvar": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  let clicks = 0;\n  console.log(\"App 렌더\", \"count:\", count, \"clicks:\", clicks);\n\n  function addClick() {\n    clicks = clicks + 1;\n    console.log(\"clicks를 올렸어요\", clicks);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <p className=\"mt-6 text-center text-2xl text-amber-900\">\n        state count: {count}\n      </p>\n      <p className=\"mt-6 text-center text-2xl text-amber-900\">\n        let clicks: {clicks}\n      </p>\n      <div className=\"mt-4 flex justify-center gap-3\">\n        <button\n          className=\"rounded-full bg-gray-600 px-5 py-2 font-bold text-white\"\n          onClick={addClick}\n        >\n          clicks + 1\n        </button>\n        <button\n          className=\"rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={() => setCount(count + 1)}\n        >\n          count + 1\n        </button>\n      </div>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "let_0": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 213
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 223
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 226
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 count: 0 clicks: 0",
+       "t": 247
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 count: 0 clicks: 0",
+       "t": 247
+      }
+     ],
+     "t0": 1796808609851,
+     "steps": [],
+     "loadMuts": 1,
+     "loadConsole": 5,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [
+       {
+        "tag": "button",
+        "text": "clicks + 1",
+        "rect": [
+         163.28125,
+         168,
+         111.078125,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "count + 1",
+        "rect": [
+         286.359375,
+         168,
+         110.34375,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "state count: 0",
+        "rect": [
+         40,
+         64,
+         480,
+         32
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "let clicks: 0",
+        "rect": [
+         40,
+         120,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "state count: 0let clicks: 0clicks + 1cou",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BODY"
+     },
+     "consoleTotal": 5
+    },
+    "let_clicks": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 41
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 73
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 107
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 count: 0 clicks: 0",
+       "t": 116
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 count: 0 clicks: 0",
+       "t": 117
+      },
+      {
+       "type": "log",
+       "text": "clicks를 올렸어요 1",
+       "t": 1663
+      },
+      {
+       "type": "log",
+       "text": "clicks를 올렸어요 2",
+       "t": 2594
+      },
+      {
+       "type": "log",
+       "text": "clicks를 올렸어요 3",
+       "t": 3527
+      }
+     ],
+     "t0": 1796808611986,
+     "steps": [
+      {
+       "step": [
+        "button:has-text(\"clicks + 1\")",
+        0
+       ],
+       "muts": [],
+       "console": [
+        5,
+        6
+       ]
+      },
+      {
+       "step": [
+        "button:has-text(\"clicks + 1\")",
+        0
+       ],
+       "muts": [],
+       "console": [
+        6,
+        7
+       ]
+      },
+      {
+       "step": [
+        "button:has-text(\"clicks + 1\")",
+        0
+       ],
+       "muts": [],
+       "console": [
+        7,
+        8
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 5,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [
+       {
+        "tag": "button",
+        "text": "clicks + 1",
+        "rect": [
+         163.28125,
+         168,
+         111.078125,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "count + 1",
+        "rect": [
+         286.359375,
+         168,
+         110.34375,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "state count: 0",
+        "rect": [
+         40,
+         64,
+         480,
+         32
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "let clicks: 0",
+        "rect": [
+         40,
+         120,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "state count: 0let clicks: 0clicks + 1cou",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BUTTON"
+     },
+     "consoleTotal": 8
+    },
+    "let_count": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 65
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 68
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 94
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 count: 0 clicks: 0",
+       "t": 101
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 count: 0 clicks: 0",
+       "t": 101
+      },
+      {
+       "type": "log",
+       "text": "clicks를 올렸어요 1",
+       "t": 1659
+      },
+      {
+       "type": "log",
+       "text": "clicks를 올렸어요 2",
+       "t": 2588
+      },
+      {
+       "type": "log",
+       "text": "clicks를 올렸어요 3",
+       "t": 3522
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 count: 1 clicks: 0",
+       "t": 4455
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 count: 1 clicks: 0",
+       "t": 4456
+      }
+     ],
+     "t0": 1796808616808,
+     "steps": [
+      {
+       "step": [
+        "button:has-text(\"clicks + 1\")",
+        0
+       ],
+       "muts": [],
+       "console": [
+        5,
+        6
+       ]
+      },
+      {
+       "step": [
+        "button:has-text(\"clicks + 1\")",
+        0
+       ],
+       "muts": [],
+       "console": [
+        6,
+        7
+       ]
+      },
+      {
+       "step": [
+        "button:has-text(\"clicks + 1\")",
+        0
+       ],
+       "muts": [],
+       "console": [
+        7,
+        8
+       ]
+      },
+      {
+       "step": [
+        "button:has-text(\"count + 1\")",
+        0
+       ],
+       "muts": [
+        {
+         "type": "text",
+         "parent": "p",
+         "old": "0",
+         "now": "1"
+        }
+       ],
+       "console": [
+        8,
+        10
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 5,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [
+       {
+        "tag": "button",
+        "text": "clicks + 1",
+        "rect": [
+         163.28125,
+         168,
+         111.078125,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "count + 1",
+        "rect": [
+         286.359375,
+         168,
+         110.34375,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "state count: 1",
+        "rect": [
+         40,
+         64,
+         480,
+         32
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "let clicks: 0",
+        "rect": [
+         40,
+         120,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "state count: 1let clicks: 0clicks + 1cou",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BUTTON"
+     },
+     "consoleTotal": 10
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 170 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "snap": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  console.log(\"App 렌더\", count);\n\n  function addThree() {\n    setCount(count + 1);\n    setCount(count + 1);\n    setCount(count + 1);\n    console.log(\"set 세 번 뒤 count\", count);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <p className=\"mt-6 text-center text-2xl text-amber-900\">\n        아메리카노 {count}잔\n      </p>\n      <div className=\"mt-4 text-center\">\n        <button\n          className=\"rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={addThree}\n        >\n          세 잔 더\n        </button>\n      </div>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "snap_1": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 182
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 186
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 195
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 195
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 204
+      },
+      {
+       "type": "log",
+       "text": "set 세 번 뒤 count 0",
+       "t": 1747
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 1",
+       "t": 1748
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 1",
+       "t": 1748
+      }
+     ],
+     "t0": 1796808625419,
+     "steps": [
+      {
+       "step": [
+        "button:has-text(\"세 잔 더\")",
+        0
+       ],
+       "muts": [
+        {
+         "type": "text",
+         "parent": "p",
+         "old": "0",
+         "now": "1"
+        }
+       ],
+       "console": [
+        5,
+        8
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 5,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [
+       {
+        "tag": "button",
+        "text": "세 잔 더",
+        "rect": [
+         232.203125,
+         112,
+         95.578125,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "아메리카노 1잔",
+        "rect": [
+         40,
+         64,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "아메리카노 1잔세 잔 더",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BUTTON"
+     },
+     "consoleTotal": 8
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 178 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "jsx": {
+   "files": {
+    "App.tsx": "function App() {\n  const title = <h2 className=\"text-2xl font-bold\">라떼</h2>;\n  console.log(title);\n\n  return <main className=\"min-h-screen bg-amber-50 p-10\">{title}</main>;\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "jsx_obj": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 188,
+       "obj": null
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 199,
+       "obj": null
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 204,
+       "obj": null
+      },
+      {
+       "type": "log",
+       "text": "{$$typeof: Symbol(react.transitional.element), type: h2, key: null, props: Object, _owner: FiberNode}",
+       "t": 213,
+       "obj": {
+        "$$typeof": "Symbol(react.transitional.element)",
+        "type": "h2",
+        "key": null,
+        "props": {
+         "className": "text-2xl font-bold",
+         "children": "라떼"
+        },
+        "keys": [
+         "$$typeof",
+         "type",
+         "key",
+         "props",
+         "_owner",
+         "_store"
+        ]
+       }
+      },
+      {
+       "type": "log",
+       "text": "{$$typeof: Symbol(react.transitional.element), type: h2, key: null, props: Object, _owner: FiberNode}",
+       "t": 214,
+       "obj": {
+        "$$typeof": "Symbol(react.transitional.element)",
+        "type": "h2",
+        "key": null,
+        "props": {
+         "className": "text-2xl font-bold",
+         "children": "라떼"
+        },
+        "keys": [
+         "$$typeof",
+         "type",
+         "key",
+         "props",
+         "_owner",
+         "_store"
+        ]
+       }
+      }
+     ],
+     "t0": 1796808631335,
+     "steps": [],
+     "loadMuts": 1,
+     "loadConsole": 5,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [],
+      "p": [],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "라떼",
+        "rect": [
+         40,
+         40,
+         480,
+         32
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "라떼",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BODY"
+     },
+     "consoleTotal": 5
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 207 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "inside": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\n\nfunction App() {\n  const [keyword, setKeyword] = useState(\"\");\n\n  function SearchBox() {\n    return (\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n    );\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <SearchBox />\n      <p className=\"mt-6 text-center text-2xl text-amber-900\">\n        찾는 글자: {keyword}\n      </p>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "inside_type": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 216
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 222
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 237
+      }
+     ],
+     "t0": 1796808636455,
+     "steps": [
+      {
+       "step": [
+        "typekeys",
+        "input[placeholder=\"메뉴 찾기\"]",
+        "모카"
+       ],
+       "muts": [
+        {
+         "type": "remove",
+         "parent": "main",
+         "node": "input[placeholder=메뉴 찾기]",
+         "text": ""
+        },
+        {
+         "type": "add",
+         "parent": "main",
+         "node": "input[placeholder=메뉴 찾기]",
+         "text": ""
+        },
+        {
+         "type": "add",
+         "parent": "p",
+         "node": "#text",
+         "text": "모"
+        }
+       ],
+       "console": [
+        3,
+        3
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 3,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "찾는 글자: 모",
+        "rect": [
+         40,
+         130,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         64,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "찾는 글자: 모",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [
+       "모"
+      ],
+      "focus": "BODY"
+     },
+     "consoleTotal": 3
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 255 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "outside": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\n\ntype SearchBoxProps = {\n  keyword: string;\n  onSearch: (text: string) => void;\n};\n\nfunction SearchBox({ keyword, onSearch }: SearchBoxProps) {\n  return (\n    <input\n      className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n      placeholder=\"메뉴 찾기\"\n      value={keyword}\n      onChange={(e) => onSearch(e.target.value)}\n    />\n  );\n}\n\nfunction App() {\n  const [keyword, setKeyword] = useState(\"\");\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <SearchBox keyword={keyword} onSearch={setKeyword} />\n      <p className=\"mt-6 text-center text-2xl text-amber-900\">\n        찾는 글자: {keyword}\n      </p>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "outside_type": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 187
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 193
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 207
+      }
+     ],
+     "t0": 1796808642618,
+     "steps": [
+      {
+       "step": [
+        "typekeys",
+        "input[placeholder=\"메뉴 찾기\"]",
+        "모카"
+       ],
+       "muts": [
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "value",
+         "old": "",
+         "now": "모"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "add",
+         "parent": "p",
+         "node": "#text",
+         "text": "모"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "value",
+         "old": "모",
+         "now": "모카"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "text",
+         "parent": "p",
+         "old": "모",
+         "now": "모카"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": "",
+         "now": null
+        }
+       ],
+       "console": [
+        3,
+        3
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 3,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "찾는 글자: 모카",
+        "rect": [
+         40,
+         130,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         64,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "찾는 글자: 모카",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [
+       "모카"
+      ],
+      "focus": "INPUT"
+     },
+     "consoleTotal": 3
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 167 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "keyidx": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport type { Menu } from \"./data/menu\";\n\nconst start: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n];\n\nfunction App() {\n  const [menus, setMenus] = useState<Menu[]>(start);\n\n  function addNew() {\n    const strawberry = { id: 5, name: \"딸기라떼\", price: 5800, soldOut: false };\n    setMenus([strawberry, ...menus]);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <div className=\"text-center\">\n        <button\n          className=\"rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={addNew}\n        >\n          새 메뉴를 맨 앞에\n        </button>\n      </div>\n      {menus.map((m, i) => (\n        <div\n          key={i}\n          className=\"mx-auto mt-4 flex max-w-sm items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-white p-4\"\n        >\n          <h2 className=\"text-xl font-bold text-amber-900\">{m.name}</h2>\n          <input\n            className=\"w-40 rounded-lg border border-amber-300 px-3 py-1\"\n            placeholder=\"메모\"\n          />\n        </div>\n      ))}\n    </main>\n  );\n}\n\nexport default App;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "keyidx_typed": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 199
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 203
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 220
+      }
+     ],
+     "t0": 1796808648969,
+     "steps": [
+      {
+       "step": [
+        "type",
+        "input[placeholder=\"메모\"]",
+        "샷 추가"
+       ],
+       "muts": [
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        }
+       ],
+       "console": [
+        3,
+        3
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 3,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노",
+        "rect": [
+         88,
+         96,
+         384,
+         68
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼",
+        "rect": [
+         88,
+         180,
+         384,
+         68
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카",
+        "rect": [
+         88,
+         264,
+         384,
+         68
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "새 메뉴를 맨 앞에",
+        "rect": [
+         198.3125,
+         40,
+         163.375,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         105,
+         116,
+         100,
+         28
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼",
+        "rect": [
+         105,
+         200,
+         40,
+         28
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         105,
+         284,
+         40,
+         28
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         113,
+         160,
+         34
+        ]
+       },
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         197,
+         160,
+         34
+        ]
+       },
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         281,
+         160,
+         34
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "새 메뉴를 맨 앞에아메리카노라떼모카",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [
+       "샷 추가",
+       "",
+       ""
+      ],
+      "focus": "INPUT"
+     },
+     "consoleTotal": 3
+    },
+    "keyidx_added": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 73
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 75
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 100
+      }
+     ],
+     "t0": 1796808652259,
+     "steps": [
+      {
+       "step": [
+        "type",
+        "input[placeholder=\"메모\"]",
+        "샷 추가"
+       ],
+       "muts": [
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        }
+       ],
+       "console": [
+        3,
+        3
+       ]
+      },
+      {
+       "step": [
+        "button:has-text(\"새 메뉴를 맨 앞에\")",
+        0
+       ],
+       "muts": [
+        {
+         "type": "text",
+         "parent": "h2",
+         "old": "아메리카노",
+         "now": "딸기라떼"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "text",
+         "parent": "h2",
+         "old": "라떼",
+         "now": "아메리카노"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "text",
+         "parent": "h2",
+         "old": "모카",
+         "now": "라떼"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "add",
+         "parent": "main",
+         "node": "div",
+         "text": "모카"
+        }
+       ],
+       "console": [
+        3,
+        3
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 3,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [
+       {
+        "tag": "div",
+        "text": "딸기라떼",
+        "rect": [
+         88,
+         96,
+         384,
+         68
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "아메리카노",
+        "rect": [
+         88,
+         180,
+         384,
+         68
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼",
+        "rect": [
+         88,
+         264,
+         384,
+         68
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카",
+        "rect": [
+         88,
+         348,
+         384,
+         68
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "새 메뉴를 맨 앞에",
+        "rect": [
+         198.3125,
+         40,
+         163.375,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "딸기라떼",
+        "rect": [
+         105,
+         116,
+         80,
+         28
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         105,
+         200,
+         100,
+         28
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼",
+        "rect": [
+         105,
+         284,
+         40,
+         28
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         105,
+         368,
+         40,
+         28
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         113,
+         160,
+         34
+        ]
+       },
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         197,
+         160,
+         34
+        ]
+       },
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         281,
+         160,
+         34
+        ]
+       },
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         365,
+         160,
+         34
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "새 메뉴를 맨 앞에딸기라떼아메리카노라떼모카",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [
+       "샷 추가",
+       "",
+       "",
+       ""
+      ],
+      "focus": "BUTTON"
+     },
+     "consoleTotal": 3
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 191 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "keyid": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport type { Menu } from \"./data/menu\";\n\nconst start: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n];\n\nfunction App() {\n  const [menus, setMenus] = useState<Menu[]>(start);\n\n  function addNew() {\n    const strawberry = { id: 5, name: \"딸기라떼\", price: 5800, soldOut: false };\n    setMenus([strawberry, ...menus]);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <div className=\"text-center\">\n        <button\n          className=\"rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={addNew}\n        >\n          새 메뉴를 맨 앞에\n        </button>\n      </div>\n      {menus.map((m) => (\n        <div\n          key={m.id}\n          className=\"mx-auto mt-4 flex max-w-sm items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-white p-4\"\n        >\n          <h2 className=\"text-xl font-bold text-amber-900\">{m.name}</h2>\n          <input\n            className=\"w-40 rounded-lg border border-amber-300 px-3 py-1\"\n            placeholder=\"메모\"\n          />\n        </div>\n      ))}\n    </main>\n  );\n}\n\nexport default App;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "keyid_typed": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 197
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 208
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 227
+      }
+     ],
+     "t0": 1796808760241,
+     "steps": [
+      {
+       "step": [
+        "type",
+        "input[placeholder=\"메모\"]",
+        "샷 추가"
+       ],
+       "muts": [
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        }
+       ],
+       "console": [
+        3,
+        3
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 3,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노",
+        "rect": [
+         88,
+         96,
+         384,
+         68
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼",
+        "rect": [
+         88,
+         180,
+         384,
+         68
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카",
+        "rect": [
+         88,
+         264,
+         384,
+         68
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "새 메뉴를 맨 앞에",
+        "rect": [
+         198.3125,
+         40,
+         163.375,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         105,
+         116,
+         100,
+         28
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼",
+        "rect": [
+         105,
+         200,
+         40,
+         28
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         105,
+         284,
+         40,
+         28
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         113,
+         160,
+         34
+        ]
+       },
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         197,
+         160,
+         34
+        ]
+       },
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         281,
+         160,
+         34
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "새 메뉴를 맨 앞에아메리카노라떼모카",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [
+       "샷 추가",
+       "",
+       ""
+      ],
+      "focus": "INPUT"
+     },
+     "consoleTotal": 3
+    },
+    "keyid_added": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 73
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 85
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 102
+      }
+     ],
+     "t0": 1796808763555,
+     "steps": [
+      {
+       "step": [
+        "type",
+        "input[placeholder=\"메모\"]",
+        "샷 추가"
+       ],
+       "muts": [
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        }
+       ],
+       "console": [
+        3,
+        3
+       ]
+      },
+      {
+       "step": [
+        "button:has-text(\"새 메뉴를 맨 앞에\")",
+        0
+       ],
+       "muts": [
+        {
+         "type": "add",
+         "parent": "main",
+         "node": "div",
+         "text": "딸기라떼"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메모]",
+         "name": "name",
+         "old": "",
+         "now": null
+        }
+       ],
+       "console": [
+        3,
+        3
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 3,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [
+       {
+        "tag": "div",
+        "text": "딸기라떼",
+        "rect": [
+         88,
+         96,
+         384,
+         68
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "아메리카노",
+        "rect": [
+         88,
+         180,
+         384,
+         68
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼",
+        "rect": [
+         88,
+         264,
+         384,
+         68
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카",
+        "rect": [
+         88,
+         348,
+         384,
+         68
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "새 메뉴를 맨 앞에",
+        "rect": [
+         198.3125,
+         40,
+         163.375,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "딸기라떼",
+        "rect": [
+         105,
+         116,
+         80,
+         28
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         105,
+         200,
+         100,
+         28
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼",
+        "rect": [
+         105,
+         284,
+         40,
+         28
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         105,
+         368,
+         40,
+         28
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         113,
+         160,
+         34
+        ]
+       },
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         197,
+         160,
+         34
+        ]
+       },
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         281,
+         160,
+         34
+        ]
+       },
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         295,
+         365,
+         160,
+         34
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "새 메뉴를 맨 앞에딸기라떼아메리카노라떼모카",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [
+       "",
+       "샷 추가",
+       "",
+       ""
+      ],
+      "focus": "BUTTON"
+     },
+     "consoleTotal": 3
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 243 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "fx": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  console.log(\"App 렌더\", count);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  console.log(\"Footer 렌더\");\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  console.log(\"Header 렌더\", count);\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  console.log(\"MenuCard 렌더\", name);\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n  console.log(\"MenuList 렌더\", keyword);\n\n  useEffect(() => {\n    async function loadMenus() {\n      try {\n        const res = await fetch(\"/api/menus.json\");\n        if (!res.ok) {\n          throw new Error(`서버 응답 오류: ${res.status}`);\n        }\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, []);\n\n  useEffect(() => {\n    console.log(\"effect 실행\", keyword);\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n    return () => {\n      console.log(\"effect 정리\", keyword);\n    };\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "fx_load": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 185
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 194
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 199
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 208
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 208
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 209
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 209
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 211
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 211
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 213
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 213
+      },
+      {
+       "type": "log",
+       "text": "effect 실행 ",
+       "t": 258
+      },
+      {
+       "type": "log",
+       "text": "effect 정리 ",
+       "t": 259
+      },
+      {
+       "type": "log",
+       "text": "effect 실행 ",
+       "t": 260
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 271
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 271
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 272
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 272
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 272
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 272
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 273
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 273
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 273
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 273
+      }
+     ],
+     "t0": 1796809153829,
+     "steps": [],
+     "loadMuts": 8,
+     "loadConsole": 24,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       }
+      ],
+      "footer": [
+       {
+        "tag": "footer",
+        "text": "우리구 커피로 1 · 전화 02-123-4567",
+        "rect": [
+         40,
+         1078,
+         480,
+         20
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1138
+        ]
+       }
+      ],
+      "body": 1138,
+      "values": [
+       ""
+      ],
+      "focus": "BODY"
+     },
+     "title": "우리 카페",
+     "consoleTotal": 24
+    },
+    "fx_type": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 65
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 80
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 84
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 90
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 91
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 91
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 91
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 93
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 93
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 94
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 94
+      },
+      {
+       "type": "log",
+       "text": "effect 실행 ",
+       "t": 111
+      },
+      {
+       "type": "log",
+       "text": "effect 정리 ",
+       "t": 111
+      },
+      {
+       "type": "log",
+       "text": "effect 실행 ",
+       "t": 111
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 114
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 115
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 116
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 116
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 117
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 117
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 117
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 118
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 118
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 118
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 125
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 ",
+       "t": 125
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 125
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 125
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 126
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 126
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 126
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 126
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 126
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 126
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 모",
+       "t": 1722
+      },
+      {
+       "type": "log",
+       "text": "MenuList 렌더 모",
+       "t": 1722
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 1722
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 1722
+      },
+      {
+       "type": "log",
+       "text": "effect 정리 ",
+       "t": 1723
+      },
+      {
+       "type": "log",
+       "text": "effect 실행 모",
+       "t": 1727
+      }
+     ],
+     "t0": 1796809156058,
+     "steps": [
+      {
+       "step": [
+        "type",
+        "input[placeholder=\"메뉴 찾기\"]",
+        "모"
+       ],
+       "muts": [
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "value",
+         "old": "",
+         "now": "모"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": "",
+         "now": null
+        },
+        {
+         "type": "remove",
+         "parent": "section",
+         "node": "div",
+         "text": "아메리카노4500원담기"
+        },
+        {
+         "type": "remove",
+         "parent": "section",
+         "node": "div",
+         "text": "라떼품절5000원오늘은 품절이에요"
+        },
+        {
+         "type": "remove",
+         "parent": "section",
+         "node": "div",
+         "text": "녹차4800원담기"
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": null,
+         "now": null
+        },
+        {
+         "type": "attr",
+         "node": "input[placeholder=메뉴 찾기]",
+         "name": "name",
+         "old": "",
+         "now": null
+        }
+       ],
+       "console": [
+        34,
+        40
+       ]
+      }
+     ],
+     "loadMuts": 10,
+     "loadConsole": 34,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "모카5500원담기",
+        "rect": [
+         40,
+         220,
+         480,
+         240
+        ]
+       }
+      ],
+      "footer": [
+       {
+        "tag": "footer",
+        "text": "우리구 커피로 1 · 전화 02-123-4567",
+        "rect": [
+         40,
+         500,
+         480,
+         20
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔모카5500원담",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [
+       "모"
+      ],
+      "focus": "INPUT"
+     },
+     "title": "모 찾는 중 - 우리 카페",
+     "consoleTotal": 40
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 308 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "ft": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  console.log(\"App 렌더\", count);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  console.log(\"Footer 렌더\");\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  console.log(\"Header 렌더\", count);\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  console.log(\"MenuCard 렌더\", name);\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n  console.log(\"렌더\", \"loading:\", loading, \"menus:\", menus.length);\n\n  useEffect(() => {\n    console.log(\"effect: fetch를 보내요\");\n    async function loadMenus() {\n      try {\n        const res = await fetch(\"/api/menus.json\");\n        console.log(\"답이 왔어요\", res.status);\n        if (!res.ok) {\n          throw new Error(`서버 응답 오류: ${res.status}`);\n        }\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, []);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "ft_load": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 196
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 199
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 206
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 206
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 207
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 207
+      },
+      {
+       "type": "log",
+       "text": "렌더 loading: true menus: 0",
+       "t": 209
+      },
+      {
+       "type": "log",
+       "text": "렌더 loading: true menus: 0",
+       "t": 209
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 211
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 211
+      },
+      {
+       "type": "log",
+       "text": "effect: fetch를 보내요",
+       "t": 213
+      },
+      {
+       "type": "log",
+       "text": "effect: fetch를 보내요",
+       "t": 216
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 216
+      },
+      {
+       "type": "log",
+       "text": "답이 왔어요 200",
+       "t": 1232
+      },
+      {
+       "type": "log",
+       "text": "답이 왔어요 200",
+       "t": 1233
+      },
+      {
+       "type": "log",
+       "text": "렌더 loading: false menus: 4",
+       "t": 1234
+      },
+      {
+       "type": "log",
+       "text": "렌더 loading: false menus: 4",
+       "t": 1234
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 1235
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 아메리카노",
+       "t": 1235
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 1235
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 라떼",
+       "t": 1235
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 1235
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 모카",
+       "t": 1236
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 1236
+      },
+      {
+       "type": "log",
+       "text": "MenuCard 렌더 녹차",
+       "t": 1236
+      }
+     ],
+     "t0": 1796808679619,
+     "steps": [],
+     "loadMuts": 8,
+     "loadConsole": 25,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       }
+      ],
+      "footer": [
+       {
+        "tag": "footer",
+        "text": "우리구 커피로 1 · 전화 02-123-4567",
+        "rect": [
+         40,
+         1078,
+         480,
+         20
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1138
+        ]
+       }
+      ],
+      "body": 1138,
+      "values": [
+       ""
+      ],
+      "focus": "BODY"
+     },
+     "consoleTotal": 25
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 185 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "trytl": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  console.log(\"App 렌더\", count);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  console.log(\"Footer 렌더\");\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  console.log(\"Header 렌더\", count);\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  console.log(\"MenuCard 렌더\", name);\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    async function loadMenus() {\n      const res = await fetch(\"/api/menus.json\");\n      console.log(\"3. 서버 답이 왔어요\", res.status);\n      if (!res.ok) {\n        throw new Error(`서버 응답 오류: ${res.status}`);\n      }\n      const data = await res.json();\n      setMenus(data);\n    }\n\n    try {\n      console.log(\"1. try 시작\");\n      loadMenus();\n      console.log(\"2. try 끝\");\n    } catch (err) {\n      console.error(\"catch가 받았어요\", err);\n      setError(\"메뉴를 불러오지 못했어요\");\n    } finally {\n      setLoading(false);\n    }\n  }, []);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "trytl_404": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 192
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 198
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 204
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 205
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 206
+      },
+      {
+       "type": "log",
+       "text": "Header 렌더 0",
+       "t": 206
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 207
+      },
+      {
+       "type": "log",
+       "text": "Footer 렌더",
+       "t": 207
+      },
+      {
+       "type": "log",
+       "text": "1. try 시작",
+       "t": 224
+      },
+      {
+       "type": "log",
+       "text": "2. try 끝",
+       "t": 224
+      },
+      {
+       "type": "log",
+       "text": "1. try 시작",
+       "t": 225
+      },
+      {
+       "type": "log",
+       "text": "2. try 끝",
+       "t": 226
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 226
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+       "t": 237
+      },
+      {
+       "type": "log",
+       "text": "3. 서버 답이 왔어요 404",
+       "t": 239
+      },
+      {
+       "type": "pageerror",
+       "text": "서버 응답 오류: 404",
+       "t": 239
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+       "t": 258
+      },
+      {
+       "type": "log",
+       "text": "3. 서버 답이 왔어요 404",
+       "t": 258
+      },
+      {
+       "type": "pageerror",
+       "text": "서버 응답 오류: 404",
+       "t": 258
+      }
+     ],
+     "t0": 1796809162583,
+     "steps": [],
+     "loadMuts": 5,
+     "loadConsole": 19,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         220,
+         480,
+         82
+        ]
+       }
+      ],
+      "footer": [
+       {
+        "tag": "footer",
+        "text": "우리구 커피로 1 · 전화 02-123-4567",
+        "rect": [
+         40,
+         342,
+         480,
+         20
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         278,
+         480,
+         24
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔찾는 메뉴가 없",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [
+       ""
+      ],
+      "focus": "BODY"
+     },
+     "consoleTotal": 19
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 164 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n9:39:22 AM [vite] (client) [Unhandled rejection] Error: 서버 응답 오류: 404\n > loadMenus src/components/MenuList.tsx:21:14\n    19 |        console.log(\"3. 서버 답이 왔어요\", res.status);\n    20 |        if (!res.ok) {\n    21 |          throw new Error(`서버 응답 오류: ${res.status}`);\n       |                ^\n    22 |        }\n    23 |        const data = await res.json();\n\n9:39:22 AM [vite] (client) [Unhandled rejection] Error: 서버 응답 오류: 404\n > loadMenus src/components/MenuList.tsx:21:14\n    19 |        console.log(\"3. 서버 답이 왔어요\", res.status);\n    20 |        if (!res.ok) {\n    21 |          throw new Error(`서버 응답 오류: ${res.status}`);\n       |                ^\n    22 |        }\n    23 |        const data = await res.json();\n\n"
+  },
+  "impure": {
+   "files": {
+    "App.tsx": "import MenuCard from \"./components/MenuCard\";\nimport { menus } from \"./data/menu\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      {menus.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={() => {}}\n        />\n      ))}\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nlet drawn = 0;\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  drawn = drawn + 1;\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">\n        {price}원 · {drawn}번째로 그린 카드\n      </p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "impure_load": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 180
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 187
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 191
+      }
+     ],
+     "t0": 1796808793525,
+     "steps": [],
+     "loadMuts": 1,
+     "loadConsole": 3,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원 · 2번째로 그린 카드담기",
+        "rect": [
+         88,
+         64,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원 · 4번째로 그린 카드오늘은 품절이에요",
+        "rect": [
+         88,
+         262,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원 · 6번째로 그린 카드담기",
+        "rect": [
+         88,
+         444,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원 · 8번째로 그린 카드담기",
+        "rect": [
+         88,
+         642,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         173,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         553,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         751,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "4500원 · 2번째로 그린 카드",
+        "rect": [
+         113,
+         129,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원 · 4번째로 그린 카드",
+        "rect": [
+         113,
+         327,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         371,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원 · 6번째로 그린 카드",
+        "rect": [
+         113,
+         509,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원 · 8번째로 그린 카드",
+        "rect": [
+         113,
+         707,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         89,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         287,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         469,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         667,
+         334,
+         32
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "아메리카노4500원 · 2번째로 그린 카드담기라떼품절5000원 · 4번째",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BODY"
+     },
+     "consoleTotal": 3
+    },
+    "impure_prod": {
+     "console": [],
+     "t0": 1796808797769,
+     "steps": [],
+     "loadMuts": 1,
+     "loadConsole": 0,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원 · 1번째로 그린 카드담기",
+        "rect": [
+         88,
+         64,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원 · 2번째로 그린 카드오늘은 품절이에요",
+        "rect": [
+         88,
+         262,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원 · 3번째로 그린 카드담기",
+        "rect": [
+         88,
+         444,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원 · 4번째로 그린 카드담기",
+        "rect": [
+         88,
+         642,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         173,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         553,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         751,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "4500원 · 1번째로 그린 카드",
+        "rect": [
+         113,
+         129,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원 · 2번째로 그린 카드",
+        "rect": [
+         113,
+         327,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         371,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원 · 3번째로 그린 카드",
+        "rect": [
+         113,
+         509,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원 · 4번째로 그린 카드",
+        "rect": [
+         113,
+         707,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         89,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         287,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         469,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         667,
+         334,
+         32
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "아메리카노4500원 · 1번째로 그린 카드담기라떼품절5000원 · 2번째",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BODY"
+     },
+     "consoleTotal": 0
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 213 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n",
+   "build": "\n> my-cafe@0.0.0 build\n> tsc -b && vite build\n\nvite v8.4.2 building client environment for production...\ntransforming...\n✓ 18 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-CAw7XLYA.css   10.13 kB │ gzip:  2.71 kB\ndist/assets/index--oQ2pwRB.js   220.06 kB │ gzip: 69.04 kB\n\n✓ built in 177ms\n",
+   "previewLog": "\n> my-cafe@0.0.0 preview\n> vite preview --port 4173 --strictPort\n\n  ➜  Local:   http://localhost:4173/\n  ➜  Network: use --host to expose\n"
+  },
+  "stale": {
+   "files": {
+    "App.tsx": "import { useEffect, useState } from \"react\";\n\nfunction App() {\n  const [seconds, setSeconds] = useState(0);\n\n  useEffect(() => {\n    const id = setInterval(() => {\n      setSeconds(seconds + 1);\n    }, 1000);\n    return () => clearInterval(id);\n  }, []);\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <p className=\"mt-6 text-center text-2xl text-amber-900\">\n        문 연 지 {seconds}초\n      </p>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "stale_4s": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 173
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 177
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 187
+      }
+     ],
+     "t0": 1796808696420,
+     "steps": [],
+     "loadMuts": 2,
+     "loadConsole": 3,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "문 연 지 1초",
+        "rect": [
+         40,
+         64,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "문 연 지 1초",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BODY"
+     },
+     "consoleTotal": 3
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 196 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "fresh": {
+   "files": {
+    "App.tsx": "import { useEffect, useState } from \"react\";\n\nfunction App() {\n  const [seconds, setSeconds] = useState(0);\n\n  useEffect(() => {\n    const id = setInterval(() => {\n      setSeconds((prev) => prev + 1);\n    }, 1000);\n    return () => clearInterval(id);\n  }, []);\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <p className=\"mt-6 text-center text-2xl text-amber-900\">\n        문 연 지 {seconds}초\n      </p>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "fresh_4s": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 207
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 212
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 224
+      }
+     ],
+     "t0": 1796808704891,
+     "steps": [],
+     "loadMuts": 5,
+     "loadConsole": 3,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "문 연 지 5초",
+        "rect": [
+         40,
+         64,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "문 연 지 5초",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BODY"
+     },
+     "consoleTotal": 3
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 197 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "push": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\n\nfunction App() {\n  const [cart, setCart] = useState<string[]>([]);\n  console.log(\"App 렌더\", cart.length);\n\n  function addLatte() {\n    cart.push(\"라떼\");\n    setCart(cart);\n    console.log(\"담았어요\", cart.length);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <p className=\"mt-6 text-center text-2xl text-amber-900\">\n        장바구니 {cart.length}잔\n      </p>\n      <div className=\"mt-4 text-center\">\n        <button\n          className=\"rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={addLatte}\n        >\n          라떼 담기\n        </button>\n      </div>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "push_2": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 198
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 202
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 213
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 220
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 221
+      },
+      {
+       "type": "log",
+       "text": "담았어요 1",
+       "t": 1775
+      },
+      {
+       "type": "log",
+       "text": "담았어요 2",
+       "t": 2702
+      }
+     ],
+     "t0": 1796808713356,
+     "steps": [
+      {
+       "step": [
+        "button:has-text(\"라떼 담기\")",
+        0
+       ],
+       "muts": [],
+       "console": [
+        5,
+        6
+       ]
+      },
+      {
+       "step": [
+        "button:has-text(\"라떼 담기\")",
+        0
+       ],
+       "muts": [],
+       "console": [
+        6,
+        7
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 5,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [
+       {
+        "tag": "button",
+        "text": "라떼 담기",
+        "rect": [
+         226.09375,
+         112,
+         107.796875,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         40,
+         64,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "장바구니 0잔라떼 담기",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BUTTON"
+     },
+     "consoleTotal": 7
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 184 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  },
+  "spread": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\n\nfunction App() {\n  const [cart, setCart] = useState<string[]>([]);\n  console.log(\"App 렌더\", cart.length);\n\n  function addLatte() {\n    setCart([...cart, \"라떼\"]);\n    console.log(\"담았어요\", cart.length);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <p className=\"mt-6 text-center text-2xl text-amber-900\">\n        장바구니 {cart.length}잔\n      </p>\n      <div className=\"mt-4 text-center\">\n        <button\n          className=\"rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={addLatte}\n        >\n          라떼 담기\n        </button>\n      </div>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "spread_2": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 211
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 216
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 229
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 240
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 0",
+       "t": 241
+      },
+      {
+       "type": "log",
+       "text": "담았어요 0",
+       "t": 1774
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 1",
+       "t": 1775
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 1",
+       "t": 1775
+      },
+      {
+       "type": "log",
+       "text": "담았어요 1",
+       "t": 2705
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 2",
+       "t": 2705
+      },
+      {
+       "type": "log",
+       "text": "App 렌더 2",
+       "t": 2705
+      }
+     ],
+     "t0": 1796808720187,
+     "steps": [
+      {
+       "step": [
+        "button:has-text(\"라떼 담기\")",
+        0
+       ],
+       "muts": [
+        {
+         "type": "text",
+         "parent": "p",
+         "old": "0",
+         "now": "1"
+        }
+       ],
+       "console": [
+        5,
+        8
+       ]
+      },
+      {
+       "step": [
+        "button:has-text(\"라떼 담기\")",
+        0
+       ],
+       "muts": [
+        {
+         "type": "text",
+         "parent": "p",
+         "old": "1",
+         "now": "2"
+        }
+       ],
+       "console": [
+        8,
+        11
+       ]
+      }
+     ],
+     "loadMuts": 1,
+     "loadConsole": 5,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "footer": [],
+      "card": [],
+      "button": [
+       {
+        "tag": "button",
+        "text": "라떼 담기",
+        "rect": [
+         226.09375,
+         112,
+         107.796875,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "장바구니 2잔",
+        "rect": [
+         40,
+         64,
+         480,
+         32
+        ]
+       }
+      ],
+      "h2": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "장바구니 2잔라떼 담기",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "values": [],
+      "focus": "BUTTON"
+     },
+     "consoleTotal": 11
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  VITE v8.4.2  ready in 170 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n"
+  }
+ },
+ "chromium": "158.0.8127.88"
+}

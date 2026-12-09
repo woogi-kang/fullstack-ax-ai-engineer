@@ -1,0 +1,38 @@
+<section id="e3" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#087EA4">5. useEffect의 시간표</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">fetch는 effect에서 출발하고, 답은 set이 되어 다음 렌더를 불러요</h2>
+<div style="position:absolute;left:300px;top:860px;width:1500px;height:4px;background:#6A7180"></div>
+<div style="position:absolute;left:299px;top:850px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:240px;top:882px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">0ms</p>
+<div style="position:absolute;left:513px;top:850px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:454px;top:882px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">200ms</p>
+<div style="position:absolute;left:728px;top:850px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:669px;top:882px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">400ms</p>
+<div style="position:absolute;left:942px;top:850px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:883px;top:882px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">600ms</p>
+<div style="position:absolute;left:1156px;top:850px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:1097px;top:882px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">800ms</p>
+<div style="position:absolute;left:1370px;top:850px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:1311px;top:882px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">1000ms</p>
+<div style="position:absolute;left:1585px;top:850px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:1526px;top:882px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">1200ms</p>
+<div style="position:absolute;left:1799px;top:850px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:1740px;top:882px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">1400ms</p>
+<p style="position:absolute;left:96px;top:300px;width:180px;font-size:28px;font-weight:700;color:#2459C9">렌더</p>
+<div style="position:absolute;left:300px;top:320px;width:1500px;height:2px;background:#E7E3DA"></div>
+<p style="position:absolute;left:96px;top:460px;width:180px;font-size:28px;font-weight:700;color:#0F7C86">effect</p>
+<div style="position:absolute;left:300px;top:480px;width:1500px;height:2px;background:#E7E3DA"></div>
+<p style="position:absolute;left:96px;top:640px;width:180px;font-size:28px;font-weight:700;color:#1F8A4C">화면</p>
+<div style="position:absolute;left:300px;top:660px;width:1500px;height:2px;background:#E7E3DA"></div>
+<p data-build-in="rise order 1" style="position:absolute;left:514px;top:280px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #2459C9;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;font-weight:700;color:#2459C9;white-space:nowrap">렌더 1  loading true · menus 0</p>
+<p data-build-in="rise order 2" style="position:absolute;left:518px;top:440px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #0F7C86;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;font-weight:700;color:#0F7C86;white-space:nowrap">effect: fetch를 보내요</p>
+<div data-build-in="wipe order 3" style="position:absolute;left:528px;top:520px;width:1092px;height:18px;border-radius:9px;background:#B26A00"></div>
+<p data-build-in="fade order 3" style="position:absolute;left:874px;top:548px;width:400px;text-align:center;font-size:24px;font-weight:700;color:#B26A00">서버를 기다리는 중</p>
+<p data-build-in="rise order 4" style="position:absolute;left:1240px;top:440px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #0F7C86;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;font-weight:700;color:#0F7C86;white-space:nowrap">답이 왔어요 200 → setMenus</p>
+<p data-build-in="rise order 5" style="position:absolute;left:1202px;top:280px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #2459C9;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;font-weight:700;color:#2459C9;white-space:nowrap">렌더 2  loading false · menus 4</p>
+<svg data-build-in="fade order 5" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#5A3BB8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M1560,436 L1462,340"/><path d="M1475,344 L1462,340 L1467,353"/></g></svg>
+<p data-build-in="rise order 1" style="position:absolute;left:514px;top:620px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #1F8A4C;font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;font-weight:700;color:#1F8A4C;white-space:nowrap">불러오는 중이에요…</p>
+<p data-build-in="rise order 5" style="position:absolute;left:1332px;top:620px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #1F8A4C;font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;font-weight:700;color:#1F8A4C;white-space:nowrap">카드 4장</p>
+<p data-build-in="fade order 6" style="position:absolute;left:96px;top:950px;width:1728px;font-size:26px;font-weight:700;line-height:1.45;color:#4A5262">실제로 잰 시각: 렌더 1 209ms, effect 213ms, 답 1232ms, 렌더 2 1234ms</p>
+<aside>92의 fetch를 시간 위에 놓아 봐요. 서버가 1초 늦게 답하게 하고 시각을 쟀어요. 페이지를 열면 렌더 1이 loading true, 메뉴 0개로 돌아요. 화면에는 불러오는 중이에요가 그려져요. 그다음 effect가 돌면서 fetch를 보내요. 그 뒤 1초 동안 React는 할 일이 없어요. 기다리는 동안 버튼을 누르면 그 렌더는 따로 잘 돌아요. 답이 오면 setMenus와 setLoading이 불려요. 이건 1파트의 계기와 같아요. 그래서 렌더 2가 돌고 카드 네 장이 그려져요. fetch는 렌더 안에서 기다리는 게 아니라, effect에서 출발하고 답이 set이 되어 다음 렌더를 부르는 거예요. 개발 중에는 effect가 두 번 돌아 fetch도 두 번 나가지만 그림에는 한 번만 그렸어요. 시각은 Playwright가 Console 메시지를 받은 때로 잰 값이에요.</aside>
+</section>

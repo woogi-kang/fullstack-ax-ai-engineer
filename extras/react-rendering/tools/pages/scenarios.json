@@ -1,0 +1,369 @@
+{
+ "log": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "log_load": {
+    "muts": true
+   },
+   "log_type": {
+    "steps": [
+     [
+      "type",
+      "input[placeholder=\"메뉴 찾기\"]",
+      "모"
+     ]
+    ],
+    "muts": true
+   },
+   "log_add": {
+    "steps": [
+     [
+      "button:has-text(\"담기\")",
+      0
+     ]
+    ],
+    "muts": true
+   },
+   "log_fiber": {
+    "fiber": true
+   },
+   "log_prod": {
+    "prod": true
+   }
+  }
+ },
+ "counter": {
+  "files": [
+   "App.tsx"
+  ],
+  "shots": {
+   "counter_0": {},
+   "counter_1": {
+    "steps": [
+     [
+      "button:has-text(\"한 잔 더\")",
+      0
+     ]
+    ],
+    "muts": true
+   },
+   "counter_3": {
+    "steps": [
+     [
+      "button:has-text(\"한 잔 더\")",
+      0
+     ],
+     [
+      "button:has-text(\"한 잔 더\")",
+      0
+     ],
+     [
+      "button:has-text(\"한 잔 더\")",
+      0
+     ]
+    ],
+    "muts": true
+   }
+  }
+ },
+ "letvar": {
+  "files": [
+   "App.tsx"
+  ],
+  "shots": {
+   "let_0": {},
+   "let_clicks": {
+    "steps": [
+     [
+      "button:has-text(\"clicks + 1\")",
+      0
+     ],
+     [
+      "button:has-text(\"clicks + 1\")",
+      0
+     ],
+     [
+      "button:has-text(\"clicks + 1\")",
+      0
+     ]
+    ]
+   },
+   "let_count": {
+    "steps": [
+     [
+      "button:has-text(\"clicks + 1\")",
+      0
+     ],
+     [
+      "button:has-text(\"clicks + 1\")",
+      0
+     ],
+     [
+      "button:has-text(\"clicks + 1\")",
+      0
+     ],
+     [
+      "button:has-text(\"count + 1\")",
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "snap": {
+  "files": [
+   "App.tsx"
+  ],
+  "shots": {
+   "snap_1": {
+    "steps": [
+     [
+      "button:has-text(\"세 잔 더\")",
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "jsx": {
+  "files": [
+   "App.tsx"
+  ],
+  "shots": {
+   "jsx_obj": {
+    "objects": true
+   }
+  }
+ },
+ "inside": {
+  "files": [
+   "App.tsx"
+  ],
+  "shots": {
+   "inside_type": {
+    "steps": [
+     [
+      "typekeys",
+      "input[placeholder=\"메뉴 찾기\"]",
+      "모카"
+     ]
+    ],
+    "muts": true
+   }
+  }
+ },
+ "outside": {
+  "files": [
+   "App.tsx"
+  ],
+  "shots": {
+   "outside_type": {
+    "steps": [
+     [
+      "typekeys",
+      "input[placeholder=\"메뉴 찾기\"]",
+      "모카"
+     ]
+    ],
+    "muts": true
+   }
+  }
+ },
+ "keyidx": {
+  "files": [
+   "App.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "keyidx_typed": {
+    "steps": [
+     [
+      "type",
+      "input[placeholder=\"메모\"]",
+      "샷 추가"
+     ]
+    ]
+   },
+   "keyidx_added": {
+    "steps": [
+     [
+      "type",
+      "input[placeholder=\"메모\"]",
+      "샷 추가"
+     ],
+     [
+      "button:has-text(\"새 메뉴를 맨 앞에\")",
+      0
+     ]
+    ],
+    "muts": true
+   }
+  }
+ },
+ "keyid": {
+  "files": [
+   "App.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "keyid_typed": {
+    "steps": [
+     [
+      "type",
+      "input[placeholder=\"메모\"]",
+      "샷 추가"
+     ]
+    ]
+   },
+   "keyid_added": {
+    "steps": [
+     [
+      "type",
+      "input[placeholder=\"메모\"]",
+      "샷 추가"
+     ],
+     [
+      "button:has-text(\"새 메뉴를 맨 앞에\")",
+      0
+     ]
+    ],
+    "muts": true
+   }
+  }
+ },
+ "fx": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "fx_load": {
+    "title": true
+   },
+   "fx_type": {
+    "steps": [
+     [
+      "type",
+      "input[placeholder=\"메뉴 찾기\"]",
+      "모"
+     ]
+    ],
+    "title": true
+   }
+  }
+ },
+ "ft": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "ft_load": {
+    "delay": 1000,
+    "early": true,
+    "wait": 1600
+   }
+  }
+ },
+ "trytl": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "trytl_404": {
+    "api": "missing"
+   }
+  }
+ },
+ "impure": {
+  "files": [
+   "App.tsx",
+   "components/MenuCard.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "impure_load": {},
+   "impure_prod": {
+    "prod": true
+   }
+  }
+ },
+ "stale": {
+  "files": [
+   "App.tsx"
+  ],
+  "shots": {
+   "stale_4s": {
+    "wait": 3500
+   }
+  }
+ },
+ "fresh": {
+  "files": [
+   "App.tsx"
+  ],
+  "shots": {
+   "fresh_4s": {
+    "wait": 3500
+   }
+  }
+ },
+ "push": {
+  "files": [
+   "App.tsx"
+  ],
+  "shots": {
+   "push_2": {
+    "steps": [
+     [
+      "button:has-text(\"라떼 담기\")",
+      0
+     ],
+     [
+      "button:has-text(\"라떼 담기\")",
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "spread": {
+  "files": [
+   "App.tsx"
+  ],
+  "shots": {
+   "spread_2": {
+    "steps": [
+     [
+      "button:has-text(\"라떼 담기\")",
+      0
+     ],
+     [
+      "button:has-text(\"라떼 담기\")",
+      0
+     ]
+    ]
+   }
+  }
+ }
+}

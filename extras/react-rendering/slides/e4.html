@@ -1,0 +1,33 @@
+<section id="e4" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#087EA4">5. useEffect의 시간표</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">93의 try가 catch를 못 한 까닭: try는 답이 오기 전에 이미 끝났어요</h2>
+<div style="position:absolute;left:330px;top:760px;width:1470px;height:4px;background:#6A7180"></div>
+<div style="position:absolute;left:476px;top:750px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:417px;top:782px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">210ms</p>
+<div style="position:absolute;left:721px;top:750px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:662px;top:782px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">220ms</p>
+<div style="position:absolute;left:966px;top:750px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:907px;top:782px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">230ms</p>
+<div style="position:absolute;left:1211px;top:750px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:1152px;top:782px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">240ms</p>
+<div style="position:absolute;left:1456px;top:750px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:1397px;top:782px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">250ms</p>
+<div style="position:absolute;left:1701px;top:750px;width:3px;height:24px;background:#6A7180"></div>
+<p style="position:absolute;left:1642px;top:782px;width:120px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262">260ms</p>
+<p style="position:absolute;left:96px;top:300px;width:220px;font-size:28px;font-weight:700;color:#2459C9">try 블록</p>
+<div style="position:absolute;left:330px;top:320px;width:1470px;height:2px;background:#E7E3DA"></div>
+<p style="position:absolute;left:96px;top:470px;width:220px;font-size:28px;font-weight:700;color:#B26A00">loadMenus 안</p>
+<div style="position:absolute;left:330px;top:490px;width:1470px;height:2px;background:#E7E3DA"></div>
+<p style="position:absolute;left:96px;top:620px;width:220px;font-size:28px;font-weight:700;color:#A33131">오류</p>
+<div style="position:absolute;left:330px;top:640px;width:1470px;height:2px;background:#E7E3DA"></div>
+<div data-build-in="rise order 1" style="position:absolute;left:810px;top:286px;width:60px;height:66px;box-sizing:border-box;border:4px dashed #2459C9;border-radius:12px"></div>
+<p data-build-in="fade order 1" style="position:absolute;left:880px;top:302px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:24px;font-weight:700;line-height:1.45;color:#2459C9">1. try 시작 · 2. try 끝 (224ms)</p>
+<div data-build-in="wipe order 2" style="position:absolute;left:820px;top:482px;width:368px;height:18px;border-radius:9px;background:#B26A00"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:820px;top:512px;font-size:24px;font-weight:700;color:#B26A00">await fetch가 서버를 기다려요</p>
+<p data-build-in="rise order 3" style="position:absolute;left:1168px;top:462px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #B26A00;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;font-weight:700;color:#B26A00;white-space:nowrap">3. 답 404 (239ms)</p>
+<div data-build-in="rise order 4" style="position:absolute;left:1166px;top:612px;width:44px;height:44px;border-radius:50%;background:#A33131;color:#FFFFFF;font-size:26px;font-weight:900;text-align:center;line-height:44px">✕</div>
+<p data-build-in="fade order 4" style="position:absolute;left:628px;top:617px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:24px;font-weight:700;line-height:1.45;color:#A33131">throw: 받아 줄 try가 이미 없어요</p>
+<p data-build-in="fade order 5" style="position:absolute;left:96px;top:860px;width:1728px;font-size:28px;font-weight:700;line-height:1.45;color:#1D2330">93처럼 try를 async 함수 안, await 둘레에 두면 try가 답이 올 때까지 열려 있어서 catch가 받아요</p>
+<p data-build-in="fade order 5" style="position:absolute;left:96px;top:920px;width:1728px;font-size:24px;font-weight:700;line-height:1.45;color:#A33131">Console: Uncaught (in promise) Error: 서버 응답 오류: 404</p>
+<aside>93에서 풀었던 문제를 이 덱의 시간표로 한 번 더 봐요. useEffect 안에서 try로 loadMenus() 부르기를 감쌌어요. 1. try 시작과 2. try 끝은 거의 같은 순간에 찍혀요. loadMenus는 await에서 멈추고 약속만 돌려주니까 try는 바로 끝나요. 그 뒤 loadMenus 안에서 fetch가 서버를 기다리고, 404 답이 와서 throw가 실행돼요. 그때는 try 블록이 끝난 지 오래라서 받아 줄 catch가 없어요. 그래서 Console에 Uncaught in promise가 남아요. 3파트의 비교, 5파트의 effect처럼 이것도 언제 실행되느냐의 문제예요. 93처럼 try를 함수 안 await 둘레에 두면 서버를 기다리는 동안 try가 열려 있어요. Console 줄은 그때 Chromium이 보낸 실제 메시지예요. 같은 줄이 이어지면 Chrome처럼 한 줄에 개수를 붙여 그렸어요.</aside>
+</section>
