@@ -248,7 +248,10 @@
      "commands": "`const [count, setCount] = useState(0);` `setCount(count + 1)` `setCount((prev) => prev + 1)` `setCart([...cart, menu])` `value={keyword} onChange={(e) => setKeyword(e.target.value)}` `useEffect(() => { ... }, [keyword]);` `return () => clearInterval(id);`", "slides": "react-state-effect-slides.html"},
     {"dir": "89-react-function-props", "title": "React 10: 부모 함수를 자식에서 부르기", "track": "React",
      "goal": "장바구니 같은 state는 부모가 갖고, 부모가 만든 함수를 props로 넘겨 자식 버튼이 눌렸을 때 그 함수를 불러 알리게 해요",
-     "commands": "`onAdd={handleAdd}` `onAdd: (id: number) => void;` `onClick={onAdd}` `onClick={() => onAdd(id)}`", "slides": "react-function-props-slides.html"}
+     "commands": "`onAdd={handleAdd}` `onAdd: (id: number) => void;` `onClick={onAdd}` `onClick={() => onAdd(id)}`", "slides": "react-function-props-slides.html"},
+    {"dir": "91-react-localstorage", "title": "React 12: useEffect와 localStorage로 장바구니 지키기", "track": "React",
+     "goal": "localStorage에 장바구니를 JSON 글자로 저장하고 다시 열 때 꺼내 와서, 새로고침해도 담은 메뉴가 남게 해요",
+     "commands": "`localStorage.setItem(\"cart\", 글자)` `localStorage.getItem(\"cart\")` `JSON.stringify(cart)` `JSON.parse(saved)` `useEffect(() => { ... }, [cart]);` `useState(() => { ... })`", "slides": "react-localstorage-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
