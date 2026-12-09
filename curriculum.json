@@ -269,9 +269,8 @@
     {"dir": "agent-harness", "title": "AI 에이전트 하네스 만들기", "related": ["09-python-uv"],
      "summary": "Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름",
      "slides": "agent-harness-slides.html"},
-    {"dir": "react-rendering", "title": "React 번외 2: React 렌더링 원리", "related": ["86-react-props", "87-react-lists", "88-react-state-effect", "89-react-function-props", "92-react-fetch", "93-react-loading-error"],
-     "summary": "버튼 한 번에 일어나는 계기, 렌더, 비교, 반영, effect 다섯 단계. 렌더는 함수를 다시 부르는 일, 바뀐 DOM만 고치기, key, 누가 다시 렌더링되나, StrictMode, useEffect 시간표와 93의 try, React DevTools",
-     "slides": "react-rendering-slides.html"}
+    {"dir": "react-internals", "title": "React 번외 3: React는 내부에서 무엇을 하는가", "related": ["86-react-props", "87-react-lists", "88-react-state-effect", "89-react-function-props", "90-react-filter", "93-react-loading-error"], "summary": "버튼 한 번에 일어나는 계기, 렌더, 커밋, effect. 가상 DOM과 재조정, key의 원리, state 스냅샷과 batching, 훅이 순서에 의존하는 이유, effect는 바깥과 맞추는 일",
+     "slides": "react-internals-slides.html"}
   ],
   "updates": [
     {"dir": "2026-11-28-copyright", "date": "2026-11-28", "title": "슬라이드와 PDF에 저작권 안내가 추가되었어요",
