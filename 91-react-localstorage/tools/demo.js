@@ -82,10 +82,11 @@ function rects() {
       sh.loadConsole = sh.console.length;
       for (const st_ of steps) {
         if (st_[0] === 'type') await page.locator(st_[1]).first().pressSequentially(st_[2], { delay: 60 });
-        else if (st_[0] === 'reload') { await page.reload({ waitUntil: 'networkidle' }); await sleep(800); }
+        else if (st_[0] === 'reload') { sh.console.push({ type: 'reload', text: '' }); await page.reload({ waitUntil: 'networkidle' }); await sleep(800); }
         else if (st_[0] === 'eval') { const r = await page.evaluate(st_[1]); (sh.evals = sh.evals || []).push({ code: st_[1], result: r === undefined ? '__undefined__' : r }); }
         else await page.locator(st_[0]).nth(st_[1]).click();
         await sleep(250);
+        (sh.lsSteps = sh.lsSteps || []).push(await page.evaluate(() => Object.fromEntries(Object.entries(localStorage))));
       }
       await page.mouse.move(2, 2);
       await sleep(400);
@@ -105,7 +106,7 @@ function rects() {
       }
       await page.screenshot({ path: path.join(SHOTS, shot + '.png'), fullPage: true });
       sh.consoleTotal = sh.console.length;
-      sh.console = sh.console.slice(0, 60);
+      sh.console = sh.console.slice(0, 80);
       st.shots[shot] = sh;
       await ctx.close();
       console.log(' ', shot, ov ? 'overlay' : '', sh.console.filter((c) => c.type !== 'debug').length, 'console');

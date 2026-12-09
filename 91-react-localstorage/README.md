@@ -24,17 +24,17 @@
 - 81의 `~/my-cafe`와 89에서 완성한 작은 카페 앱(`App`이 `cart` state와 `handleAdd` `handleRemove` `handleClear`를 갖고, `Header` `MenuList` `Cart` `Footer`를 그려요)을 그대로 써요.
 - 88의 `useEffect(할 일, [언제])`, 72의 `JSON.stringify`와 `JSON.parse`, 76의 `try` `catch`, 77의 `??`를 배운 것으로 써요.
 - 서버에서 메뉴를 받는 `fetch`는 92에서 배워요. 이 챕터는 서버 없이 브라우저 안에서만 저장해요.
-- 슬라이드의 화면과 Console은 실제 Vite 개발 서버를 Chromium으로 찍은 거예요. 찍은 환경은 Node.js 22(수업 기준은 26)이고, Application 탭은 같은 값을 그림으로 다시 그렸어요.
+- 슬라이드의 화면과 Console은 실제 Vite 개발 서버를 Chromium으로 찍은 거예요. 찍은 환경은 수업과 같은 Node.js 26(v26.14.0)이고, Application 탭은 같은 값을 그림으로 다시 그렸어요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~5 | 새로고침하면 사라지는 장바구니, 큰 그림, 서랍의 네 가지 성질 |
-| 2 · 서랍 쓰는 법 (Console) | 6~11 | `setItem` `getItem`, 없는 이름은 `null`, `removeItem`, 숫자도 글자로 나오는 것, 객체가 `[object Object]`가 되는 것, `JSON.stringify`와 `JSON.parse`, Application 탭 |
+| 1 · 왜 필요한가 | 3~5 | F5를 누르면 사라지는 장바구니, App이 처음부터 다시 실행되는 Console, 탭 밖 브라우저 서랍 큰 그림 |
+| 2 · 서랍 쓰는 법 (Console) | 6~11 | 두 줄로 넣고 F5 뒤에도 꺼내기, `setItem` `getItem`, 없는 이름은 `null`, `removeItem`, 숫자도 글자로 나오는 것, 객체가 `[object Object]`가 되는 것, `JSON.stringify`와 `JSON.parse`, Application 탭 |
 | 3 · useEffect 다시 보기 | 12~13 | 의존성 배열 세 가지, 개발 서버(StrictMode)에서 effect가 두 번 도는 것 |
-| 4 · 장바구니에 붙이기 | 14~20 | `[cart]` effect로 저장, `[]` effect로 불러오기(수업 방식), 두 effect가 만나면 서랍이 `[]`로 덮이는 실제 Console, `useState(() => ...)` 처음 값으로 읽기, 새로고침해도 3잔, 두 방식 비교 |
+| 4 · 장바구니에 붙이기 | 14~20 | `[cart]` effect로 저장(누를 때마다 바뀌는 서랍), 저장만 하면 서랍까지 비는 것, `[]` effect로 불러오기(수업 방식), 두 effect를 한 줄씩 따라가며 서랍이 `[]`로 덮이는 실제 Console, `useState(() => ...)` 처음 값으로 읽기, 새로고침 결과를 끌어서 비교, 언제 읽는지 비교 |
 | 5 · 오류와 함정 | 21~25 | `stringify` 빠뜨림, `null`을 parse, 깨진 값의 빈 화면, `try` `catch`로 막기, 이름 오타 |
 | 6 · 실제 상황 | 26~28 | 비우기 버튼과 서랍, 검색어 저장(`??`), state·localStorage·서버 비교 |
 | 정리 | 29~31 | 막힐 때, 이럴 때 이렇게, 한 장 요약 |
@@ -98,7 +98,7 @@ const [cart, setCart] = useState<CartItem[]>(() => {
 });
 ```
 
-3잔을 담고 새로고침해도 3잔이 그대로예요. 수업 방식(`useEffect(..., [])`로 읽기)도 슬라이드 15~17쪽에서 비교해요.
+3잔을 담고 새로고침해도 3잔이 그대로예요. 수업 방식(`useEffect(..., [])`로 읽기)도 슬라이드 16~20쪽에서 비교해요.
 
 ### 4. 깨진 값 막기 (5파트)
 
@@ -143,7 +143,7 @@ Console에서 `localStorage.setItem("cart", "{깨짐")`을 치고 새로고침�
 ## 강사용
 
 - 88의 `useEffect`는 길게 다시 설명하지 않고 12~13쪽에서 의존성 세 가지만 짧게 봐요.
-- 14~17쪽이 핵심이에요. 수업에서 한 effect 불러오기를 먼저 보여 주고, 17쪽의 실제 Console 줄(처음 읽기 3잔, 저장 `[]`, 두 번째 읽기 `[]`)로 덮어쓰는 함정을 보여 줘요.
+- 15~19쪽이 핵심이에요. 수업에서 한 effect 불러오기를 먼저 보여 주고, 17쪽에서 두 effect를 한 줄씩 따라가며 실제 Console 줄(처음 읽기 3잔, 저장 `[]`, 두 번째 읽기 `[]`)로 덮어쓰는 함정을 보여 줘요. 19쪽은 두 결과를 끌어서 비교하는 장이라 PDF에는 반씩 나눈 화면만 들어가요.
 - 슬라이드의 Console 줄과 화면은 실제 실행 결과예요. Application 탭, 개발자 도구 창 모양은 그림으로 그렸어요.
 - 서버에서 받기(`fetch`)는 92, 로딩과 오류 state는 93에서 다뤄요.
 

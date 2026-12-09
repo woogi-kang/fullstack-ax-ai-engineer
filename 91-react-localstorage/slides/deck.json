@@ -10,9 +10,9 @@
     "cover",
     "toc",
     "why",
+    "why2",
     "big",
-    "facts",
-    "setget",
+    "smallest",
     "missing",
     "stronly",
     "objstr",
@@ -46,7 +46,7 @@
     },
     "p2": {
       "description": "서랍 쓰는 법",
-      "start": "setget"
+      "start": "smallest"
     },
     "p3": {
       "description": "useEffect 다시 보기",

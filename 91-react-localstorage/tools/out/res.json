@@ -1,7 +1,7 @@
 {
  "prettier": "3.8.1",
- "node": "v22.23.5",
- "vite": "8.4.2",
+ "node": "v26.14.0",
+ "vite": "8.4.1",
  "react": "19.3.1",
  "typescript": "Version 7.0.2",
  "tailwind": "4.3.5",
@@ -37,6 +37,11 @@
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {},
+      {},
+      {}
+     ],
      "dom": {
       "h1": [
        {
@@ -389,6 +394,10 @@
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
       {
+       "type": "reload",
+       "text": ""
+      },
+      {
        "type": "debug",
        "text": "[vite] connecting..."
       },
@@ -402,6 +411,12 @@
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {},
+      {},
+      {},
+      {}
+     ],
      "dom": {
       "h1": [
        {
@@ -706,10 +721,412 @@
       "unknown": []
      },
      "ls": {},
-     "consoleTotal": 6
+     "consoleTotal": 7
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m321\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m294\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "why_log": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Cart, { type CartItem } from \"./components/Cart\";\nimport Footer from \"./components/Footer\";\nimport { menus } from \"./data/menu\";\n\nfunction App() {\n  const [cart, setCart] = useState<CartItem[]>([]);\n\n  function handleAdd(id: number) {\n    const inCart = cart.find((c) => c.id === id);\n    if (inCart) {\n      setCart(cart.map((c) => (c.id === id ? { ...c, qty: c.qty + 1 } : c)));\n      return;\n    }\n    const menu = menus.find((m) => m.id === id);\n    if (menu) {\n      setCart([\n        ...cart,\n        { id: menu.id, name: menu.name, price: menu.price, qty: 1 },\n      ]);\n    }\n  }\n\n  function handleRemove(id: number) {\n    setCart(cart.filter((c) => c.id !== id));\n  }\n\n  function handleClear() {\n    setCart([]);\n  }\n\n  const count = cart.reduce((sum, c) => sum + c.qty, 0);\n  console.log(\"App 실행, 장바구니\", count, \"잔\");\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Cart items={cart} onRemove={handleRemove} onClear={handleClear} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Cart.tsx": "export type CartItem = {\n  id: number;\n  name: string;\n  price: number;\n  qty: number;\n};\n\ntype CartProps = {\n  items: CartItem[];\n  onRemove: (id: number) => void;\n  onClear: () => void;\n};\n\nfunction Cart({ items, onRemove, onClear }: CartProps) {\n  const total = items.reduce((sum, c) => sum + c.price * c.qty, 0);\n\n  return (\n    <section className=\"mx-auto mt-6 max-w-sm rounded-2xl bg-white p-6 shadow-md\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">장바구니</h2>\n      {items.length === 0 && (\n        <p className=\"mt-2 text-amber-700\">아직 담은 메뉴가 없어요</p>\n      )}\n      <ul>\n        {items.map((c) => (\n          <li key={c.id} className=\"mt-3 text-lg\">\n            {c.name} × {c.qty} · {c.price * c.qty}원\n            <button\n              className=\"ml-3 rounded-full bg-amber-200 px-3 py-1 text-sm font-bold text-amber-900\"\n              onClick={() => onRemove(c.id)}\n            >\n              빼기\n            </button>\n          </li>\n        ))}\n      </ul>\n      <p className=\"mt-4 text-xl font-bold text-amber-900\">합계 {total}원</p>\n      <button\n        className=\"mt-4 rounded-full bg-amber-900 px-5 py-2 font-bold text-white\"\n        onClick={onClear}\n      >\n        비우기\n      </button>\n    </section>\n  );\n}\n\nexport default Cart;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: (id: number) => void;\n};\n\nfunction MenuCard({ id, name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={() => onAdd(id)}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport SearchBox from \"./SearchBox\";\nimport { menus } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: (id: number) => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [keyword, setKeyword] = useState(\"\");\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <SearchBox keyword={keyword} onSearch={setKeyword} />\n      {shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          id={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "components/SearchBox.tsx": "type SearchBoxProps = {\n  keyword: string;\n  onSearch: (text: string) => void;\n};\n\nfunction SearchBox({ keyword, onSearch }: SearchBoxProps) {\n  return (\n    <input\n      className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n      placeholder=\"메뉴 찾기\"\n      value={keyword}\n      onChange={(e) => onSearch(e.target.value)}\n    />\n  );\n}\n\nexport default SearchBox;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "why_log": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting..."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "App 실행, 장바구니 0 잔"
+      },
+      {
+       "type": "log",
+       "text": "App 실행, 장바구니 0 잔"
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
+      },
+      {
+       "type": "log",
+       "text": "App 실행, 장바구니 1 잔"
+      },
+      {
+       "type": "log",
+       "text": "App 실행, 장바구니 1 잔"
+      },
+      {
+       "type": "log",
+       "text": "App 실행, 장바구니 2 잔"
+      },
+      {
+       "type": "log",
+       "text": "App 실행, 장바구니 2 잔"
+      },
+      {
+       "type": "log",
+       "text": "App 실행, 장바구니 3 잔"
+      },
+      {
+       "type": "log",
+       "text": "App 실행, 장바구니 3 잔"
+      },
+      {
+       "type": "reload",
+       "text": ""
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connecting..."
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "App 실행, 장바구니 0 잔"
+      },
+      {
+       "type": "log",
+       "text": "App 실행, 장바구니 0 잔"
+      }
+     ],
+     "loadConsole": 5,
+     "lsSteps": [
+      {},
+      {},
+      {},
+      {}
+     ],
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       },
+       {
+        "tag": "section",
+        "text": "장바구니아직 담은 메뉴가 없어요합계 0원비우기",
+        "rect": [
+         88,
+         1062,
+         384,
+         212
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "비우기",
+        "rect": [
+         112,
+         1210,
+         88,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "아직 담은 메뉴가 없어요",
+        "rect": [
+         112,
+         1126,
+         336,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "합계 0원",
+        "rect": [
+         112,
+         1166,
+         336,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "장바구니",
+        "rect": [
+         112,
+         1086,
+         336,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1374
+        ]
+       }
+      ],
+      "body": 1374,
+      "unknown": []
+     },
+     "ls": {},
+     "consoleTotal": 17
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m159\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "consoleapi": {
    "files": {
@@ -733,12 +1150,12 @@
        "text": "[vite] connecting..."
       },
       {
-       "type": "info",
-       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
-      },
-      {
        "type": "debug",
        "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       }
      ],
      "loadConsole": 3,
@@ -768,12 +1185,49 @@
        "result": "string"
       },
       {
+       "code": "localStorage.getItem('count') + 1",
+       "result": "31"
+      },
+      {
        "code": "localStorage.removeItem('cart')",
        "result": "__undefined__"
       },
       {
        "code": "localStorage.getItem('cart')",
        "result": null
+      }
+     ],
+     "lsSteps": [
+      {
+       "cart": "latte"
+      },
+      {
+       "cart": "latte"
+      },
+      {
+       "cart": "latte"
+      },
+      {
+       "cart": "latte",
+       "count": "3"
+      },
+      {
+       "cart": "latte",
+       "count": "3"
+      },
+      {
+       "cart": "latte",
+       "count": "3"
+      },
+      {
+       "cart": "latte",
+       "count": "3"
+      },
+      {
+       "count": "3"
+      },
+      {
+       "count": "3"
       }
      ],
      "dom": {
@@ -1084,6 +1538,374 @@
      },
      "consoleTotal": 3
     },
+    "persist": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting..."
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "reload",
+       "text": ""
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connecting..."
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      }
+     ],
+     "loadConsole": 3,
+     "evals": [
+      {
+       "code": "localStorage.setItem('cart', 'latte')",
+       "result": "__undefined__"
+      },
+      {
+       "code": "localStorage.getItem('cart')",
+       "result": "latte"
+      },
+      {
+       "code": "localStorage.getItem('cart')",
+       "result": "latte"
+      }
+     ],
+     "lsSteps": [
+      {
+       "cart": "latte"
+      },
+      {
+       "cart": "latte"
+      },
+      {
+       "cart": "latte"
+      },
+      {
+       "cart": "latte"
+      }
+     ],
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       },
+       {
+        "tag": "section",
+        "text": "장바구니아직 담은 메뉴가 없어요합계 0원비우기",
+        "rect": [
+         88,
+         1062,
+         384,
+         212
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "비우기",
+        "rect": [
+         112,
+         1210,
+         88,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "아직 담은 메뉴가 없어요",
+        "rect": [
+         112,
+         1126,
+         336,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "합계 0원",
+        "rect": [
+         112,
+         1166,
+         336,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "장바구니",
+        "rect": [
+         112,
+         1086,
+         336,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1374
+        ]
+       }
+      ],
+      "body": 1374,
+      "unknown": []
+     },
+     "ls": {
+      "cart": "latte"
+     },
+     "consoleTotal": 7
+    },
     "api2": {
      "console": [
       {
@@ -1137,6 +1959,32 @@
       {
        "code": "typeof JSON.parse(localStorage.getItem('cart'))",
        "result": "object"
+      }
+     ],
+     "lsSteps": [
+      {
+       "cart": "[object Object]"
+      },
+      {
+       "cart": "[object Object]"
+      },
+      {
+       "cart": "[object Object]"
+      },
+      {
+       "cart": "[object Object]"
+      },
+      {
+       "cart": "[object Object]"
+      },
+      {
+       "cart": "[{\"name\":\"라떼\",\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"name\":\"라떼\",\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"name\":\"라떼\",\"qty\":2}]"
       }
      ],
      "dom": {
@@ -1448,7 +2296,7 @@
      "consoleTotal": 3
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m160\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m148\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "eff": {
    "files": {
@@ -1470,10 +2318,6 @@
       {
        "type": "debug",
        "text": "[vite] connecting..."
-      },
-      {
-       "type": "debug",
-       "text": "[vite] connected."
       },
       {
        "type": "info",
@@ -1502,6 +2346,10 @@
       {
        "type": "log",
        "text": "C cart가 바뀔 때"
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
       }
      ],
      "loadConsole": 9,
@@ -1859,6 +2707,9 @@
       }
      ],
      "loadConsole": 9,
+     "lsSteps": [
+      {}
+     ],
      "dom": {
       "h1": [
        {
@@ -2177,7 +3028,7 @@
      "consoleTotal": 11
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m175\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m144\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "save_only": {
    "files": {
@@ -2210,6 +3061,17 @@
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -2564,6 +3426,10 @@
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
       {
+       "type": "reload",
+       "text": ""
+      },
+      {
        "type": "debug",
        "text": "[vite] connecting..."
       },
@@ -2577,6 +3443,20 @@
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      },
+      {
+       "cart": "[]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -2883,10 +3763,10 @@
      "ls": {
       "cart": "[]"
      },
-     "consoleTotal": 6
+     "consoleTotal": 7
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m174\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m153\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "load_effect": {
    "files": {
@@ -2910,15 +3790,26 @@
        "text": "[vite] connecting..."
       },
       {
-       "type": "info",
-       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
-      },
-      {
        "type": "debug",
        "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -3273,6 +4164,10 @@
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
       {
+       "type": "reload",
+       "text": ""
+      },
+      {
        "type": "debug",
        "text": "[vite] connecting..."
       },
@@ -3286,6 +4181,20 @@
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      },
+      {
+       "cart": "[]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -3592,10 +4501,434 @@
      "ls": {
       "cart": "[]"
      },
-     "consoleTotal": 6
+     "consoleTotal": 7
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m154\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m213\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "le_log": {
+   "files": {
+    "App.tsx": "import { useEffect, useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Cart, { type CartItem } from \"./components/Cart\";\nimport Footer from \"./components/Footer\";\nimport { menus } from \"./data/menu\";\n\nfunction App() {\n  const [cart, setCart] = useState<CartItem[]>([]);\n\n  useEffect(() => {\n    const saved = localStorage.getItem(\"cart\");\n    console.log(\n      \"불러오기 effect: 서랍에서 꺼낸 글자\",\n      saved === null ? \"null\" : saved.slice(0, 12),\n    );\n    if (saved) {\n      setCart(JSON.parse(saved));\n    }\n  }, []);\n\n  useEffect(() => {\n    console.log(\n      \"저장 effect: 저장하는 글자\",\n      JSON.stringify(cart).slice(0, 12),\n    );\n    localStorage.setItem(\"cart\", JSON.stringify(cart));\n  }, [cart]);\n\n  function handleAdd(id: number) {\n    const inCart = cart.find((c) => c.id === id);\n    if (inCart) {\n      setCart(cart.map((c) => (c.id === id ? { ...c, qty: c.qty + 1 } : c)));\n      return;\n    }\n    const menu = menus.find((m) => m.id === id);\n    if (menu) {\n      setCart([\n        ...cart,\n        { id: menu.id, name: menu.name, price: menu.price, qty: 1 },\n      ]);\n    }\n  }\n\n  function handleRemove(id: number) {\n    setCart(cart.filter((c) => c.id !== id));\n  }\n\n  function handleClear() {\n    setCart([]);\n  }\n\n  const count = cart.reduce((sum, c) => sum + c.qty, 0);\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Cart items={cart} onRemove={handleRemove} onClear={handleClear} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Cart.tsx": "export type CartItem = {\n  id: number;\n  name: string;\n  price: number;\n  qty: number;\n};\n\ntype CartProps = {\n  items: CartItem[];\n  onRemove: (id: number) => void;\n  onClear: () => void;\n};\n\nfunction Cart({ items, onRemove, onClear }: CartProps) {\n  const total = items.reduce((sum, c) => sum + c.price * c.qty, 0);\n\n  return (\n    <section className=\"mx-auto mt-6 max-w-sm rounded-2xl bg-white p-6 shadow-md\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">장바구니</h2>\n      {items.length === 0 && (\n        <p className=\"mt-2 text-amber-700\">아직 담은 메뉴가 없어요</p>\n      )}\n      <ul>\n        {items.map((c) => (\n          <li key={c.id} className=\"mt-3 text-lg\">\n            {c.name} × {c.qty} · {c.price * c.qty}원\n            <button\n              className=\"ml-3 rounded-full bg-amber-200 px-3 py-1 text-sm font-bold text-amber-900\"\n              onClick={() => onRemove(c.id)}\n            >\n              빼기\n            </button>\n          </li>\n        ))}\n      </ul>\n      <p className=\"mt-4 text-xl font-bold text-amber-900\">합계 {total}원</p>\n      <button\n        className=\"mt-4 rounded-full bg-amber-900 px-5 py-2 font-bold text-white\"\n        onClick={onClear}\n      >\n        비우기\n      </button>\n    </section>\n  );\n}\n\nexport default Cart;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: (id: number) => void;\n};\n\nfunction MenuCard({ id, name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={() => onAdd(id)}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport SearchBox from \"./SearchBox\";\nimport { menus } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: (id: number) => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [keyword, setKeyword] = useState(\"\");\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <SearchBox keyword={keyword} onSearch={setKeyword} />\n      {shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          id={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "components/SearchBox.tsx": "type SearchBoxProps = {\n  keyword: string;\n  onSearch: (text: string) => void;\n};\n\nfunction SearchBox({ keyword, onSearch }: SearchBoxProps) {\n  return (\n    <input\n      className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n      placeholder=\"메뉴 찾기\"\n      value={keyword}\n      onChange={(e) => onSearch(e.target.value)}\n    />\n  );\n}\n\nexport default SearchBox;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "le_log": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting..."
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "불러오기 effect: 서랍에서 꺼낸 글자 null"
+      },
+      {
+       "type": "log",
+       "text": "저장 effect: 저장하는 글자 []"
+      },
+      {
+       "type": "log",
+       "text": "불러오기 effect: 서랍에서 꺼낸 글자 []"
+      },
+      {
+       "type": "log",
+       "text": "저장 effect: 저장하는 글자 []"
+      },
+      {
+       "type": "log",
+       "text": "저장 effect: 저장하는 글자 []"
+      },
+      {
+       "type": "log",
+       "text": "저장 effect: 저장하는 글자 [{\"id\":1,\"na"
+      },
+      {
+       "type": "log",
+       "text": "저장 effect: 저장하는 글자 [{\"id\":1,\"na"
+      },
+      {
+       "type": "log",
+       "text": "저장 effect: 저장하는 글자 [{\"id\":1,\"na"
+      },
+      {
+       "type": "reload",
+       "text": ""
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connecting..."
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "불러오기 effect: 서랍에서 꺼낸 글자 [{\"id\":1,\"na"
+      },
+      {
+       "type": "log",
+       "text": "저장 effect: 저장하는 글자 []"
+      },
+      {
+       "type": "log",
+       "text": "불러오기 effect: 서랍에서 꺼낸 글자 []"
+      },
+      {
+       "type": "log",
+       "text": "저장 effect: 저장하는 글자 []"
+      },
+      {
+       "type": "log",
+       "text": "저장 effect: 저장하는 글자 []"
+      }
+     ],
+     "loadConsole": 8,
+     "lsSteps": [
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      },
+      {
+       "cart": "[]"
+      }
+     ],
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       },
+       {
+        "tag": "section",
+        "text": "장바구니아직 담은 메뉴가 없어요합계 0원비우기",
+        "rect": [
+         88,
+         1062,
+         384,
+         212
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "비우기",
+        "rect": [
+         112,
+         1210,
+         88,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "아직 담은 메뉴가 없어요",
+        "rect": [
+         112,
+         1126,
+         336,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "합계 0원",
+        "rect": [
+         112,
+         1166,
+         336,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "장바구니",
+        "rect": [
+         112,
+         1086,
+         336,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1374
+        ]
+       }
+      ],
+      "body": 1374,
+      "unknown": []
+     },
+     "ls": {
+      "cart": "[]"
+     },
+     "consoleTotal": 20
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m172\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "lazy": {
    "files": {
@@ -3619,15 +4952,26 @@
        "text": "[vite] connecting..."
       },
       {
-       "type": "debug",
-       "text": "[vite] connected."
-      },
-      {
        "type": "info",
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -3982,6 +5326,10 @@
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
       {
+       "type": "reload",
+       "text": ""
+      },
+      {
        "type": "debug",
        "text": "[vite] connecting..."
       },
@@ -3995,6 +5343,20 @@
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -4332,7 +5694,7 @@
      "ls": {
       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
      },
-     "consoleTotal": 6
+     "consoleTotal": 7
     },
     "lazy_clear": {
      "console": [
@@ -4349,6 +5711,10 @@
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
       {
+       "type": "reload",
+       "text": ""
+      },
+      {
        "type": "debug",
        "text": "[vite] connecting..."
       },
@@ -4362,6 +5728,23 @@
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      },
+      {
+       "cart": "[]"
+      },
+      {
+       "cart": "[]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -4668,10 +6051,10 @@
      "ls": {
       "cart": "[]"
      },
-     "consoleTotal": 6
+     "consoleTotal": 7
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m172\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m208\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "e_null": {
    "files": {
@@ -4695,6 +6078,10 @@
        "text": "[vite] connecting..."
       },
       {
+       "type": "debug",
+       "text": "[vite] connected."
+      },
+      {
        "type": "info",
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
@@ -4705,10 +6092,6 @@
       {
        "type": "warning",
        "text": "%s\n\n%s\n An error occurred in the <App> component. Consider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries."
-      },
-      {
-       "type": "debug",
-       "text": "[vite] connected."
       }
      ],
      "loadConsole": 5,
@@ -4730,7 +6113,7 @@
      "consoleTotal": 5
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m151\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:58:27 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mTypeError\u001b[22m: Cannot read properties of null (reading 'reduce')\n\u001b[39m > App src/App.tsx:40:21\n    38 |    }\n    39 |  \n    40 |    const count = cart.reduce((sum, c) => sum + c.qty, 0);\n       |                       ^\n    41 |  \n    42 |    return (\n > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:19\n > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:21\n > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:18\n > beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:17\n > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29\n > performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:21\n > workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:40\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:10\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:34\n\n\u001b[2m4:58:27 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.warn] \u001b[22mAn error occurred in the <App> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m168\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:57:33 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mTypeError\u001b[22m: Cannot read properties of null (reading 'reduce')\n\u001b[39m > App src/App.tsx:40:21\n    38 |    }\n    39 |  \n    40 |    const count = cart.reduce((sum, c) => sum + c.qty, 0);\n       |                       ^\n    41 |  \n    42 |    return (\n > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:19\n > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:21\n > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:18\n > beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:17\n > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29\n > performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:21\n > workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:40\n > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:10\n > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:34\n\n\u001b[2m5:57:33 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.warn] \u001b[22mAn error occurred in the <App> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n\n"
   },
   "e_object": {
    "files": {
@@ -4754,15 +6137,26 @@
        "text": "[vite] connecting..."
       },
       {
-       "type": "debug",
-       "text": "[vite] connected."
-      },
-      {
        "type": "info",
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "cart": "[object Object]"
+      },
+      {
+       "cart": "[object Object]"
+      },
+      {
+       "cart": "[object Object],[object Object]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -5103,7 +6497,7 @@
      "consoleTotal": 3
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m157\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m192\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "e_broken": {
    "files": {
@@ -5135,6 +6529,10 @@
        "text": "[vite] connected."
       },
       {
+       "type": "reload",
+       "text": ""
+      },
+      {
        "type": "debug",
        "text": "[vite] connecting..."
       },
@@ -5162,6 +6560,14 @@
        "result": "__undefined__"
       }
      ],
+     "lsSteps": [
+      {
+       "cart": "[object Object]"
+      },
+      {
+       "cart": "[object Object]"
+      }
+     ],
      "dom": {
       "h1": [],
       "header": [],
@@ -5179,10 +6585,10 @@
      "ls": {
       "cart": "[object Object]"
      },
-     "consoleTotal": 8
+     "consoleTotal": 9
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m158\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:58:38 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mSyntaxError\u001b[22m: \"[object Object]\" is not valid JSON\n\u001b[39m > src/App.tsx:11:24\n    9  |    const [cart, setCart] = useState<CartItem[]>(() => {\n    10 |      const saved = localStorage.getItem(\"cart\");\n    11 |      return saved ? JSON.parse(saved) : [];\n       |                          ^\n    12 |    });\n    13 |  \n > mountStateImpl node_modules/react-dom/cjs/react-dom-client.development.js:8650:23\n > mountState node_modules/react-dom/cjs/react-dom-client.development.js:8671:21\n > Object.useState node_modules/react-dom/cjs/react-dom-client.development.js:28913:17\n > exports.useState node_modules/react/cjs/react.development.js:1309:33\n > App src/App.tsx:9:26\n > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:19\n > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:21\n > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:18\n\n\u001b[2m4:58:38 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.warn] \u001b[22mAn error occurred in the <App> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m169\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:57:44 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mSyntaxError\u001b[22m: \"[object Object]\" is not valid JSON\n\u001b[39m > src/App.tsx:11:24\n    9  |    const [cart, setCart] = useState<CartItem[]>(() => {\n    10 |      const saved = localStorage.getItem(\"cart\");\n    11 |      return saved ? JSON.parse(saved) : [];\n       |                          ^\n    12 |    });\n    13 |  \n > mountStateImpl node_modules/react-dom/cjs/react-dom-client.development.js:8650:23\n > mountState node_modules/react-dom/cjs/react-dom-client.development.js:8671:21\n > Object.useState node_modules/react-dom/cjs/react-dom-client.development.js:28913:17\n > exports.useState node_modules/react/cjs/react.development.js:1309:33\n > App src/App.tsx:9:26\n > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:19\n > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:21\n > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:18\n\n\u001b[2m5:57:44 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.warn] \u001b[22mAn error occurred in the <App> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n\n"
   },
   "e_try": {
    "files": {
@@ -5214,16 +6620,20 @@
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
       {
+       "type": "reload",
+       "text": ""
+      },
+      {
        "type": "debug",
        "text": "[vite] connecting..."
       },
       {
-       "type": "info",
-       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
-      },
-      {
        "type": "debug",
        "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       }
      ],
      "loadConsole": 3,
@@ -5231,6 +6641,14 @@
       {
        "code": "localStorage.setItem('cart', '[object Object]')",
        "result": "__undefined__"
+      }
+     ],
+     "lsSteps": [
+      {
+       "cart": "[object Object]"
+      },
+      {
+       "cart": "[]"
       }
      ],
      "dom": {
@@ -5539,7 +6957,7 @@
      "ls": {
       "cart": "[]"
      },
-     "consoleTotal": 6
+     "consoleTotal": 7
     },
     "e_try_ok": {
      "console": [
@@ -5556,6 +6974,10 @@
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
       {
+       "type": "reload",
+       "text": ""
+      },
+      {
        "type": "debug",
        "text": "[vite] connecting..."
       },
@@ -5569,6 +6991,20 @@
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -5906,10 +7342,10 @@
      "ls": {
       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
      },
-     "consoleTotal": 6
+     "consoleTotal": 7
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m169\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m166\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "e_key": {
    "files": {
@@ -5941,6 +7377,10 @@
        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
       },
       {
+       "type": "reload",
+       "text": ""
+      },
+      {
        "type": "debug",
        "text": "[vite] connecting..."
       },
@@ -5954,6 +7394,20 @@
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}]"
+      },
+      {
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      },
+      {
+       "cart": "[]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -6260,10 +7714,10 @@
      "ls": {
       "cart": "[]"
      },
-     "consoleTotal": 6
+     "consoleTotal": 7
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m153\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m157\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "ex_search": {
    "files": {
@@ -6287,12 +7741,16 @@
        "text": "[vite] connecting..."
       },
       {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
        "type": "debug",
        "text": "[vite] connected."
       },
       {
-       "type": "info",
-       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+       "type": "reload",
+       "text": ""
       },
       {
        "type": "debug",
@@ -6308,6 +7766,16 @@
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "keyword": "라",
+       "cart": "[]"
+      },
+      {
+       "keyword": "라",
+       "cart": "[]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -6495,10 +7963,10 @@
       "keyword": "라",
       "cart": "[]"
      },
-     "consoleTotal": 6
+     "consoleTotal": 7
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m154\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m150\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   },
   "ex_search_full": {
    "files": {
@@ -6530,6 +7998,10 @@
        "text": "[vite] connected."
       },
       {
+       "type": "reload",
+       "text": ""
+      },
+      {
        "type": "debug",
        "text": "[vite] connecting..."
       },
@@ -6543,6 +8015,28 @@
       }
      ],
      "loadConsole": 3,
+     "lsSteps": [
+      {
+       "keyword": "",
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}]"
+      },
+      {
+       "keyword": "",
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}]"
+      },
+      {
+       "keyword": "",
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      },
+      {
+       "keyword": "모",
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      },
+      {
+       "keyword": "모",
+       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
+      }
+     ],
      "dom": {
       "h1": [
        {
@@ -6761,418 +8255,12 @@
       "keyword": "모",
       "cart": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}]"
      },
-     "consoleTotal": 6
+     "consoleTotal": 7
     }
    },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m155\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
-  },
-  "le_log": {
-   "files": {
-    "App.tsx": "import { useEffect, useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Cart, { type CartItem } from \"./components/Cart\";\nimport Footer from \"./components/Footer\";\nimport { menus } from \"./data/menu\";\n\nfunction App() {\n  const [cart, setCart] = useState<CartItem[]>([]);\n\n  useEffect(() => {\n    const saved = localStorage.getItem(\"cart\");\n    console.log(\n      \"불러오기 effect: 서랍에서 꺼낸 글자\",\n      saved === null ? \"null\" : saved.slice(0, 12),\n    );\n    if (saved) {\n      setCart(JSON.parse(saved));\n    }\n  }, []);\n\n  useEffect(() => {\n    console.log(\n      \"저장 effect: 저장하는 글자\",\n      JSON.stringify(cart).slice(0, 12),\n    );\n    localStorage.setItem(\"cart\", JSON.stringify(cart));\n  }, [cart]);\n\n  function handleAdd(id: number) {\n    const inCart = cart.find((c) => c.id === id);\n    if (inCart) {\n      setCart(cart.map((c) => (c.id === id ? { ...c, qty: c.qty + 1 } : c)));\n      return;\n    }\n    const menu = menus.find((m) => m.id === id);\n    if (menu) {\n      setCart([\n        ...cart,\n        { id: menu.id, name: menu.name, price: menu.price, qty: 1 },\n      ]);\n    }\n  }\n\n  function handleRemove(id: number) {\n    setCart(cart.filter((c) => c.id !== id));\n  }\n\n  function handleClear() {\n    setCart([]);\n  }\n\n  const count = cart.reduce((sum, c) => sum + c.qty, 0);\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Cart items={cart} onRemove={handleRemove} onClear={handleClear} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
-    "components/Cart.tsx": "export type CartItem = {\n  id: number;\n  name: string;\n  price: number;\n  qty: number;\n};\n\ntype CartProps = {\n  items: CartItem[];\n  onRemove: (id: number) => void;\n  onClear: () => void;\n};\n\nfunction Cart({ items, onRemove, onClear }: CartProps) {\n  const total = items.reduce((sum, c) => sum + c.price * c.qty, 0);\n\n  return (\n    <section className=\"mx-auto mt-6 max-w-sm rounded-2xl bg-white p-6 shadow-md\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">장바구니</h2>\n      {items.length === 0 && (\n        <p className=\"mt-2 text-amber-700\">아직 담은 메뉴가 없어요</p>\n      )}\n      <ul>\n        {items.map((c) => (\n          <li key={c.id} className=\"mt-3 text-lg\">\n            {c.name} × {c.qty} · {c.price * c.qty}원\n            <button\n              className=\"ml-3 rounded-full bg-amber-200 px-3 py-1 text-sm font-bold text-amber-900\"\n              onClick={() => onRemove(c.id)}\n            >\n              빼기\n            </button>\n          </li>\n        ))}\n      </ul>\n      <p className=\"mt-4 text-xl font-bold text-amber-900\">합계 {total}원</p>\n      <button\n        className=\"mt-4 rounded-full bg-amber-900 px-5 py-2 font-bold text-white\"\n        onClick={onClear}\n      >\n        비우기\n      </button>\n    </section>\n  );\n}\n\nexport default Cart;\n",
-    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
-    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
-    "components/MenuCard.tsx": "type MenuCardProps = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: (id: number) => void;\n};\n\nfunction MenuCard({ id, name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={() => onAdd(id)}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
-    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport SearchBox from \"./SearchBox\";\nimport { menus } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: (id: number) => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [keyword, setKeyword] = useState(\"\");\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <SearchBox keyword={keyword} onSearch={setKeyword} />\n      {shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          id={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
-    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
-    "components/SearchBox.tsx": "type SearchBoxProps = {\n  keyword: string;\n  onSearch: (text: string) => void;\n};\n\nfunction SearchBox({ keyword, onSearch }: SearchBoxProps) {\n  return (\n    <input\n      className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n      placeholder=\"메뉴 찾기\"\n      value={keyword}\n      onChange={(e) => onSearch(e.target.value)}\n    />\n  );\n}\n\nexport default SearchBox;\n",
-    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
-   },
-   "prettierError": {},
-   "tsc": "",
-   "shots": {
-    "le_log": {
-     "console": [
-      {
-       "type": "debug",
-       "text": "[vite] connecting..."
-      },
-      {
-       "type": "info",
-       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
-      },
-      {
-       "type": "log",
-       "text": "불러오기 effect: 서랍에서 꺼낸 글자 null"
-      },
-      {
-       "type": "log",
-       "text": "저장 effect: 저장하는 글자 []"
-      },
-      {
-       "type": "log",
-       "text": "불러오기 effect: 서랍에서 꺼낸 글자 []"
-      },
-      {
-       "type": "log",
-       "text": "저장 effect: 저장하는 글자 []"
-      },
-      {
-       "type": "debug",
-       "text": "[vite] connected."
-      },
-      {
-       "type": "log",
-       "text": "저장 effect: 저장하는 글자 []"
-      },
-      {
-       "type": "log",
-       "text": "저장 effect: 저장하는 글자 [{\"id\":1,\"na"
-      },
-      {
-       "type": "log",
-       "text": "저장 effect: 저장하는 글자 [{\"id\":1,\"na"
-      },
-      {
-       "type": "log",
-       "text": "저장 effect: 저장하는 글자 [{\"id\":1,\"na"
-      },
-      {
-       "type": "debug",
-       "text": "[vite] connecting..."
-      },
-      {
-       "type": "debug",
-       "text": "[vite] connected."
-      },
-      {
-       "type": "info",
-       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
-      },
-      {
-       "type": "log",
-       "text": "불러오기 effect: 서랍에서 꺼낸 글자 [{\"id\":1,\"na"
-      },
-      {
-       "type": "log",
-       "text": "저장 effect: 저장하는 글자 []"
-      },
-      {
-       "type": "log",
-       "text": "불러오기 effect: 서랍에서 꺼낸 글자 []"
-      },
-      {
-       "type": "log",
-       "text": "저장 effect: 저장하는 글자 []"
-      },
-      {
-       "type": "log",
-       "text": "저장 effect: 저장하는 글자 []"
-      }
-     ],
-     "loadConsole": 8,
-     "dom": {
-      "h1": [
-       {
-        "tag": "h1",
-        "text": "우리 카페 메뉴",
-        "rect": [
-         40,
-         40,
-         480,
-         40
-        ]
-       }
-      ],
-      "header": [
-       {
-        "tag": "header",
-        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
-        "rect": [
-         40,
-         40,
-         480,
-         156
-        ]
-       }
-      ],
-      "section": [
-       {
-        "tag": "section",
-        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
-        "rect": [
-         40,
-         220,
-         480,
-         818
-        ]
-       },
-       {
-        "tag": "section",
-        "text": "장바구니아직 담은 메뉴가 없어요합계 0원비우기",
-        "rect": [
-         88,
-         1062,
-         384,
-         212
-        ]
-       }
-      ],
-      "card": [
-       {
-        "tag": "div",
-        "text": "아메리카노4500원담기",
-        "rect": [
-         88,
-         286,
-         384,
-         174
-        ]
-       },
-       {
-        "tag": "div",
-        "text": "라떼품절5000원오늘은 품절이에요",
-        "rect": [
-         88,
-         484,
-         384,
-         158
-        ]
-       },
-       {
-        "tag": "div",
-        "text": "모카5500원담기",
-        "rect": [
-         88,
-         666,
-         384,
-         174
-        ]
-       },
-       {
-        "tag": "div",
-        "text": "녹차4800원담기",
-        "rect": [
-         88,
-         864,
-         384,
-         174
-        ]
-       }
-      ],
-      "button": [
-       {
-        "tag": "button",
-        "text": "담기",
-        "rect": [
-         113,
-         395,
-         72,
-         40
-        ]
-       },
-       {
-        "tag": "button",
-        "text": "담기",
-        "rect": [
-         113,
-         775,
-         72,
-         40
-        ]
-       },
-       {
-        "tag": "button",
-        "text": "담기",
-        "rect": [
-         113,
-         973,
-         72,
-         40
-        ]
-       },
-       {
-        "tag": "button",
-        "text": "비우기",
-        "rect": [
-         112,
-         1210,
-         88,
-         40
-        ]
-       }
-      ],
-      "p": [
-       {
-        "tag": "p",
-        "text": "매일 9시부터 21시까지 열어요",
-        "rect": [
-         40,
-         88,
-         480,
-         24
-        ]
-       },
-       {
-        "tag": "p",
-        "text": "장바구니 0잔",
-        "rect": [
-         88,
-         136,
-         384,
-         60
-        ]
-       },
-       {
-        "tag": "p",
-        "text": "4500원",
-        "rect": [
-         113,
-         351,
-         334,
-         28
-        ]
-       },
-       {
-        "tag": "p",
-        "text": "5000원",
-        "rect": [
-         113,
-         549,
-         334,
-         28
-        ]
-       },
-       {
-        "tag": "p",
-        "text": "오늘은 품절이에요",
-        "rect": [
-         113,
-         593,
-         334,
-         24
-        ]
-       },
-       {
-        "tag": "p",
-        "text": "5500원",
-        "rect": [
-         113,
-         731,
-         334,
-         28
-        ]
-       },
-       {
-        "tag": "p",
-        "text": "4800원",
-        "rect": [
-         113,
-         929,
-         334,
-         28
-        ]
-       },
-       {
-        "tag": "p",
-        "text": "아직 담은 메뉴가 없어요",
-        "rect": [
-         112,
-         1126,
-         336,
-         24
-        ]
-       },
-       {
-        "tag": "p",
-        "text": "합계 0원",
-        "rect": [
-         112,
-         1166,
-         336,
-         28
-        ]
-       }
-      ],
-      "h2": [
-       {
-        "tag": "h2",
-        "text": "아메리카노",
-        "rect": [
-         113,
-         311,
-         334,
-         32
-        ]
-       },
-       {
-        "tag": "h2",
-        "text": "라떼품절",
-        "rect": [
-         113,
-         509,
-         334,
-         32
-        ]
-       },
-       {
-        "tag": "h2",
-        "text": "모카",
-        "rect": [
-         113,
-         691,
-         334,
-         32
-        ]
-       },
-       {
-        "tag": "h2",
-        "text": "녹차",
-        "rect": [
-         113,
-         889,
-         334,
-         32
-        ]
-       },
-       {
-        "tag": "h2",
-        "text": "장바구니",
-        "rect": [
-         112,
-         1086,
-         336,
-         32
-        ]
-       }
-      ],
-      "li": [],
-      "input": [
-       {
-        "tag": "input",
-        "text": "",
-        "rect": [
-         88,
-         220,
-         384,
-         42
-        ]
-       }
-      ],
-      "main": [
-       {
-        "tag": "main",
-        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
-        "rect": [
-         0,
-         0,
-         560,
-         1374
-        ]
-       }
-      ],
-      "body": 1374,
-      "unknown": []
-     },
-     "ls": {
-      "cart": "[]"
-     },
-     "consoleTotal": 19
-    }
-   },
-   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m236\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m183\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
   }
  },
  "chromium": "158.0.8127.88",
- "devStart": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m321\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+ "devStart": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m294\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
 }

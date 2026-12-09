@@ -42,6 +42,13 @@ def app_with(init=None, effects="", imp=IMP):
 # the 89 app as it was: nothing is kept
 state("base89", shots={"base89_added": ADD, "base89_reload": ADD + RELOAD})
 
+# why: App runs again from the top after F5 (a log in App shows it)
+why = base_app.replace('''  const count = cart.reduce((sum, c) => sum + c.qty, 0);
+''', '''  const count = cart.reduce((sum, c) => sum + c.qty, 0);
+  console.log("App 실행, 장바구니", count, "잔");
+''')
+state("why_log", app=why, shots={"why_log": ADD + RELOAD})
+
 # Console: the five lines of the storage API
 state("consoleapi", shots={"api": [
     ["eval", "localStorage.setItem('cart', 'latte')"],
@@ -50,7 +57,13 @@ state("consoleapi", shots={"api": [
     ["eval", "localStorage.setItem('count', 3)"],
     ["eval", "localStorage.getItem('count')"],
     ["eval", "typeof localStorage.getItem('count')"],
+    ["eval", "localStorage.getItem('count') + 1"],
     ["eval", "localStorage.removeItem('cart')"],
+    ["eval", "localStorage.getItem('cart')"],
+], "persist": [
+    ["eval", "localStorage.setItem('cart', 'latte')"],
+    ["eval", "localStorage.getItem('cart')"],
+    ["reload"],
     ["eval", "localStorage.getItem('cart')"],
 ], "api2": [
     ["eval", "localStorage.setItem('cart', [{ name: '라떼', qty: 2 }])"],

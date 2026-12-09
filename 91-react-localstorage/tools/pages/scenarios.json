@@ -45,6 +45,38 @@
    ]
   }
  },
+ "why_log": {
+  "files": [
+   "App.tsx",
+   "components/Cart.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "components/SearchBox.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "why_log": [
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     1
+    ],
+    [
+     "reload"
+    ]
+   ]
+  }
+ },
  "consoleapi": {
   "files": [
    "App.tsx",
@@ -85,7 +117,28 @@
     ],
     [
      "eval",
+     "localStorage.getItem('count') + 1"
+    ],
+    [
+     "eval",
      "localStorage.removeItem('cart')"
+    ],
+    [
+     "eval",
+     "localStorage.getItem('cart')"
+    ]
+   ],
+   "persist": [
+    [
+     "eval",
+     "localStorage.setItem('cart', 'latte')"
+    ],
+    [
+     "eval",
+     "localStorage.getItem('cart')"
+    ],
+    [
+     "reload"
     ],
     [
      "eval",

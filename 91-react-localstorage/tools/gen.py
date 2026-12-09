@@ -93,7 +93,7 @@ def con_rows(shot, state, f="App.tsx", limit=None):
     rows = []
     for c in SH[shot]["console"]:
         t = c["text"]
-        if c["type"] in ("debug", "info") or t.startswith("%s\n\n%s"):
+        if c["type"] in ("debug", "info", "reload") or t.startswith("%s\n\n%s"):
             continue
         if c["type"] == "pageerror":
             rows.append(("error", f"Uncaught {'SyntaxError' if 'valid JSON' in t else 'TypeError'}: {t}", ""))
@@ -201,6 +201,108 @@ def apptab(x, y, w, ls, fs=22, attrs="", hl=None, empty="저장된 값이 없어
 
 def apph(ls, fs=22):
     return 48 + 42 + 40 + (sum(50 + (30 if len(v) > 32 else 0) for v in ls.values()) if ls else 62)
+
+
+
+
+def drawer(x, y, w, rows, order=None, fs=26, title="localStorage", sub="localhost:5173", tid=None, ids=None, starts=None, attrs="", dark=False):
+    """The browser's drawer: an orange object with a handle and key -> value rows. ids[k] names the value cell of row k so
+    text() can change it; starts[k] is its first value (data-start)."""
+    ids, starts = ids or {}, starts or {}
+    bg, ink, sub_c, line = ("#2A2F3B", "#F6F5F1", "#BFC6D4", "#4A5262") if dark else ("#FFFFFF", INK, SUB, "#EFE6D6")
+    at = (rise(order) if order else "") + attrs
+    idt = f' id="{tid}"' if tid else ""
+    out = (f'<div{idt}{at} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;box-sizing:border-box;border-radius:18px;background:{bg};border:4px solid {DRAWER};overflow:hidden">'
+           f'<div style="height:64px;background:{"#3A2F1E" if dark else "#FFF4E2"};display:flex;flex-direction:row;align-items:center;gap:16px;padding:0 24px;border-bottom:3px solid {DRAWER}">'
+           f'<div style="width:56px;height:12px;border-radius:6px;background:{DRAWER};flex:none"></div>'
+           + p(f"font-family:{MONO};font-size:{fs}px;font-weight:700;color:{DRAWER};white-space:nowrap", e(title))
+           + p(f"margin-left:auto;font-family:{SANS};font-size:{fs - 6}px;color:{sub_c};white-space:nowrap", e(sub)) + '</div>')
+    for k, (key, val) in enumerate(rows):
+        vid = f' id="{ids[k]}"' if k in ids else ""
+        ds = f' data-start="{html.escape(starts[k])}"' if k in starts else ""
+        out += (f'<div style="display:flex;flex-direction:row;align-items:center;gap:18px;padding:14px 24px;border-top:{"0" if k == 0 else "2px solid " + line}">'
+                + p(f"flex:none;font-family:{MONO};font-size:{fs}px;font-weight:700;color:{ink}", e(key))
+                + p(f"flex:none;font-family:{SANS};font-size:{fs - 4}px;color:{sub_c}", "→")
+                + p(f"flex:1;font-family:{MONO};font-size:{fs}px;font-weight:700;color:{DRAWER};word-break:break-all", e(val), vid + ds) + '</div>')
+    return out + '</div>'
+
+
+def drawer_h(rows, fs=26, w=600):
+    h = 64 + 8
+    for key, val in rows:
+        room = w - 48 - tw(key, fs) - 60
+        n = max(1, -(-int(tw(val, fs)) // max(1, int(room))))
+        h += 28 + n * fs * 1.5 + 2
+    return int(h)
+
+
+def short(v, n=26):
+    """A drawer value cut to n characters with … (the real value is longer)."""
+    return v if len(v) <= n else v[:n - 1] + "…"
+
+
+def devtools(x, y, w, h, ls, fs=24, hl=None, order=None, ids=None, attrs=""):
+    """Chrome DevTools, Application panel: tabs, the Storage tree on the left with Local storage open, the key / value table.
+    Returns (html, geometry dict with the centers of the Application tab, the tree item and each row)."""
+    ids = ids or {}
+    at = (rise(order) if order else "") + attrs
+    side = 420
+    g = {}
+    tabs = ""
+    tx = x + 22
+    for t in ("Elements", "Console", "Sources", "Network", "Application"):
+        on = t == "Application"
+        tabs += p(f"font-family:{SANS};font-size:20px;line-height:50px;color:{'#1A73E8' if on else '#5F6368'};border-bottom:{'3px solid #1A73E8' if on else '3px solid transparent'};white-space:nowrap", t)
+        g["tab_" + t] = (tx + tw(t, 20) * 0.92 / 2, y + 25)
+        tx += tw(t, 20) * 0.92 + 30
+    tree = [(0, "Application", False, True), (1, "Manifest", False, False), (0, "Storage", False, True), (1, "Local storage", False, True),
+            (2, "http://localhost:5173", True, False), (1, "Session storage", False, False), (1, "IndexedDB", False, False), (1, "Cookies", False, False)]
+    trows = ""
+    for k, (d, t, sel, bold) in enumerate(tree):
+        yy = 52 + 14 + k * 46
+        trows += (f'<div style="position:absolute;left:0;top:{yy}px;width:{side}px;height:44px;{"background:#D3E3FD;" if sel else ""}display:flex;align-items:center;padding-left:{20 + d * 26}px;box-sizing:border-box">'
+                  + p(f"font-family:{SANS};font-size:{fs - 4}px;font-weight:{700 if bold else 400};color:{'#1F1F1F' if sel or bold else '#5F6368'};white-space:nowrap", ("▾ " if bold and d < 2 else "") + e(t)) + '</div>')
+        if t == "http://localhost:5173":
+            g["tree_origin"] = (x + 20 + d * 26 + 120, y + yy + 22)
+        if t == "Local storage":
+            g["tree_ls"] = (x + 20 + d * 26 + 90, y + yy + 22)
+    rows = ""
+    ry = 52 + 52
+    for k, (key, val) in enumerate(ls.items()):
+        vid = f' id="{ids[key]}"' if key in ids else ""
+        bg = "background:#FFF4D6;" if hl == key else ""
+        rows += (f'<div{vid} style="display:flex;flex-direction:row;border-bottom:1px solid #E8EAED;{bg}">'
+                 + p(f"width:200px;flex:none;font-family:{MONO};font-size:{fs}px;padding:12px 16px;box-sizing:border-box;color:#1F1F1F;border-right:1px solid #DADCE0", e(key))
+                 + p(f"flex:1;font-family:{MONO};font-size:{fs}px;padding:12px 16px;color:#1F1F1F;word-break:break-all", e(val)) + '</div>')
+        g["row_" + key] = (x + side + 100, y + ry + 26)
+        ry += 54 + (int(tw(val, fs)) // max(1, (w - side - 232))) * int(fs * 1.4)
+    hdr = lambda t, ww: p(f"width:{ww}px;flex:none;font-family:{SANS};font-size:{fs - 4}px;font-weight:700;color:#5F6368;padding:12px 16px;box-sizing:border-box;border-right:1px solid #DADCE0", t)
+    out = (f'<div{at} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#FFFFFF;border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.12)">'
+           f'<div style="position:absolute;left:0;top:0;width:{w}px;height:52px;background:#F1F3F4;border-bottom:1px solid #DADCE0;display:flex;flex-direction:row;gap:30px;padding:0 22px;box-sizing:border-box">{tabs}</div>'
+           f'<div style="position:absolute;left:0;top:52px;width:{side}px;height:{h - 52}px;background:#F8F9FA;border-right:1px solid #DADCE0">{trows.replace("top:" , "top:")}</div>'
+           f'<div style="position:absolute;left:{side}px;top:52px;width:{w - side}px">'
+           f'<div style="display:flex;flex-direction:row;background:#F1F3F4;border-bottom:1px solid #DADCE0">{hdr("Key", 200)}{hdr("Value", w - side - 200)}</div>{rows}</div></div>')
+    return out, g
+
+
+def repl_h(rows, fs=24, w=1100):
+    h = 48
+    room = w - 36 - fs * 1.2
+    for code, res in rows:
+        n = max(1, -(-int(tw(code, fs)) // int(room)))
+        h += 21 + (n + 1) * fs * 1.45
+    return int(h)
+
+
+def repl_row_y(rows, k, fs=24, w=1100):
+    """y (from the panel top) of the result line of row k."""
+    return repl_h(rows[:k + 1], fs, w) - 10 - fs * 1.45 / 2
+
+
+def keycap(x, y, k, order=None, size=34, attrs=""):
+    at = (fade(order) if order else "") + attrs
+    return (f'<span{at} style="position:absolute;left:{x}px;top:{y}px;display:inline-block;font-family:{MONO};font-size:{size}px;font-weight:700;line-height:1.2;color:{INK};'
+            f'background:#FFFFFF;border:2px solid #C9CED8;border-bottom-width:6px;border-radius:12px;padding:8px 20px;white-space:nowrap">{e(k)}</span>')
 
 
 exec(open(os.path.join(HERE, "slides.py")).read())
