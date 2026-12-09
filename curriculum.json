@@ -252,6 +252,9 @@
     {"dir": "90-react-filter", "title": "React 11: filter로 메뉴 걸러 보여 주기", "track": "React",
      "goal": "원본 메뉴 배열은 그대로 두고 검색어, 분류, 품절 빼기, 가격 조건으로 filter를 돌려 걸러 낸 shown만 그려요",
      "commands": "`menus.filter((m) => 조건)` `m.name.includes(keyword.trim())` `return matchName && matchCategory && matchSold;` `shown.length` `shown.map((m) => ...)`", "slides": "react-filter-slides.html"},
+    {"dir": "92-react-fetch", "title": "React 13: 서버에서 메뉴 불러오기", "track": "React",
+     "goal": "메뉴를 코드 밖의 menus.json으로 빼 파이썬 서버로 열고, useEffect 안에서 fetch로 받아 와 setMenus로 채우며, 포트가 달라서 막히는 CORS를 Vite proxy로 피해 가요",
+     "commands": "`uv run python -m http.server 8000` `const res = await fetch(\"/api/menus.json\");` `const data = await res.json();` `useEffect(() => { loadMenus(); }, []);` `server: { proxy: { \"/api\": \"http://localhost:8000\" } }`", "slides": "react-fetch-slides.html"},
     {"dir": "93-react-loading-error", "title": "React 14: 서버 데이터의 loading과 error 다루기", "track": "React",
      "goal": "서버가 느리거나 꺼져도 loading과 error state로 불러오는 중, 실패, 성공 화면을 나누고, try catch finally를 async 함수 안 await 둘레에 넣어요",
      "commands": "`useState(true)` `useState<string | null>(null)` `if (!res.ok) { throw new Error(...) }` `} finally { setLoading(false); }` `useEffect(..., [tryCount])`", "slides": "react-loading-error-slides.html"}

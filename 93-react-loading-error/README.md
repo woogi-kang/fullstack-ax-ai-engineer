@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/93-react-loading-error/react-loading-error-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/93-react-loading-error/react-loading-error-slides.pdf) | [90 · React 11: filter로 메뉴 걸러 보여 주기](../90-react-filter) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/93-react-loading-error/react-loading-error-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/93-react-loading-error/react-loading-error-slides.pdf) | [92 · React 13: 서버에서 메뉴 불러오기](../92-react-fetch) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -156,6 +156,6 @@ node ../tools/export.js slides react-loading-error-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 90 · React 11: filter로 메뉴 걸러 보여 주기](../90-react-filter) · [커리큘럼](../README.md)
+[← 이전: 92 · React 13: 서버에서 메뉴 불러오기](../92-react-fetch) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
