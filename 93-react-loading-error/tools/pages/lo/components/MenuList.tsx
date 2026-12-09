@@ -2,10 +2,15 @@ import { useEffect, useState } from "react";
 import MenuCard from "./MenuCard";
 import type { Menu } from "../data/menu";
 
-function MenuList() {
-  const [keyword, setKeyword] = useState("");
+type MenuListProps = {
+  onAdd: () => void;
+};
+
+function MenuList({ onAdd }: MenuListProps) {
   const [menus, setMenus] = useState<Menu[]>([]);
+  const [keyword, setKeyword] = useState("");
   const [loading, setLoading] = useState(true);
+  const shown = menus.filter((m) => m.name.includes(keyword));
 
   useEffect(() => {
     async function loadMenus() {
@@ -14,10 +19,13 @@ function MenuList() {
       setMenus(data);
       setLoading(false);
     }
+
     loadMenus();
   }, []);
 
-  const shown = menus.filter((m) => m.name.includes(keyword));
+  useEffect(() => {
+    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : "우리 카페";
+  }, [keyword]);
 
   return (
     <section>
@@ -30,7 +38,7 @@ function MenuList() {
       {loading && <p className="mt-6 text-center text-lg text-amber-700">메뉴를 불러오는 중이에요…</p>}
       {!loading && shown.length === 0 && <p className="mt-4 text-center text-amber-700">찾는 메뉴가 없어요</p>}
       {shown.map((m) => (
-        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />
+        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} onAdd={onAdd} />
       ))}
     </section>
   );

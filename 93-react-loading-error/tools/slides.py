@@ -33,7 +33,7 @@ ORDER.append("toc")
 # Part 1: why
 # =====================================================================================================================
 o = [sec("why")] + head(P1, "서버가 느리면 3초 동안 '찾는 메뉴가 없어요'가 떠요")
-ew = ed("base92", a=8, b=16, top=196, w=1230, fs=30)
+ew = ed("base92", a=13, b=22, top=196, w=1230, fs=30)
 o.append(ew.html())
 i_f = ew.find("await fetch")
 o.append(ew.tint(1, i_f, 1, WAIT, 0.30))
@@ -87,12 +87,12 @@ W("big", o, "요청 하나에는 상태가 셋 있어요. 서버에 물어본 �
 # Part 2: loading
 # =====================================================================================================================
 o = [sec("lo1")] + head(P2, "loading을 true로 시작하고, 그 동안 안내 글을 그려요")
-e1 = ed("lo", a=5, b=8, top=196, w=1150, fs=26)
+e1 = ed("lo", a=9, b=12, top=196, w=1150, fs=26)
 o.append(e1.html())
 i_l = e1.find("loading")
 o.append(e1.tint(1, i_l, 1, WAIT, 0.30))
 o.append(tag(e1.end(i_l) + 26, e1.cy(i_l), "처음엔 true", WAIT, 1, 24))
-e2 = ed("lo", a=28, b=36, top=e1.top + e1.h + 24, w=1150, fs=24)
+e2 = ed("lo", a=36, b=44, top=e1.top + e1.h + 24, w=1150, fs=24)
 o.append(e2.html())
 i_j = e2.find("{loading && (")
 o.append(e2.tint(2, i_j, 3, WAIT, 0.26))
@@ -109,7 +109,7 @@ o.append(why("state가 menus 하나뿐이면 '아직 안 왔다'를 적을 자�
 W("lo1", o, "loading이라는 state를 하나 더 만들어요. true와 false 중 하나를 담는 값이라서 useState에 true를 넣어요. 페이지가 열리면 곧바로 요청을 보내니까 처음부터 기다리는 중이에요. 화면에는 두 줄을 더해요. loading이 true일 때만 메뉴를 불러오는 중이에요를 보여 줘요. 그리고 88에서 만든 찾는 메뉴가 없어요에는 loading이 아닐 때만이라는 조건을 붙여요. 그러지 않으면 기다리는 동안에도 메뉴가 없다고 말해요. 이제 서버가 늦게 답하는 3초 동안 불러오는 중이에요가 떠요." + SHOT + PRET + CLIP)
 
 o = [sec("lo2")] + head(P2, "답을 받은 다음 줄에서 loading을 꺼요")
-e3 = ed("lo", a=9, b=17, top=196, w=1280, fs=34)
+e3 = ed("lo", a=14, b=23, top=196, w=1280, fs=34)
 o.append(e3.html())
 for od, needle, txt, c in [(1, "await fetch", "기다려요", WAIT), (2, "setMenus", "메뉴를 담아요", OKC), (3, "setLoading(false)", "이제 기다림이 끝났어요", WAIT)]:
     i_ = e3.find(needle)
@@ -123,7 +123,7 @@ o.append(tag(96, e3.top + e3.h + 50, "loading은 true로 시작해서 false로 �
 W("lo2", o, "loadMenus 함수를 한 줄씩 읽어요. await fetch에서 서버의 답을 기다려요. 답이 오면 res.json으로 꺼낸 데이터를 setMenus로 담아요. 마지막 줄에서 setLoading(false)로 기다림이 끝났다고 알려요. 그러면 React가 화면을 다시 그리면서 불러오는 중이에요는 사라지고 메뉴 카드가 나와요. 서버가 3초 늦게 답해도 이제 3초 동안은 불러오는 중이에요가 보여요. 여기까지는 서버가 정상일 때만 잘 돌아가요." + SHOT + PRET)
 
 o = [sec("lo3")] + head(P2, "서버가 꺼지면 계속 '불러오는 중'이에요")
-e4 = ed("lo", a=9, b=17, top=196, w=1100, fs=30)
+e4 = ed("lo", a=14, b=23, top=196, w=1100, fs=30)
 o.append(e4.html())
 i_json = e4.find("res.json()")
 o.append(e4.tint(1, i_json, 1, BADC, 0.34))
@@ -160,7 +160,7 @@ o.append(tag(96, et.top + et.h + 50, "76에서는 JSON.parse를 감쌌고, 오�
 W("tc1", o, "76에서 배운 모양을 다시 봐요. try 안에는 실패할 수도 있는 일을 적어요. 오류가 나면 그 줄 아래는 건너뛰고 catch로 가요. catch는 실패했을 때만 실행돼요. finally는 성공해도 실패해도 마지막에 한 번 실행돼요. 76에서는 깨진 설정 파일을 JSON.parse로 읽을 때 이 모양을 썼어요. 오늘은 서버에 물어보는 fetch와 res.json을 try에 넣어요. 서버가 꺼지거나 답이 이상한 것이 바로 실패할 수도 있는 일이에요.")
 
 o = [sec("tc2")] + head(P3, "loadMenus 안에 세 블록을 한 번에 넣어요")
-e5 = ed("full", a=10, b=28, top=196, w=1250, fs=25)
+e5 = ed("full", a=15, b=34, top=190, w=1250, fs=24)
 o.append(e5.html())
 blocks = [("try {", "} catch", 1, TRYC, "해 보기"), ("} catch", "} finally", 2, BADC, "실패하면"), ("} finally", "    }\n", 3, FINC, "마지막에")]
 i_try, i_cat, i_fin = e5.find("try {"), e5.find("} catch"), e5.find("} finally")
@@ -173,7 +173,7 @@ W("tc2", o, "loadMenus 함수 안에 세 블록을 넣었어요. try 안에는 �
 
 # two paths
 o = [sec("tc3")] + head(P3, "성공한 길과 실패한 길은 이렇게 갈라져요")
-ES = dict(top=230, fs=21, a=11, b=25)
+ES = dict(top=230, fs=21, a=16, b=30)
 eL = ed("full", left=96, w=840, **ES)
 eR = ed("full", left=984, w=840, **ES)
 o.append(eL.html() + eR.html())
@@ -229,7 +229,7 @@ W("tc4", o, "주소를 일부러 틀렸어요. menus.json이 아니라 menu.json
 
 # error screen
 o = [sec("tc5")] + head(P3, "실패하면 error 글이 화면에 나와요")
-e6 = ed("full", a=43, b=52, top=196, w=1140, fs=24)
+e6 = ed("full", a=51, b=60, top=196, w=1140, fs=24)
 o.append(e6.html())
 i_e = e6.find("{error && (")
 o.append(e6.lsp(1, i_e, 5))

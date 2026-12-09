@@ -4,7 +4,7 @@
 # Part 4: the class issue
 # =====================================================================================================================
 o = [sec("ob1")] + head(P4, "try로 감쌌는데 catch가 한 번도 안 불려요")
-eo = ed("e_outside", a=20, b=32, top=196, w=1080, fs=26)
+eo = ed("e_outside", a=25, b=37, top=196, w=1080, fs=26)
 o.append(eo.html())
 i_c = eo.find("loadMenus();")
 o.append(eo.boxw(1, i_c, "loadMenus();", BADC))
@@ -21,9 +21,9 @@ o.append(sat_label(BX, 196 + bo1.h + 24 + 140, "loadMenus 함수 안에서 throw
 W("ob1", o, "수업에서 겪은 문제예요. try와 catch로 감쌌는데 서버를 끄니 catch가 한 번도 실행되지 않았어요. 화면에는 메뉴를 불러오지 못했어요 대신 찾는 메뉴가 없어요가 떠요. error에 글이 담기지 않았다는 뜻이에요. Console에는 Uncaught in promise라는 빨간 줄이 남아요. 붙잡히지 않은 오류가 나중에 터졌다는 뜻이에요. 이 코드에서 try는 loadMenus 함수를 부르기만 해요. 그 함수 안의 await는 try 바깥에 있어요. 이게 왜 안 되는지 시간 순서로 따라가 봐요." + SHOT + CONS + PRET)
 
 o = [sec("ob2")] + head(P4, "Console 번호가 말해 줘요: 3번이 4번보다 먼저예요")
-eT = ed("e_outside", a=20, b=32, top=196, w=980, fs=24)
+eT = ed("e_outside", a=25, b=37, top=196, w=980, fs=24)
 o.append(eT.html())
-eF = ed("e_outside", a=11, b=14, top=eT.top + eT.h + 22, w=980, fs=24)
+eF = ed("e_outside", a=16, b=19, top=eT.top + eT.h + 22, w=980, fs=24)
 o.append(eF.html())
 CT = 250
 rows = con_rows("eo_down", "e_outside", skip_net=True)
@@ -83,8 +83,8 @@ W("ob4", o, "왼쪽은 함수를 부르는 곳에 try를 둔 모양이에요. lo
 
 # the fix
 o = [sec("ob5")] + head(P4, "try와 catch를 async 함수 안, await 둘레로 옮겨요")
-eBe = ed("e_outside", a=20, b=32, left=96, top=230, w=820, fs=22)
-eAf = ed("full", a=11, b=27, left=984, top=230, w=840, fs=22)
+eBe = ed("e_outside", a=25, b=37, left=96, top=230, w=820, fs=22)
+eAf = ed("full", a=16, b=33, left=984, top=230, w=840, fs=22)
 o.append(eBe.html() + eAf.html())
 o.append(p(f"position:absolute;left:96px;top:176px;font-size:30px;font-weight:900;color:{BADC}", "고치기 전: 부르는 곳에 try", fade(1)))
 o.append(p(f"position:absolute;left:984px;top:176px;font-size:30px;font-weight:900;color:{OKC}", "고친 뒤: 함수 안에 try", fade(1)))
@@ -120,11 +120,11 @@ W("ob6", o, "수업에서 이런 시도도 나올 수 있어요. 안에서 await
 # Part 5: errors
 # =====================================================================================================================
 o = [sec("er1")] + head(P5, "catch에서 setError를 빼면 '없어요'로 보여요")
-e7 = ed("e_swallow", a=7, b=25, top=196, w=1130, fs=22, squig={1: "setError"})
+e7 = ed("e_swallow", a=11, b=30, top=196, w=1130, fs=22, squig={1: "setError"})
 o.append(e7.html())
 msg, code_, _, _, _ = tsc_msg("e_swallow")
 i_se = e7.find("const [error")
-o.append(hover(e7.left + 560, e7.ly(i_se) + 44, 520, msg, code_, 1, 18))
+o.append(hover(e7.left + 560, e7.ly(i_se) + 70, 520, msg, code_, 1, 18))
 i_cat = e7.find("console.error")
 o.append(e7.tint(2, i_cat, 1, BADC, 0.28))
 o.append(tag(e7.end(i_cat) + 26, e7.cy(i_cat), "여기에 setError가 없어요", BADC, 2, 24))
@@ -136,7 +136,7 @@ o.append(tag(BX, 196 + bsw.h + 30, "실패했는데 '메뉴가 없어요'라고 
 W("er1", o, "console.error만 적고 setError를 빼먹으면 어떻게 될까요. 서버를 끄면 catch는 실행돼서 Console에는 오류가 찍히지만 error는 계속 null이에요. 화면은 loading이 꺼졌고 error도 없고 menus는 비어 있으니 찾는 메뉴가 없어요가 떠요. 서버가 고장 난 건데 메뉴가 없다고 거짓말하는 셈이에요. 이 코드는 오류 메시지가 하나도 안 나서 찾기 어려워요. 다행히 VS Code가 setError를 만들었는데 한 번도 읽지 않았다고 알려 줘요. 이런 회색, 빨간 줄은 그냥 넘기지 말고 읽어 봐요." + TSC + SHOT + PRET)
 
 o = [sec("er2")] + head(P5, "다시 시도할 때 error를 비우지 않으면 옛 오류가 남아요")
-e8 = ed("e_noreset", a=11, b=17, top=196, w=1130, fs=30)
+e8 = ed("e_noreset", a=16, b=22, top=196, w=1130, fs=30)
 o.append(e8.html())
 i_sl = e8.find("setLoading(true)")
 o.append(e8.tint(1, i_sl, 1, WAIT, 0.28))
@@ -171,7 +171,7 @@ W("trouble", o, "막혔을 때 보는 표예요. 앞의 다섯은 Console이나 
 # Part 6: real situations
 # =====================================================================================================================
 o = [sec("rt1")] + head(P6, "다시 시도 버튼은 숫자 하나를 올려서 effect를 다시 불러요")
-e9 = ed("retry", a=11, b=31, top=196, w=1100, fs=22)
+e9 = ed("retry", a=16, b=37, top=196, w=1100, fs=22)
 o.append(e9.html())
 i_d = e9.find("[tryCount]")
 o.append(e9.boxw(1, i_d, "[tryCount]", TRYC))
@@ -179,10 +179,10 @@ o.append(tag(e9.end(i_d) + 26, e9.cy(i_d), "이 숫자가 바뀌면 다시 실�
 i_r1 = e9.find("setLoading(true)")
 o.append(e9.tint(2, i_r1, 2, WAIT, 0.26))
 o.append(tag(e9.end(i_r1) + 26, e9.cy(i_r1), "처음 상태로 되돌려요", WAIT, 2, 22))
-e9s = ed("retry", a=8, b=10, left=1260, top=196, w=564, fs=20, path="")
+e9s = ed("retry", a=12, b=14, left=1260, top=196, w=564, fs=20, path="")
 o.append(e9s.html())
 o.append(e9s.tint(1, e9s.find("tryCount"), 1, TRYC, 0.30))
-e9b = ed("retry", a=46, b=58, left=1260, top=e9s.top + e9s.h + 24, w=564, fs=19, path="")
+e9b = ed("retry", a=54, b=66, left=1260, top=e9s.top + e9s.h + 24, w=564, fs=19, path="")
 o.append(e9b.html())
 o.append(e9b.tint(3, e9b.find("setTryCount"), 1, TRYC, 0.30))
 o.append(tag(1260, e9b.top + e9b.h + 30, "누르면 숫자가 1 올라요", TRYC, 3, 26, lead=False))
@@ -212,7 +212,7 @@ o.append(tag(96, 210 + b1.h + 90, "서버를 안 켠 채 눌러도 오류 화면
 W("rt2", o, "직접 확인하는 순서예요. 먼저 서버를 끈 채로 페이지를 열면 메뉴를 불러오지 못했어요와 다시 시도 버튼이 나와요. 이제 터미널에서 파이썬 서버를 다시 켜요. 그다음 다시 시도를 누르면 불러오는 중이에요가 잠깐 보이고 메뉴가 나와요. 서버를 켜지 않고 다시 시도를 눌러도 같은 오류 화면으로 돌아와요. 새로고침하지 않고 버튼만으로 세 화면을 오갈 수 있어요. 수업에서 직접 서버를 껐다 켜면서 해 봐요." + SHOT)
 
 o = [sec("rt3")] + head(P6, "state 값에 따라 어느 화면이 나오는지 읽어요")
-e10 = ed("retry", a=41, b=63, top=196, w=1050, fs=20)
+e10 = ed("retry", a=49, b=71, top=196, w=1050, fs=20)
 o.append(e10.html())
 for k, (nd, n, c) in enumerate([("{loading && (", 4, WAIT), ("{error && (", 11, BADC), ("{!loading && !error", 3, GRAY), ("{shown.map", 2, OKC)]):
     i = e10.find(nd)

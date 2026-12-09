@@ -36,23 +36,14 @@ ERRBOX = "mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold t
 RETRY = "mt-3 rounded-full bg-red-700 px-5 py-2 text-white"
 
 
-CARD88 = f"""import {{ useState }} from "react";
-
-type MenuCardProps = {{
+CARD88 = f"""type MenuCardProps = {{
   name: string;
   price: number;
   soldOut: boolean;
+  onAdd: () => void;
 }};
 
-function MenuCard({{ name, price, soldOut }}: MenuCardProps) {{
-  const [qty, setQty] = useState(0);
-
-  function minus() {{
-    if (qty > 0) {{
-      setQty(qty - 1);
-    }}
-  }}
-
+function MenuCard({{ name, price, soldOut, onAdd }}: MenuCardProps) {{
   return (
     <div className="{CARD}">
       <h2 className="{H2}">
@@ -63,15 +54,9 @@ function MenuCard({{ name, price, soldOut }}: MenuCardProps) {{
       {{soldOut ? (
         <p className="{SOLD}">오늘은 품절이에요</p>
       ) : (
-        <div className="mt-4">
-          <button className="{QBTN}" onClick={{() => minus()}}>
-            −
-          </button>
-          <span className="mx-4 text-xl font-bold text-amber-900">{{qty}}잔</span>
-          <button className="{QBTN}" onClick={{() => setQty(qty + 1)}}>
-            +
-          </button>
-        </div>
+        <button className="{BTN}" onClick={{onAdd}}>
+          담기
+        </button>
       )}}
     </div>
   );
@@ -90,12 +75,13 @@ FOOTER_TS = """function Footer() {
 
 export default Footer;
 """
-HEADER = ("export default function Header() {\n  return (\n    <header>\n"
+HEADER = ("type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n"
           f'      <h1 className="{H1}">우리 카페 메뉴</h1>\n'
-          '      <p className="mt-2 text-center text-amber-700">매일 9시부터 21시까지 열어요</p>\n    </header>\n  );\n}\n')
+          '      <p className="mt-2 text-center text-amber-700">매일 9시부터 21시까지 열어요</p>\n'
+          f'      <p className="{BAR}">장바구니 {{count}}잔</p>\n    </header>\n  );\n}}\n')
 SEARCH_BLOCK = (f'      <input\n        className="{INPUT}"\n        placeholder="메뉴 찾기"\n        value={{keyword}}\n'
                 '        onChange={(e) => setKeyword(e.target.value)}\n      />\n')
-CARDS = '      {shown.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />\n      ))}\n'
+CARDS = '      {shown.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} onAdd={onAdd} />\n      ))}\n'
 EMPTY_PLAIN = f'      {{shown.length === 0 && <p className="mt-4 text-center text-amber-700">찾는 메뉴가 없어요</p>}}\n'
 EMPTY_LOAD = f'      {{!loading && !error && shown.length === 0 && <p className="mt-4 text-center text-amber-700">찾는 메뉴가 없어요</p>}}\n'
 LOADING_P = f'      {{loading && <p className="{LOAD}">메뉴를 불러오는 중이에요…</p>}}\n'
@@ -121,16 +107,21 @@ def load_fn(path=PATH_OK, mode="plain", logs=False):
             + "      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n")
 
 
-def menulist(mode="plain", path=PATH_OK, call="    loadMenus();\n", deps="[]", fn=None, jsx=None, extra_state="", reset=True):
+PROPS = "type MenuListProps = {\n  onAdd: () => void;\n};\n\n"
+TITLE_EFF = '  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : "우리 카페";\n  }, [keyword]);\n\n'
+
+
+def menulist(mode="plain", path=PATH_OK, call="\n    loadMenus();\n", deps="[]", fn=None, jsx=None, extra_state="", reset=True):
     imp = 'import { useEffect, useState } from "react";\nimport MenuCard from "./MenuCard";\nimport type { Menu } from "../data/menu";\n\n'
-    st = '  const [keyword, setKeyword] = useState("");\n  const [menus, setMenus] = useState<Menu[]>([]);\n'
+    st = '  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState("");\n'
     if mode != "plain":
         st += "  const [loading, setLoading] = useState(true);\n"
     if mode in ("full", "retry", "nook"):
         st += "  const [error, setError] = useState<string | null>(null);\n"
     st += extra_state
-    eff = "\n  useEffect(() => {\n" + (fn or load_fn(path, mode)) + call + f"  }}, {deps});\n\n"
-    shown = "  const shown = menus.filter((m) => m.name.includes(keyword));\n\n"
+    st += "  const shown = menus.filter((m) => m.name.includes(keyword));\n"
+    eff = "\n  useEffect(() => {\n" + (fn or load_fn(path, mode)) + call + f"  }}, {deps});\n\n" + TITLE_EFF
+    shown = ""
     if jsx is None:
         if mode == "plain":
             jsx = EMPTY_PLAIN + CARDS
@@ -138,12 +129,12 @@ def menulist(mode="plain", path=PATH_OK, call="    loadMenus();\n", deps="[]", f
             jsx = LOADING_P + EMPTY_PLAIN.replace("shown.length", "!loading && shown.length") + CARDS
         else:
             jsx = LOADING_P + (ERROR_RETRY if mode == "retry" else ERROR_P) + EMPTY_LOAD + CARDS
-    return (imp + "function MenuList() {\n" + st + eff + shown + "  return (\n    <section>\n" + SEARCH_BLOCK + jsx + "    </section>\n  );\n}\n\nexport default MenuList;\n")
+    return (imp + PROPS + "function MenuList({ onAdd }: MenuListProps) {\n" + st + eff + shown + "  return (\n    <section>\n" + SEARCH_BLOCK + jsx + "    </section>\n  );\n}\n\nexport default MenuList;\n")
 
 
-def app(body="      <Header />\n      <MenuList />\n"):
-    return ('import Header from "./components/Header";\nimport MenuList from "./components/MenuList";\nimport Footer from "./components/Footer";\n\n'
-            "function App() {\n  return (\n" + f'    <main className="{MAIN}">\n' + body + "      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n")
+def app(body="      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n"):
+    return ('import { useState } from "react";\nimport Header from "./components/Header";\nimport MenuList from "./components/MenuList";\nimport Footer from "./components/Footer";\n\n'
+            "function App() {\n  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n" + f'    <main className="{MAIN}">\n' + body + "      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n")
 
 
 COMMON = {"App.tsx": app(), "components/Header.tsx": HEADER, "components/Footer.tsx": FOOTER_TS,
@@ -170,7 +161,7 @@ OUT_CALL = ('    try {\n      console.log("1. try 안에서 loadMenus를 불러�
             '    } catch (err) {\n      console.error(err);\n      setError("메뉴를 불러오지 못했어요");\n    } finally {\n      console.log("3. finally: loading을 꺼요");\n      setLoading(false);\n    }\n')
 state("e_outside", menulist("full", fn=OUT_FN, call=OUT_CALL))
 # async effect callback
-AFX = menulist("full", fn=load_fn(PATH_OK, "full"), call="    loadMenus();\n")
+AFX = menulist("full", fn=load_fn(PATH_OK, "full"), call="\n    loadMenus();\n")
 state("e_asyncfx", AFX.replace("  useEffect(() => {\n    async function loadMenus() {", "  useEffect(async () => {\n    async function loadMenus() {"))
 # wrong path: with and without res.ok
 state("e_404", menulist("full", path="/api/menu.json"))
