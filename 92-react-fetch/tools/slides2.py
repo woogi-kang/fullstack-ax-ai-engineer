@@ -1,278 +1,391 @@
 # Slides of deck 92, part 3 to the end, the table of contents and deck.json. Run through gen.py.
 
-def stage(lines_, kinds=None):
-    return [(k, l) for k, l in zip(kinds or ["out"] * len(lines_), lines_)]
+def tidy(html_, attrs):
+    """Adds build attributes to the outer div of a Browser/Ed html string."""
+    return html_.replace('<div style="position:absolute', f'<div{attrs} style="position:absolute', 1)
+
+
+def stepbox(x, y, w, h, n, text, color, attrs="", fs=28):
+    return (f'<div{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {color};display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 22px">'
+            + p(f"width:46px;height:46px;flex:none;border-radius:50%;background:{color};color:#FFFFFF;font-size:24px;font-weight:900;line-height:46px;text-align:center", str(n))
+            + p(f"font-size:{fs}px;font-weight:700;color:{INK};line-height:1.3;word-break:keep-all", text) + '</div>')
 
 
 # =====================================================================================================================
 # Part 3: in React
 # =====================================================================================================================
 P3 = "3. React에서 불러오기"
-o = [sec("state")] + head(P3, "처음에는 빈 배열이에요. 답이 오면 채워요")
-es = ed("ok", "components/MenuList.tsx", a=8, b=12, top=196, w=1150, fs=26)
+
+# state: [] first, filled later
+o = [sec("state")] + head(P3, "처음에는 빈 배열로 그리고, 답이 오면 채워요")
+es = ed("ok", "components/MenuList.tsx", a=8, b=12, top=196, w=1728, fs=32)
 o.append(es.html())
 i_m = es.find("useState<Menu[]>([])")
 o.append(es.boxw(1, i_m, "useState<Menu[]>([])", BRW))
-o.append(tag(es.end(i_m) + 24, es.cy(i_m), "처음 값은 빈 배열", BRW, 1, 24, w=300))
-o.append(es.tint(2, es.find("menus.filter"), 1, FILEC, 0.26))
-o.append(note(96, es.top + es.h + 36, 1150, "이전에는 menus가 menu.ts에서 import한 배열이었어요. 이제는 서버에서 받은 값을 담을 state예요.", INK, 28, rise(3)))
-o.append(note(96, es.top + es.h + 150, 1150, "타입은 그대로 쓰려고 data/menu.ts에는 Menu 타입만 남겨요.", SUB, 28, rise(3)))
-bb = Browser(1260, 470, 270, "e_off", h_css=420, y0=120, url=":5173")
-ba = Browser(1554, 470, 270, "ok", h_css=420, y0=120, url=":5173")
-o.append(bb.html().replace('<div style="position:absolute', f'<div{fade(4)} style="position:absolute', 1))
-o.append(ba.html().replace('<div style="position:absolute', f'<div{fade(5)} style="position:absolute', 1))
-o.append(sat_label(1260, 470 + bb.h + 14, "답이 오기 전", GRAY, fade(4), 22))
-o.append(sat_label(1554, 470 + ba.h + 14, "답이 온 뒤", PYC, fade(5), 22))
-o.append(why("서버 답은 나중에 오니까, 먼저 빈 배열로 그리고 답이 오면 state를 바꿔서 다시 그려요(88).", 6))
-W("state", o, "서버의 답은 나중에 와요. 그래서 menus를 state로 만들고 처음 값은 빈 배열로 둬요. 배열이 비어 있으면 처음에는 카드가 하나도 안 그려져요. 답이 오면 setMenus로 채우고, 88에서 배운 대로 React가 화면을 다시 그려요. 이전에 menu.ts에서 import하던 menus 자리를 이 state가 대신해요. menu.ts에는 Menu 타입만 남겨 두고 그대로 써요." + SRV)
+o.append(tag(es.end(i_m) + 28, es.cy(i_m), "처음 값은 빈 배열", BRW, 1, 30))
+i_s = es.find("menus.filter")
+o.append(es.under(2, i_s, "menus.filter", FILEC, 5))
+o.append(tag(es.end(i_s) + 28, es.cy(i_s), "아래 코드는 89 그대로", FILEC, 2, 30))
+BY = 560
+bw = 700
+h_css = int((940 - BY - BAR) / (bw / 560))
+bb = Browser(96, BY, bw, "e_off", h_css=h_css, y0=204)
+ba = Browser(1124, BY, bw, "ok", h_css=h_css, y0=204)
+o.append(sat_label(96, BY - 50, "처음 그릴 때  menus = []", GRAY, fade(3), 28))
+o.append(tidy(bb.html(), fade(3)))
+o.append(arrow(820, BY + bb.h / 2, 1100, BY + bb.h / 2, PYC, 4, 6, 22, wipe=True))
+o.append(label(960, BY + bb.h / 2 - 50, "setMenus(data)", PYC, 4, 28))
+o.append(sat_label(1124, BY - 50, "답이 온 뒤  menus = 메뉴 4개", BRW, fade(5), 28))
+o.append(tidy(ba.html(), fade(5)))
+o.append(why("서버 답은 나중에 와요. 먼저 빈 배열로 그려 두고, 답이 오면 state를 바꿔 다시 그려요(88).", 6))
+W("state", o, "서버의 답은 나중에 와요. 그래서 menus를 state로 만들고 처음 값은 빈 배열로 둬요. 처음 그릴 때는 배열이 비어 있어서 카드가 하나도 없고, 88에서 만든 \"찾는 메뉴가 없어요\" 줄이 잠깐 보여요. 답이 오면 setMenus로 채우고, React가 화면을 다시 그려서 카드 네 장이 나와요. 아래의 검색과 map 코드는 89 그대로예요. 89에서 import하던 menus 자리를 이 state가 대신하고, data/menu.ts에는 Menu 타입만 남겨 둬요." + SHOT + " 왼쪽 그림은 파이썬 서버를 끈 채로 찍은 화면이에요. menus가 빈 배열일 때와 모양이 같아요." + PRET)
 
-o = [sec("effect")] + head(P3, "useEffect 안에 async 함수를 만들어 바로 불러요")
-ee = ed("ok", "components/MenuList.tsx", a=13, b=22, top=196, w=1150, fs=28)
+# effect: run the lines in the order they happen
+o = [sec("effect")] + head(P3, "useEffect 안에 async 함수를 만들고, 바로 불러요")
+ee = ed("ok", "components/MenuList.tsx", a=13, b=22, top=196, w=1150, fs=34)
 o.append(ee.html())
-i1, i2, i3, i4, i5 = ee.find("async function"), ee.find("await fetch"), ee.find("await res.json"), ee.find("setMenus(data)"), ee.find("loadMenus();")
-o.append(ee.tint(1, i1, 1, FETC, 0.26))
-o.append(tag(ee.end(i1) + 24, ee.cy(i1), "effect 안에서 async 함수를 만들어요", FETC, 1, 24, w=560))
-o.append(ee.tint(2, i2, 2, PYC, 0.24))
-o.append(tag(ee.end(i3) + 24, ee.cy(i3), "서버 답을 기다려 JSON으로 읽어요", PYC, 2, 24, w=560))
-o.append(ee.tint(3, i4, 1, BRW, 0.26))
-o.append(tag(ee.end(i4) + 24, ee.cy(i4), "state에 담으면 다시 그려요", BRW, 3, 24, w=560))
-o.append(ee.boxw(4, i5, "loadMenus();", FETC))
-o.append(tag(ee.end(i5) + 24, ee.cy(i5), "만든 함수를 바로 불러요", FETC, 4, 24, w=560))
+RUN = [(0, "처음 그린 뒤 effect가 실행돼요", BRW), (7, "만든 함수를 바로 불러요", FETC), (2, "서버의 답을 기다려요", FETC), (3, "JSON을 배열로 읽어요", PYC), (4, "state에 담으면 다시 그려요", BRW)]
+for k, (i, t_, c) in enumerate(RUN):
+    x, y, w_, h_ = ee.band(i)
+    o.append(run(1 + k, x, y, w_, h_))
+    o.append(stepbox(1290, 196 + k * 126, 534, 108, k + 1, t_, c, rise(1 + k) + DIM("fx"), 27))
+o.append(run_off(6))
 last = ee.find("}, []);")
-o.append(ee.boxw(5, last, "[]", BRW))
-o.append(tag(ee.end(last) + 24, ee.cy(last), "처음 한 번만 실행해요", BRW, 5, 24, w=560))
-flow = ["처음 그려요 (menus는 [])", "effect가 실행돼요", "fetch로 서버에 물어요", "setMenus로 채워요", "다시 그려요 (카드 4장)"]
-for k, t_ in enumerate(flow):
-    y = 196 + k * 118
-    o.append(p(f"position:absolute;left:1380px;top:{y}px;width:440px;height:88px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {[BRW, BRW, PYC, BRW, BRW][k]};display:flex;align-items:center;padding:0 20px;font-size:26px;font-weight:700;color:{INK}", f"{k + 1}. {t_}", fade(6 + k)))
-o.append(why("effect 함수 자체는 async로 못 만들어요(다음 장). 그래서 안에 async 함수를 만들어 부르는 모양을 늘 써요.", 11))
-W("effect", o, "useEffect 안에서 서버에 물어요. effect 함수 안에 async 함수를 하나 만들고, 만들자마자 loadMenus()로 불러요. 그 안에서 fetch로 답을 기다리고, res.json()으로 읽고, setMenus로 state에 담아요. 담으면 88에서 배운 대로 화면이 다시 그려져요. 대괄호가 빈 배열이라서 처음 그릴 때 한 번만 실행돼요. 아래 useEffect는 88에서 만든 탭 제목 effect예요. effect는 이렇게 여러 개 둘 수 있어요." + PRET)
+o.append(ee.boxw(6, last, "[]", BRW))
+o.append(caption(ee.top + ee.h + 40, "대괄호가 비어 있어서 처음 그릴 때 한 번만 실행해요", 6, BRW, 30, w=1150))
+o.append(why("effect 함수 자체에는 async를 붙일 수 없어요(다음 장). 그래서 안에 만들어 바로 불러요.", 7))
+W("effect", o, "useEffect 안에서 서버에 물어요. 실행되는 순서대로 따라가 봐요. 처음 그리고 나면 effect가 실행돼요. effect 안에서는 loadMenus라는 async 함수를 만들기만 하고, 아래 줄에서 바로 불러요. loadMenus 안에서 fetch로 서버의 답을 기다리고, res.json()으로 배열을 읽고, setMenus로 state에 담아요. 담으면 88에서 배운 대로 화면이 다시 그려져요. 대괄호가 빈 배열이라서 처음 그릴 때 한 번만 실행돼요. 아래쪽 useEffect는 88에서 만든 탭 제목 effect예요. effect는 이렇게 여러 개 둘 수 있어요." + PRET)
 
-o = [sec("asyncfx")] + head(P3, "useEffect(async () => ...)는 안 돼요")
-ea = ed("e_asyncfx", "components/MenuList.tsx", a=13, b=19, top=196, w=1150, fs=28, squig={0: "async"})
+# asyncfx: async straight on the effect
+o = [sec("asyncfx")] + head(P3, "useEffect(async () => ...)로 쓰면 화면이 하얗게 비어요")
+ea = ed("e_asyncfx", "components/MenuList.tsx", a=13, b=18, top=196, w=1100, fs=32, squig={0: "async"})
 o.append(ea.html())
 msg, code, _, ln, col = tsc_msg("e_asyncfx")
-o.append(hover(96, ea.top + ea.h + 20, 1150, msg, code, 1, 22))
-o.append(tag(ea.end(0) + 24, ea.cy(0), "async를 붙이면 Promise를 돌려줘요", RED, 2, 24, w=500))
+o.append(ea.boxw(1, 0, "async () =>", RED))
+o.append(hover(96, ea.top + ea.h + 20, 1100, msg, code, 1, 22))
 rows_a = [("error", "useEffect must not return anything besides a function, which is used for clean-up. It looks like you wrote useEffect(async () => ...) or returned a Promise. Instead, write the async function inside your effect and call it immediately:", ""),
           ("error", "Uncaught TypeError: destroy is not a function", "")]
-o.append(console(1290, 196, 530, rows_a, 20, rise(3)))
-o.append(note(1290, 196 + con_h(rows_a, 530, 20) + 24, 530, "화면도 하얗게 비어요.", SUB, 26, rise(4)))
-o.append(note(96, 940, 1400, "effect 함수는 아무것도 안 돌려주거나 정리 함수만 돌려줘야 해요. async 함수는 늘 Promise를 돌려줘요.", INK, 28, rise(5)))
-W("asyncfx", o, "effect 함수 앞에는 async를 붙일 수 없어요. async 함수는 늘 Promise를 돌려주는데, useEffect는 돌려주는 값을 정리 함수로 알고 부르려 하기 때문이에요. VS Code는 async 줄에 빨간 밑줄을 긋고, 저장하면 화면이 하얗게 비면서 Console에 useEffect must not return anything이 떠요. 그래서 앞 장처럼 effect 안에 async 함수를 따로 만들어 불러요." + TSC + CONS + SRV)
+o.append(console(1240, 196, 584, rows_a, 21, rise(2)))
+ch_ = con_h(rows_a, 584, 21)
+FIX = ["useEffect(() => {", "  async function loadMenus() {", "    …", "  }", "  loadMenus();", "}, []);"]
+fx = Ed(1240, 196 + ch_ + 70, 584, FIX, fname="이렇게 고쳐요", fs=24, start=13, path="", lang="TSX", attrs=rise(3))
+o.append(fx.html())
+o.append(fx.tint(3, 1, 4, PYC, 0.24))
+o.append(caption(770, "async 함수는 늘 Promise를 돌려줘요. effect는 아무것도 안 돌려주거나 정리 함수만 돌려줘야 해요", 4, INK, 30, w=1100))
+W("asyncfx", o, "effect 함수 앞에는 async를 붙일 수 없어요. async 함수는 늘 Promise를 돌려주는데, useEffect는 돌려받은 값을 정리 함수로 알고 나중에 부르려 해요. VS Code는 async 줄에 빨간 밑줄을 긋고, 저장하면 화면이 하얗게 비면서 Console에 useEffect must not return anything이 떠요. React가 고치는 법까지 알려 줘요. 오른쪽 아래처럼 effect 안에 async 함수를 따로 만들어 바로 불러요. 앞 장에서 쓴 모양이에요." + TSC + CONS + SRV)
 
-o = [sec("strict")] + head(P3, "개발 중에는 서버 터미널에 요청이 두 번 찍혀요")
+# strict: two requests in dev
+o = [sec("strict")] + head(P3, "개발 중에는 서버 터미널에 요청이 두 줄 찍혀요")
 sl = SH["ok"]["server"][:2]
-tm, th, tly = term(96, 196, 1330, [("cmd", "uv run python -m http.server 8000"), ("out", "Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ..."), ("out", sl[0]), ("out", sl[1])], 25, "터미널 · cafe-server")
-o.append(tm)
-o.append(box(1, 108, tly(2) - 18, 1300, 36, FETC, 4, 8))
-o.append(box(2, 108, tly(3) - 18, 1300, 36, FETC, 4, 8))
-o.append(tag(1450, tly(2), "처음 받았어요", PYC, 1, 24, w=360))
-o.append(tag(1450, tly(3), "바뀐 게 없어요", GRAY, 2, 24, w=360))
-o.append(note(96, 196 + th + 40, 1500, "88에서 본 StrictMode가 개발 중에 effect를 한 번 더 실행해 봐요. 배포한 앱에서는 한 번만 가요.", INK, 30, rise(3)))
-o.append(note(96, 196 + th + 130, 1500, "두 번째 줄의 304는 \"지난번과 같아요\"라는 뜻이라, 내용은 다시 보내지 않아요.", SUB, 28, rise(4)))
-o.append(note(96, 196 + th + 210, 1500, "두 번 불러도 setMenus에 같은 배열이 담기니 화면은 그대로예요.", SUB, 28, rise(4)))
-W("strict", o, "서버 터미널을 보면 요청 줄이 두 줄이에요. 개발 중에는 StrictMode가 effect를 한 번 더 실행해서 요청이 두 번 가요. 88에서 본 그 동작이에요. 첫 줄 200은 내용을 받았다는 뜻이고, 둘째 줄 304는 지난번과 같다는 뜻이라 내용은 다시 보내지 않아요. 같은 메뉴가 두 번 담겨도 화면은 그대로예요. 배포한 앱에서는 한 번만 가요." + SRV)
+tm, th, tly = term(96, 196, 1728, [("cmd", "uv run python -m http.server 8000"), ("out", "Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ..."), ("out", sl[0]), ("out", sl[1])], 28, "터미널 · cafe-server")
+o.append(tmark(tmark(tm, "200 -", 1, PYC, -1), "304 -", 2, GRAY, -1))
+LY = 196 + th + 70
+LN = [("effect 1번째", "처음 그린 뒤", "200", "내용을 받아요", PYC), ("effect 2번째", "StrictMode가 한 번 더", "304", "지난번과 같아요 (내용은 안 보내요)", GRAY)]
+for k, (a_, s_, c_, t_, col_) in enumerate(LN):
+    y = LY + k * 170
+    o.append(nbox(96, y, 520, 130, a_, BRW, s_, 1 + k, fs=34))
+    o.append(arrow(630, y + 45, 1010, y + 45, FETC, 1 + k, 5, 20))
+    o.append(label(820, y + 45, "GET /api/menus.json", FETC, 1 + k, 22))
+    o.append(arrow(1010, y + 95, 630, y + 95, col_, 1 + k, 5, 20, dash=True))
+    o.append(f'<div{rise(1 + k)} style="position:absolute;left:1030px;top:{y}px;width:794px;height:130px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid {col_};display:flex;flex-direction:row;align-items:center;gap:26px;padding:0 30px">'
+             + p(f"font-family:{MONO};font-size:52px;font-weight:900;color:{col_}", c_) + p(f"font-size:30px;font-weight:700;color:{INK};word-break:keep-all", t_) + '</div>')
+o.append(caption(LY + 360, "배포한 앱에서는 한 번만 가요. 두 번 받아도 같은 배열이 담겨서 화면은 그대로예요", 3, SUB, 28))
+W("strict", o, "서버 터미널을 보면 요청 줄이 두 줄이에요. 개발 중에는 88에서 본 StrictMode가 effect를 한 번 더 실행해 봐서 요청이 두 번 가요. 첫 줄 200은 내용을 받았다는 뜻이에요. 둘째 줄 304는 지난번과 같다는 뜻이라 서버가 내용을 다시 보내지 않고, 브라우저가 받아 둔 것을 써요. 같은 메뉴가 두 번 담겨도 화면은 그대로예요. 배포한 앱에서는 한 번만 가요." + SRV)
 
-o = [sec("result")] + head(P3, "서버에서 받은 메뉴로 그려지고, 89의 담기도 그대로예요")
-br = Browser(96, 196, 640, "ok_add", h_css=600, y0=30)
+# result: fetched menus, 89's onAdd still works
+o = [sec("result")] + head(P3, "받아 온 메뉴로 그려지고, 89의 담기도 그대로 돼요")
+RW = 700
+br = Browser(96, 196, RW, "ok_add", h_css=int((960 - 196 - BAR) / (RW / 560)), y0=110)
 o.append(br.html())
-btn = dom("ok_add")["button"]
-adds = [b_ for b_ in btn if b_["text"] == "담기"]
-for b_ in adds:
-    if br.vis(b_["rect"]):
-        o.append(box(1, *br.rect(b_["rect"], 6), PYC, 4, 24))
-bar_r = next(x for x in dom("ok_add")["p"] if x["text"].startswith("장바구니"))
-o.append(box(2, *br.rect(bar_r["rect"], 6), BRW, 4, 16))
-o.append(tag(820, 300, "메뉴 네 장은 menus.json에서 왔어요", FILEC, 1, 28, w=900, lead=False))
-o.append(tag(820, 400, "라떼의 품절도 JSON의 soldOut에서 와요", FILEC, 1, 28, w=900, lead=False))
-o.append(tag(820, 500, "두 번 눌러서 장바구니 2잔", BRW, 2, 28, w=900, lead=False))
-o.append(tag(820, 640, "App, MenuList, MenuCard의 onAdd는 한 글자도 안 고쳤어요", INK, 3, 28, w=1000, lead=False))
-W("result", o, "받아 온 메뉴로 화면이 그려져요. 카드 네 장과 라떼의 품절 표시는 모두 menus.json 안의 값에서 왔어요. 담기 버튼을 두 번 누르면 장바구니가 2잔이 돼요. 89에서 만든 App, MenuList, MenuCard의 onAdd 부분은 한 글자도 고치지 않았어요. 바뀐 것은 menus가 어디서 오는지뿐이에요." + SHOT + SRV)
+btn = next(b_ for b_ in dom("ok_add")["button"] if b_["text"] == "담기")
+bx_, by_ = br.pt(btn["rect"][0] + btn["rect"][2] / 2, btn["rect"][1] + btn["rect"][3] / 2)
+o.append(cursor(1, bx_, by_))
+o.append(cursor(2, bx_ + 2, by_ + 2))
+o.append(cursor_off(3))
+o.append(box(2, *br.rect(bar("ok_add"), 8), BRW, 5, 16))
+ej2 = Ed(900, 196, 924, JSON_DEF, fname="menus.json", fs=24, start=1, path="cafe-server › api › menus.json", lang="JSON", attrs=fade(3))
+o.append(ej2.html())
+o.append(ej2.tint(3, 2, 1, FILEC, 0.36))
+h2r = next(x for x in dom("ok_add")["h2"] if x["text"].startswith("라떼"))["rect"]
+rx, ry, rw_, rh_ = br.rect(h2r, 8)
+o.append(box(4, rx, ry, rw_, rh_, FILEC, 5, 10))
+o.append(link(4, 900 + 40, ej2.cy(2) + 20, rx + rw_ - 20, ry, FILEC, 4))
+o.append(tag(900, ej2.top + ej2.h + 46, "라떼의 품절도 JSON의 \"soldOut\": true에서 와요", FILEC, 4, 28, lead=False))
+o.append(caption(ej2.top + ej2.h + 120, "App과 MenuCard, onAdd는 그대로예요. 바뀐 건 menus가 오는 곳뿐이에요", 5, INK, 30, x=900, w=924))
+DY = ej2.top + ej2.h + 230
+o.append(p(f"position:absolute;left:900px;top:{DY}px;width:924px;box-sizing:border-box;padding:16px 24px;border-radius:12px;background:#FBEAEA;font-family:{MONO};font-size:24px;color:{RED};white-space:pre;text-decoration:line-through", '89  import { menus } from "../data/menu";', rise(5)))
+o.append(p(f"position:absolute;left:900px;top:{DY + 84}px;width:924px;box-sizing:border-box;padding:16px 24px;border-radius:12px;background:#E6F4EC;font-family:{MONO};font-size:24px;color:{PYC};white-space:pre", '92  const [menus, setMenus] = useState&lt;Menu[]&gt;([]);', rise(6)))
+W("result", o, "받아 온 메뉴로 화면이 그려져요. 담기 버튼을 두 번 누르면 장바구니가 2잔이 돼요. 89에서 만든 그대로예요. 라떼의 품절 표시는 menus.json의 soldOut 값에서 왔어요. App, MenuList, MenuCard와 onAdd는 한 글자도 고치지 않았어요. 바뀐 것은 menus가 어디서 오는지뿐이에요." + SHOT + " 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.")
 
 # =====================================================================================================================
 # Part 4: CORS and proxy
 # =====================================================================================================================
 P4 = "4. CORS와 proxy"
+
+# cors: the server answered, the browser refused
 o = [sec("cors")] + head(P4, "앱에서 8000번 주소를 바로 부르면 브라우저가 막아요")
-ec = ed("e_cors", "components/MenuList.tsx", a=14, b=18, top=196, w=1150, fs=26)
+ec = ed("e_cors", "components/MenuList.tsx", a=14, b=17, top=196, w=1100, fs=26)
 o.append(ec.html())
 i_u = ec.find("await fetch")
 o.append(ec.boxw(1, i_u, '"http://localhost:8000/api/menus.json"', RED))
 cons = [("error", "Access to fetch at 'http://localhost:8000/api/menus.json' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.", ""),
         ("error", "Uncaught (in promise) TypeError: Failed to fetch", "")]
-o.append(console(96, ec.top + ec.h + 30, 1150, cons, 22, rise(2)))
-tm, th, tly = term(96, ec.top + ec.h + 30 + con_h(cons, 1150, 22) + 24, 1150, [("out", SH["e_cors"]["server"][0])], 21, "터미널 · cafe-server", fade(3))
-o.append(tm)
-o.append(tag(100, tly(0) + 66, "서버는 200으로 답을 줬어요. 막은 건 브라우저예요", PYC, 3, 24, lead=False, w=1100))
-o.append(nbox(1380, 196, 440, 120, "앱", BRW, "localhost:5173", 4, fs=32))
-o.append(nbox(1380, 560, 440, 120, "파이썬 서버", PYC, "localhost:8000", 4, fs=30))
-o.append(arrow(1600, 320, 1600, 556, FETC, 5, 5, 20))
-o.append(label(1600, 438, "✕ 막힘", RED, 6, 28, mono=False))
-o.append(note(1380, 730, 440, "주소의 포트가 달라서 \"다른 곳\"이라고 봐요.", INK, 26, rise(7)))
-W("cors", o, "앱에서 8000번 주소를 바로 부르면 브라우저가 막아요. Console에 blocked by CORS policy가 나와요. 서버 터미널을 보면 요청은 도착했고 200으로 답도 줬어요. 막은 건 서버가 아니라 브라우저예요. 앱은 5173번에서 열렸는데 8000번은 포트가 다른, 다른 곳의 서버라서 허락 표시가 없으면 답을 앱에 넘겨주지 않아요. 이 규칙이 CORS예요. 서버에 허락 표시를 다는 방법은 백엔드에서 배워요." + CONS + SRV)
+cy0 = ec.top + ec.h + 26
+o.append(console(96, cy0, 1100, cons, 21, rise(2)))
+ty0 = cy0 + con_h(cons, 1100, 21) + 26
+tm, th, tly = term(96, ty0, 1100, [("ok", SH["e_cors"]["server"][0])], 22, "터미널 · cafe-server", fade(3))
+o.append(tmark(tm, "200 -", 3, PYC, -1))
+o.append(tag(96, ty0 + th + 40, "서버는 200으로 답했어요. 막은 건 브라우저예요", PYC, 3, 28, lead=False))
+# diagram: the answer reaches the browser and stops at its wall
+o.append(nbox(1260, 196, 564, 130, "앱 (브라우저)", BRW, "localhost:5173", 4, fs=32))
+o.append(nbox(1260, 700, 564, 130, "파이썬 서버", PYC, "localhost:8000", 4, fs=32))
+o.append(arrow(1400, 330, 1400, 694, FETC, 5, 5, 20))
+o.append(label(1400, 520, "요청", FETC, 5, 26, mono=False))
+o.append(arrow(1690, 696, 1690, 420, PYC, 6, 5, 20, dash=True))
+o.append(label(1690, 600, "답 200", PYC, 6, 26, mono=False))
+o.append(f'<div{rise(7)} style="position:absolute;left:1560px;top:380px;width:264px;height:14px;border-radius:7px;background:{RED}"></div>')
+o.append(label(1690, 354, "✕ 브라우저가 막아요", RED, 7, 26, mono=False))
+o.append(caption(870, "포트가 다르면 다른 곳이에요", 8, INK, 28, x=1260, w=564))
+W("cors", o, "앱에서 8000번 주소를 바로 부르면 브라우저가 막아요. Console에 blocked by CORS policy가 나와요. 그런데 서버 터미널을 보면 요청은 도착했고 200으로 답도 줬어요. 답은 브라우저까지 왔는데, 브라우저가 앱에 넘겨주지 않은 거예요. 앱은 5173번에서 열렸고 8000번은 포트가 다른 곳이라서, 그 서버가 허락 표시를 붙여 주지 않으면 브라우저가 막아요. 이 규칙이 CORS예요. 서버에 허락 표시를 다는 방법은 백엔드에서 배워요." + CONS + SRV)
 
+# origin: three parts of the address
 o = [sec("origin")] + head(P4, "같은 곳인지는 프로토콜, 호스트, 포트 세 가지로 봐요")
-url_parts = [("http://", "프로토콜", BRW), ("localhost", "호스트", FILEC), (":5173", "포트", FETC)]
+URL_ = [("http://", "프로토콜", BRW), ("localhost", "호스트", FILEC), (":5173", "포트", FETC)]
 x = 96
-for t_, lab, c in url_parts:
-    wdt = int(tw(t_, 64)) + 20
-    o.append(p(f"position:absolute;left:{x}px;top:210px;font-family:{MONO};font-size:64px;font-weight:700;color:{c};white-space:pre", t_, rise(1 + url_parts.index((t_, lab, c)))))
-    o.append(p(f"position:absolute;left:{x}px;top:300px;width:{wdt}px;text-align:center;font-size:26px;font-weight:700;color:{c}", lab, fade(1 + url_parts.index((t_, lab, c)))))
-    x += int(tw(t_, 64))
-rows4 = [("http://localhost:5173/api/menus.json", "같아요", "앱이 열린 주소와 세 가지가 모두 같아요", PYC),
-         ("http://localhost:8000/api/menus.json", "달라요", "포트가 달라요", RED),
-         ("https://localhost:5173/api/menus.json", "달라요", "프로토콜이 달라요", RED),
-         ("http://127.0.0.1:5173/api/menus.json", "달라요", "호스트 이름이 달라요", RED)]
-rr = []
-for a_, b_, c_, col in rows4:
-    rr.append(f'<div style="height:96px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
-              + p(f"width:830px;font-family:{MONO};font-size:26px;color:{INK}", e(a_))
-              + p(f"width:160px;font-size:28px;font-weight:900;color:{col}", b_) + p(f"flex:1;font-size:26px;color:{SUB}", e(c_)) + '</div>')
-o.append(f'<div{STAGGER(4, 90)} style="position:absolute;left:96px;top:400px;width:1728px;display:flex;flex-direction:column">' + "".join(rr) + '</div>')
-o.append(note(96, 840, 1728, "하나라도 다르면 다른 곳이에요. 허락 표시를 서버에 다는 일은 백엔드에서 배우고, 오늘은 앱 쪽에서 피해 가요.", INK, 28, rise(8)))
-W("origin", o, "같은 곳인지는 세 가지로 봐요. 프로토콜인 http, 호스트인 localhost, 포트인 5173이에요. 하나라도 다르면 브라우저는 다른 곳이라고 봐요. 앱이 열린 주소가 localhost:5173이라서 8000번 주소는 포트가 달라 다른 곳이에요. https로 바꾸거나 localhost를 127.0.0.1로 바꿔도 다른 곳이 돼요. 서버에 허락 표시를 다는 방법은 백엔드에서 배우고, 오늘은 앱 쪽에서 피해 가는 방법을 써요.")
+for k, (t_, lab, c) in enumerate(URL_):
+    wd = tw(t_, 72)
+    o.append(p(f"position:absolute;left:{x:.0f}px;top:200px;font-family:{MONO};font-size:72px;font-weight:700;color:{c};white-space:pre", t_))
+    o.append(f'<div style="position:absolute;left:{x + 4:.0f}px;top:304px;width:{wd - 8:.0f}px;height:6px;border-radius:3px;background:{c}"></div>')
+    o.append(p(f"position:absolute;left:{x:.0f}px;top:320px;width:{wd:.0f}px;text-align:center;font-size:28px;font-weight:700;color:{c}", lab))
+    x += wd
+o.append(p(f"position:absolute;left:{x:.0f}px;top:200px;font-family:{MONO};font-size:72px;font-weight:700;color:{GRAY};white-space:pre", "/api/menus.json"))
+o.append(p(f"position:absolute;left:{x:.0f}px;top:320px;font-size:26px;color:{GRAY}", "이 뒤는 상관없어요"))
 
-o = [sec("proxy")] + head(P4, "Vite가 대신 받아서 8000번에 넘기면 같은 주소처럼 보여요")
-ep = ed("ok", "@vite.config.ts", a=4, b=11, top=196, w=1150, fs=26)
+
+def urlrow(parts, diff, order):
+    out = ""
+    for k, t_ in enumerate(parts):
+        if k == diff:
+            out += f'<span{MARK(order)} style="background:rgba(163,49,49,.22);color:{RED};border-radius:6px">{e(t_)}</span>'
+        else:
+            out += e(t_)
+    return out
+
+
+ROWS = [(["http://", "localhost", ":5173", "/api/menus.json"], None, "같은 곳", "세 가지가 모두 같아요", PYC),
+        (["http://", "localhost", ":8000", "/api/menus.json"], 2, "다른 곳", "포트가 달라요", RED),
+        (["https://", "localhost", ":5173", "/api/menus.json"], 0, "다른 곳", "프로토콜이 달라요", RED),
+        (["http://", "127.0.0.1", ":5173", "/api/menus.json"], 1, "다른 곳", "호스트 이름이 달라요", RED)]
+o.append(p(f"position:absolute;left:96px;top:400px;font-size:26px;font-weight:700;color:{SUB}", "앱이 열린 곳 http://localhost:5173 에서 부르면"))
+for k, (parts, diff, verdict, why_, col_) in enumerate(ROWS):
+    y = 450 + k * 110
+    o.append(f'<div{rise(1 + k)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:110px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
+             + p(f"width:900px;font-family:{MONO};font-size:34px;color:{INK};white-space:pre", urlrow(parts, diff, 1 + k))
+             + p(f"width:220px;font-size:34px;font-weight:900;color:{col_}", verdict) + p(f"flex:1;font-size:30px;color:{SUB}", e(why_)) + '</div>')
+o.append(caption(910, "하나라도 다르면 다른 곳이에요. 오늘은 앱 쪽에서 피해 가요", 5, INK, 30))
+W("origin", o, "같은 곳인지는 세 가지로 봐요. 프로토콜인 http, 호스트인 localhost, 포트인 5173이에요. 셋을 합쳐 출처라고 불러요. 하나라도 다르면 브라우저는 다른 곳이라고 봐요. 앱이 열린 곳이 localhost:5173이라서 8000번 주소는 포트가 달라 다른 곳이에요. https로 바꾸거나 localhost를 127.0.0.1로 바꿔도 다른 곳이 돼요. 서버에 허락 표시를 다는 방법은 백엔드에서 배우고, 오늘은 앱 쪽에서 피해 가요.")
+
+# proxy: Vite fetches for the browser
+o = [sec("proxy")] + head(P4, "/api는 Vite가 대신 8000번에 다녀와요")
+ep = ed("ok", "@vite.config.ts", a=4, b=11, top=196, w=1000, fs=30)
 o.append(ep.html())
 i_p = ep.find('"/api"')
-o.append(ep.tint(1, i_p, 1, VITE, 0.30))
-o.append(tag(ep.end(i_p) + 24, ep.cy(i_p), "/api는 8000번으로", "#9CB8D8", 1, 24, w=330))
-tm, th, tly = term(96, ep.top + ep.h + 36, 1150, [("out", "4:57:43 AM [vite] vite.config.ts changed, restarting server..."), ("out", "4:57:43 AM [vite] server restarted.")], 21, "터미널 · my-cafe (npm run dev)", fade(2))
+o.append(ep.tint(1, ep.find("server:"), 5, VITE, 0.30))
+o.append(ep.boxw(1, i_p, '"/api"', FETC))
+tm, th, tly = term(96, ep.top + ep.h + 30, 1000, [("out", "4:57:43 AM [vite] vite.config.ts changed, restarting server..."), ("out", "4:57:43 AM [vite] server restarted.")], 22, "터미널 · my-cafe (npm run dev)", fade(2))
 o.append(tm)
-o.append(tag(96, tly(1) + 54, "config를 저장하면 Vite가 스스로 다시 켜져요", GRAY, 2, 24, lead=False, w=1150))
-o.append(nbox(1280, 196, 540, 100, "브라우저 (앱)", BRW, None, 3, fs=30))
-o.append(nbox(1280, 450, 540, 100, "Vite :5173", VITE, None, 3, fs=30))
-o.append(nbox(1280, 704, 540, 100, "파이썬 서버 :8000", PYC, None, 3, fs=30))
-o.append(arrow(1550, 300, 1550, 446, FETC, 4, 5, 20))
-o.append(label(1550, 372, 'fetch("/api/menus.json")', FETC, 4, 22, bg="#F6F5F1"))
-o.append(arrow(1550, 554, 1550, 700, FETC, 5, 5, 20))
-o.append(label(1550, 626, "localhost:8000/api/menus.json", FETC, 5, 21))
-o.append(why("앱은 5173번만 보고 부르니 같은 곳이에요. 8000번에는 Vite가 대신 다녀와요.", 6))
-W("proxy", o, "Vite의 proxy를 쓰면 이 문제를 피해 가요. vite.config.ts의 defineConfig 안에 server와 proxy를 적고, /api로 시작하는 주소는 http://localhost:8000으로 넘기라고 써요. 그러면 앱은 fetch에 /api/menus.json만 적어도 돼요. 브라우저는 5173번에만 묻고, Vite가 대신 8000번에 다녀와서 답을 전해 줘요. 브라우저에게는 같은 곳이라서 CORS가 일어나지 않아요. config를 저장하면 Vite가 스스로 다시 켜지는 것을 터미널에서 볼 수 있어요. 이 두 줄은 따로 실행해서 옮겼어요." + PRET)
+o.append(tag(96, ep.top + ep.h + 30 + th + 40, "저장하면 Vite가 스스로 다시 켜져요", GRAY, 2, 26, lead=False))
+NX, NW2 = 1180, 644
+o.append(nbox(NX, 196, NW2, 120, "브라우저 (앱)", BRW, None, 3, fs=32))
+o.append(nbox(NX, 480, NW2, 120, "Vite :5173", VITE, None, 3, fs=32))
+o.append(nbox(NX, 764, NW2, 120, "파이썬 서버 :8000", PYC, None, 3, fs=32))
+for (y1, y2) in ((320, 476), (604, 760)):
+    o.append(arrow(1330, y1, 1330, y2, FETC, 3, 5, 20))
+    o.append(arrow(1690, y2, 1690, y1, PYC, 3, 5, 20, dash=True))
+o.append(label(1330, 398, '"/api/menus.json"', FETC, 3, 24))
+o.append(label(1330, 682, "localhost:8000/api/menus.json", FETC, 3, 22))
+o.append(svgpath("px-go", "M1330,336 L1330,730"))
+o.append(svgpath("px-back", "M1690,740 L1690,350"))
+o.append(dot(1330, 730, "요청", FETC, PATH(4, "px-go", 1800)))
+o.append(dot(1690, 350, "메뉴 4개", FILEC, PATH(5, "px-back", 1800)))
+o.append(why("브라우저는 5173번에만 물으니 같은 곳이에요. 8000번에는 Vite가 대신 다녀와요.", 6))
+W("proxy", o, "Vite의 proxy를 쓰면 이 문제를 피해 가요. vite.config.ts의 defineConfig 안에 server와 proxy를 적고, /api로 시작하는 주소는 http://localhost:8000으로 넘기라고 써요. 그러면 앱은 fetch에 /api/menus.json만 적어요. 브라우저는 5173번에만 묻고, Vite가 대신 8000번에 다녀와서 답을 전해 줘요. 브라우저가 보기에는 같은 곳이라 CORS가 일어나지 않아요. config를 저장하면 Vite가 스스로 다시 켜지는 것도 터미널에서 볼 수 있어요. 이 두 줄은 따로 실행해서 옮겼어요." + PRET)
 
 # =====================================================================================================================
 # Part 5: errors
 # =====================================================================================================================
 P5 = "5. 오류와 함정"
-o = [sec("e_loop")] + head(P5, "effect 없이 그냥 부르면 요청이 끝없이 가요")
-el = ed("e_loop", "components/MenuList.tsx", a=13, b=16, top=196, w=1000, fs=28)
-o.append(el.html())
-o.append(el.tint(1, 0, 3, RED, 0.22))
-o.append(tag(el.end(0) + 24, el.cy(0), "그리는 도중에 불러요", RED, 1, 24, w=300))
-sl3 = SH["e_loop"]["server"][:3]
-tm, th, tly = term(96, el.top + el.h + 36, 1000, [("out", l) for l in sl3] + [("dim", "⋮"), ("err", f"요청 줄이 {SH['e_loop']['serverTotal']}개 (이 장면을 찍는 몇 초 동안)")], 20, "터미널 · cafe-server", fade(2))
-o.append(tm)
-cyc = [("그려요", BRW, 1330, 220), ("fetch", FETC, 1650, 220), ("setMenus", PYC, 1650, 520), ("다시 그려요", BRW, 1330, 520)]
-for k, (t_, c, xx, yy) in enumerate(cyc):
-    o.append(p(f"position:absolute;left:{xx}px;top:{yy}px;width:240px;height:90px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {c};display:flex;align-items:center;justify-content:center;font-family:{MONO};font-size:28px;font-weight:700;color:{c}", t_, fade(3 + k)))
-o.append(arrow(1572, 265, 1646, 265, GRAY, 3, 5, 18))
-o.append(arrow(1770, 314, 1770, 516, GRAY, 4, 5, 18))
-o.append(arrow(1646, 565, 1574, 565, GRAY, 5, 5, 18))
-o.append(arrow(1450, 516, 1450, 314, RED, 6, 6, 20, dash=True))
-o.append(note(1330, 660, 490, "다시 그리면 함수가 다시 불려서 fetch를 또 해요. 끝이 없어요.", INK, 26, rise(7)))
-W("e_loop", o, "fetch를 useEffect 밖, 컴포넌트 함수 몸통에 바로 쓰면 요청이 끝없이 가요. 그릴 때마다 fetch를 부르고, 답이 오면 setMenus가 다시 그리게 하고, 다시 그리면 또 fetch를 부르는 고리가 생겨요. 서버 터미널에 요청 줄이 쉬지 않고 찍혀요. 이 장면을 찍는 몇 초 동안만 655줄이 찍혔어요. 서버 요청처럼 그리기 밖에서 할 일은 늘 useEffect 안에 두어요." + SRV)
 
-o = [sec("e_noawait")] + head(P5, "res.json() 앞에 await를 빼면 배열이 아니에요")
-en2 = ed("e_noawait", "components/MenuList.tsx", a=14, b=18, top=196, w=1150, fs=28, squig={3: "data"})
+# e_loop: fetch in the body
+o = [sec("e_loop")] + head(P5, "fetch를 effect 밖에 두면 요청이 끝없이 가요")
+el = ed("e_loop", "components/MenuList.tsx", a=13, b=16, top=196, w=1000, fs=32)
+o.append(el.html())
+o.append(el.tint(1, 0, 3, RED, 0.24))
+o.append(tag(96, el.top + el.h + 34, "컴포넌트 함수 몸통에서 바로 불러요", RED, 1, 28, lead=False))
+sl3 = SH["e_loop"]["server"][:4]
+TY = el.top + el.h + 80
+tm, th, tly = term(96, TY, 1000, [("out", l) for l in sl3] + [("dim", "⋮")], 20, "터미널 · cafe-server", fade(6))
+o.append(tm)
+NT = SH["e_loop"]["serverTotal"]
+NY_ = TY + th + 50
+o.append(p(f"position:absolute;left:96px;top:{NY_}px;font-size:140px;font-weight:900;line-height:1.3;color:{RED}", f"{NT}", COUNT(7, 1600)))
+o.append(p(f"position:absolute;left:{96 + int(tw(str(NT), 140)) + 40}px;top:{NY_ + 40}px;width:620px;font-size:30px;font-weight:700;line-height:1.45;color:{INK};word-break:keep-all", "줄. 이 화면을 찍는 몇 초 동안 서버에 찍힌 요청이에요", fade(7)))
+CYC = [("그려요", BRW, 1180, 230), ("fetch", FETC, 1544, 230), ("setMenus", PYC, 1544, 600), ("다시 그려요", BRW, 1180, 600)]
+for k, (t_, c, xx, yy) in enumerate(CYC):
+    o.append(p(f"position:absolute;left:{xx}px;top:{yy}px;width:280px;height:110px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid {c};display:flex;align-items:center;justify-content:center;font-family:{MONO};font-size:32px;font-weight:700;color:{c}", t_, rise(2 + k)))
+o.append(arrow(1466, 285, 1538, 285, GRAY, 3, 5, 20))
+o.append(arrow(1684, 346, 1684, 594, GRAY, 4, 5, 20))
+o.append(arrow(1538, 655, 1466, 655, GRAY, 5, 5, 20))
+o.append(arrow(1320, 594, 1320, 346, RED, 5, 6, 22, dash=True))
+o.append(label(1320, 470, "또", RED, 5, 30, mono=False))
+o.append(caption(800, "서버 요청처럼 그리기 밖에서 할 일은 useEffect 안에 둬요", 8, INK, 30, x=1180, w=644))
+W("e_loop", o, f"fetch를 useEffect 밖, 컴포넌트 함수 몸통에 바로 쓰면 요청이 끝없이 가요. 그릴 때마다 fetch를 부르고, 답이 오면 setMenus가 다시 그리게 하고, 다시 그리면 또 fetch를 불러요. 고리가 닫히지 않아요. 서버 터미널에 요청 줄이 쉬지 않고 찍혀서, 이 장면을 찍는 몇 초 동안 {NT}줄이 찍혔어요. 화면은 멀쩡해 보여서 터미널을 봐야 알아요. 서버 요청처럼 그리기 밖에서 할 일은 늘 useEffect 안에 둬요. 코드의 then은 78에서 본 Promise의 then이에요." + PRET + SRV)
+
+# e_noawait
+o = [sec("e_noawait")] + head(P5, "res.json() 앞에 await를 빼면 data는 배열이 아니에요")
+en2 = ed("e_noawait", "components/MenuList.tsx", a=14, b=18, top=196, w=1728, fs=32, squig={3: "data"})
 o.append(en2.html())
 i_n = en2.find("res.json()")
 o.append(en2.boxw(1, i_n, "res.json()", RED))
+o.append(tag(en2.end(i_n) + 28, en2.cy(i_n), "await가 빠졌어요", RED, 1, 30))
 msg, code, _, ln, col = tsc_msg("e_noawait")
-o.append(hover(96, en2.top + en2.h + 24, 1150, msg, code, 2, 22))
-o.append(console(1290, 196, 530, [("error", "Uncaught TypeError: menus.filter is not a function", "")], 22, rise(3)))
-o.append(note(1290, 196 + con_h([("error", "Uncaught TypeError: menus.filter is not a function", "")], 530, 22) + 24, 530, "화면은 하얗게 비어요.", SUB, 26, rise(3)))
-o.append(note(96, 760, 1150, "data가 메뉴 배열이 아니라 Promise라서 filter를 못 불러요. 고치는 법은 await를 붙이는 거예요.", INK, 28, rise(4)))
-W("e_noawait", o, "res.json() 앞에 await를 빼면 data는 배열이 아니라 아직 끝나지 않은 Promise예요. VS Code는 setMenus(data)에 빨간 밑줄을 긋고 Promise를 Menu 배열 자리에 넣을 수 없다고 알려 줘요. 그대로 저장하면 menus.filter is not a function이 나고 화면이 하얗게 비어요. await를 붙여서 기다리면 고쳐져요." + TSC + CONS + SRV)
+o.append(hover(96, en2.top + en2.h + 24, 1100, msg, code, 2, 22))
+ce = [("error", "Uncaught TypeError: menus.filter is not a function", "")]
+o.append(console(1240, en2.top + en2.h + 24, 584, ce, 22, rise(3)))
+o.append(note(1240, en2.top + en2.h + 24 + con_h(ce, 584, 22) + 20, 584, "저장하면 화면이 하얗게 비어요", SUB, 26, rise(3)))
+CMP = [("const data = res.json();", "Promise { <pending> }", RED), ("const data = await res.json();", "메뉴 4개짜리 배열", PYC)]
+for k, (c_, r_, col_) in enumerate(CMP):
+    y = 730 + k * 100
+    o.append(f'<div{rise(4 + k)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:70px;display:flex;flex-direction:row;align-items:center;gap:30px">'
+             + p(f"width:820px;font-family:{MONO};font-size:32px;color:{INK};white-space:pre", light(c_).replace("await", f'<span style="background:rgba(31,138,76,.25);border-radius:6px">await</span>') if k else light(c_))
+             + p(f"font-size:34px;color:{GRAY}", "→") + p(f"font-family:{MONO if k == 0 else SANS};font-size:32px;font-weight:700;color:{col_}", e(r_)) + '</div>')
+W("e_noawait", o, "res.json() 앞에 await를 빼면 data는 배열이 아니라 아직 끝나지 않은 Promise예요. 2파트의 node 실행에서 본 Promise { <pending> }와 같아요. VS Code는 setMenus(data)에 빨간 밑줄을 긋고, Promise를 Menu 배열 자리에 넣을 수 없다고 알려 줘요. 그대로 저장하면 menus.filter is not a function이 나고 화면이 하얗게 비어요. await를 붙이면 고쳐져요." + TSC + CONS + SRV)
 
+# e_404: the server sent HTML
 o = [sec("e_404")] + head(P5, "주소를 잘못 적으면 404인데, 오류는 JSON에서 나요")
-e4 = ed("e_404", "components/MenuList.tsx", a=14, b=18, top=196, w=1150, fs=26)
+e4 = ed("e_404", "components/MenuList.tsx", a=14, b=17, top=196, w=1100, fs=28)
 o.append(e4.html())
 i_4 = e4.find("await fetch")
-o.append(e4.boxw(1, i_4, "/api/menu.json", RED))
-tag4 = tag(e4.end(i_4) + 24, e4.cy(i_4), "s가 빠졌어요", RED, 1, 24, w=200)
+o.append(e4.boxw(1, i_4, '"/api/menu.json"', RED))
+o.append(tag(96, e4.top + e4.h + 30, "menus의 s가 빠졌어요", RED, 1, 28, lead=False))
 c404 = [("error", "Failed to load resource: the server responded with a status of 404 (File not found)", ""), ("error", "Uncaught (in promise) SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON", "")]
-o.append(console(96, e4.top + e4.h + 30, 1150, c404, 22, rise(2)))
-tm, th, tly = term(96, e4.top + e4.h + 30 + con_h(c404, 1150, 22) + 24, 1150, [("err", SH["e_404"]["server"][0]), ("err", SH["e_404"]["server"][1])], 21, "터미널 · cafe-server", fade(3))
+cy4 = e4.top + e4.h + 76
+o.append(console(96, cy4, 1100, c404, 22, rise(2)))
+ty4 = cy4 + con_h(c404, 1100, 22) + 24
+tm, th, tly = term(96, ty4, 1100, [("err", SH["e_404"]["server"][0]), ("err", SH["e_404"]["server"][1])], 21, "터미널 · cafe-server", fade(3))
 o.append(tm)
-o.append(note(1290, 196, 530, "404는 \"그런 파일이 없어요\"라는 번호예요.", INK, 28, rise(4)))
-o.append(note(1290, 330, 530, "서버는 오류 안내 페이지(HTML)를 돌려줘요. res.json()이 그 HTML을 읽으려다 실패해요.", SUB, 26, rise(4)))
-o.append(note(1290, 520, 530, "fetch는 404여도 오류를 던지지 않아요. res.ok로 확인하는 일은 다음 챕터에서 해요.", SUB, 26, rise(5)))
-W("e_404", o, "주소를 잘못 적으면 서버는 404, 그런 파일이 없다고 답해요. 파이썬 터미널에도 code 404와 File not found가 찍혀요. 그런데 fetch는 404여도 오류를 던지지 않고 정상으로 끝나요. 서버가 돌려준 오류 안내 페이지는 HTML이라서, res.json()이 그것을 JSON으로 읽으려다 Unexpected token '<'로 실패해요. 이 메시지가 보이면 주소부터 확인해요. res.ok로 번호를 확인하는 방법은 다음 챕터에서 배워요." + CONS + SRV)
+# what res.json() expected and what it got
+o.append(p(f"position:absolute;left:1260px;top:196px;font-size:28px;font-weight:900;color:{PYC}", "res.json()이 기다린 것", fade(4)))
+o.append(p(f"position:absolute;left:1260px;top:250px;width:564px;box-sizing:border-box;padding:18px 24px;border-radius:14px;background:#FFFFFF;border:3px solid {PYC};font-family:{MONO};font-size:30px;color:{INK};white-space:pre", '<span style="color:#1F8A4C;font-weight:900">[</span> { "id": 1, …', fade(4)))
+o.append(p(f"position:absolute;left:1260px;top:400px;font-size:28px;font-weight:900;color:{RED}", "서버가 보낸 것 (오류 안내 페이지)", fade(5)))
+o.append(p(f"position:absolute;left:1260px;top:454px;width:564px;box-sizing:border-box;padding:18px 24px;border-radius:14px;background:#FFFFFF;border:3px solid {RED};font-family:{MONO};font-size:30px;color:{INK};white-space:pre", f'<span id="lt404" style="color:{RED};font-weight:900">&lt;</span>!DOCTYPE …', fade(5)))
+o.append(box(6, 1280, 468, 34, 56, RED, 4, 8))
+o.append(note(1260, 580, 564, "JSON은 [ 나 { 로 시작해요. 첫 글자 < 에서 읽기를 멈춰요.", INK, 28, rise(6)))
+o.append(note(1260, 740, 564, "fetch는 404여도 오류를 던지지 않아요. 번호 확인은 다음 챕터에서 해요.", SUB, 26, rise(7)))
+W("e_404", o, "주소를 잘못 적으면 서버는 404, 그런 파일이 없다고 답해요. 파이썬 터미널에도 code 404와 File not found가 찍혀요. 그런데 fetch는 404여도 오류를 던지지 않고 그대로 끝나요. 서버가 함께 보낸 것은 오류 안내 페이지라서 HTML이에요. res.json()은 [나 {로 시작하는 JSON을 기다렸는데 첫 글자가 <라서 Unexpected token '<'로 멈춰요. 이 메시지가 보이면 주소부터 확인해요. 응답 번호를 확인하는 res.ok는 다음 챕터에서 배워요." + CONS + SRV)
 
-o = [sec("e_noproxy")] + head(P5, "proxy를 빠뜨리면 JSON 자리에 HTML이 와요")
-enp = ed("e_noproxy", "@vite.config.ts", a=4, b=7, top=196, w=1000, fs=28)
+# e_noproxy: the same '<' error, told apart by case and by the terminal
+o = [sec("e_noproxy")] + head(P5, "proxy를 빠뜨려도 '<' 오류예요. 대문자와 소문자로 구별해요")
+enp = ed("e_noproxy", "@vite.config.ts", a=4, b=7, top=196, w=880, fs=30)
 o.append(enp.html())
-o.append(enp.tint(1, 1, 1, RED, 0.22))
-o.append(tag(enp.end(1) + 24, enp.cy(1), "server.proxy가 없어요", RED, 1, 24, w=300))
-cnp = [("error", "Uncaught (in promise) SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON", "")]
-o.append(console(96, enp.top + enp.h + 30, 1000, cnp, 22, rise(2)))
-tm, th, tly = term(96, enp.top + enp.h + 30 + con_h(cnp, 1000, 22) + 24, 1000, [("cmd", "uv run python -m http.server 8000"), ("out", "Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ..."), ("dim", "(요청 줄이 하나도 안 찍혀요)")], 21, "터미널 · cafe-server", fade(3))
+o.append(enp.tint(1, 1, 1, RED, 0.24))
+o.append(tag(96, enp.top + enp.h + 34, "server.proxy가 없어요", RED, 1, 28, lead=False))
+tm, th, tly = term(1020, 196, 804, [("cmd", "uv run python -m http.server 8000"), ("out", "Serving HTTP on 0.0.0.0 port 8000 ..."), ("dim", "(요청 줄이 하나도 안 찍혀요)")], 24, "터미널 · cafe-server", fade(2))
 o.append(tm)
-o.append(note(1200, 196, 620, "Vite는 모르는 주소에는 앱의 index.html을 돌려줘요. 그 HTML이 JSON 자리에 온 거예요.", INK, 28, rise(4)))
-o.append(note(1200, 380, 620, "단서는 파이썬 터미널이에요. 요청 줄이 안 찍히면 요청이 8000번까지 가지 못한 거예요.", SUB, 28, rise(5)))
-W("e_noproxy", o, "vite.config.ts에 proxy를 빠뜨려도 같은 Unexpected token '<' 오류가 나요. 이번에는 doctype이 소문자로 시작하는 Vite의 index.html이 와요. Vite는 모르는 주소를 받으면 앱의 첫 화면 HTML을 돌려주기 때문이에요. 이때 단서는 파이썬 터미널이에요. 요청 줄이 하나도 안 찍혀 있으면 요청이 8000번까지 가지 못한 거예요. 앞 장의 404와 구별하는 방법이에요." + CONS + SRV)
+o.append(box(2, 1032, tly(2) - 20, 520, 40, GRAY, 4, 8))
+CASES = [("주소가 틀렸을 때 (앞 장)", "<!", "DOCTYPE", " ", "파이썬 서버의 오류 안내 페이지", "파이썬 터미널에 404 줄이 찍혀요", GRAY),
+         ("proxy가 없을 때", "<!", "doctype", " ", "Vite가 돌려준 앱의 index.html", "파이썬 터미널은 조용해요", RED)]
+for k, (who, a_, b_, c_, src, clue, col_) in enumerate(CASES):
+    y = 500 + k * 220
+    o.append(f'<div{rise(3 + k)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:190px;box-sizing:border-box;border-radius:18px;background:#FFFFFF;border:3px solid {col_ if k else LINE};display:flex;flex-direction:row;align-items:center;gap:40px;padding:0 40px">'
+             + p(f"width:360px;font-size:30px;font-weight:900;color:{col_};word-break:keep-all", who)
+             + p(f"width:560px;font-family:{MONO};font-size:54px;font-weight:700;color:{INK};white-space:pre", f'"{e(a_)}<span{MARK(3 + k)} style="background:rgba(178,106,0,.28);border-radius:8px">{b_}</span>{c_}"...')
+             + f'<div style="flex:1;display:flex;flex-direction:column;gap:10px">' + p(f"font-size:28px;font-weight:700;color:{INK}", src) + p(f"font-size:26px;color:{SUB}", clue) + '</div></div>')
+W("e_noproxy", o, "vite.config.ts에 proxy를 빠뜨려도 같은 Unexpected token '<' 오류가 나요. 이번에는 Console에 doctype이 소문자로 찍혀요. Vite는 모르는 주소를 받으면 앱의 첫 화면인 index.html을 돌려주기 때문이에요. 앞 장의 404 페이지는 파이썬 서버가 만든 것이라 DOCTYPE이 대문자예요. 더 확실한 단서는 파이썬 터미널이에요. 요청 줄이 하나도 안 찍혀 있으면 요청이 8000번까지 가지 못한 거예요." + CONS + SRV)
 
-o = [sec("e_off")] + head(P5, "파이썬 서버가 꺼져 있으면 502가 와요")
-bo = Browser(96, 196, 380, "e_off", h_css=380, y0=30)
+# e_off: the python server is off
+o = [sec("e_off")] + head(P5, "파이썬 서버가 꺼져 있으면 Vite가 502를 돌려줘요")
+bo = Browser(96, 196, 520, "e_off", h_css=560, y0=0)
 o.append(bo.html())
-o.append(sat_label(96, 196 + bo.h + 14, "서버가 꺼진 화면 (카드 없음)", GRAY, fade(1), 22))
+pr_ = next(x for x in dom("e_off")["p"] if x["text"].startswith("찾는"))["rect"]
+o.append(box(1, *bo.rect(pr_, 8), GRAY, 4, 10))
+o.append(sat_label(96, 196 + bo.h + 16, "카드가 하나도 없어요", GRAY, fade(1), 26))
 dl = SH["e_off"]["dev"]
-tm, th, tly = term(540, 196, 1280, [("out", dl[0]), ("err", dl[1])], 23, "터미널 · my-cafe (npm run dev)", fade(2))
-o.append(tm)
-o.append(box(2, 552, tly(1) - 21, 780, 42, RED, 4, 8))
+tm, th, tly = term(680, 196, 1144, [("cmd", "npm run dev"), ("dim", "⋮"), ("out", dl[0]), ("err", dl[1])], 26, "터미널 · my-cafe (npm run dev)", fade(2))
+o.append(tmark(tm, "ECONNREFUSED", 3, RED, 0))
+xe = 704
+o.append(tag(xe, tly(3) + 70, "연결을 거절당했어요. 8000번에서 듣는 서버가 없어요", RED, 3, 28, lead=False))
 cof = [("error", "Failed to load resource: the server responded with a status of 502 (Bad Gateway)", ""), ("error", "Uncaught (in promise) TypeError: Failed to execute 'json' on 'Response': Unexpected end of JSON input", "")]
-o.append(console(540, 196 + th + 30, 1280, cof, 22, rise(3)))
-CY = 196 + th + 30 + con_h(cof, 1280, 22) + 36
-o.append(note(540, CY, 1280, "ECONNREFUSED는 \"연결을 거절당했어요\"라는 뜻이에요. 8000번에서 듣고 있는 서버가 없어요.", INK, 28, rise(4)))
-o.append(note(540, CY + 80, 1280, "해결은 서버 터미널에서 uv run python -m http.server 8000을 다시 치는 거예요.", SUB, 28, rise(4)))
-W("e_off", o, "파이썬 서버를 켜지 않았거나 꺼졌으면 앱은 빈 화면이 돼요. Vite가 8000번에 다녀오려 했지만 연결을 거절당해서 Bad Gateway라는 502 번호를 돌려줘요. 앱을 켠 터미널에 http proxy error와 ECONNREFUSED가 찍히고, Console에는 502와 Unexpected end of JSON input이 나와요. 서버 터미널에서 uv run python -m http.server 8000을 다시 치면 고쳐져요. 이런 때 빈 화면 대신 안내를 보여 주는 방법은 다음 챕터에서 배워요." + CONS + SRV)
+cy5 = 196 + th + 120
+o.append(console(680, cy5, 1144, cof, 22, rise(4)))
+fy = cy5 + con_h(cof, 1144, 22) + 40
+o.append(p(f"position:absolute;left:680px;top:{fy}px;font-size:28px;font-weight:700;color:{PYC}", "고치기: 서버 터미널에서 다시 켜요", fade(5)))
+o.append(chip(680, fy + 54, "$ uv run python -m http.server 8000", PYC, fade(5), 28))
+W("e_off", o, "파이썬 서버를 켜지 않았거나 꺼졌으면 카드가 하나도 없는 화면이 돼요. Vite가 8000번에 다녀오려 했지만 연결을 거절당했어요. 앱을 켠 터미널에 http proxy error와 ECONNREFUSED가 찍히고, Vite는 브라우저에 Bad Gateway라는 502 번호를 돌려줘요. Console에는 502와 Unexpected end of JSON input이 나와요. 서버 터미널에서 uv run python -m http.server 8000을 다시 치면 고쳐져요. 이럴 때 빈 화면 대신 안내를 보여 주는 방법은 다음 챕터에서 배워요." + CONS + SRV)
 
 # =====================================================================================================================
 # Part 6: real situations
 # =====================================================================================================================
 P6 = "6. 실제 상황"
-o = [sec("x_price")] + head(P6, "menus.json의 숫자만 고치고 새로고침해요")
-ex1 = Ed(96, 196, 1100, JSON_PRICE, fname="menus.json", fs=26, start=1, path="cafe-server › api › menus.json", lang="JSON")
+
+# x_price: edit one number, drag to compare
+o = [sec("x_price")] + head(P6, "사장님 부탁: menus.json의 숫자만 고치고 새로고침해요")
+ex1 = Ed(96, 196, 860, JSON_PRICE, fname="menus.json", fs=24, start=1, path="cafe-server › api › menus.json", lang="JSON")
 o.append(ex1.html())
-o.append(ex1.tint(1, 1, 1, FETC, 0.30))
-o.append(note(96, ex1.top + ex1.h + 36, 1100, "아메리카노의 4500을 4300으로 고쳤어요. 저장하고 브라우저를 새로고침하면 끝이에요.", INK, 30, rise(2)))
-o.append(note(96, ex1.top + ex1.h + 120, 1100, "앱 코드(MenuList, MenuCard, App)는 한 글자도 안 바뀌었어요.", SUB, 28, rise(3)))
-bx1 = Browser(1280, 196, 540, "ok_price", h_css=420, y0=30)
-o.append(bx1.html())
-p4300 = next(x for x in dom("ok_price")["p"] if x["text"].startswith("4300"))
-o.append(box(4, *bx1.rect(p4300["rect"], 6), FETC, 4, 10))
-W("x_price", o, "첫 번째 실제 상황이에요. 사장님이 아메리카노 값을 바꾸고 싶어요. menus.json에서 4500을 4300으로 고치고 저장해요. 앱을 켜 둔 브라우저를 새로고침하면 4300원이 보여요. 앱 코드는 한 글자도 안 고쳤어요. 이게 메뉴를 코드 밖으로 뺀 이유예요." + SHOT + SRV)
+o.append(ex1.tint(1, 1, 1, FETC, 0.34))
+o.append(tag(96, ex1.top + ex1.h + 40, "4500을 4300으로 고치고 저장해요", FETC, 1, 30, lead=False))
+o.append(note(96, ex1.top + ex1.h + 100, 860, "앱 코드(App, MenuList, MenuCard)는 열지도 않았어요", INK, 28, rise(2)))
+KY = ex1.top + ex1.h + 220
+o.append(p(f"position:absolute;left:96px;top:{KY}px;font-size:26px;font-weight:700;color:{SUB}", "1파트의 두 앱이 같은 파일을 부르면", fade(3)))
+for k, nm in enumerate(["주문 앱", "매장 키오스크"]):
+    o.append(nbox(96 + k * 440, KY + 50, 400, 130, nm, PYC, "4300원", 3, fs=30))
+CW_ = 824
+hc = int((900 - 196 - BAR) / (CW_ / 560))
+before = Browser(0, 0, CW_, "ok", h_css=hc, y0=110).html()
+after = Browser(0, 0, CW_, "ok_price", h_css=hc, y0=110).html()
+hb = Browser(0, 0, CW_, "ok", h_css=hc, y0=110).h
+o.append(compare("cmp-price", 1000, 196, CW_, hb, before, after, 8))
+o.append(p(f"position:absolute;left:1000px;top:{196 + hb + 20}px;width:{CW_}px;font-size:26px;font-weight:700;color:{BRW}", "파란 막대를 오른쪽으로 끌면 고치기 전(4500원)이 보여요"))
+W("x_price", o, "첫 번째 실제 상황이에요. 1파트의 사장님 부탁을 다시 해 봐요. menus.json에서 4500을 4300으로 고치고 저장해요. 앱을 켜 둔 브라우저를 새로고침하면 4300원이 보여요. 오른쪽 그림의 막대를 끌면 고치기 전과 비교할 수 있어요. 앱 코드는 열지도 않았어요. 키오스크도 같은 파일을 부르게 하면 한 번에 같이 바뀌어요. 메뉴를 코드 밖으로 뺀 이유예요." + SHOT + " 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.")
 
-o = [sec("x_add")] + head(P6, "한 줄을 더하면 카드가 한 장 늘어요")
-ex2 = Ed(96, 196, 1180, JSON_NEW, fname="menus.json", fs=22, start=1, path="cafe-server › api › menus.json", lang="JSON")
+# x_add: one line in, one card out
+o = [sec("x_add")] + head(P6, "menus.json에 한 줄을 더하면 카드가 한 장 늘어요")
+ex2 = Ed(96, 196, 1000, JSON_NEW, fname="menus.json", fs=24, start=1, path="cafe-server › api › menus.json", lang="JSON")
 o.append(ex2.html())
-o.append(ex2.tint(1, 5, 1, PYC, 0.30))
-o.append(tag(ex2.end(5) + 24, ex2.cy(5), "새 메뉴", PYC, 1, 24, w=200))
+bx_, by__, bw__, bh__ = ex2.band(5)
+o.append(f'<div id="x-newline"{fade(1)} style="position:absolute;left:{bx_:.0f}px;top:{by__:.0f}px;width:{bw__:.0f}px;height:{bh__:.0f}px;border-radius:6px;background:rgba(31,138,76,.34)"></div>')
 o.append(ex2.tint(1, 4, 1, FETC, 0.22))
-o.append(tag(ex2.end(4) + 24, ex2.cy(4), "앞 줄 끝에 쉼표", FETC, 1, 24, w=260))
-o.append(note(96, ex2.top + ex2.h + 36, 1180, "id는 겹치지 않게 5번을 붙였어요. key로 쓰는 값이에요(87). 오른쪽은 새로고침한 화면의 맨 아래예요.", INK, 28, rise(2)))
-bx2 = Browser(1340, 196, 440, "ok_new", h_css=440, y0=880)
+o.append(tag(96, ex2.top + ex2.h + 40, "앞 줄 끝에 쉼표를 붙이고, id는 겹치지 않게 5번", FETC, 1, 28, lead=False))
+BX = 1180
+bx2 = Browser(BX, 196, 644, "ok_new", h_css=int((900 - 196 - BAR) / (644 / 560)), y0=690)
 o.append(bx2.html())
-cards = dom("ok_new")["card"]
-o.append(box(3, *bx2.rect(cards[-1]["rect"], 6), PYC, 4, 14))
-W("x_add", o, "두 번째 실제 상황이에요. 새 메뉴 딸기라떼를 추가해요. menus.json에 한 줄을 더하되, 앞 줄 끝에 쉼표를 붙이는 걸 잊지 않아요. id는 겹치지 않게 5번을 붙여요. 새로고침하면 카드가 한 장 늘어요. 이번에도 앱 코드는 그대로예요." + SHOT + SRV)
+cr = bx2.rect(dom("ok_new")["card"][-1]["rect"], 8)
+o.append(f'<div{fly(2, "x-newline")} style="position:absolute;left:{cr[0]:.0f}px;top:{cr[1]:.0f}px;width:{cr[2]:.0f}px;height:{cr[3]:.0f}px;box-sizing:border-box;border:5px solid {PYC};border-radius:18px;background:rgba(31,138,76,.08)"></div>')
+o.append(sat_label(BX, 196 + bx2.h + 20, "새로고침한 화면의 맨 아래", GRAY, "", 24))
+o.append(caption(ex2.top + ex2.h + 130, "이번에도 앱 코드는 그대로예요. key로 쓰는 id(87)만 겹치지 않으면 돼요", 3, INK, 28, w=1000))
+W("x_add", o, "두 번째 실제 상황이에요. 새 메뉴 딸기라떼를 더해요. menus.json에 한 줄을 더하되, 앞 줄 끝에 쉼표를 붙이는 걸 잊지 않아요. 쉼표가 빠지면 JSON이 깨져서 앱이 메뉴를 못 읽어요. id는 87에서 key로 쓴 값이라 겹치지 않게 5번을 붙여요. 새로고침하면 카드가 한 장 늘어요. 이번에도 앱 코드는 그대로예요." + SHOT + " 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.")
 
-o = [sec("x_search")] + head(P6, "88의 검색도 받아 온 메뉴로 그대로 돼요")
-bs = Browser(96, 196, 480, "ok_search", h_css=560, y0=120)
+# x_search: 88's search on fetched menus
+o = [sec("x_search")] + head(P6, "88의 검색도 받아 온 메뉴에서 그대로 돼요")
+bs = Browser(96, 196, 640, "ok_search", h_css=int((960 - 196 - BAR) / (640 / 560)), y0=204)
 o.append(bs.html())
-inp = dom("ok_search")["input"][0]
-o.append(box(1, *bs.rect(inp["rect"], 6), BRW, 4, 14))
-ey = ed("ok", "components/MenuList.tsx", a=8, b=12, top=196, w=1180, fs=22, left=640)
+inp = dom("ok_search")["input"][0]["rect"]
+ix, iy = bs.pt(inp[0] + 60, inp[1] + inp[3] / 2)
+o.append(cursor(1, ix, iy))
+o.append(cursor_off(2))
+cards_ = dom("ok_search")["card"]
+r1, r2 = bs.rect(cards_[0]["rect"], 10), bs.rect(cards_[-1]["rect"], 10)
+o.append(spot(2, r1[0], r1[1], r1[2], r2[1] + r2[3] - r1[1], pad=4, dim=0.45))
+o.append(spot_off(3))
+ey = ed("ok", "components/MenuList.tsx", a=9, b=12, top=196, w=1024, fs=26, left=800)
 o.append(ey.html())
-for k, (nd, t_, c) in enumerate([("useState<Menu[]>([])", "서버에서 온 배열", FILEC), ("useState(\"\")", "입력창 글자", BRW), ("menus.filter", "거른 것", PYC)]):
+LEG = [("useState<Menu[]>([])", "menus는 서버에서 받은 배열", FILEC), ('useState("")', "keyword는 입력창 글자 (88)", BRW), ("menus.filter", "shown은 거른 배열 (88)", PYC)]
+for k, (nd, t_, c) in enumerate(LEG):
     ii = ey.find(nd)
-    o.append(ey.tint(2 + k, ii, 1, c, 0.26))
-    o.append(tag(ey.end(ii) + 24, ey.cy(ii), t_, c, 2 + k, 24, w=300))
-o.append(note(640, ey.top + ey.h + 40, 1180, "\"라\"를 치면 라떼와 딸기라떼가 남아요. 딸기라떼는 방금 JSON에 더한 메뉴예요.", INK, 28, rise(5)))
-o.append(note(640, ey.top + ey.h + 130, 1180, "검색 코드는 88 그대로예요. 어디서 왔든 menus는 배열이라서 filter가 돼요.", SUB, 28, rise(5)))
-W("x_search", o, "세 번째 실제 상황이에요. 88에서 만든 검색 기능이 서버에서 받아 온 메뉴에서도 그대로 돼요. 입력창에 라를 치면 라떼와 방금 JSON에 더한 딸기라떼가 남아요. menus가 어디서 왔든 배열이기만 하면 filter로 거를 수 있기 때문이에요. 검색 코드는 한 줄도 고치지 않았어요." + SHOT + SRV)
+    o.append(ey.under(3 + k, ii, nd, c, 5))
+    o.append(stepbox(800, ey.top + ey.h + 40 + k * 108, 1024, 90, k + 1, t_, c, rise(3 + k), 28))
+o.append(caption(900, "\"라\"를 치면 라떼와 방금 더한 딸기라떼가 남아요. 검색 코드는 한 줄도 안 고쳤어요", 6, INK, 28, x=800, w=1024))
+W("x_search", o, "세 번째 실제 상황이에요. 88에서 만든 검색이 서버에서 받아 온 메뉴에서도 그대로 돼요. 입력창에 라를 치면 라떼와 방금 JSON에 더한 딸기라떼가 남아요. menus가 어디서 왔든 배열이기만 하면 filter로 거를 수 있기 때문이에요. 검색 코드는 한 줄도 고치지 않았어요." + SHOT + " 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -367,7 +480,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 메뉴 가격 하나를 바꾸려고 앱 코드를 여는 장면에서 시작해서, 메뉴를 파이썬 서버의 menus.json으로 빼는 큰 그림을 보고 서버를 켜요. 2파트는 브라우저 없이 node로 fetch와 async await를 먼저 써 봐요. 3파트는 이 모양을 MenuList의 useEffect에 넣어서 앱이 서버에서 메뉴를 받게 해요. 4파트는 포트가 달라서 막히는 CORS를 한 장으로 보고 Vite proxy로 풀어요. 5파트는 자주 나는 오류 다섯 가지를 읽어요. 6파트는 가격 바꾸기, 메뉴 더하기, 검색으로 마무리해요. 로딩 화면과 오류 화면은 다음 챕터예요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 주문 앱과 키오스크의 가격이 어긋나는 장면에서 시작해서, 메뉴를 파이썬 서버의 menus.json으로 빼는 큰 그림을 보고 서버를 켜요. 2파트는 브라우저 없이 node로 fetch와 async await를 먼저 써 봐요. 3파트는 이 모양을 MenuList의 useEffect에 넣어서 앱이 서버에서 메뉴를 받게 해요. 4파트는 포트가 달라서 막히는 CORS를 한 장으로 보고 Vite proxy로 풀어요. 5파트는 자주 나는 오류 다섯 가지를 읽어요. 6파트는 가격 바꾸기, 메뉴 더하기, 검색으로 마무리해요. 로딩 화면과 오류 화면은 다음 챕터예요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-09T05:00:00Z"}, "lists": "js", "title": "React 13: 서버에서 메뉴 불러오기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

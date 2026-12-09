@@ -8,7 +8,7 @@ res.json() is a Promise too, and how it matches 78. Part 3 puts it in MenuList: 
 an async function made inside useEffect(..., []) and called at once, why useEffect(async () => ...) is refused (tsc and a
 React crash), and StrictMode sending two requests in dev (200, then 304). Part 4: fetching http://localhost:8000 from
 localhost:5173 is blocked by CORS (the Python server answered 200, the browser refused), what makes two addresses "different"
-(protocol, host, port), and Vite's server.proxy so the browser only talks to 5173. Part 5: fetch in the component body (655
+(protocol, host, port), and Vite's server.proxy so the browser only talks to 5173. Part 5: fetch in the component body (767
 requests in a few seconds), res.json() without await, a 404 that shows up as a JSON error, a missing proxy (HTML where JSON
 should be, and no request line in the Python terminal), the Python server off (502 and ECONNREFUSED). Part 6: change a price
 in menus.json and reload, add one line to menus.json, and the search of 88 on fetched menus. try/catch/finally and the loading
