@@ -251,7 +251,10 @@
      "commands": "`onAdd={handleAdd}` `onAdd: (id: number) => void;` `onClick={onAdd}` `onClick={() => onAdd(id)}`", "slides": "react-function-props-slides.html"},
     {"dir": "90-react-filter", "title": "React 11: filter로 메뉴 걸러 보여 주기", "track": "React",
      "goal": "원본 메뉴 배열은 그대로 두고 검색어, 분류, 품절 빼기, 가격 조건으로 filter를 돌려 걸러 낸 shown만 그려요",
-     "commands": "`menus.filter((m) => 조건)` `m.name.includes(keyword.trim())` `return matchName && matchCategory && matchSold;` `shown.length` `shown.map((m) => ...)`", "slides": "react-filter-slides.html"}
+     "commands": "`menus.filter((m) => 조건)` `m.name.includes(keyword.trim())` `return matchName && matchCategory && matchSold;` `shown.length` `shown.map((m) => ...)`", "slides": "react-filter-slides.html"},
+    {"dir": "92-react-fetch", "title": "React 13: 서버에서 메뉴 불러오기", "track": "React",
+     "goal": "메뉴를 코드 밖의 menus.json으로 빼 파이썬 서버로 열고, useEffect 안에서 fetch로 받아 와 setMenus로 채우며, 포트가 달라서 막히는 CORS를 Vite proxy로 피해 가요",
+     "commands": "`uv run python -m http.server 8000` `const res = await fetch(\"/api/menus.json\");` `const data = await res.json();` `useEffect(() => { loadMenus(); }, []);` `server: { proxy: { \"/api\": \"http://localhost:8000\" } }`", "slides": "react-fetch-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
