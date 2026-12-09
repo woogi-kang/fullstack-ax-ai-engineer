@@ -38,10 +38,10 @@
 | 1 · 왜 필요한가 | 3~5 | 서버가 느리면 3초 동안 "찾는 메뉴가 없어요", 서버가 꺼지면 같은 화면이 계속, 요청 하나의 세 상태 |
 | 2 · loading state | 6~8 | `loading`을 `true`로 시작해 안내 글 그리기, 답을 받은 뒤 `setLoading(false)`, 서버가 꺼지면 계속 불러오는 중 |
 | 3 · try / catch / finally | 9~14 | 76의 모양 다시 보기, `loadMenus` 안에 세 블록, 성공과 실패가 갈라지는 길, `res.ok` 확인 뒤 `throw`, `error` 글 그리기, `finally`에 `loading` 끄기 |
-| 4 · 수업에서 막혔던 곳 | 15~20 | `try`가 `loadMenus();`만 부르면 `catch`가 안 불리는 것, Console 번호로 순서 보기, 시간 순서 그림, `await`가 있어야 `try`가 열려 있는 것, 함수 안으로 옮기기, `useEffect(async ...)` |
-| 5 · 오류와 함정 | 21~22 | `catch`에서 `setError`를 빼면 "없어요"로 보이는 것, 다시 시도 때 `error`를 안 비운 것 |
-| 6 · 실제 상황 | 23~26 | `tryCount`로 다시 시도 버튼, 서버를 끄고 켜며 세 화면 확인, `loading`과 `error` 값에 따른 화면, 느린 서버와 실패한 서버 만들어 보기 |
-| 정리 | 27~29 | 막혔을 때 보는 표, 이럴 때 이렇게 해요, 한 장 요약 |
+| 4 · 수업에서 막혔던 곳 | 15~21 | `try`가 `loadMenus();`만 부르면 `catch`가 안 불리는 것, Console 번호로 순서 보기, 시간 순서 그림 두 장(옮기기 전과 뒤), `await`가 있어야 `try`가 열려 있는 것, 함수 안으로 옮기기, `useEffect(async ...)` |
+| 5 · 오류와 함정 | 22~23 | `catch`에서 `setError`를 빼면 "없어요"로 보이는 것, 다시 시도 때 `error`를 안 비운 것 |
+| 6 · 실제 상황 | 24~27 | `tryCount`로 다시 시도 버튼, 서버를 끄고 켜며 세 화면 확인, `loading`과 `error` 값에 따른 화면, 서버 끄기와 주소 틀리기와 느린 서버로 직접 확인하기 |
+| 정리 | 28~30 | 막혔을 때 보는 표, 이럴 때 이렇게 해요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -139,7 +139,6 @@ react-loading-error-slides.pdf    슬라이드 PDF
 - 화면 캡처, Console, VS Code 빨간 밑줄 메시지는 `demo.js`가 실제로 실행한 값이에요. Node.js v26.14.0, Vite 8.4.2, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, 리눅스의 Chromium을 썼어요. 글꼴이 수강생 화면과 다를 수 있어요.
 - 서버가 느린 화면은 서버 대신 Playwright가 요청을 3초 늦춰 찍었어요. 개발 중 `StrictMode`가 effect를 두 번 실행해서 Console 줄이 두 번씩 찍히지만, 슬라이드에는 한 번씩만 옮겼어요.
 - 이 덱은 92의 끝 모양(`useEffect` 안의 `async function loadMenus`와 `/api/menus.json`, Vite proxy)을 이어 써요. 92의 코드가 바뀌면 `tools/pages.py`의 `base92` 단계를 같이 고쳐요.
-- 26쪽의 Chrome Network 탭 Throttling 안내는 직접 실행해 보지 않은 글이에요.
 
 ```bash
 python3 tools/pages.py

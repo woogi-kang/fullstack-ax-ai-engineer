@@ -222,7 +222,7 @@ for nd in ("} catch", "console.error", "setError"):
 bl_ = [("try {", TRYC), ("await fetch", TRYC), ("if (!res.ok)", TRYC), ("throw new Error", BADC), ("} catch", BADC), ("} finally", FINC)]
 for k, (nd, c) in enumerate(bl_):
     i = rl(eR, nd)
-    o.append(eR.tint(2 + k, i, 2 if nd == "} catch" else 1, c, 0.26))
+    o.append(eR.tint(2 + k, i, {"} catch": 3, "} finally": 2}.get(nd, 1), c, 0.26))
     o.append(num(eR, i, k + 1, c, 2 + k))
 for nd in ("await res.json", "setMenus"):
     i = rl(eR, nd)
@@ -244,8 +244,8 @@ ra = con_rows("nook", "e_nook", skip_net=True)
 rb = con_rows("e404", "e_404", skip_net=True)
 o.append(console(96, CY4, 820, ra[-1:], 23, rise(2)))
 o.append(console(984, CY4, 840, rb[-1:], 23, rise(3)))
-o.append(tag(96, CY4 + 160, "원인이 '404'가 아니라 'JSON이 이상해요'로 보여요", BADC, 2, 28, lead=False))
-o.append(tag(984, CY4 + 160, "원인이 그대로 보여요: 404", OKC, 3, 28, lead=False))
+o.append(tag(96, CY4 + 190, "원인이 '404'가 아니라 'JSON이 이상해요'로 보여요", BADC, 2, 28, lead=False))
+o.append(tag(984, CY4 + 190, "원인이 그대로 보여요: 404", OKC, 3, 28, lead=False))
 i_ok = eB.find("if (!res.ok)")
 o.append(eB.boxw(4, i_ok, "if (!res.ok) {", OKC))
 o.append(eA.tint(1, 1, 1, BADC, 0.26))
@@ -284,5 +284,5 @@ for k, (t, lines, c, verdict, hl) in enumerate(VA):
     o.append(p(f"position:absolute;left:{x}px;top:176px;width:560px;font-size:28px;font-weight:900;color:{c}", e(t), rise(od)))
     o.append(p(f"position:absolute;left:{x}px;top:{eV.top + eV.h + 24}px;width:560px;font-size:28px;font-weight:700;line-height:1.4;color:{c}", e(verdict), rise(od)))
 
-o.append(tag(96, 900, "지금부터는 C 모양으로 써요. 성공해도 실패해도 loading이 한 번 꺼져요", INK, 4, 32, lead=False))
+o.append(tag(96, 800, "지금부터는 C 모양으로 써요. 성공해도 실패해도 loading이 한 번 꺼져요", INK, 4, 32, lead=False))
 W("tc6", o, "loading을 끄는 줄을 어디에 둘지 세 가지로 비교해요. A는 성공한 줄 끝에만 적은 거예요. 지난 장 코드와 같아서, 실패하면 setLoading(false)에 닿지 못하고 영원히 로딩이에요. B는 try와 catch 끝에 둘 다 적은 거예요. 되기는 하지만 같은 줄을 두 번 적어서, 나중에 하나를 빼먹기 쉬워요. 코드를 고치다 try 안에 return을 넣으면 한쪽은 건너뛰기도 해요. C는 finally에 한 번만 적은 거예요. 성공해도 실패해도 반드시 실행돼서 가장 안전해요. 지금부터 C를 써요.")

@@ -25,16 +25,16 @@ eT = ed("e_outside", a=25, b=37, top=196, w=980, fs=24)
 o.append(eT.html())
 eF = ed("e_outside", a=16, b=19, top=eT.top + eT.h + 22, w=980, fs=24)
 o.append(eF.html())
-CT = 250
+CT = 520
 rows = con_rows("eo_down", "e_outside", skip_net=True)
 o.append(console(1200, CT, 624, rows[:4], 21, rise(1)))
 RH = 52
 LC = [(eT, eT.find('"1. '), 0, OKC, 1), (eT, eT.find('"2. '), 1, OKC, 1), (eT, eT.find('"3. '), 2, FINC, 1), (eF, eF.find('"4. '), 3, BADC, 2)]
 for (ed_, i, r, c, od) in LC:
     o.append(link(od, ed_.end(i) + 10, ed_.cy(i), 1192, CT + 48 + r * RH + RH / 2, c, 4))
-o.append(tag(1200, CT + 48 + 4 * RH + 40, "1, 2, 3이 먼저 끝났어요", OKC, 1, 28, lead=False))
-o.append(tag(1200, CT + 48 + 4 * RH + 96, "4번은 서버가 답한 뒤에야 찍혀요", BADC, 2, 28, lead=False))
-o.append(tag(1200, CT + 48 + 4 * RH + 170, "finally는 이미 끝났어요. 서버 답은 아직인데 loading이 꺼졌어요", INK, 3, 26, lead=False, w=620))
+o.append(tag(1200, 210, "1, 2, 3이 먼저 끝났어요", OKC, 1, 28, lead=False))
+o.append(tag(1200, 266, "4번은 서버가 답한 뒤에야 찍혀요", BADC, 2, 28, lead=False))
+o.append(tag(1200, 340, "finally는 이미 끝났어요. 서버 답은 아직인데 loading이 꺼졌어요", INK, 3, 26, lead=False, w=620))
 W("ob2", o, "순서를 눈으로 보려고 console.log에 번호를 붙였어요. 1번은 try 안에서 loadMenus를 부르기 직전, 2번은 loadMenus 부르기가 끝난 직후, 3번은 finally 안이에요. 4번은 loadMenus 안에서 서버의 답이 온 뒤에 찍어요. Console에는 1, 2, 3이 먼저 찍히고 4가 그다음에 찍혀요. 서버가 답하기도 전에 try와 finally가 모두 끝났다는 뜻이에요. 그래서 finally 안의 setLoading(false)도 너무 일찍 실행돼서, 아직 메뉴가 안 왔는데 loading이 꺼졌어요. 개발 중에는 effect가 두 번 실행돼서 줄이 두 번씩 찍히지만, 슬라이드에는 한 번씩만 옮겼어요." + CONS + PRET)
 
 # time line: the same picture twice, outside then inside (magic move between them)
@@ -196,7 +196,7 @@ o.append(tag(96, e8.top + e8.h + 40, "빠진 줄: setError(null);", BADC, 2, 32,
 bnr = Browser(BX, 196, BW, "nr", h_css=560, y0=206)
 o.append(bnr.html())
 o.append(box(3, *bnr.rect(pr("nr", "메뉴를 불러오지"), 10), BADC, 4, 14))
-o.append(tag(BX, 196 + bnr.h + 30, "서버를 켜고 다시 시도했어요. 메뉴도 나오고 오류도 남았어요", BADC, 3, 26, lead=False, w=574))
+o.append(tag(BX, 196 + bnr.h + 30, "다시 시도했더니 메뉴와 오류 글이 같이 나와요", BADC, 3, 26, lead=False, w=574))
 o.append(tag(96, e8.top + e8.h + 110, "성공해도 error에 옛 글이 남아 있으면 조건이 계속 참이에요", INK, 4, 30, lead=False))
 W("er2", o, "다시 시도 버튼을 만들면 함정이 하나 더 있어요. 다시 시도를 누르면 loading을 true로 되돌려요. 그런데 error를 비우는 setError(null)을 빼먹었어요. 서버를 켜고 다시 시도하면 메뉴는 잘 오는데 아까의 불러오지 못했어요 안내가 그대로 위에 남아요. error 값이 그대로라서 error && 조건이 아직 참이기 때문이에요. 새로 시작할 때는 loading은 true로, error는 null로 되돌려요. 이 오류도 Console에는 아무것도 안 찍혀요." + SHOT + PRET)
 
@@ -268,7 +268,7 @@ o.append(e10.html())
 for k, (nd, n, c) in enumerate([("{loading && (", 4, WAIT), ("{error && (", 11, BADC), ("{!loading && !error", 3, GRAY), ("{shown.map", 2, OKC)]):
     i = e10.find(nd)
     o.append(e10.tint(1 + k, i, n, c, 0.24))
-TB = [("true", "—", "불러오는 중이에요…", WAIT, 1), ("false", "글이 있어요", "불러오지 못했어요 + 버튼", BADC, 2), ("false", "null", "'찾는 메뉴가 없어요'", GRAY, 3), ("false", "null", "메뉴 카드", OKC, 4)]
+TB = [("true", "—", "불러오는 중이에요…", WAIT, 1), ("false", "글이 있어요", "불러오지 못했어요 + 버튼", BADC, 2), ("false", "null", "'없어요' (거른 메뉴 0개)", GRAY, 3), ("false", "null", "메뉴 카드 (1개 이상)", OKC, 4)]
 o.append(p(f"position:absolute;left:1190px;top:196px;width:100px;font-size:24px;font-weight:700;color:{GRAY}", "loading", fade(1)))
 o.append(p(f"position:absolute;left:1290px;top:196px;width:150px;font-size:24px;font-weight:700;color:{GRAY}", "error", fade(1)))
 o.append(p(f"position:absolute;left:1440px;top:196px;font-size:24px;font-weight:700;color:{GRAY}", "화면", fade(1)))
@@ -279,7 +279,7 @@ for k, (a_, b_, c_, c, od) in enumerate(TB):
              + p(f"width:150px;flex:none;font-family:{MONO if b_ in ('null', '—') else SANS};font-size:24px;color:{INK}", e(b_))
              + p(f"flex:1;font-size:26px;line-height:1.35;font-weight:700;color:{c}", e(c_)) + '</div>')
 o.append(tag(1190, 250 + 4 * 150 + 20, "한 번에 한 화면만 나와요", INK, 5, 28, lead=False))
-W("rt3", o, "완성한 MenuList의 화면 부분이에요. 네 덩어리가 각자 자기 조건이 참일 때만 나와요. loading이 true면 불러오는 중이에요, error에 글이 있으면 안내와 다시 시도 버튼이 나와요. 둘 다 아니고 검색 결과가 0개면 찾는 메뉴가 없어요가 나오고, 아니면 메뉴 카드가 나와요. 오른쪽 표처럼 loading, error, 메뉴 값 조합이 화면을 정해요. finally가 loading을 반드시 끄고, catch가 error에 글을 담고, 성공하면 menus가 채워지기 때문에 세 값이 서로 어긋나지 않아요." + PRET + CLIP)
+W("rt3", o, "완성한 MenuList에서 화면을 그리는 JSX예요. 네 덩어리가 각자 자기 조건이 참일 때만 나와요. loading이 true면 불러오는 중이에요, error에 글이 있으면 안내와 다시 시도 버튼이 나와요. 둘 다 아니고 검색 결과가 0개면 찾는 메뉴가 없어요가 나오고, 아니면 메뉴 카드가 나와요. 오른쪽 표처럼 loading, error, 메뉴 값 조합이 화면을 정해요. finally가 loading을 반드시 끄고, catch가 error에 글을 담고, 성공하면 menus가 채워지기 때문에 세 값이 서로 어긋나지 않아요." + PRET + CLIP)
 
 o = [sec("rt4")] + head(P6, "세 화면은 직접 만들어 봐야 믿을 수 있어요")
 WAYS = [("서버를 꺼요", "파이썬 서버 터미널에서 Ctrl+C", "full_down", "502가 와요. 안내 글이 나와요", BADC, None),
@@ -314,7 +314,7 @@ RCP = [("서버를 기다리는 동안 안내하고 싶어요", "loading state",
        ("실패할 수 있는 await를 감싸요", "함수 안에서 try", "try { await fetch(…) } catch (err) { … }", TRYC),
        ("404나 500도 실패로 다루고 싶어요", "res.ok 확인 뒤 throw", "if (!res.ok) { throw new Error(…); }", BADC),
        ("성공해도 실패해도 loading을 꺼요", "finally에 한 번", "} finally { setLoading(false); }", FINC),
-       ("다시 시도 버튼이 필요해요", "숫자를 deps에", "useEffect(…, [tryCount]) · setTryCount(tryCount + 1)", TRYC)]
+       ("다시 시도 버튼이 필요해요", "숫자를 의존성 배열에", "useEffect(…, [tryCount]) · setTryCount(tryCount + 1)", TRYC)]
 rows_ = []
 for k, (when, what, code_, c) in enumerate(RCP):
     rows_.append(f'<div style="height:120px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
@@ -375,7 +375,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 서버가 느리거나 꺼졌을 때 화면이 어떻게 보이는지, 그리고 요청의 세 상태를 봐요. 2파트는 loading state를 만들고 실패하면 계속 로딩인 것을 확인해요. 3파트는 try, catch, finally와 res.ok, error 화면을 붙여요. 4파트는 수업에서 try와 catch를 async 함수 밖에 두었을 때 오류가 잡히지 않은 일을 시간 순서로 풀어요. 5파트는 자주 나는 실수 둘과 막힐 때 보는 표를 모았고, 6파트는 다시 시도 버튼과 직접 확인하는 방법이에요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 서버가 느리거나 꺼졌을 때 화면이 어떻게 보이는지, 그리고 요청의 세 상태를 봐요. 2파트는 loading state를 만들고 실패하면 계속 로딩인 것을 확인해요. 3파트는 try, catch, finally와 res.ok, error 화면을 붙여요. 4파트는 수업에서 try와 catch를 async 함수 밖에 두었을 때 오류가 잡히지 않은 일을 시간 순서로 풀어요. 5파트는 자주 나는 실수 둘이고, 6파트는 다시 시도 버튼과 직접 확인하는 방법이에요. 끝에는 막힐 때 보는 표와 정리를 모았어요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-09T05:00:00Z"}, "lists": "js", "title": "React 14: 서버 데이터의 loading과 error 다루기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
