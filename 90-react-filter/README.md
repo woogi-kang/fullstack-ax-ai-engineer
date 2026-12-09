@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/90-react-filter/react-filter-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/90-react-filter/react-filter-slides.pdf) | [89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/90-react-filter/react-filter-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/90-react-filter/react-filter-slides.pdf) | [89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) | [93 · React 14: 서버 데이터의 loading과 error 다루기](../93-react-loading-error) |
 
 <!-- /curriculum:top -->
 
@@ -225,6 +225,6 @@ node ../tools/export.js slides react-filter-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) · [커리큘럼](../README.md)
+[← 이전: 89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) · [커리큘럼](../README.md) · [다음: 93 · React 14: 서버 데이터의 loading과 error 다루기 →](../93-react-loading-error)
 
 <!-- /curriculum:nav -->
