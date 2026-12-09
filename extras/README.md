@@ -8,6 +8,7 @@
 | --- | --- | --- | --- |
 | [터미널 환경에 적응하기](./terminal-path-help) | 탐색기와 터미널 맞춰 보기(`cd ..` `cd -` `cd ~`), 위치에 따라 달라지는 명령, `-h`와 `--help`, origin과 main 이름의 관례, git과 uv 도움말 읽기 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/terminal-path-help/terminal-path-help-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/terminal-path-help/terminal-path-help-slides.pdf) |
 | [AI 에이전트 하네스 만들기](./agent-harness) | Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/agent-harness/agent-harness-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/agent-harness/agent-harness-slides.pdf) |
+| [React 번외 2: 왜 React인가](./react-why) | 명령형에서 선언형으로. DOM을 직접 고치던 방법의 한계, 화면 = f(state), 웹 화면을 바꾸는 방법의 역사(jQuery, 양방향 연결, 통째로 다시 그리기), 컴포넌트와 단방향 흐름, React가 대신 치르는 비용 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/react-why/react-why-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/react-why/react-why-slides.pdf) |
 
 <!-- /curriculum:extras -->
 
