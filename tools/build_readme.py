@@ -66,10 +66,10 @@ def main():
             f"| [{nobreak('열기')}]({pages}/{c['dir']}/{c['slides']}) | [{nobreak('받기')}]({pages}/{c['dir']}/{pdf(c['slides'])}) |"
         )
     extra_rows = lambda prefix: [
-        f"| {nobreak('제목')} | 다루는 내용 | {nobreak('슬라이드')} | {nobreak('PDF')} |",
-        "| --- | --- | --- | --- |",
+        f"| {nobreak('제목')} | {nobreak('분류')} | 다루는 내용 | {nobreak('슬라이드')} | {nobreak('PDF')} |",
+        "| --- | --- | --- | --- | --- |",
     ] + [
-        f"| [{e['title']}]({prefix}{e['dir']}) | {e['summary']} "
+        f"| [{e['title']}]({prefix}{e['dir']}) | {nobreak(e['track'])} | {e['summary']} "
         f"| [{nobreak('열기')}]({pages}/extras/{e['dir']}/{e['slides']}) | [{nobreak('받기')}]({pages}/extras/{e['dir']}/{pdf(e['slides'])}) |"
         for e in extras
     ]

@@ -265,10 +265,13 @@
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
      "summary": "탐색기와 터미널 맞춰 보기(`cd ..` `cd -` `cd ~`), 위치에 따라 달라지는 명령, `-h`와 `--help`, origin과 main 이름의 관례, git과 uv 도움말 읽기",
-     "slides": "terminal-path-help-slides.html"},
+     "slides": "terminal-path-help-slides.html", "track": "터미널"},
     {"dir": "agent-harness", "title": "AI 에이전트 하네스 만들기", "related": ["09-python-uv"],
      "summary": "Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름",
-     "slides": "agent-harness-slides.html"}
+     "slides": "agent-harness-slides.html", "track": "AI"},
+    {"dir": "react-js-runtime", "title": "React 번외 4: JavaScript 런타임과 비동기의 원리", "related": ["78-js-async", "93-react-loading-error"],
+     "summary": "콜 스택, 기다림을 맡는 브라우저와 Node, 태스크 큐와 마이크로태스크 큐, 이벤트 루프 한 바퀴, Promise와 async/await가 하는 일, async 함수 밖의 try가 catch를 못 하는 이유",
+     "slides": "react-js-runtime-slides.html", "track": "React"}
   ],
   "updates": [
     {"dir": "2026-11-28-copyright", "date": "2026-11-28", "title": "슬라이드와 PDF에 저작권 안내가 추가되었어요",
