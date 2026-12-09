@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.pdf) | [88 · React 9: useState와 useEffect](../88-react-state-effect) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.pdf) | [88 · React 9: useState와 useEffect](../88-react-state-effect) | [92 · React 13: 서버에서 메뉴 불러오기](../92-react-fetch) |
 
 <!-- /curriculum:top -->
 
@@ -380,6 +380,6 @@ node ../tools/export.js slides react-function-props-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 88 · React 9: useState와 useEffect](../88-react-state-effect) · [커리큘럼](../README.md)
+[← 이전: 88 · React 9: useState와 useEffect](../88-react-state-effect) · [커리큘럼](../README.md) · [다음: 92 · React 13: 서버에서 메뉴 불러오기 →](../92-react-fetch)
 
 <!-- /curriculum:nav -->
