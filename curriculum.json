@@ -254,7 +254,10 @@
      "commands": "`menus.filter((m) => 조건)` `m.name.includes(keyword.trim())` `return matchName && matchCategory && matchSold;` `shown.length` `shown.map((m) => ...)`", "slides": "react-filter-slides.html"},
     {"dir": "91-react-localstorage", "title": "React 12: useEffect와 localStorage로 장바구니 지키기", "track": "React",
      "goal": "localStorage에 장바구니를 JSON 글자로 저장하고 다시 열 때 꺼내 와서, 새로고침해도 담은 메뉴가 남게 해요",
-     "commands": "`localStorage.setItem(\"cart\", 글자)` `localStorage.getItem(\"cart\")` `JSON.stringify(cart)` `JSON.parse(saved)` `useEffect(() => { ... }, [cart]);` `useState(() => { ... })`", "slides": "react-localstorage-slides.html"}
+     "commands": "`localStorage.setItem(\"cart\", 글자)` `localStorage.getItem(\"cart\")` `JSON.stringify(cart)` `JSON.parse(saved)` `useEffect(() => { ... }, [cart]);` `useState(() => { ... })`", "slides": "react-localstorage-slides.html"},
+    {"dir": "92-react-fetch", "title": "React 13: 서버에서 메뉴 불러오기", "track": "React",
+     "goal": "메뉴를 코드 밖의 menus.json으로 빼 파이썬 서버로 열고, useEffect 안에서 fetch로 받아 와 setMenus로 채우며, 포트가 달라서 막히는 CORS를 Vite proxy로 피해 가요",
+     "commands": "`uv run python -m http.server 8000` `const res = await fetch(\"/api/menus.json\");` `const data = await res.json();` `useEffect(() => { loadMenus(); }, []);` `server: { proxy: { \"/api\": \"http://localhost:8000\" } }`", "slides": "react-fetch-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
