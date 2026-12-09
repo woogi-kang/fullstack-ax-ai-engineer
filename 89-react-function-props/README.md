@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.pdf) | [88 · React 9: useState와 useEffect](../88-react-state-effect) | [91 · React 12: useEffect와 localStorage로 장바구니 지키기](../91-react-localstorage) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/89-react-function-props/react-function-props-slides.pdf) | [88 · React 9: useState와 useEffect](../88-react-state-effect) | [90 · React 11: filter로 메뉴 걸러 보여 주기](../90-react-filter) |
 
 <!-- /curriculum:top -->
 
@@ -380,6 +380,6 @@ node ../tools/export.js slides react-function-props-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 88 · React 9: useState와 useEffect](../88-react-state-effect) · [커리큘럼](../README.md) · [다음: 91 · React 12: useEffect와 localStorage로 장바구니 지키기 →](../91-react-localstorage)
+[← 이전: 88 · React 9: useState와 useEffect](../88-react-state-effect) · [커리큘럼](../README.md) · [다음: 90 · React 11: filter로 메뉴 걸러 보여 주기 →](../90-react-filter)
 
 <!-- /curriculum:nav -->
