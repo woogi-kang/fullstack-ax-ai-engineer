@@ -1,0 +1,86 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 번외 4: 공식 문서와 디버깅으로 문제 해결하기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "d1",
+    "d2",
+    "d3",
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "q1",
+    "a1",
+    "a2",
+    "a3",
+    "x1",
+    "x2",
+    "x3",
+    "recap"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "오류 메시지 읽기",
+      "start": "e1"
+    },
+    "p3": {
+      "description": "브라우저 도구로 단서 모으기",
+      "start": "n1"
+    },
+    "p4": {
+      "description": "공식 문서 읽기",
+      "start": "r1"
+    },
+    "p5": {
+      "description": "검색과 AI에게 묻기",
+      "start": "q1"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x1"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "recap"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
