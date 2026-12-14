@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/95-nextjs-setup/nextjs-setup-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/95-nextjs-setup/nextjs-setup-slides.pdf) | [94 · Next.js 1: 왜 Next.js인가](../94-why-nextjs) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/95-nextjs-setup/nextjs-setup-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/95-nextjs-setup/nextjs-setup-slides.pdf) | [94 · Next.js 1: 왜 Next.js인가](../94-why-nextjs) | [96 · Next.js 3: 폴더로 만드는 페이지 주소](../96-next-routing) |
 
 <!-- /curriculum:top -->
 
@@ -313,6 +313,6 @@ node ../tools/export.js slides nextjs-setup-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 94 · Next.js 1: 왜 Next.js인가](../94-why-nextjs) · [커리큘럼](../README.md)
+[← 이전: 94 · Next.js 1: 왜 Next.js인가](../94-why-nextjs) · [커리큘럼](../README.md) · [다음: 96 · Next.js 3: 폴더로 만드는 페이지 주소 →](../96-next-routing)
 
 <!-- /curriculum:nav -->

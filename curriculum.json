@@ -266,7 +266,10 @@
      "commands": "`node -v` `npm run dev` `npm run build` `npm start` `Ctrl+U`", "slides": "why-nextjs-slides.html"},
     {"dir": "95-nextjs-setup", "title": "Next.js 2: 설치와 프로젝트 구조", "track": "Next.js",
      "goal": "create-next-app으로 next-cafe를 만들며 질문을 하나씩 읽고, layout.tsx와 page.tsx가 맡는 일을 Vite 프로젝트의 파일과 짝지어요",
-     "commands": "`npx create-next-app@latest next-cafe` `npm run dev` `npm run build` `npm start` `npm run lint`", "slides": "nextjs-setup-slides.html"}
+     "commands": "`npx create-next-app@latest next-cafe` `npm run dev` `npm run build` `npm start` `npm run lint`", "slides": "nextjs-setup-slides.html"},
+    {"dir": "96-next-routing", "title": "Next.js 3: 폴더로 만드는 페이지 주소", "track": "Next.js",
+     "goal": "app 안에 폴더와 page.tsx를 만들어 주소를 늘리고, Link로 페이지를 오가며, [id] 폴더 하나로 메뉴마다 상세 페이지를 만들어요",
+     "commands": "`mkdir -p app/about` `app/about/page.tsx` `import Link from \"next/link\"` `app/menu/[id]/page.tsx` `const { id } = await params;`", "slides": "next-routing-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
