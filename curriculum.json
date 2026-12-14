@@ -278,7 +278,10 @@
      "commands": "`\"use client\";` `npm run dev` `Ctrl+U` `<QtyButton price={price} />` `<Fold><Notice /></Fold>`", "slides": "next-server-client-slides.html"},
     {"dir": "99-next-fetch", "title": "Next.js 6: 서버에서 데이터 받기", "track": "Next.js",
      "goal": "async page 안에서 await fetch로 파이썬 서버의 메뉴를 받아 proxy 없이 그리고, loading.tsx와 error.tsx로 기다림과 실패를 맡기고, Route Handler로 데이터 주소를 만들어요",
-     "commands": "`export default async function MenuPage()` `await fetch(\"http://localhost:8000/api/menus.json\")` `if (!res.ok) { throw new Error(...) }` `export async function GET()` `Response.json(menus)`", "slides": "next-fetch-slides.html"}
+     "commands": "`export default async function MenuPage()` `await fetch(\"http://localhost:8000/api/menus.json\")` `if (!res.ok) { throw new Error(...) }` `export async function GET()` `Response.json(menus)`", "slides": "next-fetch-slides.html"},
+    {"dir": "102-next-assets-env", "title": "Next.js 9: 이미지, 폰트, 환경 변수", "track": "Next.js",
+     "goal": "next/image로 사진 자리를 미리 잡고 줄여 보내고, next/font로 글꼴을 우리 서버에서 주고, 서버 주소는 .env.local에 두고 process.env로 읽어요",
+     "commands": "`<Image src width height />` `images.remotePatterns` `import { Jua } from \"next/font/google\"` `process.env.MENU_API_URL` `NEXT_PUBLIC_`", "slides": "next-assets-env-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
