@@ -32,7 +32,7 @@ def pdf(slides):
 
 
 def label(ch):
-    return f"{ch['dir'][:2]} · {ch['title']}"
+    return f"{ch['dir'].split('-')[0]} · {ch['title']}"
 
 
 def main():
