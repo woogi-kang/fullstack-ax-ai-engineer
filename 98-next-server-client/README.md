@@ -22,7 +22,7 @@
 
 ## 시작하기 전에
 
-- 97까지 만든 `~/next-cafe`(Next.js 16.5.1, `app/menu/page.tsx`의 `await getMenus()`, `app/menu/loading.tsx`와 `error.tsx`, `components/MenuCard.tsx`)를 그대로 써요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000/menu`를 봐요.
+- 97까지 만든 `~/next-cafe`(Next.js 16.5.1, 위쪽 메뉴 막대가 있는 `app/layout.tsx`, `<main className="p-10">` 안에서 `await getMenus()`를 하는 `app/menu/page.tsx`, `app/menu/loading.tsx`와 `error.tsx`)를 그대로 써요. 메뉴 카드는 88의 `MenuCard`를 `components/MenuCard.tsx`로 가져와서 시작해요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000/menu`를 봐요.
 - 88의 `useState`와 `useEffect`, 75의 `onClick`, 86의 props와 `children`, 89의 함수 props, 91의 `localStorage`, 72의 `fs`, 82의 소스 보기(`Ctrl+U`, Mac `Cmd+Option+U`)를 배운 것으로 써요.
 - Node.js는 수업 기준 26이에요. Next.js 16은 Node.js 20.9 이상이 있어야 켜져요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).

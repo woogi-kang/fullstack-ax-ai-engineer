@@ -85,7 +85,7 @@ o.append(imgf)
 o.append(ovbox(3, "fnpropov", 96, 196, OWf, (834, 238, 1272, 282), ERR))
 EY = 196 + hf + 50
 ef = ed("fnprop", "app/menu/page.tsx", a=3, b=8, left=96, top=EY, w=840, fs=22)
-eg = ed("fnprop", "app/menu/page.tsx", a=15, b=20, left=984, top=EY, w=840, fs=22)
+eg = ed("fnprop", "app/menu/page.tsx", a=17, b=22, left=984, top=EY, w=840, fs=22)
 o.append(ef.html())
 o.append(eg.html())
 o.append(ef.lsp(1, ef.find("function handleAdd"), 3))
@@ -97,7 +97,7 @@ W("b5", o, "89에서는 부모가 만든 함수를 props로 넘겨 자식에서 
 # b6: a client Fold holds the server Notice through children
 o = [sec("b6")] + head(P4, "86의 children으로 넘기면 서버 컴포넌트를 품을 수 있어요")
 eF = ed("fold", "components/Fold.tsx", a=0, b=21, left=96, top=196, w=780, fs=20)
-ep = ed("fold", "app/menu/page.tsx", a=8, b=12, left=920, top=196, w=904, fs=24)
+ep = ed("fold", "app/menu/page.tsx", a=10, b=14, left=920, top=196, w=904, fs=24)
 o.append(ep.html())
 i_n = ep.find("<Notice")
 o.append(ep.tint(1, i_n, 1, SRV, 0.35))
@@ -245,7 +245,7 @@ W("e4", o, "오늘 만난 오류 문장을 한 표에 모았어요. 빨간 창�
 # Part 6: real situations
 # =====================================================================================================================
 o = [sec("r1")] + head(P6, "검색칸: 메뉴는 서버가 받고, 거르기는 브라우저가 해요")
-es = ed("search", "app/menu/page.tsx", a=3, b=6, left=96, top=196, w=860, fs=24)
+es = ed("search", "app/menu/page.tsx", a=4, b=9, left=96, top=196, w=860, fs=22)
 o.append(es.html())
 o.append(es.tint(1, es.find("await"), 1, SRV, 0.30))
 o.append(es.tint(1, es.find("<MenuSearch"), 1, PROP, 0.35))
@@ -276,7 +276,7 @@ o.append(f'<div{rise(3)} style="position:absolute;left:996px;top:{196 + he + 40}
 W("r2", o, "97에서 만든 error.tsx는 맨 위에 use client가 있었어요. 그 까닭을 이제 알 수 있어요. use client를 지우고 저장하면 Build Error가 나요. error.tsx는 Client Component여야 하니 use client를 맨 위에 추가하라는 내용이에요. 오류 화면에는 다시 시도 버튼이 있고, 이 버튼은 브라우저에서 눌려야 해요. 그래서 Next.js는 error.tsx를 늘 클라이언트 컴포넌트로 만들게 해요." + PRET + OVL)
 
 o = [sec("r3")] + head(P6, "지금까지 만든 파일을 둘로 나눠 보면")
-FILES = [("app/layout.tsx", SRV, "머리말과 메뉴 줄"), ("app/page.tsx", SRV, "첫 화면 글"), ("app/about/page.tsx", SRV, "소개 글"), ("app/menu/page.tsx", SRV, "await getMenus()"),
+FILES = [("app/layout.tsx", SRV, "위쪽 메뉴 막대"), ("app/page.tsx", SRV, "첫 화면 글"), ("app/about/page.tsx", SRV, "소개 글 (지도도 같아요)"), ("app/menu/page.tsx", SRV, "await getMenus()"),
          ("app/menu/loading.tsx", SRV, "기다리는 동안 글"), ("app/not-found.tsx", SRV, "없는 주소 안내"), ("components/MenuCard.tsx", SRV, "카드 모양"),
          ("components/Notice.tsx", SRV, "fs로 공지 읽기"), ("app/menu/error.tsx", CLI, "다시 시도 버튼"), ("components/QtyButton.tsx", CLI, "− 잔 수 +")]
 for k, (f_, c, why_) in enumerate(FILES):
@@ -290,7 +290,7 @@ o.append(p(f"position:absolute;left:96px;top:196px;font-size:28px;font-weight:90
 o.append(p(f"position:absolute;left:1120px;top:196px;font-size:28px;font-weight:900;color:{CLI}", "\"use client\"", fade(2)))
 o.append(f'<div{rise(3)} style="position:absolute;left:1120px;top:470px;width:704px;box-sizing:border-box;padding:26px 30px;border-radius:16px;background:#FFF8EE;border:2px solid {CLI}">'
          + p(f"font-size:28px;line-height:1.5;color:{INK}", "이 중 2개만 브라우저로 가요.<br>둘 다 " + hl("누르는 버튼", CLI) + "이 있어요") + '</div>')
-W("r3", o, "오늘까지 만든 next-cafe 파일을 서버와 클라이언트로 나눠 봐요. layout, 홈과 소개 페이지, 메뉴 페이지, loading과 not-found, MenuCard, Notice는 모두 아무것도 적지 않은 서버 컴포넌트예요. 화면을 그리기만 하고 누르는 것이 없어요. use client가 붙은 건 error.tsx와 QtyButton 둘뿐이에요. 둘 다 브라우저에서 눌러야 하는 버튼이 있어요. 대부분을 서버에 두고 버튼만 브라우저로 보내는 것이 Next.js에서 컴포넌트를 나누는 기본 모양이에요. 소개 페이지는 홈과 같은 줄에 묶었어요.")
+W("r3", o, "오늘까지 만든 next-cafe 파일을 서버와 클라이언트로 나눠 봐요. layout, 홈과 소개 페이지, 메뉴 페이지, loading과 not-found, MenuCard, Notice는 모두 아무것도 적지 않은 서버 컴포넌트예요. 화면을 그리기만 하고 누르는 것이 없어요. use client가 붙은 건 error.tsx와 QtyButton 둘뿐이에요. 둘 다 브라우저에서 눌러야 하는 버튼이 있어요. 대부분을 서버에 두고 버튼만 브라우저로 보내는 것이 Next.js에서 컴포넌트를 나누는 기본 모양이에요. 97에서 만든 app/about/map/page.tsx도 서버 컴포넌트예요. 자리가 모자라 소개 줄에 같이 적었어요.")
 
 # =====================================================================================================================
 # wrap up

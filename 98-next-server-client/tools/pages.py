@@ -1,8 +1,8 @@
 """Writes every state of the next-cafe project used by deck 98 into tools/pages/<state>/ and tools/pages/scenarios.json.
 
 The project is ~/next-cafe as 95 made it (create-next-app 16.5.1, recommended defaults: TypeScript, Tailwind, App Router,
-Cache Components on, alias @/*) with 96's pages (app/page.tsx, app/menu/page.tsx, app/menu/[id]/page.tsx, app/about,
-data/menus.ts, the nav in app/layout.tsx). Each state lists only the files the deck changes; demo.js puts the base files
+Cache Components on, alias @/*) with 97's end shape (read from the 97 handoff folder: nav-only layout, <main className="p-10"> pages,
+app/about/map, loading/error/not-found). Each state lists only the files the deck changes; demo.js puts the base files
 back first. Usage: python3 tools/pages.py
 """
 import json, os, shutil
@@ -29,45 +29,6 @@ export const menus: Menu[] = [
 ];
 '''
 
-LAYOUT = '''import type { Metadata } from "next";
-import Link from "next/link";
-import "./globals.css";
-
-export const metadata: Metadata = {
-  title: "우리 카페",
-  description: "우리 카페 메뉴",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="ko">
-      <body className="min-h-screen bg-amber-50">
-        <nav className="flex gap-6 bg-amber-900 px-8 py-4 font-bold text-white">
-          <Link href="/">홈</Link>
-          <Link href="/menu">메뉴</Link>
-          <Link href="/about">소개</Link>
-        </nav>
-        {children}
-      </body>
-    </html>
-  );
-}
-'''
-
-HOME = '''export default function Home() {
-  return (
-    <main className="p-8">
-      <h1 className="text-3xl font-bold text-amber-900">우리 카페</h1>
-      <p className="mt-2 text-amber-700">매일 9시부터 21시까지 열어요</p>
-    </main>
-  );
-}
-'''
-
 NOTICE_TXT = "이번 주는 모카 원두를 바꿨어요.\n"
 
 H97 = "/mnt/project-files/97-next-special-files-preview/handoff"
@@ -80,17 +41,21 @@ BASE["data/notice.txt"] = NOTICE_TXT
 
 # ---------------- menu page variants ----------------
 def menu_page(card_props="id={m.id} name={m.name} price={m.price} soldOut={m.soldOut}", top="", extra_import="", before="", fn=""):
+    before = "".join("  " + l + "\n" for l in before.splitlines())
     return f'''{top}import MenuCard from "@/components/MenuCard";
 {extra_import}import {{ getMenus }} from "@/data/menus";
 
 export default async function MenuPage() {{
   const list = await getMenus();
 {fn}  return (
-    <div className="space-y-3">
-{before}      {{list.map((m) => (
-        <MenuCard key={{m.id}} {card_props} />
-      ))}}
-    </div>
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">메뉴</h1>
+      <div className="mt-6 space-y-3">
+{before}        {{list.map((m) => (
+          <MenuCard key={{m.id}} {card_props} />
+        ))}}
+      </div>
+    </main>
   );
 }}
 '''
@@ -342,7 +307,12 @@ import { getMenus } from "@/data/menus";
 
 export default async function MenuPage() {
   const list = await getMenus();
-  return <MenuSearch menus={list} />;
+  return (
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">메뉴</h1>
+      <MenuSearch menus={list} />
+    </main>
+  );
 }
 ''', "components/MenuSearch.tsx": SEARCH},
 }
