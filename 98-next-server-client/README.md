@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/98-next-server-client/next-server-client-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/98-next-server-client/next-server-client-slides.pdf) | [93 · React 14: 서버 데이터의 loading과 error 다루기](../93-react-loading-error) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/98-next-server-client/next-server-client-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/98-next-server-client/next-server-client-slides.pdf) | [97 · Next.js 4: App Router 특수 파일](../97-next-special-files) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -185,6 +185,6 @@ node ../tools/export.js slides next-server-client-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 93 · React 14: 서버 데이터의 loading과 error 다루기](../93-react-loading-error) · [커리큘럼](../README.md)
+[← 이전: 97 · Next.js 4: App Router 특수 파일](../97-next-special-files) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
