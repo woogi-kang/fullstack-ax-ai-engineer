@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/94-why-nextjs/why-nextjs-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/94-why-nextjs/why-nextjs-slides.pdf) | [93 · React 14: 서버 데이터의 loading과 error 다루기](../93-react-loading-error) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/94-why-nextjs/why-nextjs-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/94-why-nextjs/why-nextjs-slides.pdf) | [93 · React 14: 서버 데이터의 loading과 error 다루기](../93-react-loading-error) | [95 · Next.js 2: 설치와 프로젝트 구조](../95-nextjs-setup) |
 
 <!-- /curriculum:top -->
 
@@ -146,6 +146,6 @@ node ../tools/export.js slides why-nextjs-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 93 · React 14: 서버 데이터의 loading과 error 다루기](../93-react-loading-error) · [커리큘럼](../README.md)
+[← 이전: 93 · React 14: 서버 데이터의 loading과 error 다루기](../93-react-loading-error) · [커리큘럼](../README.md) · [다음: 95 · Next.js 2: 설치와 프로젝트 구조 →](../95-nextjs-setup)
 
 <!-- /curriculum:nav -->

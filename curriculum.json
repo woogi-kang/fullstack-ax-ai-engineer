@@ -263,7 +263,10 @@
      "commands": "`useState(true)` `useState<string | null>(null)` `if (!res.ok) { throw new Error(...) }` `} finally { setLoading(false); }` `useEffect(..., [tryCount])`", "slides": "react-loading-error-slides.html"},
     {"dir": "94-why-nextjs", "title": "Next.js 1: 왜 Next.js인가", "track": "Next.js",
      "goal": "Vite 앱의 빈 HTML과 Next.js 앱의 메뉴가 찬 HTML을 비교해 서버에서 그리기와 프레임워크를 이해하고, 언제 Next.js를 고를지 정해요",
-     "commands": "`node -v` `npm run dev` `npm run build` `npm start` `Ctrl+U`", "slides": "why-nextjs-slides.html"}
+     "commands": "`node -v` `npm run dev` `npm run build` `npm start` `Ctrl+U`", "slides": "why-nextjs-slides.html"},
+    {"dir": "95-nextjs-setup", "title": "Next.js 2: 설치와 프로젝트 구조", "track": "Next.js",
+     "goal": "create-next-app으로 next-cafe를 만들며 질문을 하나씩 읽고, layout.tsx와 page.tsx가 맡는 일을 Vite 프로젝트의 파일과 짝지어요",
+     "commands": "`npx create-next-app@latest next-cafe` `npm run dev` `npm run build` `npm start` `npm run lint`", "slides": "nextjs-setup-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
