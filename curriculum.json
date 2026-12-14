@@ -278,7 +278,10 @@
      "commands": "`\"use client\";` `npm run dev` `Ctrl+U` `<QtyButton price={price} />` `<Fold><Notice /></Fold>`", "slides": "next-server-client-slides.html"},
     {"dir": "99-next-fetch", "title": "Next.js 6: 서버에서 데이터 받기", "track": "Next.js",
      "goal": "async page 안에서 await fetch로 파이썬 서버의 메뉴를 받아 proxy 없이 그리고, loading.tsx와 error.tsx로 기다림과 실패를 맡기고, Route Handler로 데이터 주소를 만들어요",
-     "commands": "`export default async function MenuPage()` `await fetch(\"http://localhost:8000/api/menus.json\")` `if (!res.ok) { throw new Error(...) }` `export async function GET()` `Response.json(menus)`", "slides": "next-fetch-slides.html"}
+     "commands": "`export default async function MenuPage()` `await fetch(\"http://localhost:8000/api/menus.json\")` `if (!res.ok) { throw new Error(...) }` `export async function GET()` `Response.json(menus)`", "slides": "next-fetch-slides.html"},
+    {"dir": "101-next-metadata", "title": "Next.js 8: 메타데이터와 SEO", "track": "Next.js",
+     "goal": "metadata와 title.template, generateMetadata로 페이지마다 탭 이름과 공유 카드를 바꾸고, sitemap.ts와 robots.ts로 검색 엔진에 페이지 목록과 규칙을 알려요",
+     "commands": "`export const metadata: Metadata = { title: \"메뉴\" };` `title: { default, template: \"%s | 우리 카페\" }` `export async function generateMetadata({ params })` `export default async function sitemap()` `export default function robots()` `robots: { index: false }`", "slides": "next-metadata-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
