@@ -10,15 +10,15 @@ def ovcut(x, y, w, shot, url, y0=None, h_css=None, attrs=""):
 # =====================================================================================================================
 # Part 4: error
 # =====================================================================================================================
-o = [sec("er1")] + head(P4, "서버가 꺼지면 손님은 머리말도 없는 영어 안내만 봐요")
+o = [sec("er1")] + head(P4, "서버가 꺼지면 손님은 메뉴 줄도 없는 영어 안내만 봐요")
 o.append(chip(96, 196, "data/menus.ts · const serverOn = false;", ER, fs=26))
 bg_ = bshot(96, 270, 760, "err_none_page", "localhost:3000/menu", h_css=300, y0=310, attrs=rise(1))
 o.append(bg_.html())
-o.append(p(f"position:absolute;left:96px;top:{270 + bg_.h + 24}px;width:760px;font-size:28px;font-weight:700;line-height:1.45;color:{ER}", "손님 화면: 우리 카페 머리말도, 메뉴 링크도 없어요", fade(1)))
+o.append(p(f"position:absolute;left:96px;top:{270 + bg_.h + 24}px;width:760px;font-size:28px;font-weight:700;line-height:1.45;color:{ER}", "손님 화면: 위의 메뉴 줄까지 없어요", fade(1)))
 bd = ovcut(940, 196, 884, "err_none_dev", "localhost:3000/menu", h_css=318, attrs=rise(2))
 o.append(bd.html())
 o.append(p(f"position:absolute;left:940px;top:{196 + bd.h + 24}px;width:884px;font-size:26px;line-height:1.45;color:{INK}", "개발 중에는 이 창이 먼저 떠요. 던진 오류 글자 그대로예요", fade(2)))
-W("er1", o, "이번에는 data/menus.ts의 serverOn을 false로 바꿔서 서버가 꺼진 상황을 만들어요. getMenus가 메뉴 서버가 꺼져 있어요라는 오류를 던져요. 개발 중에는 오른쪽 같은 Runtime Error 창이 떠서 어디서 던졌는지 보여 줘요. 창을 닫고 손님 눈으로 보면 왼쪽처럼 This page couldn't load만 남아요. 우리 카페 머리말도, 다른 페이지로 갈 링크도 없어요. 손님은 무엇이 잘못됐는지, 어디로 가야 할지 몰라요." + SHOT + OVL)
+W("er1", o, "이번에는 data/menus.ts의 serverOn을 false로 바꿔서 서버가 꺼진 상황을 만들어요. getMenus가 메뉴 서버가 꺼져 있어요라는 오류를 던져요. 개발 중에는 오른쪽 같은 Runtime Error 창이 떠서 어디서 던졌는지 보여 줘요. 창을 닫고 손님 눈으로 보면 왼쪽처럼 This page couldn't load만 남아요. 메뉴 줄도, 다른 페이지로 갈 링크도 없어요. 손님은 무엇이 잘못됐는지, 어디로 가야 할지 몰라요." + SHOT + OVL)
 
 o = [sec("er2")] + head(P4, "error.tsx를 만들었더니 'use client'를 붙이라고 해요")
 en = ed("err_nouse", "app/menu/error.tsx", left=96, top=196, w=860, fs=20)
@@ -30,18 +30,18 @@ o.append(bu.html())
 o.append(note(1020, 196 + bu.h + 30, 804, f'<b style="color:{ER}">must be a Client Component</b>: 이 파일은 브라우저에서도 돌아야 한다는 뜻이에요. 맨 위에 "use client" 한 줄을 붙여요', INK, 28, fade(3)))
 W("er2", o, "app/menu 폴더에 error.tsx를 만들어요. 안내 글과 다시 시도 버튼을 그리는 컴포넌트예요. Next.js가 매개변수로 retry라는 함수를 넘겨 줘서, 버튼을 누르면 그 함수를 불러요. 그런데 저장하자마자 Build Error가 떠요. error.tsx는 Client Component여야 하니 맨 위에 use client를 붙이라고 해요. 버튼을 누르는 일은 브라우저에서 일어나니 이 파일은 브라우저에서도 돌아야 해요. 서버 컴포넌트와 클라이언트 컴포넌트는 98에서 자세히 배워요. 매개변수 모양은 Next.js 16.5.1 공식 문서 error.md를 따랐어요." + PRET + OVL)
 
-o = [sec("er3")] + head(P4, "'use client'를 붙이면 머리말은 남고, 아래만 안내로 바뀌어요")
+o = [sec("er3")] + head(P4, "'use client'를 붙이면 메뉴 줄은 남고, 아래만 안내로 바뀌어요")
 eu = ed("err_use", "app/menu/error.tsx", left=96, top=196, w=860, fs=20)
 o.append(eu.html())
 o.append(eu.boxw(1, 0, '"use client"', ER))
 o.append(tag(eu.left + 40, eu.top + eu.h + 40, '↑ 파일 맨 첫 줄. 까닭은 98에서 배워요', ER, 1, 26, lead=False))
 be = bshot(1020, 196, 804, "err_use", "localhost:3000/menu", h_css=290, attrs=rise(2))
 o.append(be.html())
-o.append(spot(3, *be.rect((32, 149, 496, 112), 10)))
+o.append(spot(3, *be.rect(pr("err_use", "", "main"), 0)))
 o.append(spot_off(4))
-o.append(note(1020, 196 + be.h + 30, 804, "우리 카페 머리말과 메뉴 링크는 그대로예요. 왼쪽 아래 1 Issue는 개발 중에만 보이는 오류 기록이에요", INK, 26, fade(4)))
+o.append(note(1020, 196 + be.h + 30, 804, "위의 메뉴 줄은 그대로예요. 왼쪽 아래 1 Issue는 개발 중에만 보이는 오류 기록이에요", INK, 26, fade(4)))
 o.append(why("실패 화면을 폴더에 파일로 두면 page는 데이터만 받고, try와 catch를 페이지마다 적지 않아요", 4))
-W("er3", o, "맨 첫 줄에 use client를 붙이고 저장해요. 메뉴를 다시 열면 2초 뒤 메뉴를 불러오지 못했어요와 다시 시도 버튼이 떠요. 머리말과 메뉴 링크는 그대로예요. 1파트에서 본 상자 그림처럼 layout은 error보다 바깥이라 실패해도 남아요. 손님은 다른 페이지로 갈 수 있어요. 왼쪽 아래 1 Issue는 개발 서버가 오류를 적어 둔 표시라 손님 화면에는 없어요. page.tsx에는 try도 catch도 넣지 않았어요." + PRET + SHOT)
+W("er3", o, "맨 첫 줄에 use client를 붙이고 저장해요. 메뉴를 다시 열면 2초 뒤 메뉴를 불러오지 못했어요와 다시 시도 버튼이 떠요. 메뉴 줄과 메뉴 링크는 그대로예요. 1파트에서 본 상자 그림처럼 layout은 error보다 바깥이라 실패해도 남아요. 손님은 다른 페이지로 갈 수 있어요. 왼쪽 아래 1 Issue는 개발 서버가 오류를 적어 둔 표시라 손님 화면에는 없어요. page.tsx에는 try도 catch도 넣지 않았어요." + PRET + SHOT)
 
 o = [sec("er4")] + head(P4, "다시 시도를 누르면 Next.js가 page를 다시 그려요")
 X3 = [96, 690, 1284]
@@ -78,25 +78,30 @@ o.append(th5)
 o.append(tag(760, ys5[2], "menu 폴더와 그 아래 [id]의 오류를 받아요", ER, 5, 28))
 o.append(tag(760, ys5[1], "about은 menu 밖이라 받지 않아요", GRAY, 5, 26))
 o.append(tag(760, ys5[6], "layout은 error보다 바깥이라 실패해도 남아요", LY, 5, 26))
-W("er5", o, "93과 나란히 봐요. 93에서는 async 함수 안에 try와 catch를 적고, error state에 안내 글을 담고, 다시 시도는 tryCount를 늘려서 만들었어요. Next.js에서는 page에서 오류가 나면 가장 가까운 error.tsx가 받아서 그 자리에 그려요. 다시 시도는 넘겨받은 retry를 부르면 돼요. error.tsx는 자기 폴더와 그 아래 폴더를 맡아요. app/menu/error.tsx는 /menu와 /menu/3의 오류를 받고, menu 밖인 소개 페이지의 오류는 받지 않아요. 같은 폴더의 layout은 error보다 바깥이라 머리말은 늘 남아요.")
+W("er5", o, "93과 나란히 봐요. 93에서는 async 함수 안에 try와 catch를 적고, error state에 안내 글을 담고, 다시 시도는 tryCount를 늘려서 만들었어요. Next.js에서는 page에서 오류가 나면 가장 가까운 error.tsx가 받아서 그 자리에 그려요. 다시 시도는 넘겨받은 retry를 부르면 돼요. error.tsx는 자기 폴더와 그 아래 폴더를 맡아요. app/menu/error.tsx는 /menu와 /menu/3의 오류를 받고, menu 밖인 소개 페이지의 오류는 받지 않아요. 같은 폴더의 layout은 error보다 바깥이라 메뉴 줄은 늘 남아요.")
 
 # =====================================================================================================================
 # Part 5: not-found
 # =====================================================================================================================
-o = [sec("nf1")] + head(P5, "없는 메뉴 번호를 열었는데 '불러오지 못했어요'가 떠요")
-ef = ed("nf_forgot", "app/menu/[id]/page.tsx", left=96, top=196, w=1000, fs=21, squig={11: "menu", 12: "menu"})
+o = [sec("nf1")] + head(P5, "없는 메뉴는 96에서 if로 막았고, 빠뜨리면 '불러오지 못했어요'가 떠요")
+ef = ed("nf_if", "app/menu/[id]/page.tsx", left=96, top=196, w=1000, fs=20, a=0, b=17)
 o.append(ef.html())
 o.append(ef.tint(1, ef.find("menus.find"), 1, NF, 0.30))
-o.append(tag(ef.left + 40, ef.top + ef.h + 40, "↑ 99번 메뉴는 없어서 find가 undefined를 돌려줘요", NF, 1, 26, lead=False))
-o.append(hover(ef.left + 300, ef.top + ef.h + 90, 700, "'menu' is possibly 'undefined'.", "ts(18048)", 2))
-bf = bshot(1160, 196, 664, "nf_forgot", "localhost:3000/menu/99", h_css=290, attrs=rise(3))
+o.append(ef.lsp(2, ef.find("if (!menu)"), 3, NF))
+o.append(lspot_off(3))
+o.append(tag(ef.left + 40, ef.top + ef.h + 40, "↑ 99번은 없어서 find가 undefined, 96은 if로 한 줄 안내를 그렸어요", NF, 1, 26, lead=False))
+bf0 = bshot(1160, 196, 664, "nf_if", "localhost:3000/menu/99", h_css=150, attrs=rise(2))
+o.append(bf0.html())
+o.append(p(f"position:absolute;left:1160px;top:{196 + bf0.h + 14}px;width:664px;font-size:24px;font-weight:700;color:{NF}", "if가 있을 때: 안내 한 줄, 돌아갈 링크 없음", fade(2)))
+bf = bshot(1160, 196 + bf0.h + 70, 664, "nf_forgot", "localhost:3000/menu/99", h_css=190, attrs=rise(3))
 o.append(bf.html())
-o.append(box(4, *bf.rect(pr("nf_forgot", "메뉴를"), 8), ER, 5, 10))
-o.append(note(1160, 196 + bf.h + 30, 664, "menu.name에서 TypeError가 나서 error.tsx가 받았어요. 서버는 멀쩡한데 손님은 실패로 읽어요", INK, 26, fade(4)))
-W("nf1", o, "이번에는 상세 페이지에서 메뉴 번호 99번을 열어요. menus.find는 99번을 못 찾아서 undefined를 돌려줘요. 96에서는 if로 없는 메뉴예요를 보여 줬는데, 그 if를 빠뜨렸다고 해 봐요. menu.name에서 TypeError가 나고, 4파트에서 만든 error.tsx가 받아서 메뉴를 불러오지 못했어요를 보여 줘요. 서버가 꺼진 것이 아니라 메뉴가 없을 뿐인데, 손님은 다시 시도를 누르게 돼요. VS Code도 menu가 undefined일 수 있다고 빨간 밑줄로 미리 알려 줘요." + PRET + SHOT)
+_p, _b = pr("nf_forgot", "메뉴를"), pr("nf_forgot", "다시", "button")
+o.append(box(4, *bf.rect((_p[0], _p[1], _p[2], _b[1] + _b[3] - _p[1]), 10), ER, 5, 10))
+o.append(p(f"position:absolute;left:1160px;top:{bf.top + bf.h + 14}px;width:664px;font-size:24px;font-weight:700;line-height:1.4;color:{ER}", "if를 빠뜨렸을 때: TypeError를 error.tsx가 받아 서버 실패처럼 보여요", fade(4)))
+W("nf1", o, "상세 페이지에서 메뉴 번호 99번을 열어요. menus.find는 99번을 못 찾아서 undefined를 돌려줘요. 96에서는 if로 없는 메뉴예요 한 줄을 그렸어요. 이 안내는 이 page 안에만 있어서 모양도 링크도 페이지마다 따로 적어야 해요. 그리고 이 if를 빠뜨리면 menu.id에서 TypeError가 나고, 4파트에서 만든 error.tsx가 받아서 메뉴를 불러오지 못했어요를 보여 줘요. 서버는 멀쩡한데 손님은 실패로 읽어요. VS Code도 menu에 'menu' is possibly 'undefined'라고 빨간 밑줄을 그어 줘요. 없는 것은 실패가 아니라 없다고 알려야 해요." + PRET + SHOT)
 
-o = [sec("nf2")] + head(P5, "notFound()를 부르면 '없는 페이지' 화면으로 바뀌어요")
-ec2 = ed("nf_call", "app/menu/[id]/page.tsx", left=96, top=196, w=1000, fs=21)
+o = [sec("nf2")] + head(P5, "if 안에서 notFound()를 부르면 '없는 페이지' 화면으로 바뀌어요")
+ec2 = ed("nf_call", "app/menu/[id]/page.tsx", left=96, top=196, w=1000, fs=20, a=0, b=19)
 o.append(ec2.html())
 o.append(ec2.lsp(1, 0, 1, NF))
 o.append(ec2.lsp(2, ec2.find("if (!menu)"), 3, NF))
@@ -106,19 +111,19 @@ bc = bshot(1160, 196, 664, "nf_call_sq", "localhost:3000/menu/99", h_css=280, at
 o.append(bc.html())
 r4 = pr("nf_call_sq", "404", "h1")
 o.append(box(4, *bc.rect((r4[0], r4[1], 300, r4[3]), 10), NF, 5, 12))
-o.append(note(1160, 196 + bc.h + 30, 664, "머리말은 그대로 두고, 아래만 Next.js의 기본 404 안내로 바뀌어요", INK, 26, fade(4)))
-W("nf2", o, "메뉴가 없으면 next/navigation에서 가져온 notFound를 불러요. 76에서 throw를 만나면 함수가 바로 끝났던 것처럼, notFound를 부르면 아래 줄은 실행되지 않아요. 그래서 그 아래에서는 menu가 꼭 있다고 TypeScript도 알아서 빨간 밑줄이 사라져요. 화면은 머리말은 그대로 두고 404 This page could not be found로 바뀌어요. 이제 손님은 실패가 아니라 없는 메뉴라는 것을 알아요. 404 글자는 화면 가운데 아래쪽에 나와서, 캡처는 가운데 빈 곳을 잘라 붙였어요." + PRET + SHOT)
+o.append(note(1160, 196 + bc.h + 30, 664, "메뉴 줄은 그대로 두고, 아래만 Next.js의 기본 404 안내로 바뀌어요", INK, 26, fade(4)))
+W("nf2", o, "96의 return 한 줄 자리에 notFound()를 적어요. next/navigation에서 가져온 함수예요. 76에서 throw를 만나면 함수가 바로 끝났던 것처럼, notFound를 부르면 아래 줄은 실행되지 않아요. 그래서 그 아래에서는 menu가 꼭 있다고 TypeScript도 알아서 빨간 밑줄이 사라져요. 화면은 메뉴 줄은 그대로 두고 404 This page could not be found로 바뀌어요. 이제 손님은 실패가 아니라 없는 메뉴라는 것을 알아요. 404 글자는 화면 가운데 아래쪽에 나와서, 캡처는 가운데 빈 곳을 잘라 붙였어요." + PRET + SHOT)
 
 o = [sec("nf3")] + head(P5, "not-found.tsx로 그 안내를 우리 말로 바꿔요")
 ec3 = ed("nf_custom", "app/menu/[id]/not-found.tsx", left=96, top=196, w=1000, fs=21)
 o.append(ec3.html())
 o.append(tag(ec3.left + 40, ec3.top + ec3.h + 40, "↑ notFound()를 부른 page와 같은 [id] 폴더에 둬요", NF, 1, 26, lead=False))
-o.append(ec3.boxw(2, ec3.find("메뉴 목록으로"), "메뉴 목록으로", NF))
+o.append(ec3.boxw(2, ec3.find("← 메뉴 목록"), "← 메뉴 목록", NF))
 bn1 = bshot(1160, 196, 664, "nf_custom", "localhost:3000/menu/99", h_css=240, attrs=rise(2))
 bn2 = bshot(1160, 196 + bn1.h + 40, 664, "nf_abc", "localhost:3000/menu/abc", h_css=240, attrs=rise(3))
 o.append(bn1.html())
 o.append(bn2.html())
-o.append(spot(4, *bn1.rect((32, 149, 496, 96), 8)))
+o.append(spot(4, *bn1.rect(pr("nf_custom", "", "main"), 0)))
 o.append(spot_off(5))
 o.append(why("없는 화면을 파일로 두면 page는 notFound() 한 줄만 부르고, 안내 모양은 한 곳에서 고쳐요", 5))
 W("nf3", o, "기본 404 안내는 영어라 손님에게 낯설어요. [id] 폴더에 not-found.tsx를 만들고 찾는 메뉴가 없어요와 메뉴 목록으로 돌아가는 링크를 그려요. 이제 99번도, 숫자가 아닌 abc도 같은 안내가 떠요. page는 notFound를 부르기만 하고, 안내 모양은 이 파일에서만 고쳐요. not-found.tsx는 매개변수를 받지 않아요." + PRET + SHOT)
@@ -130,7 +135,7 @@ o.append(p(f"position:absolute;left:96px;top:190px;font-size:28px;font-weight:70
 bx2 = bshot(1004, 236, 820, "nfr_nothing", "localhost:3000/nothing", h_css=230, attrs=SLIDE(2, 60, 0))
 o.append(bx2.html())
 o.append(p(f"position:absolute;left:1004px;top:190px;font-size:28px;font-weight:700;color:{NF}", "app/not-found.tsx를 만든 뒤", fade(2)))
-o.append(spot(3, *bx2.rect((32, 149, 496, 96), 8)))
+o.append(spot(3, *bx2.rect(pr("nfr_nothing", "", "main"), 0)))
 o.append(spot_off(4))
 th6, ys6, _ = tree(96, 236 + bx1.h + 50, 820, [(0, "app", "open"), (1, "menu", "open"), (2, "[id]", "open"), (3, "not-found.tsx", "tsx", NF), (1, "not-found.tsx", "tsx", NF)], fs=24, attrs=rise(4))
 o.append(th6)
@@ -142,23 +147,22 @@ W("nf4", o, "page.tsx가 어디에도 없는 주소, 예를 들어 /nothing을 �
 # Part 6: traps and real cases
 # =====================================================================================================================
 o = [sec("tr1")] + head(P6, "이름이 한 글자만 달라도 Next.js는 그 파일을 모른 척해요")
-COLS = [(96, "order/Page.tsx", "대문자 P", PG), (690, "menu/Loading.tsx", "대문자 L", LD), (1284, "menu/loading.tsx", "export default를 뺐어요", LD)]
+COLS = [(96, "menu/Loading.tsx", "대문자 L", LD), (990, "menu/loading.tsx", "export default를 뺐어요", LD)]
 for k, (x, f, why_, c) in enumerate(COLS):
-    o.append(f'<div{rise(1 + k)} style="position:absolute;left:{x}px;top:196px;width:540px;display:flex;flex-direction:column;gap:6px">'
+    o.append(f'<div{rise(1 + k)} style="position:absolute;left:{x}px;top:196px;width:834px;display:flex;flex-direction:column;gap:6px">'
              + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{c}", e(f)) + p(f"font-size:24px;color:{SUB}", e(why_)) + '</div>')
-t1 = bshot(96, 320, 540, "order_Page_sq", "localhost:3000/order", h_css=270, attrs=rise(1))
-t2 = bshot(690, 320, 540, "Loading_nav", "localhost:3000/menu", h_css=270, attrs=rise(2))
-t3 = ovcut(1284, 320, 540, "load_noexport", "localhost:3000/menu", h_css=72, attrs=rise(3))
-for b_ in (t1, t2, t3):
+t2 = bshot(96, 320, 834, "Loading_nav", "localhost:3000/menu", h_css=230, attrs=rise(1))
+t3 = ovcut(990, 320, 834, "load_noexport", "localhost:3000/menu", h_css=118, attrs=rise(2))
+for b_ in (t2, t3):
     o.append(b_.html())
-RES_ = [("404: page로 읽지 않아요", t1), ("메뉴를 눌러도 2초 동안 홈 그대로예요", t2), ("The default export is not a React Component", t3)]
+RES_ = [("메뉴를 눌러도 2초 동안 홈 그대로예요", t2), ("The default export is not a React Component", t3)]
 for k, (txt, b_) in enumerate(RES_):
-    o.append(p(f"position:absolute;left:{COLS[k][0]}px;top:{320 + max(t1.h, t2.h, t3.h) + 26}px;width:540px;font-size:26px;font-weight:700;line-height:1.45;color:{ER}", e(txt), fade(1 + k)))
+    o.append(p(f"position:absolute;left:{COLS[k][0]}px;top:{320 + b_.h + 26}px;width:834px;font-size:26px;font-weight:700;line-height:1.45;color:{ER}", e(txt), fade(1 + k)))
 o.append(note(96, 860, 1728, "파일 이름은 모두 소문자 그대로, 확장자는 .tsx, 안에는 export default 함수 하나예요", INK, 28, fade(4)))
-W("tr1", o, "특수 파일은 이름이 정확해야 해요. order 폴더에 대문자 Page.tsx를 두면 page로 읽지 않아서 404가 떠요. menu 폴더의 loading을 Loading.tsx로 적으면 오류는 없지만 그냥 무시돼서 3파트의 2초 동안 그대로인 장면이 돌아와요. 이름이 맞아도 export default를 빼면 개발 서버가 The default export is not a React Component라고 알려 줘요. Mac은 대소문자를 가리지 않는 폴더라 다른 결과가 나올 수도 있어요. 캡처는 리눅스에서 했어요." + SHOT + OVL)
+W("tr1", o, "특수 파일은 이름이 정확해야 해요. 96에서 대문자 Page.tsx는 404가 된다고 봤어요. 다른 특수 파일도 같아요. menu 폴더의 loading을 Loading.tsx로 적으면 오류는 없지만 그냥 무시돼서 3파트의 2초 동안 그대로인 장면이 돌아와요. 이름이 맞아도 export default를 빼면 개발 서버가 The default export is not a React Component라고 알려 줘요. Mac은 대소문자를 가리지 않는 폴더라 다른 결과가 나올 수도 있어요. 캡처는 리눅스에서 했어요." + SHOT + OVL)
 
 o = [sec("tr2")] + head(P6, "맨 위 app/layout.tsx는 지울 수 없고, html과 body를 꼭 그려요")
-eh = ed("no_html", "app/layout.tsx", left=96, top=196, w=900, fs=19, a=8)
+eh = ed("no_html", "app/layout.tsx", left=96, top=196, w=900, fs=19, a=[k for k, l in enumerate(L("no_html", "app/layout.tsx")) if "RootLayout" in l][0])
 o.append(eh.html())
 o.append(eh.tint(1, eh.find("<div className"), 1, ER, 0.35))
 o.append(eh.tint(1, len(eh.lines) - 3, 1, ER, 0.35))
@@ -203,8 +207,8 @@ W("ex2", o, "상황을 보고 어느 폴더에 어떤 파일을 만들지 먼저
 # recap
 # =====================================================================================================================
 o = [sec("recap")] + head("정리", "파일 다섯 개, 언제 보이고 없으면 어떻게 되나요")
-RC5 = [("page.tsx", "page", "그 주소의 화면", "폴더가 있어도 404", "컴포넌트 하나"), ("layout.tsx", "layout", "늘 바깥의 틀, 이동해도 그대로", "페이지마다 머리말 복사", "App이 Header를 그림"),
-       ("loading.tsx", "loading", "page를 기다리는 동안", "누르고 2초 동안 그대로", "loading state"), ("error.tsx", "error", "page에서 오류가 났을 때 · \"use client\"", "머리말까지 사라짐", "try / catch, error state"),
+RC5 = [("page.tsx", "page", "그 주소의 화면", "폴더가 있어도 404", "컴포넌트 하나"), ("layout.tsx", "layout", "늘 바깥의 틀, 이동해도 그대로", "페이지마다 메뉴 줄 복사", "App이 Header를 그림"),
+       ("loading.tsx", "loading", "page를 기다리는 동안", "누르고 2초 동안 그대로", "loading state"), ("error.tsx", "error", "page에서 오류가 났을 때 · \"use client\"", "메뉴 줄까지 사라짐", "try / catch, error state"),
        ("not-found.tsx", "not-found", "notFound()나 없는 주소일 때", "Next.js 기본 404 (영어)", "직접 if로 그림")]
 hdr = f'<div style="height:64px;display:flex;flex-direction:row;align-items:center">' + "".join(p(f"width:{w_}px;font-size:24px;font-weight:700;color:{GRAY}", t_) for t_, w_ in (("파일", 330), ("언제 보여요", 560), ("없으면", 460), ("93에서는", 378))) + '</div>'
 rows_ = []
@@ -220,13 +224,13 @@ o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:28px;c
 W("recap", o, "오늘 배운 파일 다섯 개를 정리해요. page는 그 주소의 화면이고, 없으면 폴더가 있어도 404예요. layout은 늘 바깥에 있는 틀이라 페이지를 옮겨도 그대로예요. loading은 page를 기다리는 동안 보이고, 93의 loading state를 대신해요. error는 page에서 오류가 났을 때 보이고, 맨 위에 use client가 필요해요. 93의 try와 catch, error state를 대신해요. not-found는 notFound를 부르거나 없는 주소일 때 보여요. 다음 98에서는 use client가 무엇인지 서버 컴포넌트와 함께 배워요.")
 
 # ---------- order and toc ----------
-PARTS = [("Lightbulb", RC, "왜 필요한가", "why", "big2"), ("Home", PG, "page와 layout", "pg1", "ly4"), ("Clock", LD, "loading", "lo0", "lo4"),
+PARTS = [("Lightbulb", RC, "왜 필요한가", "why", "big2"), ("Home", PG, "page와 layout", "pg2", "ly4"), ("Clock", LD, "loading", "lo0", "lo4"),
          ("Warning", ER, "error", "er1", "er5"), ("Search", NF, "not-found", "nf1", "nf4"), ("Star", GR, "함정과 실제 상황", "tr1", "ex2")]
 for i, (_, _, h, a_, _) in enumerate(PARTS[1:], 2):
     SECTIONS[f"p{i}"] = {"description": h, "start": a_}
 SECTIONS["intro"] = {"description": "들어가기", "start": "cover"}
 SECTIONS["wrap"] = {"description": "정리", "start": "recap"}
-want = ["cover", "toc", "why", "why2", "big", "big2", "pg1", "pg2", "pg3", "ly1", "ly2", "ly3", "ly4", "lo0", "lo1", "lo2", "lo3", "lo4",
+want = ["cover", "toc", "why", "why2", "big", "big2", "pg2", "pg3", "ly2", "ly3", "ly4", "lo0", "lo1", "lo2", "lo3", "lo4",
         "er1", "er2", "er3", "er4", "er5", "nf1", "nf2", "nf3", "nf4", "tr1", "tr2", "ex1", "ex2", "recap"]
 if sorted(want) == sorted(ORDER):
     ORDER[:] = want

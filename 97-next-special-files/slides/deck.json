@@ -13,10 +13,8 @@
     "why2",
     "big",
     "big2",
-    "pg1",
     "pg2",
     "pg3",
-    "ly1",
     "ly2",
     "ly3",
     "ly4",
@@ -43,7 +41,7 @@
   "sections": {
     "p2": {
       "description": "page와 layout",
-      "start": "pg1"
+      "start": "pg2"
     },
     "p3": {
       "description": "loading",

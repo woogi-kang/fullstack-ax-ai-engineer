@@ -1,3 +1,8 @@
 export default function Home() {
-  return <p className="text-lg text-amber-900">어서 오세요. 오늘도 9시에 열어요.</p>;
+  return (
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">우리 카페</h1>
+      <p className="mt-4 text-lg text-amber-700">매일 9시부터 21시까지 열어요</p>
+    </main>
+  );
 }

@@ -3,11 +3,11 @@
 Story: 96 ended with ~/next-cafe: app/layout.tsx holds a header with three Links, app/menu/page.tsx lists four menus,
 app/menu/[id]/page.tsx shows one menu by its id. 97 makes the menus come from a slow, sometimes failing "server"
 (getMenus in data/menus.ts waits two seconds and throws when serverOn is false) and asks what the guest sees.
-Part 1 shows three scenes the student can't fix with what they know (a header copied per page that drifts, a click
+Part 1 shows three scenes the student can't fix with what they know (96's leftover 1 Issue badge, a click
 that does nothing for two seconds, a whole page gone when the server is down), then 93's MenuList, where loading and
 error took a third of the lines, and the big picture: one visit to an address has five moments and Next.js gives
-each moment a file name, nested box in box. Part 2: a folder alone is a 404, page.tsx opens it; a header copied into
-pages drifts, layout.tsx is the frame with {children}, it stays when you move, and a folder can have its own layout.
+each moment a file name, nested box in box. Part 2: page.tsx is one default export (96 showed a folder alone is a 404);
+96's nav in layout.tsx is the frame with {children}, it stays when you move, and a folder can have its own layout.
 Part 3: loading.tsx (the two silent seconds, the Cache Components issue badge from 96, Suspense around page, 93's
 loading state). Part 4: error.tsx (the whole page gone, "use client" asked for, retry, 93's try/catch/error state,
 which folders it covers). Part 5: not-found.tsx (a missing id reported as a server failure, notFound(), a custom
@@ -125,7 +125,7 @@ def crop_overlay(shot):
     return max(0, rows[0] / 2 - 14), (rows[-1] - rows[0]) / 2 + 28
 
 
-def squash(shot, cut_from=130, cut_to=520):
+def squash(shot, cut_from=80, cut_to=430):
     """A copy of a tall screenshot with css rows cut_from..cut_to removed (Next.js centres its 404 far below the header).
     Saved as <shot>_sq.png with the dom rects below the cut moved up."""
     im = Image.open(os.path.join(SHOTS, shot + ".png")).convert("RGB")
@@ -143,7 +143,7 @@ def squash(shot, cut_from=130, cut_to=520):
     return name
 
 
-for _s in ("order_404", "order_Page", "nf_call", "nf_nothing"):
+for _s in ("nf_call", "nf_nothing"):
     squash(_s)
 
 
