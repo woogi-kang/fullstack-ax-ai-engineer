@@ -57,23 +57,23 @@ o.append(ew.html())
 i_f = ew.find("await fetch")
 o.append(ew.lsp(1, i_f, bar=FETC))
 o.append(tag(ew.left + 40, ew.top + ew.h + 40, "93과 같은 코드: 'use client', useEffect, fetch, try / catch", SUB, 1, 26, lead=False))
-bo = Browser(1224, 196, 600, "old", url="localhost:3000/menu", h_css=150)
+bo = Browser(1224, 196, 600, "old", url="localhost:3000/menu", h_css=222)
 o.append(bo.html())
-o.append(box(2, *bo.rect(pr("old", "메뉴를"), 6), ERRC, 5, 12))
+o.append(box(2, *bo.rect(pr("old", "메뉴를"), 12), ERRC, 5, 12))
 rows = [("error", next(c["text"] for c in SH["old"]["console"] if c["text"].startswith("Access to fetch")), ""), ("error", "TypeError: Failed to fetch", "MenuList.tsx:22")]
-o.append(nconsole(1224, 196 + bo.h + 40, 600, rows, 19, rise(3)))
-o.append(card(1224, 800, 600, 130, p(f"font-size:28px;font-weight:700;line-height:1.45;color:{INK}", "93은 Vite proxy가 대신 넘겨 줬어요.<br>Next 개발 서버에는 그 설정이 없어요"), 4, ERRC))
+o.append(nconsole(1224, 196 + bo.h + 30, 600, rows, 17, rise(3)))
+o.append(card(1224, 850, 600, 130, p(f"font-size:28px;font-weight:700;line-height:1.45;color:{INK}", "93은 Vite proxy가 대신 넘겨 줬어요.<br>Next 개발 서버에는 그 설정이 없어요"), 4, ERRC))
 W("why", o, "93에서 완성한 MenuList를 Next 프로젝트에 그대로 옮겼어요. 'use client'를 붙이고, useEffect 안에서 파이썬 서버 주소로 fetch해요. 화면에는 메뉴를 불러오지 못했어요만 떠요. Console을 열면 CORS 오류가 보여요. 페이지는 localhost:3000이고 파이썬 서버는 localhost:8000이라서 브라우저가 다른 출처로 보고 막은 거예요. 93에서는 Vite의 proxy가 /api 요청을 파이썬 서버로 넘겨 줘서 이 문제가 없었어요. Next 개발 서버에는 그 설정이 없어요. 설정을 찾아 넣기 전에, Next에서는 받아 오는 자리 자체를 바꿀 수 있다는 것부터 봐요." + PRET + SHOT + CONS)
 
 o = [sec("why2")] + head(P1, "막히지 않더라도, 처음 받은 HTML에는 메뉴가 없어요")
-OLD_SRC = ['<main class="…">', '  <h1 class="…">우리 카페 메뉴</h1>', '  <section>', '    <p class="…">메뉴를 불러오는 중이에요…</p>', '  </section>', '</main>']
-NEW_SRC = ['<main class="…">', '  <h1 class="…">우리 카페 메뉴</h1>', '  <div class="…">', '    <h2 class="…">아메리카노</h2>', '    <p class="…">4500<!-- -->원</p>', '    …', '  </div>', '  <div class="…">', '    <h2 class="…">라떼</h2>', '    …']
+OLD_SRC = ['<main class="p-10">', '  <h1 class="…">메뉴</h1>', '  <div class="mt-6 space-y-3">', '    <p class="…">메뉴를 불러오는 중이에요…</p>', '  </div>', '</main>']
+NEW_SRC = ['<main class="p-10">', '  <h1 class="…">메뉴</h1>', '  <div class="mt-6 space-y-3">', '    <div class="…">', '      <h2 class="…"><a …>아메리카노</a></h2>', '      <p class="…">4500<!-- -->원</p>', '      …', '    </div>', '    <div class="…">', '      …']
 s1, h1_ = srcview(96, 250, 840, OLD_SRC, "view-source:localhost:3000/menu", fs=25, hl=(3, "메뉴를&#160;불러오는&#160;중이에요…", LOADC), order=1)
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "93 방식 ('use client' + useEffect)"))
 o.append(s1)
 o.append(p(f"position:absolute;left:96px;top:{250 + h1_ + 26}px;width:840px;font-size:28px;font-weight:700;line-height:1.45;color:{INK}", f'Ctrl+F 아메리카노: <span style="color:{ERRC}">{SH["old"]["sourceHits"]}개</span>', fade(1)))
 o.append(p(f"position:absolute;left:96px;top:{250 + h1_ + 76}px;width:840px;font-size:26px;line-height:1.5;color:{SUB}", "메뉴는 브라우저가 JS를 받아 다시 서버에 물은 뒤에야 생겨요", fade(2)))
-s2, h2_ = srcview(984, 250, 840, NEW_SRC, "view-source:localhost:3000/menu", fs=25, hl=(3, "아메리카노", BRW), order=3, attrs=rise(3))
+s2, h2_ = srcview(984, 250, 840, NEW_SRC, "view-source:localhost:3000/menu", fs=25, hl=(4, "아메리카노", BRW), order=3, attrs=rise(3))
 o.append(p(f"position:absolute;left:984px;top:196px;font-size:30px;font-weight:900;color:{NXS}", "오늘 만들 방식 (서버에서 받기)", rise(3)))
 o.append(s2)
 o.append(p(f"position:absolute;left:984px;top:{250 + h2_ + 26}px;width:840px;font-size:28px;font-weight:700;color:{INK}", f'Ctrl+F 아메리카노: <span style="color:{BRW}">{SH["min"]["sourceHits"]}개</span>', fade(4)))
@@ -114,36 +114,38 @@ W("big", o, "오늘의 큰 그림이에요. 점선은 93 방식이에요. 브라
 # =====================================================================================================================
 o = [sec("min1")] + head(P2, "97의 getMenus() 한 줄을 fetch 두 줄로 바꿔요")
 A97 = [tok("i1", S("ctl", "import") + " " + S("fn", "MenuCard") + " " + S("ctl", "from") + " " + S("str", '"@/components/MenuCard"')) + ";",
+       tok("i3", S("ctl", "import") + " " + S("fn", "Notice") + " " + S("ctl", "from") + " " + S("str", '"@/components/Notice"')) + ";",
        tok("i2", S("ctl", "import") + " { " + S("fn", "getMenus") + " } " + S("ctl", "from") + " " + S("str", '"@/data/menus"')) + ";",
        "",
        tok("fn", S("ctl", "export") + " " + S("ctl", "default") + " " + S("kw", "async") + " " + S("kw", "function") + " " + S("fn", "MenuPage") + "() {"),
-       "  " + tok("c1", S("kw", "const") + " " + S("var", "menus") + " = " + S("ctl", "await") + " " + S("fn", "getMenus") + "();"),
+       "  " + tok("c1", S("kw", "const") + " " + S("var", "list") + " = " + S("ctl", "await") + " " + S("fn", "getMenus") + "();"),
        "", "  " + tok("ret", S("ctl", "return") + " (") + "…"]
 A99 = [tok("i1", S("ctl", "import") + " " + S("fn", "MenuCard") + " " + S("ctl", "from") + " " + S("str", '"@/components/MenuCard"')) + ";",
+       tok("i3", S("ctl", "import") + " " + S("fn", "Notice") + " " + S("ctl", "from") + " " + S("str", '"@/components/Notice"')) + ";",
        tok("i2b", S("ctl", "import") + " " + S("ctl", "type") + " { " + S("cls", "Menu") + " } " + S("ctl", "from") + " " + S("str", '"@/data/menus"')) + ";",
        "",
        tok("fn", S("ctl", "export") + " " + S("ctl", "default") + " " + S("kw", "async") + " " + S("kw", "function") + " " + S("fn", "MenuPage") + "() {"),
        "  " + tok("c2", f'<span{MARK(2)} style="background:rgba(178,106,0,.35);border-radius:6px">' + S("kw", "const") + " " + S("var", "res") + " = " + S("ctl", "await") + " " + S("fn", "fetch") + "(" + S("str", '"http://localhost:8000/api/menus.json"') + ")</span>;"),
        "  " + tok("c3", f'<span{MARK(3)} style="background:rgba(31,138,76,.35);border-radius:6px">' + S("kw", "const") + " " + S("var", "menus") + ": " + S("cls", "Menu") + "[] = " + S("ctl", "await") + " " + S("var", "res") + "." + S("fn", "json") + "()</span>;"),
        "", "  " + tok("ret", S("ctl", "return") + " (") + "…"]
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "97 끝 모양: 가짜 getMenus()", ' data-pdf="hide"'))
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "98까지의 모양: 97의 연습용 getMenus()", ' data-pdf="hide"'))
 c97, h97, cy97 = code_card(96, 250, 1160, A97, 26, ' id="m97"' + MORPH_FROM(), title="page.tsx", path="next-cafe › app › menu › page.tsx")
 o.append(c97)
 c99, h99, cy99 = code_card(96, 250, 1160, A99, 26, MORPH(1, "m97"), title="page.tsx", path="next-cafe › app › menu › page.tsx")
 o.append(c99)
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{FETC};background:#F6F5F1;padding-right:30px", "오늘: 파이썬 서버에서 진짜로 받기", fade(1)))
-o.append(tag(1300, cy99(4), "응답이 올 때까지 기다려요", FETC, 2, 26))
-o.append(tag(1300, cy99(5), "JSON을 꺼내요 (92와 같아요)", GR, 3, 26))
-o.append(tag(1300, cy99(3), "async 함수라서 await를 써요", NXS, 4, 26))
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{FETC};background:#F6F5F1;padding-right:500px", "오늘: 파이썬 서버에서 진짜로 받기", fade(1)))
+o.append(tag(1300, cy99(5), "응답이 올 때까지 기다려요", FETC, 2, 26))
+o.append(tag(1300, cy99(6), "JSON을 꺼내요 (92와 같아요)", GR, 3, 26))
+o.append(tag(1300, cy99(4), "async 함수라서 await를 써요", NXS, 4, 26))
 o.append(caption(250 + h99 + 40, "useEffect도, useState도, proxy도 없어요. 받은 menus로 바로 그려요", 4))
 o.append(note(96, 250 + h99 + 100, 1728, "가장 작게 보려고 97의 loading.tsx와 error.tsx는 잠깐 치워 두고 page.tsx 하나로 돌려요. 다시 넣는 장면은 곧 나와요.", SUB, 26, fade(4)))
 o.append(why("page는 서버에서 돌아서 브라우저 대신 Next가 받아 와요. 화면이 그려질 때 이미 메뉴가 있어요", 5))
-W("min1", o, "97에서 만든 page.tsx는 getMenus를 기다렸어요. getMenus는 2초 뒤에 배열을 돌려주는 연습용 함수였어요. 이제 진짜 서버에서 받아요. 넘기면 getMenus 한 줄이 두 줄로 바뀌어요. 첫 줄은 92에서 쓴 주소 그대로 fetch하고 답이 올 때까지 기다려요. 둘째 줄은 응답에서 JSON을 꺼내요. res.json()도 기다려야 해서 await를 붙여요. 함수에 이미 async가 있어서 await를 바로 쓸 수 있어요. 92와 93에 있던 useEffect, useState, Vite proxy가 하나도 없어요. 가장 작은 모양을 보려고 loading.tsx와 error.tsx는 잠깐 지워 두고 실행해요." + PRET)
+W("min1", o, "98까지 만든 page.tsx는 97의 getMenus를 기다렸어요. getMenus는 2초 뒤에 배열을 돌려주는 연습용 함수였어요. 이제 진짜 서버에서 받아요. 넘기면 getMenus 한 줄이 두 줄로 바뀌어요. 첫 줄은 92에서 쓴 주소 그대로 fetch하고 답이 올 때까지 기다려요. 둘째 줄은 응답에서 JSON을 꺼내요. res.json()도 기다려야 해서 await를 붙여요. 함수에 이미 async가 있어서 await를 바로 쓸 수 있어요. 92와 93에 있던 useEffect, useState, Vite proxy가 하나도 없어요. 가장 작은 모양을 보려고 loading.tsx와 error.tsx는 잠깐 지워 두고 실행해요." + PRET)
 
 o = [sec("min2")] + head(P2, "저장하고 새로고침하면 메뉴 4장이 나와요")
-bm = Browser(96, 196, 620, "min", h_css=500)
+bm = Browser(96, 196, 560, "min", h_css=720)
 o.append(bm.html())
-o.append(box(1, *bm.rect((113, 169, 72, 28), 6), BRW, 4, 8))
+o.append(box(1, *bm.rect([x["rect"] for x in dom("min")["a"] if x["text"] == "아메리카노"][0], 6), BRW, 4, 8))
 RX = 800
 o.append(sat_label(RX, 196, "브라우저가 보낸 요청 (Network 탭)", BRW, fade(2), 26))
 req = "".join(f'<div style="display:flex;flex-direction:row;gap:30px;padding:12px 22px;border-bottom:1px solid #E8EAED">' + p(f"flex:1;font-family:{MONO};font-size:22px;color:#1F1F1F", e(r.replace("http://", ""))) + p(f"font-family:{MONO};font-size:22px;color:#5F6368", "200 · document") + '</div>' for r in SH["min"]["requests"])
@@ -162,7 +164,7 @@ oh, ohh, osc = ovl(96, 196, 1000, "min_issue-overlay")
 o.append(oh)
 o.append(spot(2, 96 + (62 - 16) * osc - 8, 196 + (MSG_Y - 193 - 26) * osc, 830 * osc + 16, 54 * osc + 30, pad=6))
 o.append(spot_off(3))
-bh, bhh = shot_img(1180, 196, 460, "min_issue", (0, 1690, 340, 1790))
+bh, bhh = shot_img(1180, 196, 460, "min_issue", (30, 1686, 336, 1766))
 o.append(bh.replace("<img", "<img" + rise(1), 1))
 o.append(tag(1180, 196 + bhh + 40, "누르면 왼쪽 창이 열려요", SUB, 1, 26, lead=False))
 o.append(card(1180, 420, 644, 290, p(f"font-size:28px;font-weight:700;line-height:1.5;color:{INK}", "fetch가 끝나야 페이지를<br>보낼 수 있다는 안내예요")
@@ -195,7 +197,7 @@ W("min4", o, "치워 두었던 97의 loading.tsx를 다시 넣었어요. 무엇�
 # Part 3: piece by piece
 # =====================================================================================================================
 o = [sec("p3log")] + head(P3, "page 안의 console.log는 브라우저가 아니라 터미널에 찍혀요")
-eg = ed("log", a=3, b=8, left=96, top=196, w=1250, fs=26)
+eg = ed("log", a=4, b=9, left=96, top=196, w=1250, fs=26)
 o.append(eg.html())
 o.append(eg.lsp(1, eg.find("console.log"), bar=NXS))
 tl, tlh, tlf = term(96, 196 + eg.h + 40, 1250, [("cmd", "npm run dev"), ("dim", "…")] + [("ok" if "받았어요" in l else "dim", l) for l in SH["log"]["dev"].rstrip("\n").split("\n")], 24, "next-cafe · npm run dev", rise(2))
@@ -214,13 +216,13 @@ o.append(p(f"position:absolute;left:96px;top:196px;font-size:28px;font-weight:90
 o.append(jc)
 o.append(tag(96, 250 + jh + 40, "4500 → 4300, 저장", FETC, 1, 26, lead=False))
 CW_ = 440
-cA, hA = shot_img(900, 250, CW_, "min", (60, 180, 1060, 560))
-cB, hB = shot_img(900 + CW_ + 44, 250, CW_, "final_price", (60, 180, 1060, 560), rise(2))
+cA, hA = shot_img(900, 250, CW_, "min", (60, 452, 1060, 786))
+cB, hB = shot_img(900 + CW_ + 44, 250, CW_, "final_price", (60, 452, 1060, 786), rise(2))
 o.append(p(f"position:absolute;left:900px;top:196px;font-size:28px;font-weight:900;color:{GRAY}", "고치기 전"))
 o.append(cA)
 o.append(p(f"position:absolute;left:{900 + CW_ + 44}px;top:196px;font-size:28px;font-weight:900;color:{BRW}", "② 새로고침", rise(2)))
 o.append(cB)
-o.append(ring(3, 900 + CW_ + 44 + 30, 250 + 80, 160, 60, BRW))
+o.append(ring(3, 900 + CW_ + 44 + 18, 250 + 54, 76, 28, BRW))
 o.append(card(96, 640, 1728, 190, p(f"font-size:30px;font-weight:700;line-height:1.5;color:{INK}", "Next 16의 fetch는 결과를 저장해 두지 않아요. 페이지를 열 때마다 서버에 다시 물어요.")
          + p(f"margin-top:12px;font-size:26px;line-height:1.5;color:{SUB}", "Next 14까지는 기본으로 저장해 둬서 새 값이 안 나오는 일이 있었어요. 옛 글을 볼 때 버전을 확인해요.<br>자주 안 바뀌는 데이터를 저장해 두는 'use cache'는 다음에 배워요."), 4, NXS))
 W("p3fresh", o, "파이썬 서버의 menus.json에서 아메리카노 값을 4300으로 바꾸고 저장해요. 브라우저에서 새로고침만 하면 4300원이 나와요. Next 16에서 fetch는 결과를 저장해 두지 않고, 페이지를 열 때마다 서버에 다시 물어요. Next 14까지는 기본으로 결과를 저장해 둬서 값을 바꿔도 옛 값이 나오는 일이 있었어요. 인터넷의 옛 글을 따라 할 때는 버전을 꼭 확인해요. 자주 바뀌지 않는 데이터를 저장해 두는 'use cache'는 이번 범위가 아니에요. 공식 문서 기준은 Next.js 16.5.1이에요." + SHOT)
@@ -229,24 +231,25 @@ o = [sec("p3susp")] + head(P3, "loading.tsx는 화면 전체를, Suspense는 감
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{LOADC}", "loading.tsx (97)"))
 ba = Browser(96, 250, 560, "min_load_slow_1000", h_css=300)
 o.append(ba.html())
-o.append(tag(96, 250 + ba.h + 40, "제목까지 안 보여요", LOADC, 1, 26, lead=False))
+o.append(tag(96, 250 + ba.h + 40, "제목과 공지까지 안 보여요", LOADC, 1, 26, lead=False))
 o.append(p(f"position:absolute;left:740px;top:196px;font-size:30px;font-weight:900;color:{NXS}", "&lt;Suspense&gt; 직접 쓰기", rise(2)))
 bs = Browser(740, 250, 560, "susp_slow_1000", h_css=300)
 o.append(bs.html().replace("<div style=\"position:absolute", "<div" + rise(2) + " style=\"position:absolute", 1))
-o.append(ring(3, *bs.rect(SH["susp_slow"]["times"]["1000"]["h1"][0]["rect"], 8), NXS))
-o.append(tag(740, 250 + bs.h + 40, "제목은 바로 보이고 목록 자리만 기다려요", NXS, 3, 26, lead=False))
-es = ed("susp", left=1380, top=196, w=444, fs=17, a=9, b=18, path="")
+_h = SH["susp_slow"]["times"]["1000"]["h1"][0]["rect"]
+o.append(ring(3, *bs.rect([_h[0], _h[1], 84, _h[3]], 8), NXS))
+o.append(tag(740, 250 + bs.h + 40, "제목과 공지는 바로, 목록 자리만 기다려요", NXS, 3, 26, lead=False))
+es = ed("susp", left=1380, top=196, w=444, fs=17, a=6, b=18, path="")
 o.append(es.html().replace("<div style=\"position:absolute", "<div" + rise(2) + " style=\"position:absolute", 1))
 o.append(tag(1380, es.top + es.h + 40, "fetch는 MenuList로 옮겨요", SUB, 2, 22, lead=False, w=444))
 o.append(caption(760, "처음에는 loading.tsx면 충분해요. 일부만 기다리게 하고 싶을 때 Suspense를 써요", 4, INK, 28))
 o.append(why("Suspense는 기다릴 컴포넌트만 감싸서 나머지 화면을 먼저 보내요", 4))
-W("p3susp", o, "둘 다 3초 늦은 서버로 1초에 찍었어요. 왼쪽은 loading.tsx예요. 페이지 전체가 loading.tsx로 바뀌어서 제목 우리 카페 메뉴도 안 보여요. 오른쪽은 page에서 fetch하는 코드를 MenuList 컴포넌트로 옮기고 Suspense로 감싼 모양이에요. fallback에 기다리는 동안 보여 줄 화면을 넣어요. 제목은 바로 보이고, 목록 자리만 기다려요. loading.tsx도 속에서는 Next가 Suspense로 감싸 주는 거예요. 처음에는 loading.tsx면 충분하고, 화면 일부만 기다리게 하고 싶을 때 Suspense를 직접 써요." + PRET + SHOT)
+W("p3susp", o, "둘 다 3초 늦은 서버로 1초에 찍었어요. 왼쪽은 loading.tsx예요. page 전체가 loading.tsx로 바뀌어서 layout의 메뉴 막대만 남고 page의 제목과 공지도 안 보여요. 오른쪽은 page에서 fetch하는 코드를 MenuList 컴포넌트로 옮기고 Suspense로 감싼 모양이에요. fallback에 기다리는 동안 보여 줄 화면을 넣어요. 제목과 공지는 바로 보이고, 목록 자리만 기다려요. loading.tsx도 속에서는 Next가 Suspense로 감싸 주는 거예요. 처음에는 loading.tsx면 충분하고, 화면 일부만 기다리게 하고 싶을 때 Suspense를 직접 써요." + PRET + SHOT)
 
 o = [sec("p3off")] + head(P3, "파이썬 서버를 끄면 97의 error.tsx가 떠요")
-bf = Browser(96, 196, 560, "final_off", h_css=200)
+bf = Browser(96, 196, 560, "final_off", h_css=210)
 o.append(bf.html())
-o.append(box(1, *bf.rect((88, 40, 384, 112), 4), ERRC, 5, 12))
-br_ = Browser(96, 196 + bf.h + 120, 560, "final_off_retry", h_css=330)
+o.append(box(1, *bf.rect((24, 84, 512, 116), 6), ERRC, 5, 12))
+br_ = Browser(96, 196 + bf.h + 120, 560, "final_off_retry", h_css=250)
 o.append(br_.html().replace("<div style=\"position:absolute", "<div" + rise(4) + " style=\"position:absolute", 1))
 o.append(arrow(376, 196 + bf.h + 14, 376, 196 + bf.h + 106, BRW, 4, 5, 18))
 o.append(label(560, 196 + bf.h + 60, "서버를 켜고 다시 시도", BRW, 4, 22, mono=False))
@@ -254,9 +257,9 @@ DL = [l for l in SH["final_off"]["dev"].split("\n")[:5]]
 td, tdh, tdl = term(740, 196, 1084, [("err", DL[0]), ("dim", DL[1]), ("err", DL[2])] + [("dim", "      …")], 22, "next-cafe · npm run dev", rise(2))
 o.append(td)
 o.append(tag(740, 196 + tdh + 40, "ECONNREFUSED: 8000번에 연결하지 못했어요 (서버 꺼짐)", ERRC, 2, 26, lead=False))
-ee = ed("final", "app/menu/error.tsx", left=740, top=196 + tdh + 100, w=1084, fs=20, a=0, b=10)
+ee = ed("final", "app/menu/error.tsx", left=740, top=196 + tdh + 100, w=1084, fs=20, a=0, b=14)
 o.append(ee.html().replace("<div style=\"position:absolute", "<div" + rise(3) + " style=\"position:absolute", 1))
-o.append(ee.under(3, ee.find("retry,"), "retry", ERRC))
+o.append(ee.under(3, ee.find("{ retry }"), "retry", ERRC))
 W("p3off", o, "파이썬 서버를 Ctrl+C로 끄고 새로고침해요. page의 fetch가 실패해서 오류가 나고, 97에서 만든 error.tsx가 메뉴를 불러오지 못했어요를 보여 줘요. npm run dev 터미널에는 fetch failed와 ECONNREFUSED가 찍혀요. 8000번에 연결하지 못했다는 뜻이에요. 93에서는 try, catch, error state로 직접 만들었던 화면이에요. 파이썬 서버를 다시 켜고 다시 시도를 누르면 retry가 page를 다시 실행해서 메뉴가 나와요. 개발 중에는 왼쪽 아래 Issue 표시도 함께 떠요." + SHOT + TERM + PRET)
 
 o = [sec("p3ok")] + head(P3, "404도 실패로 보내려면 res.ok를 확인하고 throw해요")
@@ -267,7 +270,7 @@ o.append(underline(1, 96 + 60 * nsc, 96 + 760 * nsc, 250 + (MSG_Y - 193 + 18) * 
 o.append(tag(96, 250 + nhh + 40, "404 페이지(HTML)를 JSON으로 읽다 실패했어요", ERRC, 1, 26, lead=False))
 o.append(note(96, 250 + nhh + 90, 820, "원인(404)이 메시지에 없어서 찾기 어려워요", SUB, 26, fade(1)))
 o.append(p(f"position:absolute;left:1000px;top:196px;font-size:30px;font-weight:900;color:{ERRC}", "res.ok 확인 뒤 throw (76, 93)", rise(2)))
-ek = ed("final404", a=4, b=9, left=1000, top=250, w=824, fs=21)
+ek = ed("final404", a=5, b=10, left=1000, top=250, w=824, fs=21)
 o.append(ek.html().replace("<div style=\"position:absolute", "<div" + rise(2) + " style=\"position:absolute", 1))
 o.append(ek.tint(2, 1, 3, ERRC, 0.25))
 ct, cth, ctl = term(1000, 250 + ek.h + 40, 824, [("err", SH["final404"]["dev"].split("\n")[0]), ("dim", SH["final404"]["dev"].split("\n")[1])], 21, "next-cafe · npm run dev", rise(3))

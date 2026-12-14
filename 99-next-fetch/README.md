@@ -24,7 +24,7 @@
 ## 시작하기 전에
 
 - 95의 `~/next-cafe`(`npx create-next-app@latest next-cafe`에서 "Yes, use recommended defaults")를 써요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000/menu`를 봐요.
-- 97에서 만든 `app/menu/page.tsx`, `loading.tsx`, `error.tsx`와 98에서 나눈 `MenuCard`, `QtyButton`(`'use client'`)을 이어서 고쳐요.
+- 97에서 만든 `app/menu/page.tsx`(연습용 `getMenus()`를 기다리는 page), `loading.tsx`, `error.tsx`, 상세 page `app/menu/[id]/page.tsx`와 98에서 나눈 `MenuCard`, `QtyButton`(`'use client'`), `Notice`, `MenuSearch`를 이어서 고쳐요.
 - 92의 `~/cafe-server/api/menus.json`과 파이썬 서버를 다시 써요.
 - 78의 `async`/`await`, 76의 `throw`, 92의 `fetch`와 `res.json()`, 93의 `res.ok`, 90의 `filter`를 배운 것으로 써요.
 - 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
@@ -40,7 +40,7 @@
 | 3 · 하나씩 보기 | 10~14 | page의 `console.log`는 터미널에, `menus.json`을 고치고 새로고침하면 바로 새 값, `loading.tsx`와 `<Suspense>`, 서버가 꺼지면 `error.tsx`, `res.ok`와 `throw` |
 | 4 · 92, 93과 비교 | 15~16 | 같은 메뉴판 코드 나란히 보기, 한 표로 비교 |
 | 5 · 오류와 함정 | 17~19 | 짧은 주소의 `Failed to parse URL`, `await`를 뺀 `menus.map is not a function`, `'use client'`를 붙인 async page |
-| 6 · 실제 상황 | 20~22 | 메뉴 상세 page와 `notFound()`, 검색칸 컴포넌트에 props로 넘기기, Route Handler `/api/menus`와 키오스크 화면 |
+| 6 · 실제 상황 | 20~22 | `getMenus`를 진짜 fetch로 바꿔 목록과 상세 page가 같이 쓰기, 상세 page의 `notFound()`, 검색칸 컴포넌트에 props로 넘기기, Route Handler `/api/menus`와 키오스크 화면 |
 | 정리 | 23~25 | 막혔을 때 보는 표, 이럴 때 이렇게 해요, 한 장 요약 |
 
 ## 핵심 개념
@@ -48,6 +48,7 @@
 ```tsx
 // app/menu/page.tsx
 import MenuCard from "@/components/MenuCard";
+import Notice from "@/components/Notice";
 import type { Menu } from "@/data/menus";
 
 export default async function MenuPage() {
@@ -56,13 +57,21 @@ export default async function MenuPage() {
     throw new Error(`메뉴 서버 응답 오류: ${res.status}`);
   }
   const menus: Menu[] = await res.json();
-
   return (
-    <main className="min-h-screen bg-amber-50 p-10">
-      <h1 className="text-center text-4xl font-bold text-amber-900">우리 카페 메뉴</h1>
-      {menus.map((m) => (
-        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />
-      ))}
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">메뉴</h1>
+      <div className="mt-6 space-y-3">
+        <Notice />
+        {menus.map((m) => (
+          <MenuCard
+            key={m.id}
+            id={m.id}
+            name={m.name}
+            price={m.price}
+            soldOut={m.soldOut}
+          />
+        ))}
+      </div>
     </main>
   );
 }
@@ -102,17 +111,18 @@ cd ~/next-cafe
 npm run dev
 ```
 
-1. `app/menu/page.tsx`를 `export default async function MenuPage()`로 바꾸고 `await fetch("http://localhost:8000/api/menus.json")`와 `await res.json()`을 적어요.
+1. `app/menu/page.tsx`에서 97의 `const list = await getMenus();` 한 줄을 `await fetch("http://localhost:8000/api/menus.json")`와 `await res.json()` 두 줄로 바꿔요. 가장 작게 보려고 `loading.tsx`와 `error.tsx`는 잠깐 다른 곳에 옮겨 두고, 1 Issue를 본 뒤 `loading.tsx`부터 되돌려요.
 2. `http://localhost:3000/menu`를 열고 `Ctrl+U`(Mac `Cmd+Option+U`)로 소스를 봐요. `아메리카노`를 찾으면 HTML 안에 있어요.
 3. page에 `console.log("메뉴", menus.length, "개를 받았어요");`를 넣고 `npm run dev` 터미널을 봐요.
 4. `~/cafe-server/api/menus.json`의 아메리카노 값을 4300으로 바꾸고 저장한 뒤 새로고침해요.
 5. 파이썬 서버를 `Ctrl+C`로 끄고 새로고침해 `error.tsx` 화면을 봐요. 서버를 켜고 다시 시도를 눌러요.
 6. `res.ok` 확인과 `throw`를 넣고 주소를 `menu.json`으로 틀려서 `error.tsx`가 뜨는지 봐요. 확인하면 주소를 되돌려요.
-7. `data/menus.ts`에 `getMenus` 함수를 만들고 `app/api/menus/route.ts`를 만든 뒤 `http://localhost:3000/api/menus`를 열어 JSON을 봐요.
+7. `data/menus.ts`의 연습용 `getMenus`를 진짜 `fetch`로 바꾸고, 상세 page는 `const menus = await getMenus();`로 받게 고쳐요. `/menu/3`과 `/menu/9`를 열어 봐요.
+8. `app/api/menus/route.ts`를 만든 뒤 `http://localhost:3000/api/menus`를 열어 JSON을 봐요.
 
 ```
 메뉴 4 개를 받았어요
- GET /menu 200 in 44ms (next.js: 0.7ms, application-code: 43ms)
+ GET /menu 200 in 48ms (next.js: 0.7ms, application-code: 47ms)
 ```
 
 ## 명령어 요약
@@ -150,7 +160,8 @@ slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  pages.py         단계마다 next-cafe의 app, components, data 파일을 만들어요 (tools/pages/)
+  start/           97, 98의 끝 모양 (이 덱의 시작 파일)
+  pages.py         start/에서 출발해 단계마다 next-cafe의 app, components, data 파일을 만들어요 (tools/pages/)
   slow_server.py   menus.json을 3초 늦게 돌려주는 파이썬 서버 (기다리는 화면 찍기용)
   demo.js          파이썬 서버를 켜고 끄며 Next 개발 서버와 Chromium으로 단계마다 화면, 소스, 터미널, Console을 찍어 tools/out/에 저장해요
   base.py          편집기, 브라우저, 터미널 그림 (85, 93 덱과 같은 도구)
@@ -160,7 +171,7 @@ next-fetch-slides.pdf    슬라이드 PDF
 ```
 
 - 화면, 소스 보기, 터미널, Console, 오류 화면은 `demo.js`가 실제로 실행한 값이에요. Next.js 16.5.1(create-next-app 16.5.1의 권장 설정, Turbopack), React 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.3, Prettier 3.8.1, Python 3.13, Node.js v26.14.0, 리눅스의 Chromium을 썼어요. 글꼴이 수강생 화면과 다를 수 있어요.
-- 기다리는 화면은 `tools/slow_server.py`가 3초 늦게 답하게 해서 찍었어요. `'use client'` async page가 보낸 요청 수(3,142번)는 찍는 몇 초 동안 센 값이라 실행할 때마다 달라요.
+- 기다리는 화면은 `tools/slow_server.py`가 3초 늦게 답하게 해서 찍었어요. `'use client'` async page가 보낸 요청 수(3,072번)는 찍는 몇 초 동안 센 값이라 실행할 때마다 달라요.
 - `fetch`가 결과를 저장하지 않는 것, `loading.js`가 `<Suspense>`로 감싸는 것, `error.tsx`의 `retry`, `route.ts`와 `page.tsx`를 같은 폴더에 두지 않는 것은 Next.js 16.5.1 공식 문서(`node_modules/next/dist/docs`와 nextjs.org/docs)로 확인했어요.
 - 이 덱은 97의 `app/menu`(`loading.tsx`, `error.tsx`)와 98의 `MenuCard`, `QtyButton`을 이어 써요. 앞 덱의 코드가 바뀌면 `tools/pages.py`의 시작 단계를 같이 고쳐요.
 

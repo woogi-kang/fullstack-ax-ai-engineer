@@ -1,24 +1,34 @@
 "use client";
 
 import { useState } from "react";
-import MenuCard from "./MenuCard";
 import type { Menu } from "@/data/menus";
 
-export default function MenuSearch({ menus }: { menus: Menu[] }) {
+type MenuSearchProps = {
+  menus: Menu[];
+};
+
+export default function MenuSearch({ menus }: MenuSearchProps) {
   const [keyword, setKeyword] = useState("");
-  const shown = menus.filter((m) => m.name.includes(keyword.trim()));
+  const shown = menus.filter((m) => m.name.includes(keyword));
 
   return (
-    <section>
+    <div>
       <input
-        className="mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2"
-        placeholder="메뉴 찾기"
+        className="w-full rounded-lg border border-amber-300 bg-white px-4 py-2"
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
+        placeholder="메뉴 이름으로 찾기"
       />
-      {shown.map((m) => (
-        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />
-      ))}
-    </section>
+      <ul className="mt-4">
+        {shown.map((m) => (
+          <li
+            key={m.id}
+            className="border-b border-amber-200 py-2 text-lg text-amber-900"
+          >
+            {m.name} {m.price}원
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

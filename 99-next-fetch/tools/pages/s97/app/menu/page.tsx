@@ -1,15 +1,24 @@
 import MenuCard from "@/components/MenuCard";
+import Notice from "@/components/Notice";
 import { getMenus } from "@/data/menus";
 
 export default async function MenuPage() {
-  const menus = await getMenus();
-
+  const list = await getMenus();
   return (
-    <main className="min-h-screen bg-amber-50 p-10">
-      <h1 className="text-center text-4xl font-bold text-amber-900">우리 카페 메뉴</h1>
-      {menus.map((m) => (
-        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />
-      ))}
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">메뉴</h1>
+      <div className="mt-6 space-y-3">
+        <Notice />
+        {list.map((m) => (
+          <MenuCard
+            key={m.id}
+            id={m.id}
+            name={m.name}
+            price={m.price}
+            soldOut={m.soldOut}
+          />
+        ))}
+      </div>
     </main>
   );
 }

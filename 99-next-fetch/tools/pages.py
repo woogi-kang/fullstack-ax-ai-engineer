@@ -4,172 +4,49 @@ project 95 made (`npx create-next-app@latest next-cafe`, recommended defaults: T
 Router, Cache Components), saves the files through Prettier, runs tsc, serves ~/cafe-server/api/menus.json (92) on port
 8000, opens the pages in Chromium and keeps what the student sees.
 
-Start (end of 96, 97, 98): app/menu/page.tsx is an async Server Component that gets the menus from 97's getMenus()
-(data/menus.ts, a two-second stand-in for a server) and draws 98's MenuCard (Server Component) with its QtyButton
-(Client Component). 97's app/menu/loading.tsx, error.tsx and app/menu/[id]/loading.tsx, not-found.tsx are there.
-99 replaces the stand-in with a real fetch from the Python server 92 made."""
+Start (tools/start/ = end of 97 and 98, copied from those chapters): app/layout.tsx with 96's nav bar,
+app/menu/page.tsx an async Server Component that gets the menus from 97's getMenus() (data/menus.ts, a two-second
+stand-in for a server) and draws 98's MenuCard (Server Component, Link to /menu/id, 품절 badge) with its QtyButton
+(Client Component). 97's app/menu/loading.tsx, error.tsx, app/menu/[id]/page.tsx, loading.tsx, not-found.tsx and 98's
+MenuSearch are there. 99 replaces the stand-in with a real fetch from the Python server 92 made."""
 import json, os, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "pages")
+START = os.path.join(HERE, "start")
 shutil.rmtree(OUT, ignore_errors=True)
 S = {}
 
-MAIN = "min-h-screen bg-amber-50 p-10"
-H1 = "text-center text-4xl font-bold text-amber-900"
-CARD = "mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md"
-H2 = "text-2xl font-bold text-amber-900"
-PRICE = "mt-2 text-lg text-amber-700"
-SOLD = "mt-4 font-bold text-gray-400"
-LOAD = "mt-10 text-center text-lg text-amber-700"
-ERRBOX = "mx-auto mt-10 max-w-sm rounded-xl bg-red-50 p-6 text-center"
-RETRY = "mt-3 rounded-full bg-red-700 px-5 py-2 font-bold text-white"
+BASE = {}
+for root, _, fs_ in os.walk(START):
+    for f in fs_:
+        full = os.path.join(root, f)
+        BASE[os.path.relpath(full, START)] = open(full).read()
+
+LIST = "mt-6 space-y-3"
+LOAD = "text-xl text-amber-700"
+H1 = "text-4xl font-bold text-amber-900"
 URL = "http://localhost:8000/api/menus.json"
-
-LAYOUT = """import type { Metadata } from "next";
-import "./globals.css";
-
-export const metadata: Metadata = {
-  title: "우리 카페",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html lang="ko">
-      <body>{children}</body>
-    </html>
-  );
-}
-"""
-HOME = """import Link from "next/link";
-
-export default function Home() {
-  return (
-    <main className="%s">
-      <h1 className="%s">우리 카페</h1>
-      <Link href="/menu">메뉴 보기</Link>
-    </main>
-  );
-}
-""" % (MAIN, H1)
-
-CARD_TSX = f"""import QtyButton from "./QtyButton";
-
-type MenuCardProps = {{
-  name: string;
-  price: number;
-  soldOut: boolean;
-}};
-
-export default function MenuCard({{ name, price, soldOut }}: MenuCardProps) {{
-  return (
-    <div className="{CARD}">
-      <h2 className="{H2}">{{name}}</h2>
-      <p className="{PRICE}">{{price}}원</p>
-      {{soldOut ? (
-        <p className="{SOLD}">오늘은 품절이에요</p>
-      ) : (
-        <QtyButton price={{price}} />
-      )}}
-    </div>
-  );
-}}
-"""
-QTY_TSX = """"use client";
-
-import { useState } from "react";
-
-export default function QtyButton({ price }: { price: number }) {
-  const [qty, setQty] = useState(0);
-
-  return (
-    <div className="mt-4 flex items-center gap-3">
-      <button className="rounded-lg bg-amber-700 px-4 py-2 font-bold text-white" onClick={() => setQty(Math.max(0, qty - 1))}>
-        −
-      </button>
-      <span className="text-lg font-bold">{qty}잔</span>
-      <button className="rounded-lg bg-amber-700 px-4 py-2 font-bold text-white" onClick={() => setQty(qty + 1)}>
-        +
-      </button>
-      <span className="ml-auto text-amber-700">{qty * price}원</span>
-    </div>
-  );
-}
-"""
-TYPE = """export type Menu = {
-  id: number;
-  name: string;
-  price: number;
-  soldOut: boolean;
-};
-"""
-MENUS_97 = TYPE + """
-const serverOn = true;
-
-const menus: Menu[] = [
-  { id: 1, name: "아메리카노", price: 4500, soldOut: false },
-  { id: 2, name: "라떼", price: 5000, soldOut: true },
-  { id: 3, name: "모카", price: 5500, soldOut: false },
-  { id: 4, name: "녹차", price: 4800, soldOut: false },
-];
-
-export function getMenus(): Promise<Menu[]> {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      if (serverOn) {
-        resolve(menus);
-      } else {
-        reject(new Error("메뉴 서버가 꺼져 있어요"));
-      }
-    }, 2000);
-  });
-}
-"""
-LOADING = f"""export default function Loading() {{
-  return <p className="{LOAD}">메뉴를 불러오는 중이에요…</p>;
-}}
-"""
-ERROR = f""""use client";
-
-export default function MenuError({{ error, retry }}: {{ error: unknown; retry: () => void }}) {{
-  console.error(error);
-
-  return (
-    <div className="{ERRBOX}">
-      <p className="font-bold text-red-700">메뉴를 불러오지 못했어요.</p>
-      <button className="{RETRY}" onClick={{() => retry()}}>
-        다시 시도
-      </button>
-    </div>
-  );
-}}
-"""
-NOTFOUND = f"""import Link from "next/link";
-
-export default function NotFound() {{
-  return (
-    <div className="{ERRBOX}">
-      <p className="font-bold text-red-700">찾는 메뉴가 없어요.</p>
-      <Link className="mt-3 inline-block text-amber-800 underline" href="/menu">
-        메뉴 목록으로
-      </Link>
-    </div>
-  );
-}}
-"""
+MENUS_97 = BASE["data/menus.ts"]
+TYPE = MENUS_97.split("\nexport const menus")[0]
+LOADING = BASE["app/menu/loading.tsx"]
+CARD_LINE = "<MenuCard key={m.id} id={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />"
 
 
-def page(body_top, fname="MenuPage", imports='import MenuCard from "@/components/MenuCard";\nimport type { Menu } from "@/data/menus";\n', is_async=True):
+def page(body_top, fname="MenuPage", imports='import MenuCard from "@/components/MenuCard";\nimport Notice from "@/components/Notice";\nimport type { Menu } from "@/data/menus";\n', is_async=True, var="menus", notice=True):
     a = "async " if is_async else ""
+    if not notice:   # Notice reads a file with fs, which a 'use client' page cannot import
+        imports = imports.replace('import Notice from "@/components/Notice";\n', "")
     return f"""{imports}
 export default {a}function {fname}() {{
-{body_top}
-  return (
-    <main className="{MAIN}">
-      <h1 className="{H1}">우리 카페 메뉴</h1>
-      {{menus.map((m) => (
-        <MenuCard key={{m.id}} name={{m.name}} price={{m.price}} soldOut={{m.soldOut}} />
-      ))}}
+{body_top}  return (
+    <main className="p-10">
+      <h1 className="{H1}">메뉴</h1>
+      <div className="{LIST}">
+{"        <Notice />" + chr(10) if notice else ""}        {{{var}.map((m) => (
+          {CARD_LINE}
+        ))}}
+      </div>
     </main>
   );
 }}
@@ -186,9 +63,6 @@ FETCH_OK = f"""  const res = await fetch("{URL}");
   const menus: Menu[] = await res.json();
 """
 
-BASE = {"app/layout.tsx": LAYOUT, "app/page.tsx": HOME, "components/MenuCard.tsx": CARD_TSX, "components/QtyButton.tsx": QTY_TSX,
-        "app/menu/loading.tsx": LOADING, "app/menu/error.tsx": ERROR}
-
 
 def st(name, files, drop=()):
     f = dict(BASE)
@@ -198,9 +72,8 @@ def st(name, files, drop=()):
     S[name] = f
 
 
-# 97 + 98 end: the stand-in getMenus
-st("s97", {"data/menus.ts": MENUS_97,
-           "app/menu/page.tsx": page("  const menus = await getMenus();\n", imports='import MenuCard from "@/components/MenuCard";\nimport { getMenus } from "@/data/menus";\n')})
+# 97 + 98 end: the stand-in getMenus (tools/start as it is)
+st("s97", {})
 
 # Part 1: the 93 way copied into Next (a Client Component, useEffect, three states, try/catch/finally)
 OLD_LIST = f""""use client";
@@ -235,13 +108,13 @@ export default function MenuList() {{
   }}, []);
 
   return (
-    <section>
+    <div className="{LIST}">
       {{loading && <p className="{LOAD}">메뉴를 불러오는 중이에요…</p>}}
-      {{error && <p className="mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700">{{error}}</p>}}
+      {{error && <p className="text-xl font-bold text-red-700">{{error}}</p>}}
       {{menus.map((m) => (
-        <MenuCard key={{m.id}} name={{m.name}} price={{m.price}} soldOut={{m.soldOut}} />
+        {CARD_LINE}
       ))}}
-    </section>
+    </div>
   );
 }}
 """
@@ -249,61 +122,64 @@ OLD_PAGE = f"""import MenuList from "@/components/MenuList";
 
 export default function MenuPage() {{
   return (
-    <main className="{MAIN}">
-      <h1 className="{H1}">우리 카페 메뉴</h1>
+    <main className="p-10">
+      <h1 className="{H1}">메뉴</h1>
       <MenuList />
     </main>
   );
 }}
 """
-st("old", {"data/menus.ts": TYPE, "components/MenuList.tsx": OLD_LIST, "app/menu/page.tsx": OLD_PAGE})
-st("old_rel", {"data/menus.ts": TYPE, "components/MenuList.tsx": OLD_LIST.replace(URL, "/api/menus.json"), "app/menu/page.tsx": OLD_PAGE})
+st("old", {"components/MenuList.tsx": OLD_LIST, "app/menu/page.tsx": OLD_PAGE})
+st("old_rel", {"components/MenuList.tsx": OLD_LIST.replace(URL, "/api/menus.json"), "app/menu/page.tsx": OLD_PAGE})
 
 # Part 2: the smallest server fetch, first without 97's loading.tsx and error.tsx, then with them
-st("min", {"data/menus.ts": TYPE, "app/menu/page.tsx": page(FETCH)}, drop=("app/menu/loading.tsx", "app/menu/error.tsx"))
-st("min_load", {"data/menus.ts": TYPE, "app/menu/page.tsx": page(FETCH)})
-st("log", {"data/menus.ts": TYPE, "app/menu/page.tsx": page(FETCH + '  console.log("메뉴", menus.length, "개를 받았어요");\n')})
+st("min", {"app/menu/page.tsx": page(FETCH)}, drop=("app/menu/loading.tsx", "app/menu/error.tsx"))
+st("min_load", {"app/menu/page.tsx": page(FETCH)})
+st("log", {"app/menu/page.tsx": page(FETCH + '  console.log("메뉴", menus.length, "개를 받았어요");\n')})
 
-# Part 3: Suspense around one part; res.ok; the final page
+# Part 3: Suspense around one part (compared with loading.tsx, which hides the page's h1 too); res.ok; the final page
 LIST_SRV = f"""import MenuCard from "./MenuCard";
 import type {{ Menu }} from "@/data/menus";
 
 export default async function MenuList() {{
-{FETCH}
-  return (
-    <section>
+{FETCH}  return (
+    <div className="space-y-3">
       {{menus.map((m) => (
-        <MenuCard key={{m.id}} name={{m.name}} price={{m.price}} soldOut={{m.soldOut}} />
+        {CARD_LINE}
       ))}}
-    </section>
+    </div>
   );
 }}
 """
 SUSP_PAGE = f"""import {{ Suspense }} from "react";
 import MenuList from "@/components/MenuList";
+import Notice from "@/components/Notice";
 
 export default function MenuPage() {{
   return (
-    <main className="{MAIN}">
-      <h1 className="{H1}">우리 카페 메뉴</h1>
-      <Suspense fallback={{<p className="{LOAD}">메뉴를 불러오는 중이에요…</p>}}>
-        <MenuList />
-      </Suspense>
+    <main className="p-10">
+      <h1 className="{H1}">메뉴</h1>
+      <div className="{LIST}">
+        <Notice />
+        <Suspense fallback={{<p className="{LOAD}">메뉴를 불러오는 중이에요…</p>}}>
+          <MenuList />
+        </Suspense>
+      </div>
     </main>
   );
 }}
 """
-st("susp", {"data/menus.ts": TYPE, "components/MenuList.tsx": LIST_SRV, "app/menu/page.tsx": SUSP_PAGE}, drop=("app/menu/loading.tsx",))
-st("final", {"data/menus.ts": TYPE, "app/menu/page.tsx": page(FETCH_OK)})
-st("final404", {"data/menus.ts": TYPE, "app/menu/page.tsx": page(FETCH_OK.replace("menus.json", "menu.json"))})
-st("noerr404", {"data/menus.ts": TYPE, "app/menu/page.tsx": page(FETCH.replace("menus.json", "menu.json"))})
+st("susp", {"components/MenuList.tsx": LIST_SRV, "app/menu/page.tsx": SUSP_PAGE}, drop=("app/menu/loading.tsx",))
+st("final", {"app/menu/page.tsx": page(FETCH_OK)})
+st("final404", {"app/menu/page.tsx": page(FETCH_OK.replace("menus.json", "menu.json"))})
+st("noerr404", {"app/menu/page.tsx": page(FETCH.replace("menus.json", "menu.json"))})
 
 # Part 5: traps
-st("e_rel", {"data/menus.ts": TYPE, "app/menu/page.tsx": page(FETCH.replace(URL, "/api/menus.json"))}, drop=("app/menu/error.tsx",))
-st("e_noawait", {"data/menus.ts": TYPE, "app/menu/page.tsx": page(FETCH.replace("= await res.json()", "= res.json()"))}, drop=("app/menu/error.tsx",))
-st("e_async_client", {"data/menus.ts": TYPE, "app/menu/page.tsx": '"use client";\n\n' + page(FETCH)}, drop=("app/menu/error.tsx",))
+st("e_rel", {"app/menu/page.tsx": page(FETCH.replace(URL, "/api/menus.json"))}, drop=("app/menu/error.tsx",))
+st("e_noawait", {"app/menu/page.tsx": page(FETCH.replace("= await res.json()", "= res.json()"))}, drop=("app/menu/error.tsx",))
+st("e_async_client", {"app/menu/page.tsx": '"use client";\n\n' + page(FETCH, notice=False)}, drop=("app/menu/error.tsx",))
 
-# Part 6: one fetch for two pages (97's getMenus made real), the detail page, search on the client, a Route Handler
+# Part 6: 97's getMenus made real (list page and 98's search untouched), 97's detail page switched to it, a Route Handler
 MENUS_REAL = TYPE + f"""
 export async function getMenus(): Promise<Menu[]> {{
   const res = await fetch("{URL}");
@@ -313,70 +189,26 @@ export async function getMenus(): Promise<Menu[]> {{
   return res.json();
 }}
 """
-DETAIL = f"""import {{ notFound }} from "next/navigation";
-import {{ getMenus }} from "@/data/menus";
+DETAIL = BASE["app/menu/[id]/page.tsx"].replace('import { menus } from "@/data/menus";', 'import { getMenus } from "@/data/menus";').replace(
+    "  const { id } = await params;\n", "  const { id } = await params;\n  const menus = await getMenus();\n")
+assert "getMenus()" in DETAIL
+DETAIL_FILES = {"app/menu/[id]/page.tsx": DETAIL}
+st("real", {"data/menus.ts": MENUS_REAL, **DETAIL_FILES})
 
-export default async function MenuDetail({{ params }}: {{ params: Promise<{{ id: string }}> }}) {{
-  const {{ id }} = await params;
-  const menus = await getMenus();
-  const menu = menus.find((m) => m.id === Number(id));
-
-  if (!menu) {{
-    notFound();
-  }}
-
-  return (
-    <main className="{MAIN}">
-      <h1 className="{H1}">{{menu.name}}</h1>
-      <p className="mt-4 text-center text-2xl text-amber-700">{{menu.price}}원</p>
-    </main>
-  );
-}}
-"""
-LIST_PAGE_REAL = page("  const menus = await getMenus();\n", imports='import MenuCard from "@/components/MenuCard";\nimport { getMenus } from "@/data/menus";\n')
-DETAIL_FILES = {"app/menu/[id]/page.tsx": DETAIL, "app/menu/[id]/loading.tsx": LOADING, "app/menu/[id]/not-found.tsx": NOTFOUND}
-st("real", {"data/menus.ts": MENUS_REAL, "app/menu/page.tsx": LIST_PAGE_REAL, **DETAIL_FILES})
-
-SEARCH = f""""use client";
-
-import {{ useState }} from "react";
-import MenuCard from "./MenuCard";
-import type {{ Menu }} from "@/data/menus";
-
-export default function MenuSearch({{ menus }}: {{ menus: Menu[] }}) {{
-  const [keyword, setKeyword] = useState("");
-  const shown = menus.filter((m) => m.name.includes(keyword.trim()));
-
-  return (
-    <section>
-      <input
-        className="mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2"
-        placeholder="메뉴 찾기"
-        value={{keyword}}
-        onChange={{(e) => setKeyword(e.target.value)}}
-      />
-      {{shown.map((m) => (
-        <MenuCard key={{m.id}} name={{m.name}} price={{m.price}} soldOut={{m.soldOut}} />
-      ))}}
-    </section>
-  );
-}}
-"""
 SEARCH_PAGE = f"""import MenuSearch from "@/components/MenuSearch";
 import {{ getMenus }} from "@/data/menus";
 
 export default async function MenuPage() {{
-  const menus = await getMenus();
-
+  const list = await getMenus();
   return (
-    <main className="{MAIN}">
-      <h1 className="{H1}">우리 카페 메뉴</h1>
-      <MenuSearch menus={{menus}} />
+    <main className="p-10">
+      <h1 className="{H1}">메뉴</h1>
+      <MenuSearch menus={{list}} />
     </main>
   );
 }}
 """
-st("search", {"data/menus.ts": MENUS_REAL, "app/menu/page.tsx": SEARCH_PAGE, "components/MenuSearch.tsx": SEARCH, **DETAIL_FILES})
+st("search", {"data/menus.ts": MENUS_REAL, "app/menu/page.tsx": SEARCH_PAGE, **DETAIL_FILES})
 
 ROUTE = """import { getMenus } from "@/data/menus";
 
@@ -403,7 +235,7 @@ export default function KioskBoard() {
   }, []);
 
   return (
-    <ul className="mt-6 space-y-2 text-center text-2xl text-amber-900">
+    <ul className="mt-6 space-y-2 text-xl text-amber-900">
       {menus.map((m) => (
         <li key={m.id}>
           {m.name} {m.price}원
@@ -417,14 +249,14 @@ KIOSK_PAGE = f"""import KioskBoard from "@/components/KioskBoard";
 
 export default function KioskPage() {{
   return (
-    <main className="{MAIN}">
+    <main className="p-10">
       <h1 className="{H1}">지금 주문할 수 있어요</h1>
       <KioskBoard />
     </main>
   );
 }}
 """
-st("route", {"data/menus.ts": MENUS_REAL, "app/menu/page.tsx": LIST_PAGE_REAL, **DETAIL_FILES, "app/api/menus/route.ts": ROUTE,
+st("route", {"data/menus.ts": MENUS_REAL, **DETAIL_FILES, "app/api/menus/route.ts": ROUTE,
              "components/KioskBoard.tsx": KIOSK, "app/kiosk/page.tsx": KIOSK_PAGE})
 
 # what each shot does: state, url, server mode (on, off, slow, slow-then-on), extra steps

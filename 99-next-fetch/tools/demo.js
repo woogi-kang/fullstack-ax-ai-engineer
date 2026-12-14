@@ -80,7 +80,7 @@ function applyState(name) {
     const to = path.join(PROJ, f);
     fs.mkdirSync(path.dirname(to), { recursive: true });
     fs.copyFileSync(path.join(dir, f), to);
-    execFileSync('prettier', ['--write', to], { stdio: 'ignore' });
+    if (/\.(tsx?|json)$/.test(f)) execFileSync('prettier', ['--write', to], { stdio: 'ignore' });
     files[f] = fs.readFileSync(to, 'utf8');
   }
   let tsc = '';

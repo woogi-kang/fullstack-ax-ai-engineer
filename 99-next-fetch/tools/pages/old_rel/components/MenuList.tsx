@@ -30,12 +30,12 @@ export default function MenuList() {
   }, []);
 
   return (
-    <section>
-      {loading && <p className="mt-10 text-center text-lg text-amber-700">메뉴를 불러오는 중이에요…</p>}
-      {error && <p className="mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700">{error}</p>}
+    <div className="mt-6 space-y-3">
+      {loading && <p className="text-xl text-amber-700">메뉴를 불러오는 중이에요…</p>}
+      {error && <p className="text-xl font-bold text-red-700">{error}</p>}
       {menus.map((m) => (
-        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />
+        <MenuCard key={m.id} id={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />
       ))}
-    </section>
+    </div>
   );
 }
