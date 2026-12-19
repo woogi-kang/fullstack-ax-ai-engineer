@@ -415,10 +415,12 @@ W("vh", o, "vh는 창 높이의 1%예요. min-height 50vh를 주면 창 높이�
 
 # ---------- units on the profile ----------
 o = [sec("units-pick")] + head("크기 단위", "프로필에는 그림에 max-width, 글자에 rem을 줬어요", CSSC)
-L1 = css_lines("s2", "img {")
-L2 = [l for l in cssfile("s2")[cssfile("s2").index("/* 64-2: 글자 크기를 rem으로 */") + 1:]]
-lines = ["/* 64-1 */"] + L1 + ["/* 64-2 */"] + L2
-ed = Ed(96, 196, 760, lines, fname="style.css", fs=28, nums=None, start=134, tid="ed-up", lh=1.42, folder="profile")
+F2 = cssfile("s2")
+i1 = F2.index("/* 64-1: 그림이 화면보다 커지지 않게 */")
+lines = [l for l in F2[i1:] if l.strip()]
+lines = ["/* 64-1 */" if l.startswith("/* 64-1") else "/* 64-2 */" if l.startswith("/* 64-2") else l for l in lines]
+UPN = [k + 1 for k, l in enumerate(F2) if k >= i1 and l.strip()]
+ed = Ed(96, 196, 760, lines, fname="style.css", fs=28, nums=UPN, gutter=78, tid="ed-up", lh=1.42, folder="profile")
 o.append(ed.html())
 CALC = [("h1", "44px", "2.5rem", "40px"), ("h2", "30px", "1.75rem", "28px"), (".hello", "22px", "1.25rem", "20px")]
 for j, h_ in enumerate(["", "63까지", "64", "보통 설정에서"]):
@@ -512,7 +514,7 @@ W("phone-base", o, "휴대폰 먼저로 바꾸는 첫 단계예요. 63에서 .ca
 # ---------- step: 600 ----------
 o = [sec("at600")] + head("미디어 쿼리", "600px 이상에서는 카드 2칸, 소개는 가로로 놓아요", CSSC)
 M6 = css_lines("s4", "@media (width >= 600px)")
-ed = Ed(96, 196, 840, M6, fname="style.css", fs=28, start=151, tid="ed-600", lh=1.5, folder="profile")
+ed = Ed(96, 196, 840, M6, fname="style.css", fs=28, start=cssfile("s4").index("@media (width >= 600px) {") + 1, tid="ed-600", lh=1.5, folder="profile")
 o.append(ed.html())
 o.append(lspot(1, 96, 196, 840, ed.h, ed.ly(1), 42 * 4, ED_BG, TB))
 o.append(lspot(2, 96, 196, 840, ed.h, ed.ly(5), 42 * 3, ED_BG, TB))
@@ -530,7 +532,7 @@ W("at600", o, "600px 이상 규칙이에요. 중괄호 안에 규칙 두 개가 
 # ---------- step: 900 ----------
 o = [sec("at900")] + head("미디어 쿼리", "900px 이상에서는 63의 3칸과 오른쪽 aside를 되살려요", CSSC)
 M9 = css_lines("s5", "@media (width >= 900px)")
-ed = Ed(96, 196, 820, M9, fname="style.css", fs=28, start=162, tid="ed-900", lh=1.45, folder="profile")
+ed = Ed(96, 196, 820, M9, fname="style.css", fs=28, start=cssfile("s5").index("@media (width >= 900px) {") + 1, tid="ed-900", lh=1.45, folder="profile")
 o.append(ed.html())
 b5 = Br(980, 196, 840, 780, "s5-1280-full", PROF, 380, tid="br-900", cw=1280)
 o.append(b5.html())
@@ -550,7 +552,7 @@ W("at900", o, "900px 이상 규칙이에요. 카드는 세 칸으로, body는 63
 # ---------- auto-fit ----------
 o = [sec("autofit")] + head("미디어 쿼리", "카드 칸 수는 @media 없이 auto-fit으로도 바꿀 수 있어요", CSSC)
 AF = [".menu-list {", "  display: grid;", "  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));", "  gap: 16px;", "}"]
-ed = Ed(96, 196, 1728, AF, fname="style.css", fs=32, nums=list(range(84, 89)), tid="ed-af", lh=1.5, folder="cafe-site")
+ed = Ed(96, 196, 1728, AF, fname="style.css", fs=32, nums=list(range(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stages/cafe-autofit.css")).read().split("\n").index(".menu-list {") + 1, 200))[:5], tid="ed-af", lh=1.5, folder="cafe-site")
 o.append(ed.html())
 l2 = AF[2]
 o.append(underline(1, round(ed.cx(2, l2[:l2.index("auto-fit")])), round(ed.cx(2, l2[:l2.index("auto-fit") + 8])), round(ed.ly(2) + 46), OR, 5))
@@ -628,7 +630,7 @@ o.append(caption("오류 메시지는 없어요. F12 기기 툴바에서는 멀�
 W("e-novp", o, "@media 규칙을 다 넣었는데 휴대폰에서 컴퓨터 모양이 작게 보이면 head에 viewport 줄이 있는지 봐요. 줄이 없으면 휴대폰은 980px 넓이로 그리고, 980은 900 이상이라 컴퓨터 규칙이 켜져요. 오른쪽은 완성한 style.css에서 viewport 줄만 뺀 화면이에요. 카드 세 칸과 aside가 그대로 나와요. 오류 메시지는 없어요. head에 viewport 줄을 넣으면 고쳐져요." + REAL + PHN + FONTN)
 
 # order
-EO = ["@media (width >= 900px) {", "  .cards {", "    grid-template-columns: repeat(3, 1fr);", "  }", "}", "", "/* 63-1: 카드 격자 */", ".cards {", "  display: grid;", "  grid-template-columns: 1fr;", "  gap: 16px;", "}"]
+EO = ["@media (width >= 900px) {", "  .cards {", "    grid-template-columns: repeat(3, 1fr);", "  }", "}", "", "...", ".cards {", "  display: grid;", "  grid-template-columns: 1fr;", "  gap: 16px;", "}"]
 o, ed = errframe("e-order", "@media를 맨 위에 쓰면 컴퓨터에서도 안 바뀌어요", EO, fs=26, edw=800)
 bw = round(tw(EO[2], 26)) + 16
 o.append(box(1, round(ed.left + ed.gut) - 6, round(ed.ly(0)), bw, round(5 * 26 * 1.45), OR, 5, 8))
@@ -688,15 +690,17 @@ t2 = Phone(500, 196, 360, 820, "cafe-phone", B["cafe-phone"]["menu"][0][1] - 80,
 o.append(t1.html())
 o.append(t2.html())
 tc = re.search(r'"\.menu-list":\{"cols":"([^"]+)"', log("cafe-trap-phone")).group(1).split()
-SP = [".menu-list {", "  grid-template-columns: 1fr;", "}", ".pick {", "  grid-column: span 2;", "}"]
-ed = Ed(940, 196, 880, SP, fname="style.css", fs=30, nums=None, start=84, tid="ed-sp", lh=1.45, folder="cafe-site")
+TL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stages/cafe-trap.css")).read().split("\n")
+FL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stages/cafe-s1.css")).read().split("\n")
+SP = [".menu-list {", "  ...", "  grid-template-columns: 1fr;", "  ...", "}", ".pick {", "  grid-column: span 2;", "}"]
+ed = Ed(940, 196, 880, SP, fname="style.css", fs=28, nums=[TL.index(".menu-list {") + 1, "", TL.index(".menu-list {") + 3, "", TL.index(".menu-list {") + 5] + [TL.index(".pick {") + k for k in (1, 2, 3)], gutter=78, tid="ed-sp", lh=1.35, folder="cafe-site")
 o.append(ed.html())
-o.append(ring(1, round(ed.cx(4, "  ")) - 8, round(ed.ly(4)), round(tw("grid-column: span 2;", 30)) + 16, 46, RED, 5))
-o.append(p(f"position:absolute;left:940px;top:{196 + ed.h + 24}px;width:880px;font-size:28px;line-height:1.5;color:{INK};word-break:keep-all", f"칸이 1개인데 2칸을 차지하라고 하니 grid가 칸을 하나 더 만들어요. 메뉴 칸이 {round(float(tc[0][:-2]))}px 두 개로 찌그러져요.", rise(2)))
-SP2 = ["@media (width >= 600px) {", "  .pick {", "    grid-column: span 2;", "  }", "}"]
-ed2 = Ed(940, 700, 880, SP2, fname="style.css", fs=28, nums=None, start=126, tid="ed-sp2", lh=1.45, folder="cafe-site", attrs=rise(3))
+o.append(ring(1, round(ed.cx(6, "  ")) - 8, round(ed.ly(6)), round(tw("grid-column: span 2;", 28)) + 16, 42, RED, 5))
+o.append(p(f"position:absolute;left:940px;top:{196 + ed.h + 24}px;width:880px;font-size:28px;line-height:1.5;color:{INK};word-break:keep-all", f"칸이 1개인데 2칸을 차지하라고 하니 grid가 칸을 하나 더 만들어요. 메뉴 칸이 {round(float(tc[0][:-2]))}px와 {round(float(tc[1][:-2]))}px로 어긋나요.", rise(2)))
+SP2 = ["@media (width >= 600px) {", "  ...", "  .pick {", "    grid-column: span 2;", "  }", "}"]
+ed2 = Ed(940, 196 + ed.h + 140, 880, SP2, fname="style.css", fs=26, nums=[FL.index("@media (width >= 600px) {") + 1, ""] + [FL.index("  .pick {") + k for k in (1, 2, 3)] + [FL.index("  .pick {") + 4], gutter=92, tid="ed-sp2", lh=1.35, folder="cafe-site", attrs=rise(3))
 o.append(ed2.html())
-W("x-span", o, "카페 하루는 63에서 오늘의 추천 카드에 grid-column span 2를 줘서 두 칸을 차지하게 했어요. 휴대폰 먼저로 메뉴 칸을 1fr 하나로 바꾸면 문제가 생겨요. 칸이 하나뿐인데 두 칸을 차지하라고 하니 grid가 보이지 않는 칸을 하나 더 만들어요. 그래서 왼쪽처럼 모든 메뉴가 79px짜리 두 칸에 끼어 글자가 세로로 끊겨요. 오류 메시지는 없어요. span 2 규칙을 600px 이상 @media 안으로 옮기면 휴대폰에서는 한 칸, 넓은 창에서만 두 칸을 차지해요. 가운데가 고친 화면이에요." + REAL + PHN + FONTN)
+W("x-span", o, "카페 하루는 63에서 오늘의 추천 카드에 grid-column span 2를 줘서 두 칸을 차지하게 했어요. 휴대폰 먼저로 메뉴 칸을 1fr 하나로 바꾸면 문제가 생겨요. 칸이 하나뿐인데 두 칸을 차지하라고 하니 grid가 보이지 않는 칸을 하나 더 만들어요. 그래서 왼쪽처럼 메뉴 칸이 122px와 204px로 폭이 어긋나고, 좁은 왼쪽 칸에서는 아메리카노와 초코라테 이름이 두 줄로 끊겨요. 오류 메시지는 없어요. span 2 규칙을 600px 이상 @media 안으로 옮기면 휴대폰에서는 한 칸, 넓은 창에서만 두 칸을 차지해요. 가운데가 고친 화면이에요." + REAL + PHN + FONTN)
 
 # ---------- real: cafe three widths ----------
 o = [sec("x-cafe")] + head("실제 상황", "카페 하루도 같은 두 숫자로 맞췄어요", CSSC)

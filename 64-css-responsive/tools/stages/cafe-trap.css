@@ -48,6 +48,7 @@ article {
   border-radius: 12px;
   background-color: #ffffff;
   padding: 16px 20px;
+  margin-bottom: 16px;
 }
 aside {
   border-left: 6px solid #a23b72;
@@ -63,39 +64,47 @@ footer a {
   color: #ffffff;
 }
 
-/* 62: flex */
+/* 62: flex로 가로로 놓기, 63: .menu-list는 grid로 */
 header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
 }
 nav ul {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   list-style: none;
+  margin: 0;
   padding: 0;
 }
-.menu-list article {
-  display: flex;
-  flex-direction: column;
-}
-
-/* 63: grid */
 .menu-list {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
 }
+.menu-list article {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 63: 오늘의 추천은 두 칸, 페이지 틀 */
 .pick {
   grid-column: span 2;
 }
 body {
   display: grid;
-  grid-template-columns: 1fr 260px;
+  grid-template-columns: 1fr;
   grid-template-areas:
-    "header header"
-    "main aside"
-    "footer footer";
+    "header"
+    "main"
+    "aside"
+    "footer";
   gap: 24px;
   max-width: 1080px;
   margin: 0 auto;

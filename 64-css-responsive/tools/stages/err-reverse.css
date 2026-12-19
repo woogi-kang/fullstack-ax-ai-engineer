@@ -57,6 +57,7 @@ article {
   border-radius: 12px;
   background-color: #ffffff;
   padding: 16px 20px;
+  margin-bottom: 16px;
 }
 aside {
   border-left: 6px solid #a23b72;
@@ -85,11 +86,12 @@ footer {
   border-radius: 16px 16px 0 0;
 }
 
-/* 62: flex로 가로 놓기 */
+/* 62: flex로 가로로 놓기, 63-1: .cards는 grid로 */
 nav ul {
   display: flex;
   gap: 24px;
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 .intro {
@@ -98,12 +100,13 @@ nav ul {
   align-items: flex-start;
   gap: 24px;
 }
-
-/* 63-1: 카드 격자 */
 .cards {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
+}
+.cards article {
+  margin-bottom: 0;
 }
 
 /* 63-2: 페이지 틀 */

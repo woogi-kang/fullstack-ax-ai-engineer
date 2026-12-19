@@ -9,6 +9,11 @@ VP = '    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=dev
 def rd(p):
     return open(os.path.join(HERE, p)).read()
 
+def R(css, a, b):
+    """str.replace that fails loudly when the 63 end file changed shape."""
+    assert a in css, "not found in start file:\n" + a
+    return css.replace(a, b)
+
 def put(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write(text)
@@ -64,20 +69,16 @@ M900 = """
 
 def mobile(css):
     """63's rules rewritten for a phone first: one column everywhere (64-3)."""
-    css = css.replace("""  align-items: center;
-  gap: 24px;
-}
-
-/* 63-1""", """  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-}
-
-/* 63-1""")
-    css = css.replace("""  grid-template-columns: repeat(3, 1fr);
+    css = R(css, """.intro {
+  display: flex;
+  align-items: center;""", """.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;""")
+    css = R(css, """  grid-template-columns: repeat(3, 1fr);
   gap: 16px;""", """  grid-template-columns: 1fr;
   gap: 16px;""")
-    css = css.replace("""  grid-template-columns: 1fr 260px;
+    css = R(css, """  grid-template-columns: 1fr 260px;
   grid-template-areas:
     "header header"
     "main aside"
@@ -87,7 +88,6 @@ def mobile(css):
     "main"
     "aside"
     "footer";""")
-    assert css.count("1fr;") >= 2
     return css
 
 STAGES = {
@@ -101,19 +101,25 @@ STAGES = {
 for k, v in STAGES.items():
     put(os.path.join(HERE, "stages", k + ".css"), v)
 put(os.path.join(ROOT, "examples/profile/style.css"), STAGES["s5"])
-put(os.path.join(ROOT, "examples/profile/index.html"), rd("start/profile/index.html").replace('    <meta charset="UTF-8" />', VP))
+put(os.path.join(ROOT, "examples/profile/index.html"), R(rd("start/profile/index.html"), '    <meta charset="UTF-8" />', VP))
 shutil.copytree(os.path.join(HERE, "start/profile/images"), os.path.join(ROOT, "examples/profile/images"), dirs_exist_ok=True)
 
 # ---------- cafe ----------
 c0 = rd("start/cafe-site/style.css")
-c = c0.replace("""  grid-template-columns: repeat(3, 1fr);
+MENU3 = """  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-}
+}"""
+MENU1 = """  grid-template-columns: 1fr;
+  gap: 16px;
+}"""
+PICK = """/* 63: 오늘의 추천은 두 칸, 페이지 틀 */
 .pick {
   grid-column: span 2;
-}""", """  grid-template-columns: 1fr;
-  gap: 16px;
-}""").replace("""  grid-template-columns: 1fr 260px;
+}
+"""
+c = R(c0, MENU3, MENU1)
+c = R(c, PICK, "/* 63: 페이지 틀 */\n")
+c = R(c, """  grid-template-columns: 1fr 260px;
   grid-template-areas:
     "header header"
     "main aside"
@@ -122,7 +128,8 @@ c = c0.replace("""  grid-template-columns: repeat(3, 1fr);
     "header"
     "main"
     "aside"
-    "footer";""").replace("""header {
+    "footer";""")
+c = R(c, """header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -165,19 +172,13 @@ img {
 """
 put(os.path.join(HERE, "stages/cafe-s0.css"), c0)
 # the trap: .pick keeps span 2 on a phone, where the grid has only one column
-put(os.path.join(HERE, "stages/cafe-trap.css"), c0.replace("""  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.pick""", """  grid-template-columns: 1fr;
-  gap: 16px;
-}
-.pick""") + C_END.replace("""  .pick {
+put(os.path.join(HERE, "stages/cafe-trap.css"), R(c, "/* 63: 페이지 틀 */\n", PICK) + R(C_END, """  .pick {
     grid-column: span 2;
   }
 """, ""))
 put(os.path.join(HERE, "stages/cafe-s1.css"), c + C_END)
 put(os.path.join(ROOT, "examples/cafe-site/style.css"), c + C_END)
-put(os.path.join(ROOT, "examples/cafe-site/index.html"), rd("start/cafe-site/index.html").replace('    <meta charset="UTF-8" />', VP))
+put(os.path.join(ROOT, "examples/cafe-site/index.html"), R(rd("start/cafe-site/index.html"), '    <meta charset="UTF-8" />', VP))
 shutil.copytree(os.path.join(HERE, "start/cafe-site/images"), os.path.join(ROOT, "examples/cafe-site/images"), dirs_exist_ok=True)
 print("stages:", ", ".join(sorted(os.listdir(os.path.join(HERE, "stages")))))
 
@@ -185,22 +186,22 @@ print("stages:", ", ".join(sorted(os.listdir(os.path.join(HERE, "stages")))))
 ERR = {
     # the @media blocks written above the phone rules: the later phone rules win
     "err-order": M600 + M900 + "\n" + mobile(s0) + IMG + REM,
-    "err-unit": STAGES["s5"].replace("(width >= 900px)", "(width >= 900)"),
-    "err-reverse": STAGES["s5"].replace("(width >= 900px)", "(width <= 900px)"),
+    "err-unit": R(STAGES["s5"], "(width >= 900px)", "(width >= 900)"),
+    "err-reverse": R(STAGES["s5"], "(width >= 900px)", "(width <= 900px)"),
 }
 for k, v in ERR.items():
     put(os.path.join(HERE, "stages", k + ".css"), v)
-put(os.path.join(HERE, "stages/cafe-autofit.css"), (c + C_END).replace("""  .menu-list {
+put(os.path.join(HERE, "stages/cafe-autofit.css"), R(R(R(c + C_END, """  .menu-list {
     grid-template-columns: repeat(2, 1fr);
   }
   .pick {
     grid-column: span 2;
   }
-""", "").replace("""  .menu-list {
+""", ""), """  .menu-list {
     grid-template-columns: repeat(3, 1fr);
   }
-""", "").replace("""  grid-template-columns: 1fr;
+""", ""), """  grid-template-columns: 1fr;
   gap: 16px;
 }""", """  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
-}""", 1))
+}"""))
