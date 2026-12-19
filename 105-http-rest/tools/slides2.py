@@ -47,7 +47,7 @@ HR = [("Host", "요청", "어느 서버에 묻는지", "localhost:8000"),
       ("Content-Length", "둘 다", "본문의 길이(바이트)", "23"),
       ("Location", "응답", "새로 생긴 것의 주소", "/orders/1"),
       ("Allow", "응답", "이 주소에 쓸 수 있는 메서드", "GET"),
-      ("Date · Server", "응답", "보낸 시각, 서버 프로그램", "BaseHTTP/0.6 Python/3.13.18")]
+      ("Date · Server", "응답", "보낸 시각, 서버 프로그램", "BaseHTTP Python/3.15.3")]
 colors = {(r, 0): HDR for r in range(len(HR))}
 for r, row in enumerate(HR):
     colors[(r, 1)] = REQ if row[1] == "요청" else (RESP if row[1] == "응답" else INK)

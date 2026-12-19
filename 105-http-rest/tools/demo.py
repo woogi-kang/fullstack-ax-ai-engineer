@@ -3,7 +3,7 @@
 - The practice server is ../cafe_server.py, started with `uv run cafe_server.py` in /Users/haneul/http-lab
   (the same home path the other decks show). Each scene starts a fresh server so the order numbers begin at 1.
 - The why scene uses 92's folder: /Users/haneul/cafe-server/api/menus.json served by `uv run python -m http.server 8000`.
-- curl is the system curl; node is Node 26.14.0 (the class version), run as `node main.js` after Prettier.
+- curl is the system curl; node is Node 26.15.1 (the class version), run as `node main.js` after Prettier.
 - The download scene serves cafe_server.py from a local copy (the GitHub Pages file does not exist before the merge);
   curl's progress table does not show the host, so the output is the same.
 Usage: python3 tools/demo.py   (NODE=/path/to/node26 overrides the node binary)
@@ -15,7 +15,7 @@ CH = os.path.dirname(HERE)
 HOME = "/Users/haneul"
 LAB = os.path.join(HOME, "http-lab")
 CAFE = os.path.join(HOME, "cafe-server")
-NODE = os.environ.get("NODE", "/tmp/node-v26.14.0-linux-x64/bin/node")
+NODE = os.environ.get("NODE", "/tmp/node-v26.15.1-linux-x64/bin/node")
 ENV = {**os.environ, "HOME": HOME, "NO_COLOR": "1"}
 ENV.pop("UV_NATIVE_TLS", None)
 for k in list(ENV):

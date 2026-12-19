@@ -39,7 +39,7 @@ o = [sec("why")] + head(P1, "92의 파이썬 서버는 메뉴를 내주기만 �
 g_cmd, g_out, _ = cmdout("why", 0)
 p_cmd, p_out, _ = cmdout("why", 1)
 prow = kinds(p_out)
-rows = [("cmd", "cd ~/cafe-server"), ("cmd", g_cmd)] + kinds(g_out) + [("cmd", p_cmd)] + prow[:1] + [r for r in prow if r[1].startswith("Content-Type")] + [("dim", "(아래 HTML 16줄은 줄였어요)")]
+rows = [("cmd", "cd ~/cafe-server"), ("cmd", g_cmd)] + kinds(g_out) + [("cmd", p_cmd)] + prow[:1] + [r for r in prow if r[1].startswith("Content-Type")] + [("dim", "(아래 HTML 21줄은 줄였어요)")]
 tc = Term(96, 196, 1728, rows, fit(rows, 1728, 24), "터미널 · 손님")
 o.append(tc.html().replace('<div style="position:absolute', '<div id="whyterm" style="position:absolute', 1))
 i_g = 2
@@ -54,7 +54,7 @@ sl = SC["why"][1]["server"]
 ts = sterm(96, tc.top + tc.h + 28, 1728, sl, 22, "서버 터미널 · uv run python -m http.server 8000", fade(4))
 o.append(ts.html())
 o.append(caption(ts.top + ts.h + 24, "주문을 받으려면 \"새로 만들어 주세요\"라는 말을 알아듣는 서버가 있어야 해요", 5, size=28))
-W("why", o, "92에서 켠 파이썬 서버를 다시 켜고 curl로 불러 봐요. 메뉴를 가져가는 요청은 잘 돼요. 이번에는 같은 주소에 딸기라떼를 새로 넣어 달라고 보내 봐요. -X POST와 -d가 그 부탁인데, 자세한 뜻은 3파트에서 봐요. 서버는 501 Unsupported method, 그 일은 할 줄 모른다고 답해요. 서버 터미널에도 501이 찍혀요. http.server는 폴더의 파일을 내주기만 하는 서버라서 그래요. 주문을 받는 서버를 만들려면 손님이 무엇을 보내고 서버가 무엇을 돌려주는지부터 알아야 해요. 그 말이 오늘 배울 HTTP예요. 아래 HTML 16줄은 501을 설명하는 기본 페이지라서 줄였어요." + CURLN.replace("연습 서버(cafe_server.py)를 uv 0.11.32와 Python 3.13.18로 켜고", "92의 http.server를 uv 0.11.32와 Python 3.13.18로 켜고"))
+W("why", o, "92에서 켠 파이썬 서버를 다시 켜고 curl로 불러 봐요. 메뉴를 가져가는 요청은 잘 돼요. 이번에는 같은 주소에 딸기라떼를 새로 넣어 달라고 보내 봐요. -X POST와 -d가 그 부탁인데, 자세한 뜻은 3파트에서 봐요. 서버는 501 Unsupported method, 그 일은 할 줄 모른다고 답해요. 서버 터미널에도 501이 찍혀요. http.server는 폴더의 파일을 내주기만 하는 서버라서 그래요. 주문을 받는 서버를 만들려면 손님이 무엇을 보내고 서버가 무엇을 돌려주는지부터 알아야 해요. 그 말이 오늘 배울 HTTP예요. 아래 HTML 21줄은 501을 설명하는 기본 페이지라서 줄였어요." + CURLN.replace("연습 서버(cafe_server.py)를 uv 0.14.0과 Python 3.15.3으로 켜고", "92의 http.server를 uv 0.14.0과 Python 3.15.3으로 켜고"))
 
 # big picture
 o = [sec("big")] + head(P1, "손님이 요청을 보내면, 서버는 응답 하나로 답해요")

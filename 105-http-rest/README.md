@@ -107,7 +107,7 @@ curl -i localhost:8000/menus/2
 
 ```
 HTTP/1.1 200 OK
-Server: BaseHTTP/0.6 Python/3.13.18
+Server: BaseHTTP Python/3.15.3
 Date: Sat, 19 Dec 2026 15:42:40 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 60
@@ -123,7 +123,7 @@ curl -i -X POST localhost:8000/orders -H "Content-Type: application/json" -d '{"
 
 ```
 HTTP/1.1 201 Created
-Server: BaseHTTP/0.6 Python/3.13.18
+Server: BaseHTTP Python/3.15.3
 Date: Sat, 19 Dec 2026 15:42:43 GMT
 Location: /orders/1
 Content-Type: application/json; charset=utf-8
@@ -138,7 +138,7 @@ curl -i -X PATCH localhost:8000/orders/1 -H "Content-Type: application/json" -d 
 
 ```
 HTTP/1.1 200 OK
-Server: BaseHTTP/0.6 Python/3.13.18
+Server: BaseHTTP Python/3.15.3
 Date: Sat, 19 Dec 2026 15:42:44 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 53
@@ -152,7 +152,7 @@ curl -i -X DELETE localhost:8000/orders/1
 
 ```
 HTTP/1.1 204 No Content
-Server: BaseHTTP/0.6 Python/3.13.18
+Server: BaseHTTP Python/3.15.3
 Date: Sat, 19 Dec 2026 15:42:45 GMT
 ```
 
@@ -249,7 +249,7 @@ http-rest-slides.html 배포용 HTML
 http-rest-slides.pdf  슬라이드 PDF
 ```
 
-출력은 `tools/demo.py`가 연습 서버를 `uv run cafe_server.py`로 켜고 curl 8.5.0, uv 0.11.32, Python 3.13.18, Node.js v26.14.0, zsh 5.9로 실제로 실행해서 모아요. 터미널 경로는 `/Users/haneul/http-lab`으로 맞췄어요. Mac의 curl은 버전이 달라서 `-v`의 `*` 줄이 조금 다를 수 있다고 노트에 적었어요. 1장의 501은 92의 `http.server`에 실제로 보낸 결과이고, 그 HTML 본문 16줄은 줄였어요. Windows 명령은 실행해 보지 않았어요.
+출력은 `tools/demo.py`가 연습 서버를 `uv run cafe_server.py`로 켜고 curl 8.5.0, uv 0.14.0, Python 3.15.3, Node.js v26.15.1, zsh 5.9로 실제로 실행해서 모아요. 터미널 경로는 `/Users/haneul/http-lab`으로 맞췄어요. Mac의 curl은 버전이 달라서 `-v`의 `*` 줄이 조금 다를 수 있다고 노트에 적었어요. 1장의 501은 92의 `http.server`에 실제로 보낸 결과이고, 그 HTML 본문 21줄은 줄였어요. Windows 명령은 실행해 보지 않았어요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
