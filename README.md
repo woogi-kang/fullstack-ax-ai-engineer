@@ -104,6 +104,8 @@
 | [99 · Next.js 6: 서버에서 데이터 받기](./99-next-fetch) | N&#8288;e&#8288;x&#8288;t&#8288;.&#8288;j&#8288;s | async page 안에서 await fetch로 파이썬 서버의 메뉴를 받아 proxy 없이 그리고, loading.tsx와 error.tsx로 기다림과 실패를 맡기고, Route Handler로 데이터 주소를 만들어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/99-next-fetch/next-fetch-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/99-next-fetch/next-fetch-slides.pdf) |
 | [100 · Next.js 7: 캐싱과 다시 불러오기](./100-next-cache) | N&#8288;e&#8288;x&#8288;t&#8288;.&#8288;j&#8288;s | "use cache"로 받은 메뉴를 Next 서버에 적어 두고 cacheLife로 기간을 정한 뒤, 바뀌었을 때만 revalidateTag로 버려서 새로 받아요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/100-next-cache/next-cache-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/100-next-cache/next-cache-slides.pdf) |
 | [101 · Next.js 8: 메타데이터와 SEO](./101-next-metadata) | N&#8288;e&#8288;x&#8288;t&#8288;.&#8288;j&#8288;s | metadata와 title.template, generateMetadata로 페이지마다 탭 이름과 공유 카드를 바꾸고, sitemap.ts와 robots.ts로 검색 엔진에 페이지 목록과 규칙을 알려요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/101-next-metadata/next-metadata-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/101-next-metadata/next-metadata-slides.pdf) |
+| [102 · Next.js 9: 이미지, 폰트, 환경 변수](./102-next-assets-env) | N&#8288;e&#8288;x&#8288;t&#8288;.&#8288;j&#8288;s | next/image로 사진 자리를 미리 잡고 줄여 보내고, next/font로 글꼴을 우리 서버에서 주고, 서버 주소는 .env.local에 두고 process.env로 읽어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/102-next-assets-env/next-assets-env-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/102-next-assets-env/next-assets-env-slides.pdf) |
+| [103 · Next.js 10: 빌드와 배포](./103-next-deploy) | N&#8288;e&#8288;x&#8288;t&#8288;.&#8288;j&#8288;s | npm run build의 Route 표에서 페이지마다 언제 만드는지 읽고 npm start로 확인한 뒤, GitHub 레포를 Vercel에 연결하고 환경 변수를 넣어 push하면 다시 배포되게 해요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/103-next-deploy/next-deploy-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/103-next-deploy/next-deploy-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 
@@ -227,6 +229,7 @@ PDF는 애니메이션이 모두 끝난 화면을 한 장에 한 쪽씩 담았�
 ├── updates/                      릴리스 노트 (날짜마다 폴더 하나, 스크린샷 포함)
 ├── tools/                        모든 챕터가 같이 쓰는 검사, HTML, PDF 도구와 README 표 만들기
 ├── templates/                    새 챕터 README 틀
+├── scope/                        챕터마다 배우는 것과 다루지 않는 것 (덱을 만들 때 읽어요)
 ├── curriculum.json               챕터, 번외, 릴리스 노트 목록 (README 표의 원본)
 ├── NOTICE.md                     저작권과 이용 안내, 사용한 오픈 소스
 └── CLAUDE.md                     자료 작성 규칙
@@ -238,6 +241,7 @@ PDF는 애니메이션이 모두 끝난 화면을 한 장에 한 쪽씩 담았�
 - 커리큘럼 표, 번외 표, 챕터 README 맨 위 표와 맨 아래 이동 링크는 `curriculum.json`에서 만들어요. 목록을 고친 뒤 `python3 tools/build_readme.py`를 쳐요. 표를 README에서 직접 고치면 다음에 다시 만들 때 사라져요.
 - 새 챕터는 맨 뒤 번호로 만들고 `templates/chapter-README.md`를 복사해서 시작해요. 덱은 [CLAUDE.md](./CLAUDE.md)의 "덱 만들기 흐름" 다섯 단계(준비, 내용 틀, 덱 만들기, 배포 전 점검, 배포)를 차례대로 따라요. 장 순서는 그 안의 "챕터 설계 틀"(왜 필요한가부터 실제 상황 예제까지)이에요. 이미 올린 챕터의 번호와 폴더 이름은 바꾸지 않아요.
 - 번외는 `extras/주제` 폴더에 번호 없이 만들고 `curriculum.json`의 `extras`에 한 줄 더해요.
+- 챕터마다 배우는 것과 다루지 않는 것은 `scope/폴더이름.md`에 적어요. 덱을 만들기 전에 앞 챕터들의 파일을 읽어요.
 - 글쓰기와 폴더 규칙은 [CLAUDE.md](./CLAUDE.md)를 따라요.
 
 ## 저작권
