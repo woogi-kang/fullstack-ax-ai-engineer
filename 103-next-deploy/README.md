@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/103-next-deploy/next-deploy-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/103-next-deploy/next-deploy-slides.pdf) | [102 · Next.js 9: 이미지, 폰트, 환경 변수](../102-next-assets-env) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/103-next-deploy/next-deploy-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/103-next-deploy/next-deploy-slides.pdf) | [102 · Next.js 9: 이미지, 폰트, 환경 변수](../102-next-assets-env) | [105 · HTTP와 REST 기초](../105-http-rest) |
 
 <!-- /curriculum:top -->
 
@@ -228,6 +228,6 @@ node ../tools/export.js slides next-deploy-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 102 · Next.js 9: 이미지, 폰트, 환경 변수](../102-next-assets-env) · [커리큘럼](../README.md)
+[← 이전: 102 · Next.js 9: 이미지, 폰트, 환경 변수](../102-next-assets-env) · [커리큘럼](../README.md) · [다음: 105 · HTTP와 REST 기초 →](../105-http-rest)
 
 <!-- /curriculum:nav -->
