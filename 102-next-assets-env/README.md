@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/102-next-assets-env/next-assets-env-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/102-next-assets-env/next-assets-env-slides.pdf) | [101 · Next.js 8: 메타데이터와 SEO](../101-next-metadata) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/102-next-assets-env/next-assets-env-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/102-next-assets-env/next-assets-env-slides.pdf) | [101 · Next.js 8: 메타데이터와 SEO](../101-next-metadata) | [103 · Next.js 10: 빌드와 배포](../103-next-deploy) |
 
 <!-- /curriculum:top -->
 
@@ -230,6 +230,6 @@ node ../tools/export.js slides next-assets-env-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 101 · Next.js 8: 메타데이터와 SEO](../101-next-metadata) · [커리큘럼](../README.md)
+[← 이전: 101 · Next.js 8: 메타데이터와 SEO](../101-next-metadata) · [커리큘럼](../README.md) · [다음: 103 · Next.js 10: 빌드와 배포 →](../103-next-deploy)
 
 <!-- /curriculum:nav -->
