@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/102-next-assets-env/next-assets-env-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/102-next-assets-env/next-assets-env-slides.pdf) | [99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/102-next-assets-env/next-assets-env-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/102-next-assets-env/next-assets-env-slides.pdf) | [100 · Next.js 7: 캐싱과 다시 불러오기](../100-next-cache) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -206,6 +206,7 @@ next-assets-env-slides.pdf    슬라이드 PDF
 ```
 
 - 화면, Network 크기, Console, 터미널, 오류 화면은 `demo.js`가 실제로 실행한 값이에요. Next.js 16.5.1(create-next-app 16.5.1의 권장 설정, Turbopack), React 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.3, Prettier 3.8.1, Python 3.13, Node.js v26.14.0, 리눅스의 Chromium을 썼어요. 글꼴이 수강생 화면과 다를 수 있어요.
+- 2026-12-19에 그때 최신인 Next.js 16.5.3으로 같은 상태를 모두 다시 실행해 봤어요. 사진 크기, CLS, 글꼴 요청 수, 오류 문구가 16.5.1과 같아서 화면은 16.5.1로 찍은 그대로 둬요. 16.5.3 공식 문서에서 바뀐 곳은 글꼴 문서에 FOUT 안내 링크가 더해진 것뿐이고, 덱 설명(같은 서버에서 주기, preload, 크기를 맞춘 대신 글꼴)과 같아요.
 - 메뉴 사진은 실제 사진이 아니라 `make_images.py`로 그린 그림이에요. 휴대폰 사진처럼 2MB가 되도록 작은 알갱이를 넣었어요.
 - 밀리는 화면(0.9초, 4초)은 `slow_server.py`로 답을 늦게 보내서 찍었어요. CLS(0.021과 0)는 같은 화면에서 브라우저의 `layout-shift` 값을 더한 거예요.
 - 글꼴 폭(154px, 153px, 126px)은 같은 page에서 제목의 `font-family`만 바꿔 가며 잰 값이에요.
@@ -229,6 +230,6 @@ node ../tools/export.js slides next-assets-env-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) · [커리큘럼](../README.md)
+[← 이전: 100 · Next.js 7: 캐싱과 다시 불러오기](../100-next-cache) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
