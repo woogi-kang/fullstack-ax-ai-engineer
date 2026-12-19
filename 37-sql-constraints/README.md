@@ -139,13 +139,11 @@ SELECT * FROM member;
 \d member
 ```
 
-이름을 빼면 이렇게 막혀요.
+이름을 빼면 이렇게 막히고, 이름만 넣으면 `points`에 0, `joined_at`에 지금 시각(세계 표준시, `+00`)이 들어가요.
 
 ```
 ERROR:  null value in column "name" of relation "member" violates not-null constraint
 ```
-
-이름만 넣으면 `points`에 0, `joined_at`에 지금 시각(세계 표준시, `+00`)이 들어가요.
 
 ### 2. UNIQUE와 CHECK
 
@@ -203,7 +201,7 @@ DETAIL:  Column "id" is an identity column defined as GENERATED ALWAYS.
 HINT:  Use OVERRIDING SYSTEM VALUE to override.
 ```
 
-HINT의 `OVERRIDING SYSTEM VALUE`는 수업에서 쓰지 않아요. 번호 열은 `INSERT`에서 빼요.
+HINT의 `OVERRIDING SYSTEM VALUE`는 수업에서 쓰지 않아요. 번호 열은 `INSERT`에서 빼요. 열 두 개로 만든 기본 키도 같은 쌍을 막아요.
 
 ```sql
 CREATE TABLE order_item (
@@ -263,9 +261,7 @@ DETAIL:  Table "orders" references "member".
 HINT:  Truncate table "orders" at the same time, or use TRUNCATE ... CASCADE.
 ```
 
-같이 비운 뒤 넣은 `park`는 1번이에요. 수업에서 쓴 `TRUNCATE enrollments, lockers, courses, instructors, sports, members RESTART IDENTITY;`도 이어진 표를 한 줄에 다 적은 모양이에요.
-
-자식 표 `orders`부터 지워야 `member`도 지워져요.
+같이 비운 뒤 넣은 `park`는 1번이에요. 수업에서 쓴 `TRUNCATE enrollments, lockers, courses, instructors, sports, members RESTART IDENTITY;`도 이어진 표를 한 줄에 다 적은 모양이에요. 표를 지울 때는 자식 표 `orders`부터 지워야 `member`도 지워져요.
 
 ```sql
 DROP TABLE orders;
@@ -376,22 +372,10 @@ SELECT * FROM cart_item;
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-```
-slides/
-  deck.json                  슬라이드 순서와 파트 구분
-  *.html                     한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
-tools/
-  gen.py                     이 챕터의 장 생성 (out.json을 읽어요)
-  demo.py                    psql 장면을 실제 postgres:18에서 실행해 out.json에 저장
-  ptyrun.py                  psql을 가짜 터미널(160칸)에서 실행
-  out.json                   demo.py가 저장한 실제 출력
-sql-constraints-slides.html  배포용 HTML
-sql-constraints-slides.pdf   슬라이드 PDF
-```
+`tools/demo.py`가 psql 장면을 실제 `postgres:18`에서 실행해(`tools/ptyrun.py`, 160칸 가짜 터미널) `tools/out.json`에 저장하고, `tools/gen.py`가 그 출력으로 `slides/`의 장을 만들어요. 장 순서와 파트는 `slides/deck.json`에 있어요.
 
-- 장면마다 빈 `shop_demo`에서 시작해요. 장면에 필요한 앞 단계는 `demo.py`가 기록하지 않고 먼저 실행해요.
+- 장면마다 빈 `shop_demo`에서 시작해요. 장면에 필요한 앞 단계는 `demo.py`가 기록하지 않고 먼저 실행해요. 시각은 컨테이너의 시간대(UTC) 그대로예요.
 - 상품 이름은 28의 `product.py`를 영어로 옮겼어요. psql은 한글을 두 칸으로 세어 줄을 맞추는데 슬라이드 글꼴은 한글을 그보다 좁게 그려서 표가 어긋나요.
-- 시각은 컨테이너의 시간대(UTC) 그대로예요.
 
 ```bash
 sudo -n dockerd &          # 클라우드 컨테이너에서 한 번
