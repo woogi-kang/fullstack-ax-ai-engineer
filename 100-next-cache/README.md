@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/100-next-cache/next-cache-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/100-next-cache/next-cache-slides.pdf) | [99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) | [102 · Next.js 9: 이미지, 폰트, 환경 변수](../102-next-assets-env) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/100-next-cache/next-cache-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/100-next-cache/next-cache-slides.pdf) | [99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) | [101 · Next.js 8: 메타데이터와 SEO](../101-next-metadata) |
 
 <!-- /curriculum:top -->
 
@@ -195,6 +195,6 @@ node ../tools/export.js slides next-cache-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) · [커리큘럼](../README.md) · [다음: 102 · Next.js 9: 이미지, 폰트, 환경 변수 →](../102-next-assets-env)
+[← 이전: 99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) · [커리큘럼](../README.md) · [다음: 101 · Next.js 8: 메타데이터와 SEO →](../101-next-metadata)
 
 <!-- /curriculum:nav -->
