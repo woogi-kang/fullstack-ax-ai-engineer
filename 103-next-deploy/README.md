@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/103-next-deploy/next-deploy-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/103-next-deploy/next-deploy-slides.pdf) | [99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/103-next-deploy/next-deploy-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/103-next-deploy/next-deploy-slides.pdf) | [102 · Next.js 9: 이미지, 폰트, 환경 변수](../102-next-assets-env) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -211,6 +211,8 @@ next-deploy-slides.pdf
 
 출력은 `tools/demo.js`로 실제 Next.js 16.5.1, React 19.3.1, TypeScript 5.9.3, Tailwind 4.3.3, Prettier 3.8.1, Python 3.13 `http.server`, Vercel CLI 69.1.0(`vercel build`), Playwright Chromium을 Node.js v26.14.0과 `/Users/haneul/next-cafe`에서 실행해 옮겼어요. Vercel 대시보드 화면(Import, 설정, 환경 변수, Deployments)은 공식 문서 순서대로 그린 그림이고, Vercel Build Logs 칸은 같은 프로젝트를 `vercel build`로 실제로 build한 출력이에요. 배포 주소 `next-cafe-haneul.vercel.app`과 cafe-server 레포 주소는 예시예요.
 
+2026-12-19에 그때 최신인 Next.js 16.5.3으로 같은 프로젝트를 다시 build해 봤어요. 첫 줄의 버전 번호 말고는 Route 표와 출력이 16.5.1과 같아서, 화면은 16.5.1로 찍은 그대로 둬요.
+
 ```bash
 python3 tools/pages.py
 node tools/demo.js
@@ -226,6 +228,6 @@ node ../tools/export.js slides next-deploy-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) · [커리큘럼](../README.md)
+[← 이전: 102 · Next.js 9: 이미지, 폰트, 환경 변수](../102-next-assets-env) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
