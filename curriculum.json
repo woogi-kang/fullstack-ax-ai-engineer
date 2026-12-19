@@ -284,7 +284,10 @@
      "commands": "`\"use cache\";` `cacheLife(\"hours\");` `cacheTag(\"menus\");` `revalidateTag(\"menus\", \"max\");` `revalidateTag(\"menus\", { expire: 0 });` `revalidatePath(\"/menu\");`", "slides": "next-cache-slides.html"},
     {"dir": "101-next-metadata", "title": "Next.js 8: 메타데이터와 SEO", "track": "Next.js",
      "goal": "metadata와 title.template, generateMetadata로 페이지마다 탭 이름과 공유 카드를 바꾸고, sitemap.ts와 robots.ts로 검색 엔진에 페이지 목록과 규칙을 알려요",
-     "commands": "`export const metadata: Metadata = { title: \"메뉴\" };` `title: { default, template: \"%s | 우리 카페\" }` `export async function generateMetadata({ params })` `export default async function sitemap()` `export default function robots()` `robots: { index: false }`", "slides": "next-metadata-slides.html"}
+     "commands": "`export const metadata: Metadata = { title: \"메뉴\" };` `title: { default, template: \"%s | 우리 카페\" }` `export async function generateMetadata({ params })` `export default async function sitemap()` `export default function robots()` `robots: { index: false }`", "slides": "next-metadata-slides.html"},
+    {"dir": "102-next-assets-env", "title": "Next.js 9: 이미지, 폰트, 환경 변수", "track": "Next.js",
+     "goal": "next/image로 사진 자리를 미리 잡고 줄여 보내고, next/font로 글꼴을 우리 서버에서 주고, 서버 주소는 .env.local에 두고 process.env로 읽어요",
+     "commands": "`<Image src width height />` `images.remotePatterns` `import { Jua } from \"next/font/google\"` `process.env.MENU_API_URL` `NEXT_PUBLIC_`", "slides": "next-assets-env-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
