@@ -56,7 +56,7 @@
 - VS Code Git Graph는 결과를 그림으로 확인할 때만 써요. checkout, merge, reset 같은 명령은 Git Graph 메뉴 대신 터미널에서 쳐요.
 - 브랜치를 가리키는 말은 모든 덱에서 "이름표"로 통일해요. 꼬리표, 라벨처럼 다른 말을 섞지 않아요.
 - gh(GitHub CLI)는 11 챕터부터 다뤄요. 설치는 macOS `brew install gh`, Windows `winget install --id GitHub.cli -e`로 적어요. 로그인은 `gh auth login`에서 GitHub.com, HTTPS, Authenticate Git Yes, Login with a web browser를 골라요. SSH와 토큰 붙여 넣기는 쓰지 않아요. `gh repo create`는 `이름 --public --source=. --remote=origin`으로 만들고 `--push`는 붙이지 않아요(upstream을 설정해요). push는 `git push origin main`으로 직접 쳐요. `gh pr create` 전에 `git push origin 브랜치`로 먼저 올려요. 레포 지우기 권한은 `gh auth refresh -h github.com -s delete_repo`로 더해요. gh 출력은 11의 `tools/demo.sh`(mock GitHub 앞에서 실제 gh 실행)로 만들어 옮겨요.
-- 파이썬 프로젝트는 uv로 만들어요. `uv init`, `uv run 파일`, `uv add 패키지`, `uv remove 패키지`, `uv sync`를 써요. `pip install`, `python -m venv`, `requirements.txt`는 09에서 예전 방식 비교로만 보여 주고 따라 치게 하지 않아요. 가상환경 직접 켜기는 uv가 만든 `.venv`에 한해 보여 줘요. macOS, Linux는 `source .venv/bin/activate`, Windows Git Bash는 `source .venv/Scripts/activate`, PowerShell은 `.venv\Scripts\activate`, 끄기는 `deactivate`예요. 실습 명령은 그래도 `uv run`을 기본으로 적어요. 다른 자료에 `pip install 패키지`가 나오면 `uv add 패키지`로 바꿔 적어요.
+- 파이썬 프로젝트는 uv로 만들어요. 프로젝트는 `uv init --no-package 이름`으로 만들어요. uv 0.12부터 그냥 `uv init`은 `main.py` 대신 `src/` 패키지 구조를 만들어서 `uv run main.py`가 `Failed to spawn: main.py`로 멈춰요. 그 밖에 `uv run 파일`, `uv add 패키지`, `uv remove 패키지`, `uv sync`를 써요. `pip install`, `python -m venv`, `requirements.txt`는 09에서 예전 방식 비교로만 보여 주고 따라 치게 하지 않아요. 가상환경 직접 켜기는 uv가 만든 `.venv`에 한해 보여 줘요. macOS, Linux는 `source .venv/bin/activate`, Windows Git Bash는 `source .venv/Scripts/activate`, PowerShell은 `.venv\Scripts\activate`, 끄기는 `deactivate`예요. 실습 명령은 그래도 `uv run`을 기본으로 적어요. 다른 자료에 `pip install 패키지`가 나오면 `uv add 패키지`로 바꿔 적어요.
 - Jupyter 노트북은 VS Code의 Python, Jupyter 확장(Microsoft)으로 열어요. 커널 패키지는 `uv add --dev ipykernel`로 넣고, 노트북 커널은 프로젝트의 `.venv`를 골라요. VS Code 알림의 Install 버튼(pip 설치)은 쓰지 않아요. 노트북 단축키는 Windows와 Mac을 나란히 적고, Mac 셀 실행은 VS Code 기본값인 `control+Enter`로 적어요(10 챕터).
 - uv 설치는 macOS `brew install uv`, Windows `winget install --id=astral-sh.uv -e`로 적어요. curl, PowerShell 설치 스크립트는 쓰지 않아요.
 - 09~105의 fastapi 예시는 `uv add fastapi`로만 넣어요. `fastapi[standard]`, uvicorn, `fastapi dev`로 서버 켜기는 쓰지 않고, `import fastapi` 뒤 `print("fastapi 버전:", fastapi.__version__)`처럼 불러오는 데까지만 보여 줘요. 서버를 켜는 FastAPI는 106부터 공식 문서대로 `uv add "fastapi[standard]"`(대괄호 때문에 큰따옴표)와 `uv run fastapi dev`로 써요. 09 덱은 그대로 둬요.
@@ -110,7 +110,7 @@
 
 | 도구 | 수업 기준 (덱을 찍은 버전) | 확인한 최신 | 메모 |
 | --- | --- | --- | --- |
-| uv | 0.11.32 (09) | 0.14.0 | 0.12부터 `uv init`이 `main.py` 대신 `src/` 패키지 구조를 만들어요. 고치는 방법은 강사 결정 대기 |
+| uv | 0.11.32 (09) | 0.14.0 | 0.12부터 `uv init`이 `main.py` 대신 `src/` 패키지 구조를 만들어서 `uv init --no-package`로 적어요 |
 | 파이썬 | 3.14 (uv가 받은 것) | 3.15.3 | 3.15부터 `open()`의 기본 인코딩이 UTF-8이에요(PEP 686) |
 | Node.js | 26 (80~, nvm), 66~78 덱은 22로 찍음 | 26.15.1 (LTS) | create-vite와 Next.js 모두 26에서 돌아요 |
 | nvm | 0.41.0 (80) | 0.42.0 | 공식 설치 줄의 숫자만 바뀌었어요 |
