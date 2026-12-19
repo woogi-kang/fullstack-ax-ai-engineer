@@ -1,9 +1,16 @@
-import { readFileSync } from "fs";
+import { cacheLife, cacheTag } from "next/cache";
 
-export default function Notice() {
-  const text = readFileSync("data/notice.txt", "utf8");
+export default async function Notice() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("notice");
+  console.log("파이썬 서버에 공지를 물어요");
+  const res = await fetch("http://localhost:8000/api/notice.json");
+  const notice: { text: string } = await res.json();
 
   return (
-    <p className="mt-4 rounded-xl bg-amber-100 p-4 text-amber-900">{text}</p>
+    <p className="mt-4 rounded-xl bg-amber-100 p-4 text-amber-900">
+      {notice.text}
+    </p>
   );
 }

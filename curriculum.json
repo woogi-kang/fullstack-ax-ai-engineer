@@ -279,6 +279,9 @@
     {"dir": "99-next-fetch", "title": "Next.js 6: 서버에서 데이터 받기", "track": "Next.js",
      "goal": "async page 안에서 await fetch로 파이썬 서버의 메뉴를 받아 proxy 없이 그리고, loading.tsx와 error.tsx로 기다림과 실패를 맡기고, Route Handler로 데이터 주소를 만들어요",
      "commands": "`export default async function MenuPage()` `await fetch(\"http://localhost:8000/api/menus.json\")` `if (!res.ok) { throw new Error(...) }` `export async function GET()` `Response.json(menus)`", "slides": "next-fetch-slides.html"},
+    {"dir": "100-next-cache", "title": "Next.js 7: 캐싱과 다시 불러오기", "track": "Next.js",
+     "goal": "\"use cache\"로 받은 메뉴를 Next 서버에 적어 두고 cacheLife로 기간을 정한 뒤, 바뀌었을 때만 revalidateTag로 버려서 새로 받아요",
+     "commands": "`\"use cache\";` `cacheLife(\"hours\");` `cacheTag(\"menus\");` `revalidateTag(\"menus\", \"max\");` `revalidateTag(\"menus\", { expire: 0 });` `revalidatePath(\"/menu\");`", "slides": "next-cache-slides.html"},
     {"dir": "101-next-metadata", "title": "Next.js 8: 메타데이터와 SEO", "track": "Next.js",
      "goal": "metadata와 title.template, generateMetadata로 페이지마다 탭 이름과 공유 카드를 바꾸고, sitemap.ts와 robots.ts로 검색 엔진에 페이지 목록과 규칙을 알려요",
      "commands": "`export const metadata: Metadata = { title: \"메뉴\" };` `title: { default, template: \"%s | 우리 카페\" }` `export async function generateMetadata({ params })` `export default async function sitemap()` `export default function robots()` `robots: { index: false }`", "slides": "next-metadata-slides.html"}

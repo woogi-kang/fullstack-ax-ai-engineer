@@ -146,7 +146,7 @@ cov.append(nbox(CX, 150, 520, 150, "&lt;head&gt;", "#E6EDF7", "title · descript
 for k, (t, c) in enumerate([("탭 이름", "#7FA6F2"), ("검색 결과", "#B9A6F2"), ("공유 카드", "#E79A2C")]):
     cov.append(nbox(CX + k * 180, 560, 160, 110, t, c, None, 3 + k, fs=28, fill="#252C3A"))
     cov.append(arrow(CX + 260, 312, CX + k * 180 + 80, 548, c, 3 + k, 4, 18))
-W("cover", cov, "오늘은 Next.js의 메타데이터를 배워요. 메타데이터는 페이지 화면에는 안 보이지만 HTML의 head에 들어가는 정보예요. 브라우저 탭 이름, 검색 결과의 제목과 설명, 메신저에 링크를 보냈을 때 뜨는 미리보기 카드가 모두 여기서 나와요. 99에서 만든 next-cafe를 이어서 고쳐요. 이 덱은 수업 내용을 복습하도록 정리했어요. Next.js 16.5.1과 공식 문서(nextjs.org/docs) 기준이에요.")
+W("cover", cov, "오늘은 Next.js의 메타데이터를 배워요. 메타데이터는 페이지 화면에는 안 보이지만 HTML의 head에 들어가는 정보예요. 브라우저 탭 이름, 검색 결과의 제목과 설명, 메신저에 링크를 보냈을 때 뜨는 미리보기 카드가 모두 여기서 나와요. 100까지 만든 next-cafe를 이어서 고쳐요. 이 덱은 수업 내용을 복습하도록 정리했어요. Next.js 16.5.1과 공식 문서(nextjs.org/docs) 기준이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -162,8 +162,8 @@ for k, u in enumerate(URLS):
     cx = tr(k)[0] + tr(k)[2] / 2
     o.append(label(cx, 200 + shh + 50, u, SUB, 2, 26))
 o.append(caption(200 + shh + 110, "주소는 넷인데 탭 이름은 하나라서, 탭만 보고는 어느 페이지인지 몰라요", 3))
-o.append(note(96, 200 + shh + 170, 1728, "99까지 만든 next-cafe 그대로예요. 탭 이름은 95에서 layout.tsx에 적은 title 한 줄에서 나와요.", SUB, 26, fade(3)))
-W("why", o, "99까지 만든 next-cafe에서 홈, 메뉴, 모카 상세, 가게 소개를 탭 네 개로 열었어요. 주소는 모두 다른데 탭 이름은 모두 우리 카페예요. 탭을 여러 개 띄우면 어느 탭이 메뉴인지 하나씩 눌러 봐야 알아요. 탭 이름은 95에서 layout.tsx의 metadata에 적은 title 한 줄에서 나와요. layout은 모든 페이지가 같이 쓰니 모든 탭이 같은 이름이 된 거예요." + TABS)
+o.append(note(96, 200 + shh + 170, 1728, "100까지 만든 next-cafe 그대로예요. 탭 이름은 95에서 layout.tsx에 적은 title 한 줄에서 나와요.", SUB, 26, fade(3)))
+W("why", o, "100까지 만든 next-cafe에서 홈, 메뉴, 모카 상세, 가게 소개를 탭 네 개로 열었어요. 주소는 모두 다른데 탭 이름은 모두 우리 카페예요. 탭을 여러 개 띄우면 어느 탭이 메뉴인지 하나씩 눌러 봐야 알아요. 탭 이름은 95에서 layout.tsx의 metadata에 적은 title 한 줄에서 나와요. layout은 모든 페이지가 같이 쓰니 모든 탭이 같은 이름이 된 거예요." + TABS)
 
 o = [sec("why2")] + head(P1, "모카 링크를 친구에게 보내면, 카드에 영어 안내문이 떠요")
 S0 = hd("s0", "/menu/3")
@@ -315,11 +315,11 @@ for k, u in enumerate(["/menu/1", "/menu/2", "/menu/3", "/menu/9"]):
     o.append(p(f"position:absolute;left:{GX}px;top:{yy}px;font-family:{MONO};font-size:22px;font-weight:700;color:{SUB}", u, rise(4)))
     t_, th_ = onetab(GX, yy + 38, 534, "gen", k, rise(4))
     o.append(t_)
-o.append(note(GX, 880, 534, "params는 96, getMenus는 99 그대로예요.", SUB, 24, fade(2)))
+o.append(note(GX, 880, 534, "params는 96, getMenus는 100 그대로예요.", SUB, 24, fade(2)))
 o.append(why("메뉴 이름은 서버에서 받아야 알 수 있어서, 값 대신 값을 만드는 함수를 내보내요", 5))
 W("p3gen", o, "모카 상세 같은 [id] 페이지는 주소마다 메뉴가 달라요. 메뉴 이름은 파이썬 서버에서 받아 봐야 알아서 metadata 객체에 미리 적을 수 없어요. 이럴 때는 generateMetadata라는 async 함수를 내보내요. 96에서 본 params에서 id를 꺼내고, 99의 getMenus로 메뉴를 받아 찾아요. 없는 번호면 제목을 없는 메뉴로 돌려주고, 있으면 메뉴 이름과 가격으로 title과 description을 돌려줘요. 돌려준 title에도 layout의 template이 붙어요. 오른쪽은 실제 탭이에요. 아메리카노, 라떼, 모카마다 이름이 다르고 9번은 없는 메뉴예요." + PRET + TABS)
 
-o = [sec("p3memo")] + head(P3, "getMenus를 두 번 불러도 파이썬 서버에는 한 번만 물어요")
+o = [sec("p3memo")] + head(P3, "getMenus를 두 번 불러도 파이썬 서버에 다시 묻지 않아요")
 e1 = ed("log", "app/menu/[id]/page.tsx", a=10, b=13, left=96, top=196, w=860, fs=21, path="generateMetadata")
 e2 = ed("log", "app/menu/[id]/page.tsx", a=26, b=29, left=964, top=196, w=860, fs=21, path="MenuDetail (page)")
 o.append(e1.html())
@@ -327,14 +327,13 @@ o.append(e2.html())
 LOGD = [l for l in ST["log"]["py"]["dev"].rstrip("\n").split("\n")]
 t1, th1, tl1 = term(96, 196 + e1.h + 50, 860, [("cmd", "npm run dev"), ("dim", "…")] + [("ok" if "받았어요" in l else "dim", l.split(" (next.js")[0]) for l in LOGD], 22, "next-cafe · npm run dev", rise(1))
 o.append(t1)
-PYL = ST["log"]["py"]["log"].strip().replace("127.0.0.1 - - ", "127.0.0.1 ")
-t2, th2, tl2 = term(964, 196 + e2.h + 50, 860, [("cmd", "uv run python -m http.server 8000"), ("out", PYL)], 19, "cafe-server · 파이썬 서버", rise(2))
+t2, th2, tl2 = term(964, 196 + e2.h + 50, 860, [("cmd", "uv run python -m http.server 8000"), ("dim", "…")], 19, "cafe-server · 파이썬 서버", rise(2))
 o.append(t2)
 NY = 196 + e1.h + 50 + th1 + 50
 o.append(p(f"position:absolute;left:96px;top:{NY}px;font-size:30px;color:{SUB}", f'getMenus() 부른 횟수 <span{COUNT(3)} style="font-size:64px;font-weight:900;color:{PAG}">2</span>', fade(3)))
-o.append(p(f"position:absolute;left:964px;top:{NY}px;font-size:30px;color:{SUB}", f'파이썬 서버가 받은 요청 <span{COUNT(3)} style="font-size:64px;font-weight:900;color:{BOT}">1</span>', fade(3)))
-o.append(caption(NY + 110, "한 번 그리는 동안 같은 주소로 보낸 fetch는 Next가 한 번만 보내고 결과를 나눠 줘요", 4, INK, 28))
-W("p3memo", o, "generateMetadata와 page가 둘 다 getMenus를 불러요. 파이썬 서버에 두 번 묻는 걸까요? 두 함수에 console.log를 하나씩 넣고 모카 상세를 새로고침했어요. npm run dev 터미널에는 두 줄이 다 찍혀요. 그런데 파이썬 서버 터미널에는 GET /api/menus.json이 한 줄뿐이에요. 페이지 하나를 그리는 동안 같은 주소로 보낸 fetch는 Next가 한 번만 보내고 결과를 나눠 주기 때문이에요. 공식 문서는 이것을 요청 메모이제이션이라고 불러요. 그래서 metadata 때문에 데이터를 따로 받는 함수를 만들 필요가 없어요. 터미널 줄은 끝의 시간 설명만 줄였어요." + PRET + TERM)
+o.append(p(f"position:absolute;left:964px;top:{NY}px;font-size:30px;color:{SUB}", f'파이썬 서버가 받은 요청 <span{COUNT(3)} style="font-size:64px;font-weight:900;color:{BOT}">0</span>', fade(3)))
+o.append(caption(NY + 110, "100의 use cache가 적어 둔 메뉴를 두 함수가 같이 받아요", 4, INK, 28))
+W("p3memo", o, "generateMetadata와 page가 둘 다 getMenus를 불러요. 파이썬 서버에 두 번 묻는 걸까요? 두 함수에 console.log를 하나씩 넣고 모카 상세를 새로고침했어요. npm run dev 터미널에는 두 줄이 다 찍혀요. 파이썬 서버 터미널에는 새 줄이 없어요. 100에서 getMenus 맨 위에 use cache를 붙였으니, Next 서버가 적어 둔 메뉴를 두 함수에 같이 나눠 줘요. 회색 Cache 표시가 붙은 줄은 적어 둔 메뉴를 처음 받을 때 찍힌 줄을 다시 보여 준 거예요. use cache가 없어도 한 번 그리는 동안 같은 주소로 보낸 fetch는 한 번만 나가요. 공식 문서는 이것을 요청 메모이제이션이라고 불러요. use cache를 붙이기 전인 99 끝 모양으로 재 보니 파이썬 서버 요청이 1번이었어요. 그래서 metadata 때문에 데이터를 따로 받는 함수를 만들 필요가 없어요. 터미널 줄은 끝의 시간 설명만 줄였어요." + PRET + TERM)
 
 o = [sec("p3og")] + head(P3, "app 폴더에 opengraph-image.png를 두면 카드 그림이 생겨요")
 ex, eys, exh = explorer(96, 196, 470, [(0, "app", "open"), (1, "about", "dir"), (1, "menu", "dir"), (1, "favicon.ico", "file"), (1, "layout.tsx", "tsx"), (1, "opengraph-image.png", "file", OGC), (1, "page.tsx", "tsx")], 24)
@@ -359,10 +358,10 @@ def cardchat(state, url):
 
 
 o.append(compare("ogcmp", 410, 196, CWW, CHH, cardchat("s0", "/menu/3"), cardchat("og", "/menu/3")))
-o.append(p(f"position:absolute;left:96px;top:{196 + CHH // 2 - 80}px;width:280px;font-size:30px;font-weight:900;line-height:1.4;color:{GRAY}", "전<br><span style=\"font-size:24px;font-weight:400\">99 끝 모양</span>"))
+o.append(p(f"position:absolute;left:96px;top:{196 + CHH // 2 - 80}px;width:280px;font-size:30px;font-weight:900;line-height:1.4;color:{GRAY}", "전<br><span style=\"font-size:24px;font-weight:400\">100 끝 모양</span>"))
 o.append(p(f"position:absolute;left:1550px;top:{196 + CHH // 2 - 80}px;width:274px;font-size:30px;font-weight:900;line-height:1.4;color:{OGC}", "후<br><span style=\"font-size:24px;font-weight:400;color:#1D2330\">template<br>generateMetadata<br>opengraph-image</span>"))
 o.append(caption(930, "가운데 막대를 끌면 카드가 바뀌어요", None, SUB, 26, 410, 1100))
-W("p3card", o, "같은 모카 링크를 보냈을 때 카드가 어떻게 달라졌는지 비교해요. 가운데 파란 막대를 좌우로 끌어 봐요. 왼쪽은 99 끝 모양이에요. 우리 카페와 영어 안내문뿐이에요. 오른쪽은 지금까지 더한 세 가지가 모인 카드예요. template과 generateMetadata로 모카 | 우리 카페가 제목이 되고, 설명에 가격이 들어가고, opengraph-image로 그림이 붙었어요. PDF에는 반반 나눈 모습만 들어가요." + CARD)
+W("p3card", o, "같은 모카 링크를 보냈을 때 카드가 어떻게 달라졌는지 비교해요. 가운데 파란 막대를 좌우로 끌어 봐요. 왼쪽은 100 끝 모양이에요. 우리 카페와 영어 안내문뿐이에요. 오른쪽은 지금까지 더한 세 가지가 모인 카드예요. template과 generateMetadata로 모카 | 우리 카페가 제목이 되고, 설명에 가격이 들어가고, opengraph-image로 그림이 붙었어요. PDF에는 반반 나눈 모습만 들어가요." + CARD)
 
 o = [sec("p3icon")] + head(P3, "favicon.ico를 지우고 icon.png를 두면 탭 그림이 바뀌어요")
 ex, eys, exh = explorer(96, 196, 470, [(0, "app", "open"), (1, "favicon.ico", "file", RED), (1, "icon.png", "file", OGC), (1, "layout.tsx", "tsx"), (1, "opengraph-image.png", "file"), (1, "page.tsx", "tsx")], 24)
