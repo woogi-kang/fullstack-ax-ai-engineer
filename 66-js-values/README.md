@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.pdf) | [62 · CSS 3: flex로 상자를 가로로 놓기](../62-css-flex) | [67 · JS 2: 연산과 조건](../67-js-conditions) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.pdf) | [63 · CSS 4: grid로 칸을 나눠 배치하기](../63-css-grid) | [67 · JS 2: 연산과 조건](../67-js-conditions) |
 
 <!-- /curriculum:top -->
 
@@ -220,6 +220,6 @@ node ../tools/export.js slides js-values-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 62 · CSS 3: flex로 상자를 가로로 놓기](../62-css-flex) · [커리큘럼](../README.md) · [다음: 67 · JS 2: 연산과 조건 →](../67-js-conditions)
+[← 이전: 63 · CSS 4: grid로 칸을 나눠 배치하기](../63-css-grid) · [커리큘럼](../README.md) · [다음: 67 · JS 2: 연산과 조건 →](../67-js-conditions)
 
 <!-- /curriculum:nav -->
