@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/105-http-rest/http-rest-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/105-http-rest/http-rest-slides.pdf) | [103 · Next.js 10: 빌드와 배포](../103-next-deploy) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/105-http-rest/http-rest-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/105-http-rest/http-rest-slides.pdf) | [104 · 파이썬 보충: 예외 처리, 파일, 타입 힌트](../104-python-errors-files) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -267,6 +267,6 @@ node ../tools/export.js slides http-rest-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 103 · Next.js 10: 빌드와 배포](../103-next-deploy) · [커리큘럼](../README.md)
+[← 이전: 104 · 파이썬 보충: 예외 처리, 파일, 타입 힌트](../104-python-errors-files) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
