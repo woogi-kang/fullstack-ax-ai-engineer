@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/104-python-errors-files/python-errors-files-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/104-python-errors-files/python-errors-files-slides.pdf) | [103 · Next.js 10: 빌드와 배포](../103-next-deploy) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/104-python-errors-files/python-errors-files-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/104-python-errors-files/python-errors-files-slides.pdf) | [103 · Next.js 10: 빌드와 배포](../103-next-deploy) | [105 · HTTP와 REST 기초](../105-http-rest) |
 
 <!-- /curriculum:top -->
 
@@ -362,6 +362,6 @@ node ../tools/export.js slides python-errors-files-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 103 · Next.js 10: 빌드와 배포](../103-next-deploy) · [커리큘럼](../README.md)
+[← 이전: 103 · Next.js 10: 빌드와 배포](../103-next-deploy) · [커리큘럼](../README.md) · [다음: 105 · HTTP와 REST 기초 →](../105-http-rest)
 
 <!-- /curriculum:nav -->

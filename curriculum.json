@@ -299,7 +299,10 @@
      "commands": "`npm run build` `npm start` `git check-ignore -v .env.local .next node_modules` `git push origin main`", "slides": "next-deploy-slides.html"},
     {"dir": "104-python-errors-files", "title": "파이썬 보충: 예외 처리, 파일, 타입 힌트", "track": "파이썬",
      "goal": "try와 except로 멈추지 않는 프로그램을 만들고, 주문을 JSON 파일에 저장하고 읽으며, 함수에 타입 힌트를 붙여 FastAPI를 준비해요",
-     "commands": "`uv init --no-package cafe-orders` `except FileNotFoundError:` `with open(\"orders.json\", encoding=\"utf-8\") as f:` `json.dump(data, f, ensure_ascii=False, indent=2)` `def total(price: int, qty: int) -> int:`", "slides": "python-errors-files-slides.html"}
+     "commands": "`uv init --no-package cafe-orders` `except FileNotFoundError:` `with open(\"orders.json\", encoding=\"utf-8\") as f:` `json.dump(data, f, ensure_ascii=False, indent=2)` `def total(price: int, qty: int) -> int:`", "slides": "python-errors-files-slides.html"},
+    {"dir": "105-http-rest", "title": "HTTP와 REST 기초", "track": "백엔드",
+     "goal": "curl로 연습용 카페 서버에 요청을 보내 메서드, 주소, 상태 코드, 헤더, JSON 본문을 읽고, 92·99의 fetch가 같은 요청을 보낸다는 것을 확인해요",
+     "commands": "`curl -i 주소` `curl -X POST -H \"Content-Type: application/json\" -d '{...}' 주소` `curl -v 주소`", "slides": "http-rest-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
