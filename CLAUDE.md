@@ -35,7 +35,7 @@
   - 번외도 수업 규칙과 아래 "덱 만들기 흐름"을 똑같이 따라요. 아직 안 배운 명령은 관련 챕터를 밝히고 써요.
 - 학생에게 알릴 변경(플레이어 조작, 여러 덱에 걸친 수정)은 릴리스 노트로 남겨요. `updates/날짜-주제/README.md`에 실제 덱 스크린샷(`img/`)과 같이 쓰고, 찍는 스크립트는 그 폴더 `tools/`에 둬요. 제목과 항목은 "슬라이드 보는 방법이 개선되었어요", "코드 복사 버튼이 추가되었어요"처럼 공지 말투로 써요. 목록은 `curriculum.json`의 `updates`에 한 줄(`dir`, `date`, `title`, `summary`) 더하고 `python3 tools/build_readme.py`를 쳐요. 맨 위 README에는 최근 3개만, `updates/README.md`에는 전부 나와요.
 - 챕터, 번외, 릴리스 노트 목록은 `curriculum.json` 한 곳에서만 고쳐요. `python3 tools/build_readme.py`가 맨 위 커리큘럼 표, 번외 표, 챕터 README 맨 위 표와 맨 아래 이동 링크를 만들어요. 만든 내용은 `<!-- curriculum:이름 -->`과 `<!-- /curriculum:이름 -->` 사이에만 들어가요. 그 사이를 README에서 직접 고치지 않아요. 올리기 전에 `python3 tools/build_readme.py --check`가 조용히 끝나는지 봐요.
-- 커리큘럼 표는 챕터, 분류, 한 줄 목표, 슬라이드(`열기`), PDF(`받기`) 다섯 칸이에요. 번외 표는 제목, 다루는 내용, 슬라이드, PDF 네 칸이에요. 분류는 터미널, Git, GitHub, 파이썬, Docker, 데이터베이스, 웹, React, Next.js, 백엔드 중 하나예요. 웹은 HTML(54~)부터, React는 nvm과 npm(80~)부터, Next.js는 왜 Next.js인가(94~)부터, 백엔드는 FastAPI(106~)부터 써요. 한 줄 목표는 "~해요"로 끝나는 한 문장이에요. 핵심 명령은 표에 넣지 않고 챕터 README 명령어 요약에 적어요(`curriculum.json`의 `commands`는 표에 나오지 않아요).
+- 커리큘럼 표는 챕터, 분류, 한 줄 목표, 슬라이드(`열기`), PDF(`받기`) 다섯 칸이에요. 번외 표는 제목, 다루는 내용, 슬라이드, PDF 네 칸이에요. 분류는 터미널, Git, GitHub, 파이썬, Docker, 데이터베이스, 웹, React, Next.js, 백엔드 중 하나예요. 웹은 HTML(54~)부터, React는 nvm과 npm(80~)부터, Next.js는 왜 Next.js인가(94~)부터, 백엔드는 HTTP와 REST(105~)부터 써요. 한 줄 목표는 "~해요"로 끝나는 한 문장이에요. 핵심 명령은 표에 넣지 않고 챕터 README 명령어 요약에 적어요(`curriculum.json`의 `commands`는 표에 나오지 않아요).
 - 새 챕터 README는 `templates/chapter-README.md`를 복사해서 시작해요. 절 순서는 학습 목표, 시작하기 전에, 구성, 핵심 개념, 실습, 명령어 요약, 문제 해결, 강사용이에요.
 - HTML 링크는 GitHub Pages 주소(`https://woogi-kang.github.io/fullstack-ax-ai-engineer/폴더/파일.html`)로 걸어요. PDF도 같은 GitHub Pages 주소(`폴더/주제-slides.pdf`)로 걸어요. 수강생이 받는 PDF 링크는 맨 위 커리큘럼 표와 번외 표의 `PDF` 열(`받기`), 챕터와 번외 README 맨 위 표의 `PDF 받기`이고 `tools/build_readme.py`가 만들어요. 그래서 슬라이드를 고치면 PDF도 꼭 다시 만들어 HTML과 쪽 수를 맞춰요.
 
@@ -83,7 +83,7 @@
 | 66~79 | 자바스크립트 (73은 비어 있고, 클래스 79는 수업에서 배운 뒤 올려요) | 챕터별 파일 |
 | 80~93 | React | 챕터별 파일 |
 | 94~103 | Next.js | 챕터별 파일 |
-| 104~105 | 파이썬 보충, HTTP 기초 (만드는 중) | 만들 때 더해요 |
+| 104~105 | 파이썬 보충, HTTP 기초 | 챕터별 파일 |
 | 106~112 | FastAPI (계획) | `106-112-fastapi-plan.md` |
 | 번외 | 번외마다 | `extras-이름.md` |
 
@@ -113,7 +113,7 @@
 | uv | 0.11.32 (09) | 0.14.0 | 0.12부터 `uv init`이 `main.py` 대신 `src/` 패키지 구조를 만들어서 `uv init --no-package`로 적어요 |
 | 파이썬 | 3.14 (uv가 받은 것) | 3.15.3 | 3.15부터 `open()`의 기본 인코딩이 UTF-8이에요(PEP 686) |
 | Node.js | 26 (80~, nvm), 66~78 덱은 22로 찍음 | 26.15.1 (LTS) | create-vite와 Next.js 모두 26에서 돌아요 |
-| nvm | 0.41.0 (80) | 0.42.0 | 공식 설치 줄의 숫자만 바뀌었어요 |
+| nvm | 0.42.0 (80) | 0.42.0 | 80 설치 줄과 `nvm -v` 출력을 0.42.0으로 고쳤어요(2026-12-19). 다른 nvm 출력은 0.41.0과 같아요 |
 | PostgreSQL | `postgres:18` (32~44) | 19 | 18은 지원 기간이라 그대로 써요 |
 | MySQL | `mysql:8.4` (32, 33) | LTS 9.7 | 8.4도 LTS 지원 기간이라 그대로 써요 |
 | create-vite, Vite | 9.4.0, 8.4 | 9.4.1, 8.4.4 | 질문 화면은 같아요 |
