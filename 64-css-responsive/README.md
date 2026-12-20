@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/64-css-responsive/css-responsive-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/64-css-responsive/css-responsive-slides.pdf) | [63 · CSS 4: grid로 칸을 나눠 배치하기](../63-css-grid) | [66 · JS 1: 자바스크립트 시작과 값](../66-js-values) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/64-css-responsive/css-responsive-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/64-css-responsive/css-responsive-slides.pdf) | [63 · CSS 4: grid로 칸을 나눠 배치하기](../63-css-grid) | [65 · CSS 6: CSS 완성과 정리](../65-css-finish) |
 
 <!-- /curriculum:top -->
 
@@ -231,6 +231,6 @@ node ../tools/export.js slides css-responsive-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 63 · CSS 4: grid로 칸을 나눠 배치하기](../63-css-grid) · [커리큘럼](../README.md) · [다음: 66 · JS 1: 자바스크립트 시작과 값 →](../66-js-values)
+[← 이전: 63 · CSS 4: grid로 칸을 나눠 배치하기](../63-css-grid) · [커리큘럼](../README.md) · [다음: 65 · CSS 6: CSS 완성과 정리 →](../65-css-finish)
 
 <!-- /curriculum:nav -->

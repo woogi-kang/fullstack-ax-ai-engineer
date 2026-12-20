@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.pdf) | [64 · CSS 5: 화면 크기 맞추기](../64-css-responsive) | [67 · JS 2: 연산과 조건](../67-js-conditions) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.pdf) | [65 · CSS 6: CSS 완성과 정리](../65-css-finish) | [67 · JS 2: 연산과 조건](../67-js-conditions) |
 
 <!-- /curriculum:top -->
 
@@ -220,6 +220,6 @@ node ../tools/export.js slides js-values-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 64 · CSS 5: 화면 크기 맞추기](../64-css-responsive) · [커리큘럼](../README.md) · [다음: 67 · JS 2: 연산과 조건 →](../67-js-conditions)
+[← 이전: 65 · CSS 6: CSS 완성과 정리](../65-css-finish) · [커리큘럼](../README.md) · [다음: 67 · JS 2: 연산과 조건 →](../67-js-conditions)
 
 <!-- /curriculum:nav -->
