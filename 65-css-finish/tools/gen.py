@@ -1,10 +1,10 @@
 """Generates every slide of the CSS finishing deck (65) and slides/deck.json.
 
-Story: after 60 to 64 the profile page (김하늘) looks right, but style.css grew chapter by chapter to 176 lines. The same
+Story: after 60 to 64 the profile page (김하늘) looks right, but style.css grew chapter by chapter to 179 lines. The same
 selector sits in five places, and changing 60's h1 size does nothing because 64 wrote h1 again further down.
 Part 1: the failed edit, a map of the scattered rules, the finished page with what each chapter gave, and the smallest
 example (one variable value turns the page green). Part 2: six blocks in page order, five body rules merged into one,
-proof that the page is pixel-identical (176 to 124 lines), comments. Part 3: CSS variables (:root, --name, var()),
+proof that the page is pixel-identical (179 to 125 lines), comments. Part 3: CSS variables (:root, --name, var()),
 naming by use, a theme slider, a variable changed in @media. Part 4: :hover on links and cards, transition with the
 real colors sampled every frame, nesting (read only). Part 5: F12 Styles pane with crossed-out values and line numbers.
 Part 6: six mistakes that give no error message. Part 7: table borders, choosing flex, grid or nothing, the finished
@@ -506,8 +506,9 @@ W("setup", o, "64에서 끝난 profile 폴더를 그대로 써요. VS Code에서
 # ---------- why ----------
 o = [sec("why")] + head("왜 필요한가", "60에서 쓴 제목 크기를 바꿨는데 화면이 그대로예요", CSSC)
 G = sample("s0-h1")
-WL = G[11:15] + ["⋯"] + G[141:145]
-WN = list(range(12, 16)) + [""] + list(range(142, 146))
+K64 = next(i for i, l in enumerate(G) if l.startswith("/* 64-2"))
+WL = G[11:15] + ["⋯"] + G[K64:K64 + 4]
+WN = list(range(12, 16)) + [""] + list(range(K64 + 1, K64 + 5))
 ed = Ed(96, 196, 800, WL, fname="style.css", fs=30, nums=WN, tid="ed-why", lh=1.6)
 o.append(ed.html())
 o.append(edbox(ed, 2, 1, OR2, 1))
@@ -522,7 +523,7 @@ o.append(edbox(ed, 6, 3, RED2, 3))
 o.append(edtag(ed, 6, "64에서 또 적은 h1", RED2, 3, 26))
 o.append(edtag(ed, 7, "아래 줄이 이겨요", RED2, 3, 26))
 o.append(caption("같은 선택자가 파일 여러 곳에 있으면 어느 줄이 먹는지 찾기 어려워요.", 960, 4))
-W("why", o, "60에서 제목 크기를 44px로 줬어요. 더 키우려고 14번째 줄을 64px로 바꾸고 저장했는데 화면이 그대로예요. 오류 메시지도 없어요. 파일을 내려가 보면 144번째 줄에 64에서 h1을 한 번 더 적어 뒀어요. 같은 선택자는 아래에 적은 규칙이 이기니까 위의 64px은 먹지 않아요. 챕터마다 규칙을 아래에 덧붙이다 보니 생긴 일이에요." + REAL + FONTN)
+W("why", o, f"60에서 제목 크기를 44px로 줬어요. 더 키우려고 14번째 줄을 64px로 바꾸고 저장했는데 화면이 그대로예요. 오류 메시지도 없어요. 파일을 내려가 보면 {K64 + 2}번째 줄에 64에서 h1을 한 번 더 적어 뒀어요. 같은 선택자는 아래에 적은 규칙이 이기니까 위의 64px은 먹지 않아요. 챕터마다 규칙을 아래에 덧붙이다 보니 생긴 일이에요." + REAL + FONTN)
 
 # ---------- why-map ----------
 o = [sec("why-map")] + head("왜 필요한가", f"{len(S0)}줄 안에 같은 선택자가 여러 번 나와요", CSSC)
@@ -816,11 +817,12 @@ W("var-theme", o, "--main과 --band 두 줄만 초록 계열로 바꿨어요. �
 
 # ---------- part 3: variable in @media ----------
 o = [sec("var-media")] + head("CSS 변수", "@media 안에서 변수 값을 바꾸면 쓰는 곳이 모두 바뀌어요", CSSC)
-ML = [S4[10], "⋯", S4[31], "⋯"] + S4[144:148] + ["  ⋯"]
-ed = Ed(96, 196, 760, ML, fname="style.css", fs=28, nums=[11, "", 32, "", 145, 146, 147, 148, ""], tid="ed-media", lh=1.5)
+M9 = next(i for i, l in enumerate(S4) if l.startswith("@media (width >= 900px)"))
+ML = [S4[10], "⋯", S4[31], "⋯"] + S4[M9 - 1:M9 + 3] + ["  ⋯"]
+ed = Ed(96, 196, 760, ML, fname="style.css", fs=28, nums=[11, "", 32, ""] + list(range(M9, M9 + 4)) + [""], tid="ed-media", lh=1.5)
 o.append(ed.html())
-o.append(edbox(ed, 6, 1, OR2, 1))
-o.append(edtag(ed, 6, "900px 이상", OR2, 1, 24))
+o.append(edbox(ed, 5, 1, OR2, 1))
+o.append(edtag(ed, 5, "900px 이상", OR2, 1, 24))
 o.append(edtag(ed, 0, "기본", "#9AA4B2", 1, 24))
 o.append(note(96, 196 + ed.h + 28, 760, f"--gap은 body의 칸 사이, header, main, footer의 안쪽 여백, .intro의 간격 {sum(1 for l in S4 if 'var(--gap)' in l)}곳에서 써요.", SUB, 26, rise(2)))
 Q = Br(900, 196, 330, 740, "end-390", "폭 390px", 150, tid="br-m390", cw=390)

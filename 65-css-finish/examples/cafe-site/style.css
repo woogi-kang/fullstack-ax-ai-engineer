@@ -51,8 +51,9 @@ h1 {
 }
 nav ul {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 nav a {
@@ -84,6 +85,7 @@ section {
 .menu-list article {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 article {
   border: 2px solid var(--line);
@@ -114,8 +116,9 @@ aside {
 }
 footer {
   grid-area: footer;
+  display: flex;
+  justify-content: space-between;
   padding: var(--gap);
-  text-align: center;
   background-color: var(--dark);
   color: #ffffff;
   border-radius: var(--radius) var(--radius) 0 0;
