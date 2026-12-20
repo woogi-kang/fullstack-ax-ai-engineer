@@ -27,7 +27,7 @@
      "commands": "`merge --no-ff` `rebase` `merge --squash` pull 설정", "slides": "git-merge-ways-slides.html"},
     {"dir": "09-python-uv", "title": "uv로 파이썬 시작하기", "track": "파이썬",
      "goal": "uv로 파이썬 프로젝트를 만들고 패키지를 넣어요",
-     "commands": "`uv init` `uv run` `uv add` `uv remove` `uv sync`", "slides": "python-uv-slides.html"},
+     "commands": "`uv init --no-package` `uv run` `uv add` `uv remove` `uv sync`", "slides": "python-uv-slides.html"},
     {"dir": "10-vscode-jupyter", "title": "VS Code에서 Jupyter 노트북 쓰기", "track": "파이썬",
      "goal": "노트북 셀을 실행하고 마크다운으로 정리해요",
      "commands": "`Shift+Enter`, 마크다운 셀, Restart, `type()`", "slides": "vscode-jupyter-slides.html"},
