@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/63-css-grid/css-grid-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/63-css-grid/css-grid-slides.pdf) | [62 · CSS 3: flex로 상자를 가로로 놓기](../62-css-flex) | [66 · JS 1: 자바스크립트 시작과 값](../66-js-values) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/63-css-grid/css-grid-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/63-css-grid/css-grid-slides.pdf) | [62 · CSS 3: flex로 상자를 가로로 놓기](../62-css-flex) | [64 · CSS 5: 화면 크기 맞추기](../64-css-responsive) |
 
 <!-- /curriculum:top -->
 
@@ -203,6 +203,6 @@ node ../tools/export.js slides css-grid-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 62 · CSS 3: flex로 상자를 가로로 놓기](../62-css-flex) · [커리큘럼](../README.md) · [다음: 66 · JS 1: 자바스크립트 시작과 값 →](../66-js-values)
+[← 이전: 62 · CSS 3: flex로 상자를 가로로 놓기](../62-css-flex) · [커리큘럼](../README.md) · [다음: 64 · CSS 5: 화면 크기 맞추기 →](../64-css-responsive)
 
 <!-- /curriculum:nav -->
