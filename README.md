@@ -1,5 +1,12 @@
 # 풀스택 AI/AX 엔지니어 · 학습 자료
 
+> [!IMPORTANT]
+> **이 레포는 더 이상 업데이트하지 않아요.** 교안은 [ax-engineer-roadmap](https://github.com/woogi-kang/ax-engineer-roadmap) 레포의 [`training/`](https://github.com/woogi-kang/ax-engineer-roadmap/tree/main/training) 폴더로 옮겼어요. 새 강의와 고친 내용은 그쪽에만 올라가요.
+>
+> - 슬라이드와 PDF는 [axroadmap.com 강의 목록](https://axroadmap.com/lectures/)에서 볼 수 있어요.
+> - 아래 표의 슬라이드 주소(github.io)는 지금도 열리지만, 2026년 12월 20일 내용에서 더 바뀌지 않아요.
+> - 자료를 고치거나 새 강의를 만들 때는 이 레포 말고 ax-engineer-roadmap에서 해요. 옮긴 교안의 이용 조건은 그 레포의 [LICENSE](https://github.com/woogi-kang/ax-engineer-roadmap/blob/main/LICENSE)를 따라요.
+
 풀스택 AI/AX 엔지니어 학습 자료 저장소예요. 터미널, Git, GitHub CLI(gh), 파이썬 프로젝트 도구 uv처럼 개발을 시작할 때 매일 쓰는 도구를 다뤄요. 명령을 칠 때마다 무엇이 바뀌는지 애니메이션 슬라이드로 보여 줘요.
 
 ## 커리큘럼
